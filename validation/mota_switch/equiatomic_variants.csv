@@ -1,0 +1,25 @@
+variant,Alloy,T_liquidus_K,T_solidus_K,T_solvus_K,first_second_phase,bcc_window_K
+Kaufman Mo-Ta,HfMoNbTaTiZr,2382.8,2101.6,1401.6,BCC_A2#2,700.0
+Kaufman Mo-Ta,HfNbTaTiZr,2289.1,2120.3,1288.2,BCC_A2#2,832.1
+Kaufman Mo-Ta,HfMoTaTiZr,2289.1,2051.6,1314.1,BCC_A2#2,737.5
+Kaufman Mo-Ta,HfMoNbTiZr,2198.4,2032.8,1360.9,BCC_A2#2,671.9
+Kaufman Mo-Ta,HfMoNbTaZr,2479.7,2164.1,1592.2,BCC_A2#2,571.9
+Kaufman Mo-Ta,HfMoNbTaTi,2554.7,2289.1,1110.9,BCC_A2#2,1178.2
+Kaufman Mo-Ta + Ti-Nb-Ta,HfMoNbTaTiZr,2451.6,2110.9,1457.2,BCC_A2#2,653.7
+Kaufman Mo-Ta + Ti-Nb-Ta,HfNbTaTiZr,2435.9,2142.2,1529.7,BCC_A2#2,612.5
+Kaufman Mo-Ta + Ti-Nb-Ta,HfMoTaTiZr,2289.1,2051.6,1314.1,BCC_A2#2,737.5
+Kaufman Mo-Ta + Ti-Nb-Ta,HfMoNbTiZr,2198.4,2032.8,1360.9,BCC_A2#2,671.9
+Kaufman Mo-Ta + Ti-Nb-Ta,HfMoNbTaZr,2479.7,2164.1,1592.2,BCC_A2#2,571.9
+Kaufman Mo-Ta + Ti-Nb-Ta,HfMoNbTaTi,2642.2,2317.2,1151.6,HCP_A3,1165.6
+Turchi Mo-Ta (released),HfMoNbTaTiZr,2414.1,2070.3,1801.6,BCC_A2#2,268.7
+Turchi Mo-Ta (released),HfNbTaTiZr,2289.1,2120.3,1288.2,BCC_A2#2,832.1
+Turchi Mo-Ta (released),HfMoTaTiZr,2373.4,2010.9,2010.9,BCC_A2#2,0.0
+Turchi Mo-Ta (released),HfMoNbTiZr,2198.4,2032.8,1360.9,BCC_A2#2,671.9
+Turchi Mo-Ta (released),HfMoNbTaZr,2495.3,2129.7,2007.8,BCC_A2#2,121.9
+Turchi Mo-Ta (released),HfMoNbTaTi,2564.1,2251.6,1514.1,BCC_A2#2,737.5
+Turchi Mo-Ta + Ti-Nb-Ta,HfMoNbTaTiZr,2467.2,2076.6,1767.2,BCC_A2#2,309.4
+Turchi Mo-Ta + Ti-Nb-Ta,HfNbTaTiZr,2435.9,2142.2,1529.7,BCC_A2#2,612.5
+Turchi Mo-Ta + Ti-Nb-Ta,HfMoTaTiZr,2373.4,2010.9,2010.9,BCC_A2#2,0.0
+Turchi Mo-Ta + Ti-Nb-Ta,HfMoNbTiZr,2198.4,2032.8,1360.9,BCC_A2#2,671.9
+Turchi Mo-Ta + Ti-Nb-Ta,HfMoNbTaZr,2495.3,2129.7,2007.8,BCC_A2#2,121.9
+Turchi Mo-Ta + Ti-Nb-Ta,HfMoNbTaTi,2639.1,2282.8,1468.7,BCC_A2#2,814.1

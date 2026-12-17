@@ -24,8 +24,9 @@ One assessment per binary (SELECTION, 36 binaries). Rules:
     G(i:j) = 2*GHSER_i + GHSER_j + 15000 (site-weighted average of the pure
     endmembers, zero reciprocal energy): no extra stability.
 
-There are no ternary parameters: multicomponent solution phases are Muggianu
-extrapolations of the binaries.
+Ternary parameters are read from build/ternary/ternary_parameters.csv (rows
+with status "adopted"); all other ternaries are Muggianu extrapolations of
+the binaries.
 
 Usage:
     python build_rhea9.py <SGTE dataset dir> <harmonised dir> <output.tdb>
@@ -54,7 +55,9 @@ SELECTION = {
     "Hf-Ti": ("sgte", "HfTi-97Bit-LB"),
     "Hf-Zr": ("sgte", "HfZr-02Bit"),
     "Mo-Nb": ("sgte", "MoNb-80Che-LB"),
-    "Mo-Ta": ("sgte", "MoTa-91Kau-LB"),
+    "Mo-Ta": ("sgte", "MoTa-05Tur"),        # not the LB set (Kaufman 1991): its bcc
+                                            # mixing enthalpy (-4.7 kJ/mol at x=0.5) is far
+                                            # from DFT (-15.6) and all later assessments
     "Mo-Ti": ("sgte", "MoTi-98Sau-LB"),
     "Mo-Zr": ("sgte", "MoZr-03Jer-LB"),
     "Nb-Ta": ("sgte", "NbTa-04Xio-LB"),
@@ -98,7 +101,10 @@ SELECTION = {
 # leaving a margin for multicomponent alloys, where a Laves phase gains more
 # configurational entropy than in a binary.
 EST_CROSS = int(os.environ.get("RHEA9_EST_CROSS", 60000))
-DROP_PHASES = {"TaW-01Kau-LB": {"A2_BCC", "B2_BCC"}}
+DROP_PHASES = {"TaW-01Kau-LB": {"A2_BCC", "B2_BCC"}, "MoTa-05Tur": {"A2_BCC", "B2_BCC"}}
+# Ternary and higher-order parameters (see build/ternary/README.md). Set
+# RHEA9_NO_TERNARY=1 to build the binary-only database.
+TERNARY_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ternary", "ternary_parameters.csv")
 ORIGINAL = {"CrHf-10Pav-LBconv": "CrHf-10Pav", "WZr-05Che-LB-C15": "WZr-05Che-LB"}
 
 
@@ -258,6 +264,29 @@ def main(sgte_dir, harm_dir, out_path):
                 n += 1
         estimated[pname] = (els, n)
 
+    # ---- ternary layer
+    tern_rows = []
+    if not os.environ.get("RHEA9_NO_TERNARY") and os.path.exists(TERNARY_CSV):
+        import csv
+        Tsym = symengine.Symbol("T")
+        for row in csv.DictReader(open(TERNARY_CSV)):
+            if row.get("status", "adopted").strip() != "adopted":
+                continue
+            ph = row["phase"].strip()
+            els = sorted(e.strip().upper() for e in row["elements"].split(","))
+            subs = merged.phases[ph].constituents
+            arr = (tuple(sp[e] for e in els),) + tuple((sp["VA"],) for _ in subs[1:])
+            expr = symengine.sympify(row["value"]).xreplace({Tsym: v.T})
+            k = (ph, arr, "L", int(row["order"]), Species(None))
+            if k in params:
+                raise SystemExit(f"ternary parameter {fmt_key(k)} already present")
+            params[k] = {"phase_name": ph, "constituent_array": arr, "parameter_type": "L",
+                         "parameter_order": int(row["order"]),
+                         "parameter": symengine.Piecewise((expr, rng), (0, True)),
+                         "diffusing_species": Species(None), "reference": row["source"].strip()}
+            source[k] = row["source"].strip()
+            tern_rows.append(f"{fmt_key(k)} = {row['value']}  [{row['source'].strip()}]")
+
     for rec in params.values():
         merged._parameters.insert(rec)
 
@@ -284,7 +313,7 @@ def main(sgte_dir, harm_dir, out_path):
         "$     (see build/harmonised/HARMONISATION.txt)",
         "$   * W-Zr (Chevalier 2005): stoichiometric W2ZR_C15 folded into",
         "$     C15_LAVES with conventional endmembers and fitted antisite terms",
-        "$   * Ta-W: phases A2_BCC and B2_BCC (B2 ordering) not included",
+        "$   * Ta-W, Mo-Ta: phases A2_BCC and B2_BCC (B2 ordering) not included",
         "$   * parameters given by two sources with different temperature limits",
         "$     only: the widest range is kept (" + str(len(range_notes)) + " cases)",
     ]
@@ -293,8 +322,9 @@ def main(sgte_dir, harm_dir, out_path):
         hdr.append(f"$     {n} endmembers ESTIMATED: i:i = 3*GHSER_i+15000,")
         hdr.append(f"$     i:j = 2*GHSER_i+GHSER_j+{EST_CROSS} (pair has no such Laves phase)")
     hdr += [
-        "$   * no ternary or higher-order parameters: multicomponent solution",
-        "$     phases are Muggianu extrapolations of the binaries",
+        "$   * ternary parameters: " + (str(len(tern_rows)) + " (build/ternary/)" if tern_rows else "none"),
+    ] + [f"$       {t}" for t in tern_rows] + [
+        "$     all other ternaries: Muggianu extrapolation of the binaries",
         "$",
         "$  Binary assessments used:",
     ]
@@ -314,6 +344,9 @@ def main(sgte_dir, harm_dir, out_path):
     for pname, (els, n) in estimated.items():
         print(f"  {pname}: {len(els)} constituents, {n} endmembers estimated")
     print(f"  range-only differences resolved: {len(range_notes)}")
+    print(f"  ternary parameters: {len(tern_rows)}")
+    for t in tern_rows:
+        print("    " + t)
     for r in range_notes:
         print("    " + r)
 
