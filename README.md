@@ -264,8 +264,39 @@ temperature limits only keep the widest range.
 2. **RHEA9 contains RHEA6.** For the six equiatomic Hf–Mo–Nb–Ta–Ti–Zr alloys, RHEA9 gives the
    same liquidus, solidus, solvus and phases as RHEA6. The extra Laves constituents and the
    estimated endmembers do not change results in the six-element space.
-3. **As-cast alloys.** Comparison with 62 as-cast alloys from the MPEA dataset: in progress
-   (`validation/compare_ascast.py`).
+3. **As-cast alloys.** 62 unique as-cast alloys from the MPEA dataset (Borg et al., Sci. Data
+   7 (2020) 430; Apache-2.0) fall inside the nine elements: 29 with only the six original
+   elements, 33 with Cr, V or W (`validation/mpea_ascast_9el*.csv`, `ascast_validation.md`).
+   Prediction: single BCC is possible if there is a single-BCC window of at least 100 K below
+   the solidus, as in the 1000-alloy screen.
+
+   | | predicted single BCC | predicted not |
+   |---|---|---|
+   | observed single BCC (50) | 49 | 1 |
+   | observed multiphase (12) | 9 | 3 |
+
+   - The criterion is reliable for single-BCC alloys (49 of 50). The miss is CrNbTaTi: the
+     database puts C15 at the solidus, but the alloy was reported single BCC as cast.
+   - It does not detect most multiphase as-cast alloys. Of the 9 missed:
+     - 3 are Hf–Ti–Zr–Ta alloys with 12–17% Ta, reported as BCC+HCP. The database places HCP or
+       a second BCC below a solvus of 1080–1190 K. The HCP probably forms martensitically
+       (α′) on cooling, which equilibrium calculations cannot describe.
+     - 4 are BCC+BCC or BCC + an unidentified second phase. The database predicts the second BCC,
+       but only below the solvus (1060–1450 K).
+     - HfTiZr (labelled "Other") is predicted to be single BCC down to 1217 K and HCP below.
+       It is the same martensitic case as the Hf–Ti–Zr–Ta alloys above.
+     - HfNbTiVZr is reported as BCC+Laves, but RHEA9 predicts no Laves phase in it.
+   - Of the three multiphase alloys it does detect:
+     - CrHfNbTiZr: predicted correctly, with C15 forming at the solidus.
+     - The two W-containing alloys with Laves: the database predicts BCC+BCC, not Laves, at the
+       solidus.
+   - Within the six original elements, the solvus/solidus ratio does not separate single-BCC
+     and multiphase as-cast alloys (ROC AUC 0.53); across all 62 alloys the AUC is 0.70.
+
+   Equilibrium CALPHAD can therefore tell whether an alloy can solidify as a single BCC phase.
+   Whether it stays single phase as cast depends on transformations during cooling, which
+   equilibrium does not describe. The as-cast data are too few (12 multiphase alloys) for firm
+   statistics.
 
 ### RHEA9 limitations
 
@@ -276,6 +307,9 @@ The RHEA6 limitations apply. In addition:
   Laves formers meet are probably underestimated.
 - **Cr–Ti has no C36** in the selected assessment (Saunders 1998), although TiCr₂ is C36
   at high temperature.
+- **Laves phases in V- and W-containing alloys are under-predicted** in the few as-cast cases
+  available (HfNbTiVZr; HfNbTaTiWZr; HfMoNbTaTiWZr), consistent with the conservative
+  estimates above and the lack of ternary parameters.
 - **Al is not included.** Al-containing RHEAs (often B2-ordered) need Al binaries and an
   ordered BCC model.
 
