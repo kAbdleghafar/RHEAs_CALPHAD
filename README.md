@@ -249,7 +249,10 @@ The plain convention (+15000) for those cross endmembers is not enough. With it,
 becomes stable in the six binaries that have a BCC or HCP miscibility gap (Hf–Nb, Hf–Ta,
 Nb–Zr, Ta–Zr, Cr–W, Ti–W). With +30000, Ta–Zr, Cr–W and Ti–W still fail; with +45000, all 36
 binaries are reproduced. +60000 is used, which leaves a margin for multicomponent alloys, where
-a Laves phase gains more configurational entropy than in a binary.
+a Laves phase gains more configurational entropy than in a binary. The choice hardly matters
+for the 33 as-cast Cr/V/W alloys: with +45000 or +90000, solidus temperatures change by at
+most 22 K and solvus temperatures by at most 53 K. No alloy changes feasibility class or its
+phases at 1000 °C (`validation/sensitivity_est_cross/`).
 
 Other changes: the A2_BCC/B2_BCC order–disorder description of Ta–W is left out (the LB
 selection does not include it), and 8 parameters that two sources give with different
