@@ -1,12 +1,14 @@
-The database files in this directory (RHEA6-SGTE.tdb, RHEA6-SGTE_provenance.csv)
-and the source datasets in build/sgte_sources/ are licensed under the Creative
+The database files in this directory (RHEA6-SGTE.tdb, RHEA9-SGTE.tdb and their
+_provenance.csv files), the source datasets in build/sgte_sources/ and the
+harmonised datasets in build/harmonised/ are licensed under the Creative
 Commons Attribution 4.0 International License (CC BY 4.0),
 https://creativecommons.org/licenses/by/4.0/
 
-RHEA6-SGTE.tdb is an adaptation of datasets from:
+RHEA6-SGTE.tdb and RHEA9-SGTE.tdb are adaptations of datasets from:
   B. Hallstedt, "The SGTE collection of binary datasets", Calphad 89 (2025)
   102833, doi:10.1016/j.calphad.2025.102833, licensed under CC BY 4.0.
-The changes made are listed in the header of RHEA6-SGTE.tdb and in README.md.
+The changes made are listed in the headers of the TDB files, in
+build/harmonised/HARMONISATION.txt and in README.md.
 Cite Hallstedt (2025) and each binary assessment named in the TDB header.
 
 The full legal code follows.

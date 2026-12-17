@@ -1,6 +1,6 @@
 """
-CALPHAD phase-stability screening of Ti-Zr-Nb-Mo-Ta-Hf alloys with the open
-RHEA6-SGTE database (pycalphad).
+CALPHAD phase-stability screening of refractory alloys with an open database
+(RHEA6-SGTE: Ti-Zr-Nb-Mo-Ta-Hf; RHEA9-SGTE: + Cr, V, W) using pycalphad.
 
 For every alloy it computes, from equilibrium calculations:
   T_liquidus_K, T_solidus_K, freezing_range_K
@@ -12,12 +12,14 @@ For every alloy it computes, from equilibrium calculations:
   phases_<T>K, bcc_frac_<T>K, single_bcc_<T>K  at the report temperatures
 Boundaries are located on a coarse grid and refined by bisection to TOL_K.
 
-Input: a CSV/XLSX with element columns Ti, Zr, Nb, Mo, Ta, Hf (at.% or mole
-fractions; each row is normalised). Rows with other elements are skipped.
+Input: a CSV/XLSX with one column per element (symbols as headers, at.% or
+mole fractions; each row is normalised). The elements of the database are
+used; rows containing any other element are skipped. Each alloy is calculated
+in its own element system (elements with zero content are left out).
 
 Usage:
     python calphad_screen.py data/pareto_updated.xlsx results/calphad_screening.csv \
-        [--tdb database/RHEA6-SGTE.tdb] [--workers 4] [--limit N]
+        [--tdb database/RHEA9-SGTE.tdb] [--workers 4] [--limit N]
 """
 import argparse
 import os
@@ -31,10 +33,14 @@ import pandas as pd
 
 warnings.filterwarnings("ignore")
 
-ELEMENTS = ["Ti", "Zr", "Nb", "Mo", "Ta", "Hf"]
-OTHER_ELEMENTS = ["V", "W", "Cr", "Al"]
+ALL_ELEMENTS = ("H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni "
+                "Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I "
+                "Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt "
+                "Au Hg Tl Pb Bi").split()
 REPORT_T = [1073.0, 1273.0, 1473.0]           # 800, 1000, 1200 C
-T_MIN, T_MAX, T_STEP = 700.0, 3400.0, 50.0   # Ta, the highest-melting element here, melts at 3290 K
+T_MIN, T_STEP = 700.0, 50.0
+T_MAX = 3400.0         # Ta melts at 3290 K
+T_MAX_W = 3800.0       # alloys containing W (W melts at 3695 K)
 TOL_K = 5.0
 MAX_PASSES = 6         # seeded re-calculation passes (see _robust)
 MAX_RECHECKS = 3       # full-grid rechecks after the boundaries are located
@@ -43,21 +49,43 @@ PDENS = 500            # base sampling density per phase (see _robust for gap de
 CHUNK = 4              # temperatures per equilibrium call (memory)
 MIN_FRAC = 1e-3        # phases below this molar fraction are ignored
 SAME_PHASE_DX = 0.01   # two BCC vertices closer than this (max |dx|) are one phase
-X_FLOOR = 1e-6         # composition floor for absent elements
+X_FLOOR = 1e-6         # contents below this are treated as absent
 
 _W = {}
+
+
+def db_elements(tdb):
+    from pycalphad import Database
+    els = {str(e) for e in Database(tdb).elements} - {"VA", "/-"}
+    return [e.capitalize() for e in sorted(els)]
 
 
 def _init(tdb, pdens=None):
     global PDENS
     if pdens:
         PDENS = int(pdens)
-    from pycalphad import Database, calculate, variables as v
+    from pycalphad import Database
+    _W.update(db=Database(tdb), systems={})
+
+
+def _use_system(x):
+    """Build (once per worker) and select the models of the alloy's element system."""
+    key = tuple(sorted(x))
+    S = _W["systems"].get(key)
+    if S is None:
+        S = _build_system(key)
+        _W["systems"][key] = S
+    _W.update(S)
+
+
+def _build_system(els):
+    from pycalphad import calculate, variables as v
     from pycalphad.codegen.phase_record_factory import PhaseRecordFactory
     from pycalphad.core.utils import instantiate_models
-    db = Database(tdb)
-    comps = [e.upper() for e in ELEMENTS] + ["VA"]
-    phases = sorted(db.phases)
+    db = _W["db"]
+    comps = [e.upper() for e in els] + ["VA"]
+    phases = sorted(p for p, ph in db.phases.items()
+                    if all(any(s.name in comps for s in sub) for sub in ph.constituents))
     models = instantiate_models(db, comps, phases)
     prf = PhaseRecordFactory(db, comps, {v.N, v.P, v.T}, models)
     # base sampling of every phase's internal degrees of freedom, drawn once
@@ -67,7 +95,7 @@ def _init(tdb, pdens=None):
                       phase_records=prf, output="GM")
         y = r.Y.values.reshape(-1, r.Y.shape[-1])[:, :len(models[ph].site_fractions)]
         base[ph] = y[np.all(np.isfinite(y), axis=1)]
-    _W.update(db=db, comps=comps, phases=phases, models=models, prf=prf, base=base)
+    return dict(comps=comps, phases=phases, models=models, prf=prf, base=base, els=list(els))
 
 
 def _equilibria(x, temps, seeds=None):
@@ -78,9 +106,9 @@ def _equilibria(x, temps, seeds=None):
     """
     from pycalphad import equilibrium, variables as v
     temps = np.atleast_1d(np.asarray(temps, dtype=float))
-    dep = ELEMENTS[-1].upper()
+    dep = _W["els"][-1].upper()
     conds = {v.P: 101325, v.N: 1}
-    for e in ELEMENTS:
+    for e in _W["els"]:
         if e.upper() != dep:
             conds[v.X(e.upper())] = float(x[e])
     points = {}
@@ -183,7 +211,9 @@ def screen_alloy(args):
     changes, so that boundaries and report temperatures agree."""
     idx, x = args
     t0 = time.time()
-    grid = np.unique(np.concatenate([np.arange(T_MIN, T_MAX + 1, T_STEP), REPORT_T]))
+    _use_system(x)
+    tmax = T_MAX_W if x.get("W", 0) > 0 else T_MAX
+    grid = np.unique(np.concatenate([np.arange(T_MIN, tmax + 1, T_STEP), REPORT_T]))
     seeds = {}
     best = _robust(x, grid, seeds)
     for attempt in range(MAX_RECHECKS):
@@ -252,7 +282,7 @@ def _analyse(idx, x, grid, res, seeds):
         for p in phs:
             if p[0] != "BCC_A2":
                 sec[p[0]] = sec.get(p[0], 0) + p[1]
-        rec[f"laves_frac_{tag}"] = round(sec.get("C15_LAVES", 0) + sec.get("C36_LAVES", 0), 4)
+        rec[f"laves_frac_{tag}"] = round(sum(f for n, f in sec.items() if "LAVES" in n), 4)
         rec[f"hcp_frac_{tag}"] = round(sec.get("HCP_A3", 0), 4)
     # single-BCC grid points below the solvus (re-entrant single phase) are
     # unusual; flag them for inspection rather than hide them
@@ -262,14 +292,14 @@ def _analyse(idx, x, grid, res, seeds):
     return rec
 
 
-def load_alloys(path):
+def load_alloys(path, elements):
     df = pd.read_excel(path) if path.lower().endswith((".xlsx", ".xls")) else pd.read_csv(path)
     df.columns = df.columns.astype(str).str.strip()
-    missing = [e for e in ELEMENTS if e not in df.columns]
-    for e in missing:
-        df[e] = 0.0
-    comp = df[ELEMENTS].apply(pd.to_numeric, errors="coerce").fillna(0.0)
-    other = [e for e in OTHER_ELEMENTS if e in df.columns]
+    for e in elements:
+        if e not in df.columns:
+            df[e] = 0.0
+    comp = df[elements].apply(pd.to_numeric, errors="coerce").fillna(0.0)
+    other = [c for c in df.columns if c in ALL_ELEMENTS and c not in elements]
     outside = (df[other].apply(pd.to_numeric, errors="coerce").fillna(0) > 0).any(axis=1) \
         if other else pd.Series(False, index=df.index)
     tot = comp.sum(axis=1)
@@ -278,9 +308,9 @@ def load_alloys(path):
     for i in df.index:
         if outside[i] or tot[i] <= 0:
             continue
-        xi = {e: max(float(x.at[i, e]), X_FLOOR) for e in ELEMENTS}
+        xi = {e: float(x.at[i, e]) for e in elements if x.at[i, e] >= X_FLOOR}
         s = sum(xi.values())
-        jobs.append((int(i), {e: xi[e] / s for e in ELEMENTS}))
+        jobs.append((int(i), {e: xi[e] / s for e in xi}))
     return df, jobs, outside
 
 
@@ -298,9 +328,10 @@ def main():
                     help="comma-separated boolean columns; rows true in any of them run first")
     a = ap.parse_args()
 
-    df, jobs, outside = load_alloys(a.input)
+    elements = db_elements(a.tdb)
+    df, jobs, outside = load_alloys(a.input, elements)
     if outside.any():
-        print(f"skipping {int(outside.sum())} rows that contain elements outside Ti-Zr-Nb-Mo-Ta-Hf")
+        print(f"skipping {int(outside.sum())} rows that contain elements outside {'-'.join(elements)}")
     if a.first:
         cols = [c.strip() for c in a.first.split(",")]
         pri = df[cols].fillna(False).astype(bool).any(axis=1)

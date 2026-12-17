@@ -1,0 +1,6 @@
+CrHf-10Pav-LBconv.tdb
+  C15_LAVES: L(CR,HF:HF;0) = 84222, L(CR:CR,HF;0) = 76370; G(x) match over x(Hf) 0.28-0.40, 800-2200 K: rms 68, max 145 J/mol
+  C14_LAVES: L(CR,HF:HF;0) = 83887, L(CR:CR,HF;0) = 80962; G(x) match over x(Hf) 0.28-0.40, 800-2200 K: rms 67, max 154 J/mol
+WZr-05Che-LB-C15.tdb
+  W2ZR_C15 (W)2(ZR)1 -> C15_LAVES (W,ZR)2(W,ZR)1; ZR:W by zero reciprocal energy
+  L(W,ZR:ZR;0) = L(W:W,ZR;0) = 144600 J/mol; C15 half-width at 2000 K: 0.0050

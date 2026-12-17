@@ -1,0 +1,481 @@
+parameter,source_dataset
+"G(HCP_A3,HF:VA;0)",HfMo-02Sha-LB
+"G(BCC_A2,HF:VA;0)",HfMo-02Sha-LB
+"G(FCC_A1,HF:VA;0)",HfMo-02Sha-LB
+"G(LIQUID,HF;0)",HfMo-02Sha-LB
+"G(C15_LAVES,HF:HF;0)",HfMo-02Sha-LB
+"G(C36_LAVES,HF:HF;0)",HfMo-02Sha-LB
+"G(BCC_A2,MO:VA;0)",HfMo-02Sha-LB
+"G(FCC_A1,MO:VA;0)",HfMo-02Sha-LB
+"G(HCP_A3,MO:VA;0)",HfMo-02Sha-LB
+"G(LIQUID,MO;0)",HfMo-02Sha-LB
+"G(C15_LAVES,MO:MO;0)",HfMo-02Sha-LB
+"G(C36_LAVES,MO:MO;0)",HfMo-02Sha-LB
+"L(LIQUID,HF,MO;0)",HfMo-02Sha-LB
+"L(LIQUID,HF,MO;1)",HfMo-02Sha-LB
+"L(LIQUID,HF,MO;2)",HfMo-02Sha-LB
+"L(BCC_A2,HF,MO:VA;0)",HfMo-02Sha-LB
+"L(BCC_A2,HF,MO:VA;1)",HfMo-02Sha-LB
+"L(BCC_A2,HF,MO:VA;2)",HfMo-02Sha-LB
+"L(HCP_A3,HF,MO:VA;0)",HfMo-02Sha-LB
+"L(HCP_A3,HF,MO:VA;1)",HfMo-02Sha-LB
+"L(HCP_A3,HF,MO:VA;2)",HfMo-02Sha-LB
+"G(C15_LAVES,HF:MO;0)",HfMo-02Sha-LB
+"G(C15_LAVES,MO:HF;0)",HfMo-02Sha-LB
+"L(C15_LAVES,HF,MO:HF;0)",HfMo-02Sha-LB
+"L(C15_LAVES,HF,MO:MO;0)",HfMo-02Sha-LB
+"L(C15_LAVES,HF:HF,MO;0)",HfMo-02Sha-LB
+"L(C15_LAVES,MO:HF,MO;0)",HfMo-02Sha-LB
+"G(C36_LAVES,HF:MO;0)",HfMo-02Sha-LB
+"G(C36_LAVES,MO:HF;0)",HfMo-02Sha-LB
+"L(C36_LAVES,HF,MO:HF;0)",HfMo-02Sha-LB
+"L(C36_LAVES,HF,MO:MO;0)",HfMo-02Sha-LB
+"L(C36_LAVES,HF:HF,MO;0)",HfMo-02Sha-LB
+"L(C36_LAVES,MO:HF,MO;0)",HfMo-02Sha-LB
+"L(FCC_A1,HF,MO:VA;0)",HfMo-02Sha-LB
+"L(FCC_A1,HF,MO:VA;1)",HfMo-02Sha-LB
+"L(FCC_A1,HF,MO:VA;2)",HfMo-02Sha-LB
+"G(BCC_A2,NB:VA;0)",HfNb-96Fer-LB
+"G(FCC_A1,NB:VA;0)",HfNb-96Fer-LB
+"G(HCP_A3,NB:VA;0)",HfNb-96Fer-LB
+"G(LIQUID,NB;0)",HfNb-96Fer-LB
+"L(LIQUID,HF,NB;0)",HfNb-96Fer-LB
+"L(LIQUID,HF,NB;1)",HfNb-96Fer-LB
+"L(BCC_A2,HF,NB:VA;0)",HfNb-96Fer-LB
+"L(BCC_A2,HF,NB:VA;1)",HfNb-96Fer-LB
+"L(HCP_A3,HF,NB:VA;0)",HfNb-96Fer-LB
+"L(FCC_A1,HF,NB:VA;0)",HfNb-96Fer-LB
+"G(BCC_A2,TA:VA;0)",HfTa-95Fer-LB
+"G(FCC_A1,TA:VA;0)",HfTa-95Fer-LB
+"G(HCP_A3,TA:VA;0)",HfTa-95Fer-LB
+"G(LIQUID,TA;0)",HfTa-95Fer-LB
+"L(LIQUID,HF,TA;0)",HfTa-95Fer-LB
+"L(LIQUID,HF,TA;1)",HfTa-95Fer-LB
+"L(BCC_A2,HF,TA:VA;0)",HfTa-95Fer-LB
+"L(BCC_A2,HF,TA:VA;1)",HfTa-95Fer-LB
+"L(BCC_A2,HF,TA:VA;2)",HfTa-95Fer-LB
+"L(HCP_A3,HF,TA:VA;0)",HfTa-95Fer-LB
+"L(FCC_A1,HF,TA:VA;0)",HfTa-95Fer-LB
+"G(HCP_A3,TI:VA;0)",HfTi-97Bit-LB
+"G(BCC_A2,TI:VA;0)",HfTi-97Bit-LB
+"G(FCC_A1,TI:VA;0)",HfTi-97Bit-LB
+"G(LIQUID,TI;0)",HfTi-97Bit-LB
+"L(LIQUID,HF,TI;0)",HfTi-97Bit-LB
+"L(BCC_A2,HF,TI:VA;0)",HfTi-97Bit-LB
+"L(HCP_A3,HF,TI:VA;0)",HfTi-97Bit-LB
+"L(FCC_A1,HF,TI:VA;0)",HfTi-97Bit-LB
+"G(HCP_A3,ZR:VA;0)",HfZr-02Bit
+"G(BCC_A2,ZR:VA;0)",HfZr-02Bit
+"G(FCC_A1,ZR:VA;0)",HfZr-02Bit
+"G(LIQUID,ZR;0)",HfZr-02Bit
+"L(LIQUID,HF,ZR;0)",HfZr-02Bit
+"L(BCC_A2,HF,ZR:VA;0)",HfZr-02Bit
+"L(HCP_A3,HF,ZR:VA;0)",HfZr-02Bit
+"L(FCC_A1,HF,ZR:VA;0)",HfZr-02Bit
+"L(LIQUID,MO,NB;0)",MoNb-80Che-LB
+"L(LIQUID,MO,NB;1)",MoNb-80Che-LB
+"L(BCC_A2,MO,NB:VA;0)",MoNb-80Che-LB
+"L(BCC_A2,MO,NB:VA;1)",MoNb-80Che-LB
+"L(FCC_A1,MO,NB:VA;0)",MoNb-80Che-LB
+"L(FCC_A1,MO,NB:VA;1)",MoNb-80Che-LB
+"L(HCP_A3,MO,NB:VA;0)",MoNb-80Che-LB
+"L(HCP_A3,MO,NB:VA;1)",MoNb-80Che-LB
+"L(LIQUID,MO,TA;0)",MoTa-91Kau-LB
+"L(LIQUID,MO,TA;1)",MoTa-91Kau-LB
+"L(BCC_A2,MO,TA:VA;0)",MoTa-91Kau-LB
+"L(BCC_A2,MO,TA:VA;1)",MoTa-91Kau-LB
+"L(FCC_A1,MO,TA:VA;0)",MoTa-91Kau-LB
+"L(HCP_A3,MO,TA:VA;0)",MoTa-91Kau-LB
+"L(LIQUID,MO,TI;0)",MoTi-98Sau-LB
+"L(BCC_A2,MO,TI:VA;0)",MoTi-98Sau-LB
+"L(BCC_A2,MO,TI:VA;1)",MoTi-98Sau-LB
+"L(HCP_A3,MO,TI:VA;0)",MoTi-98Sau-LB
+"L(FCC_A1,MO,TI:VA;0)",MoTi-98Sau-LB
+"G(C15_LAVES,ZR:ZR;0)",MoZr-03Jer-LB
+"L(LIQUID,MO,ZR;0)",MoZr-03Jer-LB
+"L(LIQUID,MO,ZR;1)",MoZr-03Jer-LB
+"L(HCP_A3,MO,ZR:VA;0)",MoZr-03Jer-LB
+"L(BCC_A2,MO,ZR:VA;0)",MoZr-03Jer-LB
+"L(BCC_A2,MO,ZR:VA;1)",MoZr-03Jer-LB
+"G(C15_LAVES,MO:ZR;0)",MoZr-03Jer-LB
+"G(C15_LAVES,ZR:MO;0)",MoZr-03Jer-LB
+"L(C15_LAVES,MO,ZR:MO;0)",MoZr-03Jer-LB
+"L(C15_LAVES,MO,ZR:ZR;0)",MoZr-03Jer-LB
+"L(C15_LAVES,MO:MO,ZR;0)",MoZr-03Jer-LB
+"L(C15_LAVES,ZR:MO,ZR;0)",MoZr-03Jer-LB
+"L(FCC_A1,MO,ZR:VA;0)",MoZr-03Jer-LB
+"L(LIQUID,NB,TA;0)",NbTa-04Xio-LB
+"L(BCC_A2,NB,TA:VA;0)",NbTa-04Xio-LB
+"L(FCC_A1,NB,TA:VA;0)",NbTa-04Xio-LB
+"L(HCP_A3,NB,TA:VA;0)",NbTa-04Xio-LB
+"G(OMEGA_C32,NB;0)",NbTi-01Zha-LB
+"G(OMEGA_C32,TI;0)",NbTi-01Zha-LB
+"L(LIQUID,NB,TI;0)",NbTi-01Zha-LB
+"L(BCC_A2,NB,TI:VA;0)",NbTi-01Zha-LB
+"L(HCP_A3,NB,TI:VA;0)",NbTi-01Zha-LB
+"L(OMEGA_C32,NB,TI;0)",NbTi-01Zha-LB
+"L(FCC_A1,NB,TI:VA;0)",NbTi-01Zha-LB
+"L(LIQUID,NB,ZR;0)",NbZr-91Fer-LB
+"L(LIQUID,NB,ZR;1)",NbZr-91Fer-LB
+"L(BCC_A2,NB,ZR:VA;0)",NbZr-91Fer-LB
+"L(BCC_A2,NB,ZR:VA;1)",NbZr-91Fer-LB
+"L(HCP_A3,NB,ZR:VA;0)",NbZr-91Fer-LB
+"L(FCC_A1,NB,ZR:VA;0)",NbZr-91Fer-LB
+"L(LIQUID,TA,TI;0)",TaTi-98Sau-LB
+"L(LIQUID,TA,TI;1)",TaTi-98Sau-LB
+"L(BCC_A2,TA,TI:VA;0)",TaTi-98Sau-LB
+"L(BCC_A2,TA,TI:VA;1)",TaTi-98Sau-LB
+"L(HCP_A3,TA,TI:VA;0)",TaTi-98Sau-LB
+"L(FCC_A1,TA,TI:VA;0)",TaTi-98Sau-LB
+"L(LIQUID,TA,ZR;0)",TaZr-95Fer-LB
+"L(LIQUID,TA,ZR;1)",TaZr-95Fer-LB
+"L(BCC_A2,TA,ZR:VA;0)",TaZr-95Fer-LB
+"L(BCC_A2,TA,ZR:VA;1)",TaZr-95Fer-LB
+"L(BCC_A2,TA,ZR:VA;2)",TaZr-95Fer-LB
+"L(HCP_A3,TA,ZR:VA;0)",TaZr-95Fer-LB
+"L(FCC_A1,TA,ZR:VA;0)",TaZr-95Fer-LB
+"L(LIQUID,TI,ZR;0)",TiZr-94Har-LB
+"L(BCC_A2,TI,ZR:VA;0)",TiZr-94Har-LB
+"L(HCP_A3,TI,ZR:VA;0)",TiZr-94Har-LB
+"L(FCC_A1,TI,ZR:VA;0)",TiZr-94Har-LB
+"BMAGN(BCC_A2,CR:VA;0)",CrHf-10Pav-LBconv
+"G(BCC_A2,CR:VA;0)",CrHf-10Pav-LBconv
+"TC(BCC_A2,CR:VA;0)",CrHf-10Pav-LBconv
+"G(C14_LAVES,CR:CR;0)",CrHf-10Pav-LBconv
+"G(C15_LAVES,CR:CR;0)",CrHf-10Pav-LBconv
+"BMAGN(FCC_A1,CR:VA;0)",CrHf-10Pav-LBconv
+"G(FCC_A1,CR:VA;0)",CrHf-10Pav-LBconv
+"TC(FCC_A1,CR:VA;0)",CrHf-10Pav-LBconv
+"BMAGN(HCP_A3,CR:VA;0)",CrHf-10Pav-LBconv
+"G(HCP_A3,CR:VA;0)",CrHf-10Pav-LBconv
+"TC(HCP_A3,CR:VA;0)",CrHf-10Pav-LBconv
+"G(LIQUID,CR;0)",CrHf-10Pav-LBconv
+"G(C14_LAVES,HF:HF;0)",CrHf-10Pav-LBconv
+"L(BCC_A2,CR,HF:VA;0)",CrHf-10Pav-LBconv
+"L(BCC_A2,CR,HF:VA;1)",CrHf-10Pav-LBconv
+"G(C14_LAVES,CR:HF;0)",CrHf-10Pav-LBconv
+"G(C14_LAVES,HF:CR;0)",CrHf-10Pav-LBconv
+"L(C14_LAVES,CR:CR,HF;0)",CrHf-10Pav-LBconv
+"L(C14_LAVES,CR,HF:HF;0)",CrHf-10Pav-LBconv
+"G(C15_LAVES,CR:HF;0)",CrHf-10Pav-LBconv
+"G(C15_LAVES,HF:CR;0)",CrHf-10Pav-LBconv
+"L(C15_LAVES,CR:CR,HF;0)",CrHf-10Pav-LBconv
+"L(C15_LAVES,CR,HF:HF;0)",CrHf-10Pav-LBconv
+"L(FCC_A1,CR,HF:VA;0)",CrHf-10Pav-LBconv
+"L(FCC_A1,CR,HF:VA;1)",CrHf-10Pav-LBconv
+"L(HCP_A3,CR,HF:VA;0)",CrHf-10Pav-LBconv
+"L(HCP_A3,CR,HF:VA;1)",CrHf-10Pav-LBconv
+"L(LIQUID,CR,HF;0)",CrHf-10Pav-LBconv
+"L(LIQUID,CR,HF;1)",CrHf-10Pav-LBconv
+"L(LIQUID,CR,MO;0)",CrMo-88Fri-LB
+"L(LIQUID,CR,MO;1)",CrMo-88Fri-LB
+"L(BCC_A2,CR,MO:VA;0)",CrMo-88Fri-LB
+"L(BCC_A2,CR,MO:VA;1)",CrMo-88Fri-LB
+"L(FCC_A1,CR,MO:VA;0)",CrMo-88Fri-LB
+"L(FCC_A1,CR,MO:VA;1)",CrMo-88Fri-LB
+"L(HCP_A3,CR,MO:VA;0)",CrMo-88Fri-LB
+"L(HCP_A3,CR,MO:VA;1)",CrMo-88Fri-LB
+"G(C14_LAVES,NB:NB;0)",CrNb-93Cos-LB
+"G(C15_LAVES,NB:NB;0)",CrNb-93Cos-LB
+"L(LIQUID,CR,NB;0)",CrNb-93Cos-LB
+"L(LIQUID,CR,NB;1)",CrNb-93Cos-LB
+"L(BCC_A2,CR,NB:VA;0)",CrNb-93Cos-LB
+"L(BCC_A2,CR,NB:VA;1)",CrNb-93Cos-LB
+"G(C14_LAVES,NB:CR;0)",CrNb-93Cos-LB
+"G(C14_LAVES,CR:NB;0)",CrNb-93Cos-LB
+"L(C14_LAVES,CR,NB:CR;0)",CrNb-93Cos-LB
+"L(C14_LAVES,CR,NB:NB;0)",CrNb-93Cos-LB
+"L(C14_LAVES,CR:CR,NB;0)",CrNb-93Cos-LB
+"L(C14_LAVES,NB:CR,NB;0)",CrNb-93Cos-LB
+"G(C15_LAVES,NB:CR;0)",CrNb-93Cos-LB
+"G(C15_LAVES,CR:NB;0)",CrNb-93Cos-LB
+"L(C15_LAVES,CR,NB:CR;0)",CrNb-93Cos-LB
+"L(C15_LAVES,CR,NB:NB;0)",CrNb-93Cos-LB
+"L(C15_LAVES,CR:CR,NB;0)",CrNb-93Cos-LB
+"L(C15_LAVES,NB:CR,NB;0)",CrNb-93Cos-LB
+"L(FCC_A1,CR,NB:VA;0)",CrNb-93Cos-LB
+"L(FCC_A1,CR,NB:VA;1)",CrNb-93Cos-LB
+"L(HCP_A3,CR,NB:VA;0)",CrNb-93Cos-LB
+"L(HCP_A3,CR,NB:VA;1)",CrNb-93Cos-LB
+"G(C14_LAVES,TA:TA;0)",CrTa-93Dup-LB
+"G(C15_LAVES,TA:TA;0)",CrTa-93Dup-LB
+"L(LIQUID,CR,TA;0)",CrTa-93Dup-LB
+"L(LIQUID,CR,TA;1)",CrTa-93Dup-LB
+"L(BCC_A2,CR,TA:VA;0)",CrTa-93Dup-LB
+"L(BCC_A2,CR,TA:VA;1)",CrTa-93Dup-LB
+"L(BCC_A2,CR,TA:VA;2)",CrTa-93Dup-LB
+"G(C14_LAVES,CR:TA;0)",CrTa-93Dup-LB
+"G(C14_LAVES,TA:CR;0)",CrTa-93Dup-LB
+"L(C14_LAVES,CR,TA:CR;0)",CrTa-93Dup-LB
+"L(C14_LAVES,CR,TA:TA;0)",CrTa-93Dup-LB
+"L(C14_LAVES,CR:CR,TA;0)",CrTa-93Dup-LB
+"L(C14_LAVES,TA:CR,TA;0)",CrTa-93Dup-LB
+"G(C15_LAVES,CR:TA;0)",CrTa-93Dup-LB
+"G(C15_LAVES,TA:CR;0)",CrTa-93Dup-LB
+"L(C15_LAVES,CR,TA:CR;0)",CrTa-93Dup-LB
+"L(C15_LAVES,CR,TA:TA;0)",CrTa-93Dup-LB
+"L(C15_LAVES,CR:CR,TA;0)",CrTa-93Dup-LB
+"L(C15_LAVES,TA:CR,TA;0)",CrTa-93Dup-LB
+"L(FCC_A1,CR,TA:VA;0)",CrTa-93Dup-LB
+"L(FCC_A1,CR,TA:VA;1)",CrTa-93Dup-LB
+"L(FCC_A1,CR,TA:VA;2)",CrTa-93Dup-LB
+"L(HCP_A3,CR,TA:VA;0)",CrTa-93Dup-LB
+"L(HCP_A3,CR,TA:VA;1)",CrTa-93Dup-LB
+"L(HCP_A3,CR,TA:VA;2)",CrTa-93Dup-LB
+"G(C14_LAVES,TI:TI;0)",CrTi-98Sau-LB
+"G(C15_LAVES,TI:TI;0)",CrTi-98Sau-LB
+"L(LIQUID,CR,TI;0)",CrTi-98Sau-LB
+"L(LIQUID,CR,TI;1)",CrTi-98Sau-LB
+"L(BCC_A2,CR,TI:VA;0)",CrTi-98Sau-LB
+"L(BCC_A2,CR,TI:VA;1)",CrTi-98Sau-LB
+"L(BCC_A2,CR,TI:VA;2)",CrTi-98Sau-LB
+"L(HCP_A3,CR,TI:VA;0)",CrTi-98Sau-LB
+"G(C14_LAVES,CR:TI;0)",CrTi-98Sau-LB
+"G(C14_LAVES,TI:CR;0)",CrTi-98Sau-LB
+"L(C14_LAVES,CR,TI:CR;0)",CrTi-98Sau-LB
+"L(C14_LAVES,CR,TI:TI;0)",CrTi-98Sau-LB
+"L(C14_LAVES,CR:CR,TI;0)",CrTi-98Sau-LB
+"L(C14_LAVES,TI:CR,TI;0)",CrTi-98Sau-LB
+"G(C15_LAVES,CR:TI;0)",CrTi-98Sau-LB
+"G(C15_LAVES,TI:CR;0)",CrTi-98Sau-LB
+"L(C15_LAVES,CR,TI:CR;0)",CrTi-98Sau-LB
+"L(C15_LAVES,CR,TI:TI;0)",CrTi-98Sau-LB
+"L(C15_LAVES,CR:CR,TI;0)",CrTi-98Sau-LB
+"L(C15_LAVES,TI:CR,TI;0)",CrTi-98Sau-LB
+"L(FCC_A1,CR,TI:VA;0)",CrTi-98Sau-LB
+"G(BCC_A2,V:VA;0)",CrV-92Lee-LB
+"G(FCC_A1,V:VA;0)",CrV-92Lee-LB
+"G(HCP_A3,V:VA;0)",CrV-92Lee-LB
+"G(LIQUID,V;0)",CrV-92Lee-LB
+"L(LIQUID,CR,V;0)",CrV-92Lee-LB
+"L(LIQUID,CR,V;1)",CrV-92Lee-LB
+"L(BCC_A2,CR,V:VA;0)",CrV-92Lee-LB
+"L(BCC_A2,CR,V:VA;1)",CrV-92Lee-LB
+"L(FCC_A1,CR,V:VA;0)",CrV-92Lee-LB
+"L(FCC_A1,CR,V:VA;1)",CrV-92Lee-LB
+"L(HCP_A3,CR,V:VA;0)",CrV-92Lee-LB
+"L(HCP_A3,CR,V:VA;1)",CrV-92Lee-LB
+"G(BCC_A2,W:VA;0)",CrW-88Gus-LB
+"G(FCC_A1,W:VA;0)",CrW-88Gus-LB
+"G(HCP_A3,W:VA;0)",CrW-88Gus-LB
+"G(LIQUID,W;0)",CrW-88Gus-LB
+"L(LIQUID,CR,W;0)",CrW-88Gus-LB
+"L(LIQUID,CR,W;1)",CrW-88Gus-LB
+"L(BCC_A2,CR,W:VA;0)",CrW-88Gus-LB
+"L(BCC_A2,CR,W:VA;1)",CrW-88Gus-LB
+"L(FCC_A1,CR,W:VA;0)",CrW-88Gus-LB
+"L(FCC_A1,CR,W:VA;1)",CrW-88Gus-LB
+"L(HCP_A3,CR,W:VA;0)",CrW-88Gus-LB
+"L(HCP_A3,CR,W:VA;1)",CrW-88Gus-LB
+"G(C36_LAVES,CR:CR;0)",CrZr-98Zen-LB
+"G(C14_LAVES,ZR:ZR;0)",CrZr-98Zen-LB
+"G(C36_LAVES,ZR:ZR;0)",CrZr-98Zen-LB
+"L(LIQUID,CR,ZR;0)",CrZr-98Zen-LB
+"L(LIQUID,CR,ZR;1)",CrZr-98Zen-LB
+"L(LIQUID,CR,ZR;2)",CrZr-98Zen-LB
+"L(BCC_A2,CR,ZR:VA;0)",CrZr-98Zen-LB
+"L(BCC_A2,CR,ZR:VA;1)",CrZr-98Zen-LB
+"L(HCP_A3,CR,ZR:VA;0)",CrZr-98Zen-LB
+"G(C14_LAVES,CR:ZR;0)",CrZr-98Zen-LB
+"G(C14_LAVES,ZR:CR;0)",CrZr-98Zen-LB
+"L(C14_LAVES,CR,ZR:CR;0)",CrZr-98Zen-LB
+"L(C14_LAVES,CR,ZR:ZR;0)",CrZr-98Zen-LB
+"L(C14_LAVES,CR:CR,ZR;0)",CrZr-98Zen-LB
+"L(C14_LAVES,ZR:CR,ZR;0)",CrZr-98Zen-LB
+"G(C15_LAVES,CR:ZR;0)",CrZr-98Zen-LB
+"G(C15_LAVES,ZR:CR;0)",CrZr-98Zen-LB
+"L(C15_LAVES,CR,ZR:CR;0)",CrZr-98Zen-LB
+"L(C15_LAVES,CR,ZR:ZR;0)",CrZr-98Zen-LB
+"L(C15_LAVES,CR:CR,ZR;0)",CrZr-98Zen-LB
+"L(C15_LAVES,ZR:CR,ZR;0)",CrZr-98Zen-LB
+"G(C36_LAVES,CR:ZR;0)",CrZr-98Zen-LB
+"G(C36_LAVES,ZR:CR;0)",CrZr-98Zen-LB
+"L(C36_LAVES,CR,ZR:CR;0)",CrZr-98Zen-LB
+"L(C36_LAVES,CR,ZR:ZR;0)",CrZr-98Zen-LB
+"L(C36_LAVES,CR:CR,ZR;0)",CrZr-98Zen-LB
+"L(C36_LAVES,ZR:CR,ZR;0)",CrZr-98Zen-LB
+"L(FCC_A1,CR,ZR:VA;0)",CrZr-98Zen-LB
+"G(C15_LAVES,V:V;0)",HfV-05Ser
+"L(LIQUID,HF,V;0)",HfV-05Ser
+"L(LIQUID,HF,V;1)",HfV-05Ser
+"L(LIQUID,HF,V;2)",HfV-05Ser
+"L(BCC_A2,HF,V:VA;0)",HfV-05Ser
+"L(BCC_A2,HF,V:VA;1)",HfV-05Ser
+"L(BCC_A2,HF,V:VA;2)",HfV-05Ser
+"L(HCP_A3,HF,V:VA;0)",HfV-05Ser
+"G(C15_LAVES,HF:V;0)",HfV-05Ser
+"G(C15_LAVES,V:HF;0)",HfV-05Ser
+"L(C15_LAVES,HF,V:HF;0)",HfV-05Ser
+"L(C15_LAVES,HF,V:V;0)",HfV-05Ser
+"L(C15_LAVES,HF:HF,V;0)",HfV-05Ser
+"L(C15_LAVES,V:HF,V;0)",HfV-05Ser
+"L(FCC_A1,HF,V:VA;0)",HfV-05Ser
+"L(LIQUID,MO,V;0)",MoV-02Bra-LB
+"L(BCC_A2,MO,V:VA;0)",MoV-02Bra-LB
+"L(FCC_A1,MO,V:VA;0)",MoV-02Bra-LB
+"L(HCP_A3,MO,V:VA;0)",MoV-02Bra-LB
+"L(LIQUID,NB,V;0)",NbV-94Har-LB
+"L(BCC_A2,NB,V:VA;0)",NbV-94Har-LB
+"L(FCC_A1,NB,V:VA;0)",NbV-94Har-LB
+"L(HCP_A3,NB,V:VA;0)",NbV-94Har-LB
+"L(LIQUID,TA,V;0)",TaV-04Dan-LB
+"L(BCC_A2,TA,V:VA;0)",TaV-04Dan-LB
+"L(BCC_A2,TA,V:VA;1)",TaV-04Dan-LB
+"G(C15_LAVES,TA:V;0)",TaV-04Dan-LB
+"G(C15_LAVES,V:TA;0)",TaV-04Dan-LB
+"L(C15_LAVES,TA,V:TA;0)",TaV-04Dan-LB
+"L(C15_LAVES,TA,V:V;0)",TaV-04Dan-LB
+"L(C15_LAVES,TA:TA,V;0)",TaV-04Dan-LB
+"L(C15_LAVES,V:TA,V;0)",TaV-04Dan-LB
+"L(FCC_A1,TA,V:VA;0)",TaV-04Dan-LB
+"L(FCC_A1,TA,V:VA;1)",TaV-04Dan-LB
+"L(HCP_A3,TA,V:VA;0)",TaV-04Dan-LB
+"L(HCP_A3,TA,V:VA;1)",TaV-04Dan-LB
+"L(LIQUID,TI,V;0)",TiV-02Gho-LB
+"L(LIQUID,TI,V;1)",TiV-02Gho-LB
+"L(BCC_A2,TI,V:VA;0)",TiV-02Gho-LB
+"L(BCC_A2,TI,V:VA;1)",TiV-02Gho-LB
+"L(HCP_A3,TI,V:VA;0)",TiV-02Gho-LB
+"L(FCC_A1,TI,V:VA;0)",TiV-02Gho-LB
+"L(LIQUID,V,W;0)",VW-05Bra-LB
+"L(BCC_A2,V,W:VA;0)",VW-05Bra-LB
+"L(FCC_A1,V,W:VA;0)",VW-05Bra-LB
+"L(HCP_A3,V,W:VA;0)",VW-05Bra-LB
+"L(LIQUID,V,ZR;0)",VZr-05Ser
+"L(LIQUID,V,ZR;1)",VZr-05Ser
+"L(LIQUID,V,ZR;2)",VZr-05Ser
+"L(BCC_A2,V,ZR:VA;0)",VZr-05Ser
+"L(BCC_A2,V,ZR:VA;1)",VZr-05Ser
+"L(BCC_A2,V,ZR:VA;2)",VZr-05Ser
+"L(HCP_A3,V,ZR:VA;0)",VZr-05Ser
+"G(C15_LAVES,V:ZR;0)",VZr-05Ser
+"G(C15_LAVES,ZR:V;0)",VZr-05Ser
+"L(C15_LAVES,V,ZR:V;0)",VZr-05Ser
+"L(C15_LAVES,V,ZR:ZR;0)",VZr-05Ser
+"L(C15_LAVES,V:V,ZR;0)",VZr-05Ser
+"L(C15_LAVES,ZR:V,ZR;0)",VZr-05Ser
+"L(FCC_A1,V,ZR:VA;0)",VZr-05Ser
+"G(C15_LAVES,W:W;0)",HfW-02Sha-LB
+"L(LIQUID,HF,W;0)",HfW-02Sha-LB
+"L(LIQUID,HF,W;1)",HfW-02Sha-LB
+"L(BCC_A2,HF,W:VA;0)",HfW-02Sha-LB
+"L(BCC_A2,HF,W:VA;1)",HfW-02Sha-LB
+"L(BCC_A2,HF,W:VA;2)",HfW-02Sha-LB
+"L(HCP_A3,HF,W:VA;0)",HfW-02Sha-LB
+"L(HCP_A3,HF,W:VA;1)",HfW-02Sha-LB
+"L(HCP_A3,HF,W:VA;2)",HfW-02Sha-LB
+"G(C15_LAVES,HF:W;0)",HfW-02Sha-LB
+"G(C15_LAVES,W:HF;0)",HfW-02Sha-LB
+"L(C15_LAVES,HF,W:HF;0)",HfW-02Sha-LB
+"L(C15_LAVES,HF,W:W;0)",HfW-02Sha-LB
+"L(C15_LAVES,HF:HF,W;0)",HfW-02Sha-LB
+"L(C15_LAVES,W:HF,W;0)",HfW-02Sha-LB
+"L(FCC_A1,HF,W:VA;0)",HfW-02Sha-LB
+"L(FCC_A1,HF,W:VA;1)",HfW-02Sha-LB
+"L(FCC_A1,HF,W:VA;2)",HfW-02Sha-LB
+"L(LIQUID,MO,W;0)",MoW-88Gus-LB
+"L(BCC_A2,MO,W:VA;0)",MoW-88Gus-LB
+"L(FCC_A1,MO,W:VA;0)",MoW-88Gus-LB
+"L(HCP_A3,MO,W:VA;0)",MoW-88Gus-LB
+"L(LIQUID,NB,W;0)",NbW-97Hua-LB
+"L(BCC_A2,NB,W:VA;0)",NbW-97Hua-LB
+"L(FCC_A1,NB,W:VA;0)",NbW-97Hua-LB
+"L(HCP_A3,NB,W:VA;0)",NbW-97Hua-LB
+"L(LIQUID,TA,W;0)",TaW-01Kau-LB
+"L(LIQUID,TA,W;1)",TaW-01Kau-LB
+"L(BCC_A2,TA,W:VA;0)",TaW-01Kau-LB
+"L(BCC_A2,TA,W:VA;1)",TaW-01Kau-LB
+"L(FCC_A1,TA,W:VA;0)",TaW-01Kau-LB
+"L(FCC_A1,TA,W:VA;1)",TaW-01Kau-LB
+"L(HCP_A3,TA,W:VA;0)",TaW-01Kau-LB
+"L(HCP_A3,TA,W:VA;1)",TaW-01Kau-LB
+"L(LIQUID,TI,W;0)",TiW-96Jon-LB
+"L(BCC_A2,TI,W:VA;0)",TiW-96Jon-LB
+"L(BCC_A2,TI,W:VA;1)",TiW-96Jon-LB
+"L(HCP_A3,TI,W:VA;0)",TiW-96Jon-LB
+"L(FCC_A1,TI,W:VA;0)",TiW-96Jon-LB
+"L(BCC_A2,W,ZR:VA;0)",WZr-05Che-LB-C15
+"G(C15_LAVES,W:ZR;0)",WZr-05Che-LB-C15
+"G(C15_LAVES,ZR:W;0)",WZr-05Che-LB-C15
+"L(C15_LAVES,W:W,ZR;0)",WZr-05Che-LB-C15
+"L(C15_LAVES,W,ZR:ZR;0)",WZr-05Che-LB-C15
+"L(FCC_A1,W,ZR:VA;0)",WZr-05Che-LB-C15
+"L(HCP_A3,W,ZR:VA;0)",WZr-05Che-LB-C15
+"L(LIQUID,W,ZR;0)",WZr-05Che-LB-C15
+"L(LIQUID,W,ZR;1)",WZr-05Che-LB-C15
+"G(C15_LAVES,CR:MO;0)",estimate (convention)
+"G(C15_LAVES,CR:V;0)",estimate (convention)
+"G(C15_LAVES,CR:W;0)",estimate (convention)
+"G(C15_LAVES,HF:NB;0)",estimate (convention)
+"G(C15_LAVES,HF:TA;0)",estimate (convention)
+"G(C15_LAVES,HF:TI;0)",estimate (convention)
+"G(C15_LAVES,HF:ZR;0)",estimate (convention)
+"G(C15_LAVES,MO:CR;0)",estimate (convention)
+"G(C15_LAVES,MO:NB;0)",estimate (convention)
+"G(C15_LAVES,MO:TA;0)",estimate (convention)
+"G(C15_LAVES,MO:TI;0)",estimate (convention)
+"G(C15_LAVES,MO:V;0)",estimate (convention)
+"G(C15_LAVES,MO:W;0)",estimate (convention)
+"G(C15_LAVES,NB:HF;0)",estimate (convention)
+"G(C15_LAVES,NB:MO;0)",estimate (convention)
+"G(C15_LAVES,NB:TA;0)",estimate (convention)
+"G(C15_LAVES,NB:TI;0)",estimate (convention)
+"G(C15_LAVES,NB:V;0)",estimate (convention)
+"G(C15_LAVES,NB:W;0)",estimate (convention)
+"G(C15_LAVES,NB:ZR;0)",estimate (convention)
+"G(C15_LAVES,TA:HF;0)",estimate (convention)
+"G(C15_LAVES,TA:MO;0)",estimate (convention)
+"G(C15_LAVES,TA:NB;0)",estimate (convention)
+"G(C15_LAVES,TA:TI;0)",estimate (convention)
+"G(C15_LAVES,TA:W;0)",estimate (convention)
+"G(C15_LAVES,TA:ZR;0)",estimate (convention)
+"G(C15_LAVES,TI:HF;0)",estimate (convention)
+"G(C15_LAVES,TI:MO;0)",estimate (convention)
+"G(C15_LAVES,TI:NB;0)",estimate (convention)
+"G(C15_LAVES,TI:TA;0)",estimate (convention)
+"G(C15_LAVES,TI:V;0)",estimate (convention)
+"G(C15_LAVES,TI:W;0)",estimate (convention)
+"G(C15_LAVES,TI:ZR;0)",estimate (convention)
+"G(C15_LAVES,V:CR;0)",estimate (convention)
+"G(C15_LAVES,V:MO;0)",estimate (convention)
+"G(C15_LAVES,V:NB;0)",estimate (convention)
+"G(C15_LAVES,V:TI;0)",estimate (convention)
+"G(C15_LAVES,V:W;0)",estimate (convention)
+"G(C15_LAVES,W:CR;0)",estimate (convention)
+"G(C15_LAVES,W:MO;0)",estimate (convention)
+"G(C15_LAVES,W:NB;0)",estimate (convention)
+"G(C15_LAVES,W:TA;0)",estimate (convention)
+"G(C15_LAVES,W:TI;0)",estimate (convention)
+"G(C15_LAVES,W:V;0)",estimate (convention)
+"G(C15_LAVES,ZR:HF;0)",estimate (convention)
+"G(C15_LAVES,ZR:NB;0)",estimate (convention)
+"G(C15_LAVES,ZR:TA;0)",estimate (convention)
+"G(C15_LAVES,ZR:TI;0)",estimate (convention)
+"G(C36_LAVES,CR:HF;0)",estimate (convention)
+"G(C36_LAVES,CR:MO;0)",estimate (convention)
+"G(C36_LAVES,HF:CR;0)",estimate (convention)
+"G(C36_LAVES,HF:ZR;0)",estimate (convention)
+"G(C36_LAVES,MO:CR;0)",estimate (convention)
+"G(C36_LAVES,MO:ZR;0)",estimate (convention)
+"G(C36_LAVES,ZR:HF;0)",estimate (convention)
+"G(C36_LAVES,ZR:MO;0)",estimate (convention)
+"G(C14_LAVES,HF:NB;0)",estimate (convention)
+"G(C14_LAVES,HF:TA;0)",estimate (convention)
+"G(C14_LAVES,HF:TI;0)",estimate (convention)
+"G(C14_LAVES,HF:ZR;0)",estimate (convention)
+"G(C14_LAVES,NB:HF;0)",estimate (convention)
+"G(C14_LAVES,NB:TA;0)",estimate (convention)
+"G(C14_LAVES,NB:TI;0)",estimate (convention)
+"G(C14_LAVES,NB:ZR;0)",estimate (convention)
+"G(C14_LAVES,TA:HF;0)",estimate (convention)
+"G(C14_LAVES,TA:NB;0)",estimate (convention)
+"G(C14_LAVES,TA:TI;0)",estimate (convention)
+"G(C14_LAVES,TA:ZR;0)",estimate (convention)
+"G(C14_LAVES,TI:HF;0)",estimate (convention)
+"G(C14_LAVES,TI:NB;0)",estimate (convention)
+"G(C14_LAVES,TI:TA;0)",estimate (convention)
+"G(C14_LAVES,TI:ZR;0)",estimate (convention)
+"G(C14_LAVES,ZR:HF;0)",estimate (convention)
+"G(C14_LAVES,ZR:NB;0)",estimate (convention)
+"G(C14_LAVES,ZR:TA;0)",estimate (convention)
+"G(C14_LAVES,ZR:TI;0)",estimate (convention)

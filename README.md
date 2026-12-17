@@ -1,8 +1,10 @@
-# RHEA6-SGTE: open CALPHAD database and phase-stability screening for Ti–Zr–Nb–Mo–Ta–Hf
+# Open CALPHAD databases for refractory high-entropy alloys: RHEA6-SGTE and RHEA9-SGTE
 
-An open thermodynamic database (TDB) for the six-element Hf–Mo–Nb–Ta–Ti–Zr system, and
-scripts that add phase stability to the [ML_RHEAs](https://github.com/kAbdleghafar/ML_RHEAs)
-screening. It runs with
+Two open thermodynamic databases (TDB), for Hf–Mo–Nb–Ta–Ti–Zr (**RHEA6-SGTE**) and for
+Cr–Hf–Mo–Nb–Ta–Ti–V–W–Zr (**RHEA9-SGTE**), and scripts that add phase stability to the
+[ML_RHEAs](https://github.com/kAbdleghafar/ML_RHEAs) screening. RHEA9 contains RHEA6: for
+alloys of the six original elements both give identical results (see
+[RHEA9-SGTE](#rhea9-sgte-cr-hf-mo-nb-ta-ti-v-w-zr)). It runs with
 [pycalphad](https://pycalphad.org); no commercial software or database is needed.
 
 ## Contents
@@ -12,8 +14,16 @@ screening. It runs with
 | `database/RHEA6-SGTE.tdb` | The database: 6 elements, 7 phases (LIQUID, BCC_A2, HCP_A3, FCC_A1, C15_LAVES, C36_LAVES, OMEGA_C32), 141 parameters. |
 | `database/RHEA6-SGTE_provenance.csv` | Source binary dataset for every parameter. |
 | `build/build_tdb.py` | Rebuilds the database from the 15 source files. Checks that the unary functions, phase definitions and parameters of each source agree. |
-| `build/sgte_sources/` | The 15 binary TDB files from the SGTE collection, with SHA-256 sums. |
+| `database/RHEA9-SGTE.tdb` | The 9-element database: 8 phases (adds C14_LAVES), 480 parameters, 36 binaries. |
+| `database/RHEA9-SGTE_provenance.csv` | Source dataset (or estimate) for every RHEA9 parameter. |
+| `build/build_rhea9.py` | Rebuilds RHEA9 from the 36 source files; same checks as `build_tdb.py`, plus the Laves rules below. |
+| `build/harmonise_laves.py`, `build/harmonised/` | Puts the Cr–Hf and W–Zr Laves descriptions on the common convention; harmonised files and fitted values (`HARMONISATION.txt`). |
+| `build/compare_binary.py` | Compares the phase diagram of a binary in two databases. |
+| `build/sgte_sources/` | The 36 binary TDB files from the SGTE collection, with SHA-256 sums. |
 | `validation/check_binaries.py` | Checks that the merged database reproduces each source binary. |
+| `validation/check_binaries9.py`, `binary_reproduction9.csv` | The same for RHEA9: 36 binaries, 0 mismatches. |
+| `validation/harmonised_vs_source.txt` | Cr–Hf and W–Zr: harmonised vs. original phase diagrams. |
+| `validation/mpea_ascast_9el*.csv`, `compare_ascast.py`, `ascast_validation.md` | 62 as-cast alloys from the MPEA dataset vs. RHEA9 predictions. |
 | `validation/binary_reproduction.csv` | The result: 15 binaries, 0 mismatches. |
 | `validation/equiatomic_HfMoNbTaTiZr*.csv` | Predictions for six as-cast equiatomic alloys from the literature. |
 | `validation/annealed_HfNbTaTiZr.py`, `*_output.txt` | Phases and phase compositions of HfNbTaTiZr at 427–1227 °C, compared with annealing studies. |
@@ -177,23 +187,124 @@ records which setting each alloy used. After the re-run:
 - 1 alloy, Zr43.75Mo21.875Ta34.375, changed feasibility class, its window going from 178 K to
   56 K.
 
+## RHEA9-SGTE (Cr–Hf–Mo–Nb–Ta–Ti–V–W–Zr)
+
+RHEA9 adds Cr, V and W. It contains all 36 binaries of the nine elements: the 15 of RHEA6,
+unchanged, and the 21 below, all from the same SGTE collection (Hallstedt 2025, CC BY 4.0).
+
+| Binary | Dataset | Assessment |
+|---|---|---|
+| Cr–Hf | CrHf-10Pav, **harmonised** | J. Pavlů, J. Vřešťál, M. Šob, Calphad 34 (2010) 215 |
+| Cr–Mo | CrMo-88Fri-LB | K. Frisk, P. Gustafson, Calphad 12 (1988) 247 |
+| Cr–Nb | CrNb-93Cos-LB | J.G. Costa Neto et al., Calphad 17 (1993) 219 |
+| Cr–Ta | CrTa-93Dup-LB | N. Dupin, I. Ansara, J. Phase Equilib. 14 (1993) 451 |
+| Cr–Ti | CrTi-98Sau-LB | N. Saunders, COST 507 final report (1998) |
+| Cr–V | CrV-92Lee-LB | B.-J. Lee, Z. Metallkd. 83 (1992) 292 |
+| Cr–W | CrW-88Gus-LB | P. Gustafson, Calphad 12 (1988) 277 |
+| Cr–Zr | CrZr-98Zen-LB | K. Zeng, M. Hämäläinen, I. Ansara, COST 507 final report (1998) |
+| Hf–V | HfV-05Ser | C. Servant, J. Phase Equilib. Diffus. 26 (2005) 39 |
+| Mo–V | MoV-02Bra-LB | J. Bratberg, K. Frisk, Calphad 26 (2002) 459 |
+| Nb–V | NbV-94Har-LB | K.C. Hari Kumar, P. Wollants, L. Delaey, Calphad 18 (1994) 71 |
+| Ta–V | TaV-04Dan-LB | C.A. Danon, C. Servant, J. Alloys Compd. 366 (2004) 191 |
+| Ti–V | TiV-02Gho-LB | G. Ghosh, J. Phase Equilib. 23 (2002) 310 |
+| V–W | VW-05Bra-LB | J. Bratberg, Z. Metallkd. 96 (2005) 335 |
+| V–Zr | VZr-05Ser | C. Servant, J. Phase Equilib. Diffus. 26 (2005) 39 |
+| Hf–W | HfW-02Sha-LB | G. Shao, Intermetallics 10 (2002) 429 |
+| Mo–W | MoW-88Gus-LB | P. Gustafson, Z. Metallkd. 79 (1988) 388 |
+| Nb–W | NbW-97Hua-LB | W. Huang, M. Selleby, Z. Metallkd. 88 (1997) 55 |
+| Ta–W | TaW-01Kau-LB | L. Kaufman, P.E.A. Turchi, W. Huang, Z.-K. Liu, Calphad 25 (2001) 419 |
+| Ti–W | TiW-96Jon-LB | S. Jonsson, Z. Metallkd. 87 (1996) 784 |
+| W–Zr | WZr-05Che-LB, **harmonised** | P.-Y. Chevalier, unpublished (2005) |
+
+Hf–V and V–Zr have no LB dataset; the Servant (2005) assessments use the same unary data and
+Laves convention. For V–Zr it is preferred to the LB set, which models ZrV₂ as a stoichiometric
+phase that could not share the C15 phase.
+
+### Harmonising the Laves phases
+
+Eleven of the 36 binaries have Laves phases (C15, C14, C36). For a Laves phase to be shared by
+all of them, every source must describe the pure endmembers (e.g. HF:HF) the same way.
+The LB datasets all use one convention, G(i:i) = 3·GHSER_i + 15000 J per mole of formula
+units, so it is adopted throughout. Two sources had to be adapted (`build/harmonise_laves.py`):
+
+- **Cr–Hf** (Pavlů 2010) uses DFT-based endmembers. The pure endmembers and HF:CR are replaced
+  by the convention; G(CR:HF), the energy of stoichiometric HfCr₂, is kept. The two
+  antisite interactions of each Laves phase are refitted so that the phase's Gibbs energy
+  matches the source over x(Hf) = 0.28–0.40, 800–2200 K (rms 68 J/mol, max 154 J/mol).
+  Result: the phase sets of the original and harmonised Cr–Hf diagrams agree at 99.7% of grid
+  points (800–2600 K). The C15 and C14 composition limits move by at most 0.003, and the C14
+  melting range moves down by at most about 30 K (`validation/harmonised_vs_source.txt`).
+- **W–Zr** (Chevalier 2005) models ZrW₂ as a line compound W2ZR_C15. It is folded into
+  C15_LAVES as the W:ZR endmember. ZR:W follows the zero-reciprocal rule, and two antisite
+  interactions (144.6 kJ/mol) keep the composition range at 1/3 ± 0.005 up to 2000 K.
+  The original and harmonised diagrams agree at 99.9% of grid points.
+
+The merged Laves phases are C15 (all 9 elements on both sublattices), C14 (Cr, Hf, Nb, Ta, Ti,
+Zr) and C36 (Cr, Hf, Mo, Zr). Of their 81, 36 and 16 endmembers, 76 have no source and are
+**estimated**:
+- G(i:i) = 3·GHSER_i + 15000 (the convention);
+- G(i:j) = 2·GHSER_i + GHSER_j + 60000 for pairs whose binary has no such Laves phase.
+
+The plain convention (+15000) for those cross endmembers is not enough. With it, a Laves phase
+becomes stable in the six binaries that have a BCC or HCP miscibility gap (Hf–Nb, Hf–Ta,
+Nb–Zr, Ta–Zr, Cr–W, Ti–W). With +30000, Ta–Zr, Cr–W and Ti–W still fail; with +45000, all 36
+binaries are reproduced. +60000 is used, which leaves a margin for multicomponent alloys, where
+a Laves phase gains more configurational entropy than in a binary.
+
+Other changes: the A2_BCC/B2_BCC order–disorder description of Ta–W is left out (the LB
+selection does not include it), and 8 parameters that two sources give with different
+temperature limits only keep the widest range.
+
+### RHEA9 validation
+
+1. **The merge is exact.** All 36 binaries are reproduced: 18,900 grid points
+   (25 compositions × 21 temperatures × 36 binaries), with no phase-set mismatches and
+   0 J/mol difference in Gibbs energy (`validation/binary_reproduction9.csv`). For Cr–Hf and
+   W–Zr the reference is the harmonised file.
+2. **RHEA9 contains RHEA6.** For the six equiatomic Hf–Mo–Nb–Ta–Ti–Zr alloys, RHEA9 gives the
+   same liquidus, solidus, solvus and phases as RHEA6. The extra Laves constituents and the
+   estimated endmembers do not change results in the six-element space.
+3. **As-cast alloys.** Comparison with 62 as-cast alloys from the MPEA dataset: in progress
+   (`validation/compare_ascast.py`).
+
+### RHEA9 limitations
+
+The RHEA6 limitations apply. In addition:
+- **The 76 estimated Laves endmembers** decide how much of the elements without their own
+  binary Laves phase (e.g. Nb in ZrW₂, Ti in HfV₂) a Laves phase can dissolve. They are set to
+  be clearly unstable, so Laves solubilities and solvus temperatures in alloys where several
+  Laves formers meet are probably underestimated.
+- **Cr–Ti has no C36** in the selected assessment (Saunders 1998), although TiCr₂ is C36
+  at high temperature.
+- **Al is not included.** Al-containing RHEAs (often B2-ordered) need Al binaries and an
+  ordered BCC model.
+
 ## Usage
 
 ```bash
 pip install pycalphad pandas openpyxl tabulate matplotlib
 
-# rebuild the database (optional; it is committed)
+# rebuild the databases (optional; they are committed)
 python build/build_tdb.py build/sgte_sources database/RHEA6-SGTE.tdb
 python validation/check_binaries.py database/RHEA6-SGTE.tdb build/sgte_sources validation/binary_reproduction.csv
+python build/harmonise_laves.py build/sgte_sources build/harmonised
+python build/build_rhea9.py build/sgte_sources build/harmonised database/RHEA9-SGTE.tdb
+python validation/check_binaries9.py database/RHEA9-SGTE.tdb build/sgte_sources build/harmonised validation/binary_reproduction9.csv
 
-# screen compositions (columns Ti, Zr, Nb, Mo, Ta, Hf in at.% or mole fraction)
+# screen compositions (one column per element, at.% or mole fraction; the elements of the
+# chosen database are used, rows with other elements are skipped)
 python calphad_screen.py data/pareto_updated.xlsx results/calphad_screening_1000.csv --workers 4 \
     --first pareto_3obj,pareto_2obj
 python analyse_screening.py results/calphad_screening_1000.csv results/
 python make_figures.py results/calphad_screening_ranked.csv results/
 ```
 
-The 1000-alloy screen takes about an hour on 4 cores and is resumable after an interruption.
+The 1000-alloy screen (RHEA6) takes about an hour on 4 cores and is resumable after an
+interruption. Use `--tdb database/RHEA9-SGTE.tdb` for alloys with Cr, V or W; each alloy is
+calculated in its own element system, and alloys with W are scanned up to 3800 K.
+The results in `results/` were produced with RHEA6 and the version of `calphad_screen.py`
+in commit af8f973, which padded absent elements to 10⁻⁶ instead of leaving them out.
+For the six equiatomic alloys this changed one solvus, by 12 K.
 Re-run flagged alloys with `--pdens 2000`, which is slower but samples more densely.
 In Python:
 

@@ -1,0 +1,34 @@
+# Harmonised Laves binaries vs. their SGTE source (build/compare_binary.py)
+
+CR-HF: phase sets agree at 1845/1850 grid points (99.7%)
+   T=1500 x(HF)=0.35: C15_LAVES  ->  C15_LAVES+HCP_A3
+   T=1550 x(HF)=0.35: C15_LAVES  ->  C15_LAVES+HCP_A3
+   T=1750 x(HF)=0.01: BCC_A2+C14_LAVES  ->  BCC_A2
+   T=2050 x(HF)=0.23: C14_LAVES+LIQUID  ->  LIQUID
+   T=2100 x(HF)=0.35: C14_LAVES+LIQUID  ->  LIQUID
+   800 K C15_LAVES x(HF) range: ref 0.333-0.334  new 0.333-0.334
+   1000 K C15_LAVES x(HF) range: ref 0.333-0.336  new 0.333-0.335
+   1200 K C15_LAVES x(HF) range: ref 0.333-0.340  new 0.333-0.338
+   1400 K C15_LAVES x(HF) range: ref 0.333-0.346  new 0.333-0.344
+   max shift of C15_LAVES composition limits: 0.003
+
+   T=2100 x(HF)=0.35: C14_LAVES+LIQUID  ->  LIQUID
+   1600 K C14_LAVES x(HF) range: ref 0.333-0.354  new 0.333-0.352
+   1800 K C14_LAVES x(HF) range: ref 0.333-0.358  new 0.334-0.356
+   2000 K C14_LAVES x(HF) range: ref 0.334-0.350  new 0.335-0.348
+   C14_LAVES present in only one database at 2100 K
+   max shift of C14_LAVES composition limits: 0.002
+
+W-ZR: phase sets agree at 1848/1850 grid points (99.9%)
+   T=1950 x(ZR)=0.97: BCC_A2  ->  BCC_A2+C15_LAVES
+   T=2300 x(ZR)=0.77: LIQUID  ->  C15_LAVES+LIQUID
+   800 K C15_LAVES x(ZR) range: ref 0.333-0.333  new 0.333-0.333
+   1000 K C15_LAVES x(ZR) range: ref 0.333-0.333  new 0.333-0.333
+   1200 K C15_LAVES x(ZR) range: ref 0.333-0.333  new 0.333-0.334
+   1400 K C15_LAVES x(ZR) range: ref 0.333-0.333  new 0.334-0.334
+   1600 K C15_LAVES x(ZR) range: ref 0.333-0.333  new 0.334-0.335
+   1800 K C15_LAVES x(ZR) range: ref 0.333-0.333  new 0.334-0.336
+   2000 K C15_LAVES x(ZR) range: ref 0.333-0.333  new 0.335-0.338
+   2200 K C15_LAVES x(ZR) range: ref 0.333-0.333  new 0.337-0.339
+   2400 K C15_LAVES x(ZR) range: ref 0.333-0.333  new 0.339-0.340
+   max shift of C15_LAVES composition limits: 0.006
