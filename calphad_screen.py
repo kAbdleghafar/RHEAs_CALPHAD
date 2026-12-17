@@ -34,7 +34,7 @@ warnings.filterwarnings("ignore")
 ELEMENTS = ["Ti", "Zr", "Nb", "Mo", "Ta", "Hf"]
 OTHER_ELEMENTS = ["V", "W", "Cr", "Al"]
 REPORT_T = [1073.0, 1273.0, 1473.0]           # 800, 1000, 1200 C
-T_MIN, T_MAX, T_STEP = 700.0, 3000.0, 50.0   # Mo (highest Tm, 2896 K) melts below T_MAX
+T_MIN, T_MAX, T_STEP = 700.0, 3400.0, 50.0   # Ta, the highest-melting element here, melts at 3290 K
 TOL_K = 5.0
 MAX_PASSES = 6         # seeded re-calculation passes (see _robust)
 MAX_RECHECKS = 3       # full-grid rechecks after the boundaries are located
@@ -48,7 +48,10 @@ X_FLOOR = 1e-6         # composition floor for absent elements
 _W = {}
 
 
-def _init(tdb):
+def _init(tdb, pdens=None):
+    global PDENS
+    if pdens:
+        PDENS = int(pdens)
     from pycalphad import Database, calculate, variables as v
     from pycalphad.codegen.phase_record_factory import PhaseRecordFactory
     from pycalphad.core.utils import instantiate_models
@@ -289,6 +292,8 @@ def main():
                                                   "database", "RHEA6-SGTE.tdb"))
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 0))
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--pdens", type=int, default=PDENS,
+                    help="base sampling density per phase (default %(default)s)")
     ap.add_argument("--first", default=None,
                     help="comma-separated boolean columns; rows true in any of them run first")
     a = ap.parse_args()
@@ -314,7 +319,7 @@ def main():
         jobs = jobs[: a.limit]
     print(f"{len(jobs)} alloys to run, {a.workers} workers, database {a.tdb}", flush=True)
     t0 = time.time()
-    with Pool(a.workers, initializer=_init, initargs=(a.tdb,)) as pool:
+    with Pool(a.workers, initializer=_init, initargs=(a.tdb, a.pdens)) as pool:
         for k, r in enumerate(pool.imap_unordered(screen_alloy, jobs, chunksize=1), 1):
             recs.append(r)
             if k % 10 == 0 or k == len(jobs):

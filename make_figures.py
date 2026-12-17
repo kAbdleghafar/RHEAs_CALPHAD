@@ -1,10 +1,11 @@
 """
 Figures for the CALPHAD screening (static PNG, light surface).
 
-  fig_phase_class_by_set.png  share of each phase-stability class in all alloys,
+  fig_phase_class_by_set.png  share of alloys that are single BCC, contain Laves, or
+                              contain another second phase at 1000 C, for all alloys,
                               the 2- and 3-objective fronts and the shortlist
-  fig_sigma_y_vs_pugh.png     sigma_y vs Pugh ratio G/B, coloured and shaped by
-                              phase-stability class; original 3-objective front ringed
+  fig_sigma_y_vs_pugh.png     sigma_y vs Pugh ratio G/B, coloured and shaped by the
+                              same classes; original 3-objective front ringed
 
 Usage: python make_figures.py results/calphad_screening_ranked.csv results/
 """
@@ -18,12 +19,18 @@ import numpy as np
 import pandas as pd
 
 SURFACE, TEXT, TEXT2, GRID = "#ffffff", "#191919", "#666666", "#e5e5e5"
-# categorical slots 1-3 of the reference palette (validated all-pairs, light)
+# categorical slots 1-3 of the reference palette (validated all-pairs, light).
+# Alloys are classed by their equilibrium phases at 1000 C (1273 K).
 CLASSES = [
-    ("single BCC window >= 100 K", "#257de0", "o", "single BCC below solidus (>= 100 K)"),
-    ("Laves below solidus", "#f47230", "^", "Laves below solidus"),
-    ("other second phase below solidus", "#00b894", "s", "BCC#2 or HCP below solidus"),
+    ("single", "#257de0", "o", "single BCC at 1000 °C"),
+    ("laves", "#f47230", "^", "Laves present at 1000 °C"),
+    ("other", "#00b894", "s", "2nd BCC or HCP at 1000 °C (no Laves)"),
 ]
+
+
+def class_1273(d):
+    return np.where(d["single_bcc_1273K"].astype(bool), "single",
+                    np.where(d["laves_frac_1273K"] > 0, "laves", "other"))
 
 plt.rcParams.update({
     "font.size": 11, "axes.edgecolor": TEXT2, "axes.labelcolor": TEXT, "xtick.color": TEXT2,
@@ -42,7 +49,7 @@ def fig_sets(d, out):
         s = d[m]
         left = 0.0
         for cls, col, _, lab in CLASSES:
-            share = (s["phase_class"] == cls).mean() * 100
+            share = (s["cls"] == cls).mean() * 100
             ax.barh(k, share, left=left, height=0.56, color=col, edgecolor=SURFACE, linewidth=2)
             if share >= 7:
                 ax.text(left + share / 2, k, f"{share:.0f}%", ha="center", va="center",
@@ -59,7 +66,7 @@ def fig_sets(d, out):
     handles = [plt.Rectangle((0, 0), 1, 1, color=c) for _, c, _, _ in CLASSES]
     ax.legend(handles, [l for *_, l in CLASSES], loc="lower left", bbox_to_anchor=(-0.02, 1.0),
               ncol=3, frameon=False, fontsize=9, handlelength=1.2, columnspacing=1.2)
-    fig.suptitle("Phase stability predicted by CALPHAD (RHEA6-SGTE)", x=0.01, ha="left",
+    fig.suptitle("Equilibrium phases at 1000 °C predicted by CALPHAD (RHEA6-SGTE)", x=0.01, ha="left",
                  color=TEXT, fontsize=12)
     fig.tight_layout()
     fig.savefig(os.path.join(out, "fig_phase_class_by_set.png"), dpi=200)
@@ -69,7 +76,7 @@ def fig_sets(d, out):
 def fig_scatter(d, out):
     fig, ax = plt.subplots(figsize=(8, 5.6))
     for cls, col, mk, lab in CLASSES:
-        s = d[d["phase_class"] == cls]
+        s = d[d["cls"] == cls]
         ax.scatter(s["Pugh"], s["sigma_y_MPa"], s=26, marker=mk, color=col, alpha=0.75,
                    edgecolor=SURFACE, linewidth=0.6, label=f"{lab} ({len(s)})", zorder=2)
     f = d[d["three_all"]]
@@ -84,7 +91,7 @@ def fig_scatter(d, out):
     ax.grid(True, color=GRID, linewidth=0.8)
     ax.set_axisbelow(True)
     ax.legend(frameon=False, fontsize=9, loc="upper left")
-    ax.set_title("Strength–ductility map with CALPHAD phase stability", loc="left",
+    ax.set_title("Strength–ductility map, coloured by CALPHAD phases at 1000 °C", loc="left",
                  color=TEXT, fontsize=12)
     fig.tight_layout()
     fig.savefig(os.path.join(out, "fig_sigma_y_vs_pugh.png"), dpi=200)
@@ -93,6 +100,7 @@ def fig_scatter(d, out):
 
 def main(path, out):
     d = pd.read_csv(path)
+    d["cls"] = class_1273(d)
     os.makedirs(out, exist_ok=True)
     fig_sets(d, out)
     fig_scatter(d, out)

@@ -117,6 +117,15 @@ def main(path, outdir):
     L.append("\n## CALPHAD-feasible shortlist, highest sigma_y first\n")
     s = d[d.short_feasible].sort_values("sigma_y_MPa", ascending=False)
     L.append(_fmt(s[cols]))
+    L.append("\n## Shortlist alloys that are single BCC at 1000 C (1273 K), highest sigma_y first\n")
+    L.append("Stricter than the feasibility criterion: these need no second phase at 1000 C in "
+             "equilibrium.\n")
+    s = d[d.short_all & d.single_bcc_1273K].sort_values("sigma_y_MPa", ascending=False)
+    L.append(_fmt(s[cols + ["single_bcc_1073K"]]))
+    sh = d[d.short_all]
+    L.append(f"\nOf the {len(sh)} shortlist alloys, {int((sh.laves_frac_1273K > 0).sum())} contain Laves "
+             f"at 1000 C and {int((sh.laves_frac_1073K > 0).sum())} at 800 C; "
+             f"{int((sh.hcp_frac_1073K > 0).sum())} contain HCP at 800 C.\n")
     L.append("\n## Phase that ends the single-BCC field, all alloys\n")
     L.append(d["first_second_phase"].value_counts().to_frame("alloys").to_markdown())
     flagged = d[d["single_bcc_points_below_solvus"] > 0]

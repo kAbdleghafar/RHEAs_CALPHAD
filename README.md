@@ -98,6 +98,39 @@ are listed in the TDB header (`database/LICENSE`). The scripts are MIT (`LICENSE
    The phases and the direction of partitioning agree with the experiments. The transition
    temperatures have not been compared quantitatively.
 
+## Results for the 1000 ML_RHEAs compositions
+
+Full tables are in `results/SUMMARY.md`, and all calculated values per alloy are in
+`results/calphad_screening_ranked.csv`. The fronts and the shortlist are recomputed exactly as
+in `sigma_y.py` and match the flags in `pareto_updated.xlsx`:
+- 2-objective front: 41 alloys;
+- 3-objective front: 172 alloys;
+- shortlist (3-objective front with σy > 1200 MPa and G/B < 0.35): 71 alloys.
+
+| Set | Alloys | Single-BCC window ≥ 100 K below solidus | Single BCC at 1200 °C | at 1000 °C | at 800 °C |
+|---|---:|---:|---:|---:|---:|
+| All compositions | 1000 | 992 | 785 | 578 | 377 |
+| 2-objective front (E, G/B) | 41 | 41 | 41 | 40 | 40 |
+| 3-objective front (+ σy) | 172 | 168 | 120 | 102 | 84 |
+| Shortlist | 71 | 69 | 28 | 13 | 6 |
+
+![Equilibrium phases at 1000 °C](results/fig_phase_class_by_set.png)
+
+- **Nearly every composition can be homogenised as single BCC.** Only 8 of 1000 lack a
+  single-BCC window of at least 100 K below the solidus.
+- **Two of them are the highest-σy alloys on the 3-objective front,** Zr18.75Mo68.75Ta12.5 and
+  Zr12.5Mo71.875Ta6.25Hf9.375. Both are predicted to be BCC + C15 Laves (ZrMo₂ type) right up
+  to the solidus, so they cannot be made single-phase. Neither is on the shortlist, since both
+  have G/B above 0.35.
+- **Most of the shortlist is not stable at service temperatures.** Only 13 of the 71 shortlist
+  alloys are single BCC in equilibrium at 1000 °C, and 6 at 800 °C. 11 contain Laves at
+  1000 °C and 19 at 800 °C; most of the others split into two BCC phases or form HCP.
+- **The strongest predictions sit in the Mo-rich, Zr- or Hf-bearing region,** where Laves and
+  BCC miscibility gaps form on cooling. For service at 800–1000 °C, the 13 shortlist alloys
+  that stay single BCC at 1000 °C (listed in `SUMMARY.md`) are the safer candidates.
+
+![σy vs G/B by phase state at 1000 °C](results/fig_sigma_y_vs_pugh.png)
+
 ## Limitations
 
 - **No ternary or higher-order parameters.** Multicomponent solution phases are extrapolated
@@ -122,7 +155,7 @@ Six-component equilibria with miscibility gaps are easy to get wrong: a single c
 a random starting grid can miss a second BCC phase. In tests, both default and dense sampling
 missed it at random. `calphad_screen.py` avoids this as follows:
 
-- It scans 700–3000 K in 50 K steps.
+- It scans 700–3400 K in 50 K steps (Ta melts at 3290 K).
 - It repeats the scan, each time adding every phase composition found so far (at any
   temperature) as a starting point, and keeps the lowest Gibbs energy at each temperature,
   until nothing improves.
@@ -132,6 +165,16 @@ missed it at random. `calphad_screen.py` avoids this as follows:
 Remaining numerical uncertainty is about ±35 K for solvus temperatures near the top of a
 miscibility gap; this was measured by changing the sampling density. Alloys with single-BCC
 grid points below their solvus are flagged in `single_bcc_points_below_solvus`.
+
+In the 1000-alloy run, 951 alloys were calculated with the default base sampling
+(`--pdens 500`). The 49 that were flagged were re-run with `--pdens 2000`; the column `pdens`
+records which setting each alloy used. After the re-run:
+- 18 alloys still have isolated single-BCC grid points below their solvus; one of them,
+  Ti3.125Zr31.25Nb31.25Mo34.375, is on the shortlist;
+- 1 of the 3000 reported phase assemblages (1000 alloys × 3 temperatures) is single BCC below
+  its own solvus;
+- 1 alloy, Zr43.75Mo21.875Ta34.375, changed feasibility class, its window going from 178 K to
+  56 K.
 
 ## Usage
 
@@ -150,6 +193,7 @@ python make_figures.py results/calphad_screening_ranked.csv results/
 ```
 
 The 1000-alloy screen takes about an hour on 4 cores and is resumable after an interruption.
+Re-run flagged alloys with `--pdens 2000`, which is slower but samples more densely.
 In Python:
 
 ```python
