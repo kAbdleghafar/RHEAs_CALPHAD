@@ -1,1 +1,164 @@
-# RHEAs_CALPHAD
+# RHEA6-SGTE: open CALPHAD database and phase-stability screening for Ti–Zr–Nb–Mo–Ta–Hf
+
+An open thermodynamic database (TDB) for the six-element Hf–Mo–Nb–Ta–Ti–Zr system, and
+scripts that add phase stability to the [ML_RHEAs](https://github.com/kAbdleghafar/ML_RHEAs)
+screening. It runs with
+[pycalphad](https://pycalphad.org); no commercial software or database is needed.
+
+## Contents
+
+| Path | Description |
+|---|---|
+| `database/RHEA6-SGTE.tdb` | The database: 6 elements, 7 phases (LIQUID, BCC_A2, HCP_A3, FCC_A1, C15_LAVES, C36_LAVES, OMEGA_C32), 141 parameters. |
+| `database/RHEA6-SGTE_provenance.csv` | Source binary dataset for every parameter. |
+| `build/build_tdb.py` | Rebuilds the database from the 15 source files. Checks that the unary functions, phase definitions and parameters of each source agree. |
+| `build/sgte_sources/` | The 15 binary TDB files from the SGTE collection, with SHA-256 sums. |
+| `validation/check_binaries.py` | Checks that the merged database reproduces each source binary. |
+| `validation/binary_reproduction.csv` | The result: 15 binaries, 0 mismatches. |
+| `validation/equiatomic_HfMoNbTaTiZr*.csv` | Predictions for six as-cast equiatomic alloys from the literature. |
+| `validation/annealed_HfNbTaTiZr.py`, `*_output.txt` | Phases and phase compositions of HfNbTaTiZr at 427–1227 °C, compared with annealing studies. |
+| `calphad_screen.py` | Screens a list of compositions. Outputs liquidus, solidus, freezing range, solvus, the single-BCC window below the solidus, and the phases at 800, 1000 and 1200 °C. |
+| `analyse_screening.py` | Merges the screening with `pareto_updated.xlsx` and recomputes the Pareto fronts and shortlist, both with and without the phase-stability filter. |
+| `make_figures.py` | Draws the two summary figures. |
+| `data/pareto_updated.xlsx` | The 1000 screened compositions with E, G/B, σy and Pareto flags, copied from ML_RHEAs (CC BY 4.0). |
+| `results/` | Screening output for the 1000 compositions, `SUMMARY.md` and figures. |
+| `LICENSE`, `database/LICENSE`, `data/LICENSE` | MIT for code; CC BY 4.0 for the database and data. |
+
+## Sources
+
+The database merges 15 critically assessed binary descriptions. They come from the SGTE
+collection of binary datasets:
+
+> B. Hallstedt, *The SGTE collection of binary datasets*, Calphad 89 (2025) 102833,
+> doi:[10.1016/j.calphad.2025.102833](https://doi.org/10.1016/j.calphad.2025.102833) (CC BY 4.0).
+
+The collection offers several assessments for some pairs. One was chosen per pair, taking the
+Landolt–Börnstein ("-LB") selection where it exists, because those datasets share one set of
+unary functions and phase names.
+
+| Binary | Dataset | Assessment |
+|---|---|---|
+| Hf–Mo | HfMo-02Sha-LB | G. Shao, Intermetallics 10 (2002) 429 |
+| Hf–Nb | HfNb-96Fer-LB | A. Fernández Guillermet, J. Alloys Compd. 234 (1996) 111 |
+| Hf–Ta | HfTa-95Fer-LB | A. Fernández Guillermet, Z. Metallkd. 86 (1995) 382 |
+| Hf–Ti | HfTi-97Bit-LB | H. Bittermann, P. Rogl, J. Phase Equilib. 18 (1997) 24 |
+| Hf–Zr | HfZr-02Bit | H. Bittermann, P. Rogl, J. Phase Equilib. 23 (2002) 218 |
+| Mo–Nb | MoNb-80Che-LB | P.-Y. Chevalier, unpublished (1980) |
+| Mo–Ta | MoTa-91Kau-LB | L. Kaufman, Calphad 15 (1991) 243 |
+| Mo–Ti | MoTi-98Sau-LB | N. Saunders, COST 507 final report (1998) |
+| Mo–Zr | MoZr-03Jer-LB | R. Jerlerud Pérez, B. Sundman, Calphad 27 (2003) 253 |
+| Nb–Ta | NbTa-04Xio-LB | W. Xiong et al., Calphad 28 (2004) 133 |
+| Nb–Ti | NbTi-01Zha-LB | Y. Zhang, H. Liu, Z. Jin, Calphad 25 (2001) 305 |
+| Nb–Zr | NbZr-91Fer-LB | A. Fernández Guillermet, Z. Metallkd. 82 (1991) 478 |
+| Ta–Ti | TaTi-98Sau-LB | N. Saunders, COST 507 final report (1998) |
+| Ta–Zr | TaZr-95Fer-LB | A. Fernández Guillermet, J. Alloys Compd. 226 (1995) 174 |
+| Ti–Zr | TiZr-94Har-LB | K.C. Hari Kumar, P. Wollants, L. Delaey, J. Alloys Compd. 206 (1994) 121 |
+
+**Licence.** The database is distributed under CC BY 4.0, the same licence as its source. When
+you use it, cite Hallstedt (2025) and the binary assessments above. The changes made in merging
+are listed in the TDB header (`database/LICENSE`). The scripts are MIT (`LICENSE`).
+
+## Changes made in merging
+
+- Shared unary functions, phase site ratios and repeated parameters were checked to be
+  identical in every source. `build_tdb.py` stops if they are not.
+- The constituent lists of shared phases are the union of the binaries.
+- C15_LAVES is modelled in two binaries: Hf–Mo (HfMo₂) and Mo–Zr (ZrMo₂), both as
+  (A,B)₂(A,B)₁ with Mo on the first sublattice. The merged phase is (Hf,Mo,Zr)₂(Hf,Mo,Zr)₁.
+  Its HF:ZR and ZR:HF endmembers have no source, since Hf–Zr has no Laves phase. They are
+  **estimated** as site-weighted averages of the HF:HF and ZR:ZR endmembers, i.e. no added
+  stability.
+
+## Validation
+
+1. **The merge is exact.** Each of the 15 binaries was calculated with the merged database and
+   with its source file, on 25 compositions × 21 temperatures (500–3500 K). The stable phase sets
+   match at all 7,875 points and the Gibbs energies differ by 0 J/mol
+   (`validation/binary_reproduction.csv`). The binaries therefore carry the experimental
+   validation of their original assessments.
+2. **As-cast equiatomic alloys.** The six alloys in
+   [Effects of Mo, Nb, Ta, Ti, and Zr on Mechanical Properties of Equiatomic Hf-Mo-Nb-Ta-Ti-Zr Alloys](https://pmc.ncbi.nlm.nih.gov/articles/PMC7514121/)
+   (HfMoNbTaTiZr and its five quinaries) were single-phase BCC as cast, with Ta- and Mo-rich
+   dendrites. The database predicts a single-BCC field 570–1180 K wide directly below the
+   solidus for all six. That is consistent with single-phase BCC after fast solidification.
+   It also predicts a 166–316 K freezing range, which agrees with the observed dendritic
+   segregation (`validation/equiatomic_HfMoNbTaTiZr_calphad.csv`). At lower temperatures it
+   predicts that these alloys decompose into a (Nb,Ta,Mo)-rich BCC and a (Hf,Zr,Ti)-rich BCC
+   or HCP phase. As-cast data cannot test that part.
+3. **Annealed HfNbTaTiZr.** Long anneals show decomposition of the single-phase alloy into a
+   Nb–Ta-rich BCC and Hf–Zr-rich phases with two crystal structures, depending on temperature.
+   At 700 °C the Hf–Zr-rich phase is HCP. Sources:
+   [Schuh et al., Acta Mater. 142 (2018) 201](https://doi.org/10.1016/j.actamat.2017.09.035) and
+   [Chen et al., Scripta Mater. 158 (2019) 50](https://doi.org/10.1016/j.scriptamat.2018.08.032).
+   The database predicts the following (`validation/annealed_HfNbTaTiZr_output.txt`):
+   - below about 700 °C: Nb–Ta-rich BCC + (Hf,Zr,Ti)-rich HCP;
+   - about 730–1000 °C: Nb–Ta-rich BCC + Hf–Zr-rich BCC;
+   - above about 1015 °C: single BCC.
+
+   The phases and the direction of partitioning agree with the experiments. The transition
+   temperatures have not been compared quantitatively.
+
+## Limitations
+
+- **No ternary or higher-order parameters.** Multicomponent solution phases are extrapolated
+  from the binaries (Muggianu). This is adequate for ranking compositions, but expect errors of
+  roughly 50–150 K in solvus temperatures and in the extent of miscibility gaps. Published
+  ternary assessments, such as Marker et al., Calphad 61 (2018) 72 for Ti–Mo–Nb–Ta–Zr, are not
+  in the open SGTE collection.
+- **Laves phases dissolve only Hf, Mo and Zr.** Real Laves phases dissolve some Nb, Ta and Ti,
+  which would stabilise them slightly, so Laves solvus temperatures are probably somewhat
+  underestimated.
+- **The two estimated C15 endmembers** (HF:ZR, ZR:HF) matter only for alloys where Hf and Zr
+  share the Laves phase.
+- **BCC_A2 is disordered only;** no B2 ordering is modelled. The OMEGA_C32 phase is the Nb–Ti
+  description only.
+- **These are equilibrium predictions.** Decomposition at 800–1000 °C can be slow. The
+  feasibility criterion therefore asks only for a single-BCC field below the solidus
+  (homogenise and quench); low-temperature stability is reported, not required.
+
+## Numerical method
+
+Six-component equilibria with miscibility gaps are easy to get wrong: a single calculation from
+a random starting grid can miss a second BCC phase. In tests, both default and dense sampling
+missed it at random. `calphad_screen.py` avoids this as follows:
+
+- It scans 700–3000 K in 50 K steps.
+- It repeats the scan, each time adding every phase composition found so far (at any
+  temperature) as a starting point, and keeps the lowest Gibbs energy at each temperature,
+  until nothing improves.
+- It locates the boundaries by bisection to 5 K.
+- It rechecks the grid with all compositions collected.
+
+Remaining numerical uncertainty is about ±35 K for solvus temperatures near the top of a
+miscibility gap; this was measured by changing the sampling density. Alloys with single-BCC
+grid points below their solvus are flagged in `single_bcc_points_below_solvus`.
+
+## Usage
+
+```bash
+pip install pycalphad pandas openpyxl tabulate matplotlib
+
+# rebuild the database (optional; it is committed)
+python build/build_tdb.py build/sgte_sources database/RHEA6-SGTE.tdb
+python validation/check_binaries.py database/RHEA6-SGTE.tdb build/sgte_sources validation/binary_reproduction.csv
+
+# screen compositions (columns Ti, Zr, Nb, Mo, Ta, Hf in at.% or mole fraction)
+python calphad_screen.py data/pareto_updated.xlsx results/calphad_screening_1000.csv --workers 4 \
+    --first pareto_3obj,pareto_2obj
+python analyse_screening.py results/calphad_screening_1000.csv results/
+python make_figures.py results/calphad_screening_ranked.csv results/
+```
+
+The 1000-alloy screen takes about an hour on 4 cores and is resumable after an interruption.
+In Python:
+
+```python
+from pycalphad import Database, equilibrium, variables as v
+db = Database("database/RHEA6-SGTE.tdb")
+eq = equilibrium(db, ["HF", "MO", "NB", "TA", "TI", "ZR", "VA"], list(db.phases),
+                 {v.X("MO"): 0.2, v.X("NB"): 0.2, v.X("TA"): 0.2, v.X("TI"): 0.2,
+                  v.T: 1473, v.P: 101325, v.N: 1}, calc_opts={"pdens": 2000})
+```
+
+For a single calculation, check the result with a second sampling density, or use
+`calphad_screen.py`, because of the miscibility-gap issue described above.

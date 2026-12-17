@@ -1,0 +1,7 @@
+Alloy,Ti,Zr,Nb,Mo,Ta,Hf,observed_as_cast,T_liquidus_K,T_solidus_K,freezing_range_K,first_second_phase,T_solvus_K,bcc_window_K,phases_1073K,bcc_frac_1073K,single_bcc_1073K,laves_frac_1073K,hcp_frac_1073K,phases_1273K,bcc_frac_1273K,single_bcc_1273K,laves_frac_1273K,hcp_frac_1273K,phases_1473K,bcc_frac_1473K,single_bcc_1473K,laves_frac_1473K,hcp_frac_1473K,single_bcc_points_below_solvus,status,rechecks,seconds
+HfMoNbTaTiZr,1,1,1,1,1,1,single BCC (dendritic; dendrites Ta/Mo-rich),2382.8,2101.6,281.2,BCC_A2#2,1401.6,700.0,BCC_A2#2+HCP_A3,0.9866,False,0,0.0134,BCC_A2#2,1.0,False,0,0.0,BCC_A2,1.0,True,0,0,0,ok,1,29.7
+HfNbTaTiZr,1,1,1,0,1,1,single BCC (dendritic),2289.1,2120.3,168.8,BCC_A2#2,1288.2,832.1,BCC_A2#2,1.0,False,0,0.0,BCC_A2#2,1.0,False,0,0.0,BCC_A2,1.0,True,0,0,0,ok,1,44.4
+HfMoTaTiZr,1,1,0,1,1,1,single BCC (dendritic),2289.1,2051.6,237.5,BCC_A2#2,1301.6,750.0,BCC_A2#2,1.0,False,0,0.0,BCC_A2#2,1.0,False,0,0.0,BCC_A2,1.0,True,0,0,0,ok,1,48.1
+HfMoNbTiZr,1,1,1,1,0,1,single BCC (little coring),2198.4,2032.8,165.6,BCC_A2#2,1360.9,671.9,BCC_A2#2,1.0,False,0,0.0,BCC_A2#2,1.0,False,0,0.0,BCC_A2,1.0,True,0,0,0,ok,2,41.2
+HfMoNbTaZr,0,1,1,1,1,1,single BCC (dendritic),2479.7,2164.1,315.6,BCC_A2#2,1592.2,571.9,BCC_A2+HCP_A3,0.6521,False,0,0.3479,BCC_A2#2+HCP_A3,0.8905,False,0,0.1095,BCC_A2#2,1.0,False,0,0,0,ok,1,33.3
+HfMoNbTaTi,1,0,1,1,1,1,single BCC (dendritic),2554.7,2289.1,265.6,BCC_A2#2,1110.9,1178.2,BCC_A2+HCP_A3,0.9336,False,0,0.0664,BCC_A2,1.0,True,0,0.0,BCC_A2,1.0,True,0,0,0,ok,1,33.2

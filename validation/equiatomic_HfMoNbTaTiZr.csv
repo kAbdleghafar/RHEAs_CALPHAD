@@ -1,0 +1,7 @@
+Alloy,Ti,Zr,Nb,Mo,Ta,Hf,observed_as_cast
+HfMoNbTaTiZr,1,1,1,1,1,1,single BCC (dendritic; dendrites Ta/Mo-rich)
+HfNbTaTiZr,1,1,1,0,1,1,single BCC (dendritic)
+HfMoTaTiZr,1,1,0,1,1,1,single BCC (dendritic)
+HfMoNbTiZr,1,1,1,1,0,1,single BCC (little coring)
+HfMoNbTaZr,0,1,1,1,1,1,single BCC (dendritic)
+HfMoNbTaTi,1,0,1,1,1,1,single BCC (dendritic)

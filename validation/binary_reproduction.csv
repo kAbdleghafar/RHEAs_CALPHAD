@@ -1,0 +1,16 @@
+system,dataset,points,phase_set_mismatches,max_abs_dGM_J_per_mol
+Hf-Mo,HfMo-02Sha-LB,525,0,0.0
+Hf-Nb,HfNb-96Fer-LB,525,0,0.0
+Hf-Ta,HfTa-95Fer-LB,525,0,0.0
+Hf-Ti,HfTi-97Bit-LB,525,0,0.0
+Hf-Zr,HfZr-02Bit,525,0,0.0
+Mo-Nb,MoNb-80Che-LB,525,0,0.0
+Mo-Ta,MoTa-91Kau-LB,525,0,0.0
+Mo-Ti,MoTi-98Sau-LB,525,0,0.0
+Mo-Zr,MoZr-03Jer-LB,525,0,0.0
+Nb-Ta,NbTa-04Xio-LB,525,0,0.0
+Nb-Ti,NbTi-01Zha-LB,525,0,0.0
+Nb-Zr,NbZr-91Fer-LB,525,0,0.0
+Ta-Ti,TaTi-98Sau-LB,525,0,0.0
+Ta-Zr,TaZr-95Fer-LB,525,0,0.0
+Ti-Zr,TiZr-94Har-LB,525,0,0.0
