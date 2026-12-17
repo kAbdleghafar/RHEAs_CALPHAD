@@ -26,6 +26,7 @@ solvus of alloys containing both Mo and Ta (see
 | `validation/harmonised_vs_source.txt` | Cr–Hf and W–Zr: harmonised vs. original phase diagrams. |
 | `validation/mpea_ascast_9el*.csv`, `compare_ascast.py`, `ascast_validation.md` | 62 as-cast alloys from the MPEA dataset vs. RHEA9 predictions. |
 | `validation/mota_switch/` | Effect of the Mo–Ta switch (Kaufman 1991 → Turchi 2005) and of the Ti–Nb–Ta ternary on equiatomic and as-cast alloys. |
+| `build/dft_sqs/` | RHEA9 bcc binaries checked against the 252 SQS DFT energies of ML_RHEAs. |
 | `build/ternary/` | Ternary parameters: rule, DFT data (Marker et al. 2018), scripts, and the list of adopted/candidate/rejected parameters. |
 | `validation/binary_reproduction.csv` | The result: 15 binaries, 0 mismatches. |
 | `validation/equiatomic_HfMoNbTaTiZr*.csv` | Predictions for six as-cast equiatomic alloys from the literature. |
@@ -330,14 +331,21 @@ status. `build_rhea9.py` adds the rows marked `adopted`. **None are adopted at p
   sections.
 
 The DFT comparison did show that Mo–Ta was the largest error, which is why it was replaced.
-The Hf/Zr–Mo/Nb/Ta binaries come next: they control the BCC splits that blocked Ti–Nb–Ta.
+
+A second check uses the 252 SQS energies of ML_RHEAs (PBEsol) for all 15 Hf–Mo–Nb–Ta–Ti–Zr
+pairs (`build/dft_sqs/`). It confirms that Ti–Mo is too repulsive in bcc (by 7–12 kJ/mol at
+x = 0.5) and that Nb–Ta is right. It puts Mo–Ta between Kaufman and Turchi. It cannot pin down
+the Hf pairs, because the result depends on the bcc element references.
 
 ### RHEA9 limitations
 
 The RHEA6 limitations apply. In addition:
 - **BCC miscibility gaps in Mo–Ta-containing alloys are uncertain.** With Turchi Mo–Ta they
   appear 300–700 K higher than with Kaufman Mo–Ta. As-cast data slightly favour the old values
-  (above), but annealing data are needed to decide.
+  (above), and the ML_RHEAs SQS energies put Mo–Ta between the two. Annealing data are needed
+  to decide.
+- **Ti–Mo bcc is too repulsive** (Saunders 1998) by 7–12 kJ/mol at x = 0.5 according to both
+  DFT sets.
 - **The 76 estimated Laves endmembers** decide how much of the elements without their own
   binary Laves phase (e.g. Nb in ZrW₂, Ti in HfV₂) a Laves phase can dissolve. They are set to
   be clearly unstable, so Laves solubilities and solvus temperatures in alloys where several

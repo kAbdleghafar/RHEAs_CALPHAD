@@ -7,7 +7,7 @@ Base: RHEA9 without ternary parameters. DFT: Marker et al. (2018), bcc SQS, kJ/m
 
 Parameters: L(BCC_A2,NB,TA,TI;0) = -136603.3; L(BCC_A2,NB,TA,TI;1) = -136602.7
 
-Note: Marker et al., Calphad 61 (2018) 72, Table 4; fitted to Ti-Nb-Ta phase boundaries at 823 K (Na et al.) on the same three binaries as RHEA9; brings the DFT bcc enthalpies into line (mean |error| 2.64 -> 0.69 kJ/mol) but NOT adopted: in HfNbTaTiZr it raises the bcc solvus from 1288 to 1530 K, while the alloy is single bcc after 24-48 h at 1473 K; the Nb-Ta-rich / Hf-Zr-rich bcc split points to too-repulsive Hf/Zr-Nb/Ta binaries (Ta-Zr is +5 kJ/mol vs DFT); adopt once those are fixed
+Note: Marker et al., Calphad 61 (2018) 72, Table 4; fitted to Ti-Nb-Ta phase boundaries at 823 K (Na et al.) on the same three binaries as RHEA9; brings the DFT bcc enthalpies into line (mean |error| 2.64 -> 0.69 kJ/mol) but NOT adopted: in HfNbTaTiZr it raises the bcc solvus from 1288 to 1530 K, while the alloy is single bcc after 24-48 h at 1473 K; the Nb-Ta-rich / Hf-Zr-rich bcc split points to an error in the Hf/Zr-Nb/Ta binaries, which the available DFT does not yet resolve (build/dft_sqs/); keep as candidate until they are settled
 
 | composition        |   DFT |   base |   with parameter |
 |:-------------------|------:|-------:|-----------------:|

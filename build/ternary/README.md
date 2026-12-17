@@ -56,8 +56,10 @@ The ternary points are SQS at Ti0.33X0.33Y0.33, Ti0.50X0.25Y0.25 and Ti0.74X0.13
      0.69 kJ/mol. But in the five-component alloy HfNbTaTiZr they raise the bcc solvus from
      1288 K to 1530 K (a Nb–Ta–Ti-rich / Hf–Zr-rich split). The alloy is single bcc after
      24–48 h at 1473 K. The parameter is probably right for Ti–Nb–Ta itself and exposes
-     too-repulsive Hf/Zr–Nb/Ta binaries (Ta–Zr is +5 kJ/mol vs DFT). It will be adopted once
-     those are checked (`validation/mota_switch/`).
+     an error in the binaries that link Hf and Zr with Nb and Ta. Marker's DFT suggests Ta–Zr
+     is too repulsive by 5 kJ/mol, but the ML_RHEAs SQS energies do not confirm this and leave
+     the Hf pairs undetermined (`../dft_sqs/`). The parameter stays a candidate until those
+     binaries are settled (`validation/mota_switch/`).
    - **Ti–Mo–Ta: candidate, not adopted.** The Marker et al. value (−154731.2) removes the bcc
      miscibility gap at 873 K, as the experiments show. But it was fitted with a different
      Mo–Ta description, it overshoots the DFT enthalpy by up to 5 kJ/mol on RHEA9 (mean
@@ -79,10 +81,12 @@ round is a binary one, Mo–Ta. Its effect on multicomponent alloys is documente
 
 ## Next
 
-- Check the Hf/Zr–Nb/Ta/Mo binaries against DFT and phase data. They control the
-  Hf–Zr-rich / refractory-rich bcc splits that block both Ti–Nb–Ta and the Mo–Ta-containing
-  alloys.
+- Binaries, from the check against the ML_RHEAs SQS energies (`../dft_sqs/`):
+  - Ti–Mo is too repulsive in bcc by about 7–12 kJ/mol at x = 0.5. Both DFT sets agree, so
+    it is the first to refit.
+  - The Mo–Ta value of Turchi 2005 may be too negative by up to about 9 kJ/mol.
+  - The Hf/Zr–Nb/Ta/Mo pairs need DFT references or Hf-rich cells (see that README).
 - Refit Ti–Mo–Ta on the RHEA9 binaries to the Nikitin 873 K data and the DFT points (ESPEI).
 - Add ternaries beyond Ti–X–Y. The priorities are those that control Laves and HCP
   formation in the as-cast failures: Hf–Ti–Zr–Ta, Hf/Zr–V–Nb, and Cr–Nb–Ti.
-  These need open phase-equilibrium data or new DFT (e.g. the SQS energies of ML_RHEAs).
+  These need open phase-equilibrium data or new DFT.

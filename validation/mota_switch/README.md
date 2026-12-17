@@ -34,8 +34,9 @@ BCC window (K) below the solidus:
   The second phase is a Mo–Ta-rich BCC that separates from a Hf–Zr–Ti-rich BCC. For
   HfMoTaTiZr at 1900 K the two compositions are Mo0.36Ta0.37Hf0.10Ti0.12Zr0.06 and
   Hf0.25Zr0.27Ti0.24Mo0.13Ta0.12. In HfMoTaTiZr the gap reaches the solidus. The cause is the
-  stronger Mo–Ta attraction acting against the repulsive Mo/Ta–Hf/Zr binaries. Ta–Zr is
-  +5 kJ/mol more repulsive than DFT, so part of the gap is probably a binary error elsewhere.
+  stronger Mo–Ta attraction acting against the repulsive Mo/Ta–Hf/Zr binaries. The ML_RHEAs
+  SQS energies put Mo–Ta between Kaufman and Turchi. Turchi may be 8–10 kJ/mol too negative
+  at x = 0.5 (`build/dft_sqs/`), so this rise is probably an upper bound.
 - **Ti–Nb–Ta ternary.** It raises the HfNbTaTiZr solvus from 1288 K to 1530 K, through a
   Nb–Ta–Ti-rich / Hf–Zr-rich split. HfNbTaTiZr is single BCC after 24–48 h at 1200 °C
   (1473 K), and it splits into BCC + Nb–Ta-rich BCC only at about 900 °C and below. This
@@ -64,7 +65,9 @@ non-equilibrium state, and its signal is weak: within the six elements the AUC i
 with either Mo–Ta. The Mo–Ta switch also uncovers compensating errors that the old Mo–Ta hid,
 and these are now the next targets:
 
-- the Mo/Ta–Hf/Zr binaries (Ta–Zr +5 kJ/mol vs DFT; no DFT check yet for Hf);
+- Mo–Ta itself: the two DFT sets disagree (Marker: close to Turchi; ML_RHEAs SQS: between
+  Kaufman and Turchi, `build/dft_sqs/`);
+- the Mo/Ta–Hf/Zr binaries, which the ML_RHEAs SQS data cannot pin down yet;
 - annealing data for Mo–Ta-containing RHEAs (e.g. HfMoTaTiZr) to test the predicted gap.
 
 The previous results remain in `mpea_ascast_9el_calphad_KaufmanMoTa.csv`. To rebuild with the
