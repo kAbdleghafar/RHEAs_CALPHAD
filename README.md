@@ -22,6 +22,7 @@ screening. It runs with
 | `make_figures.py` | Draws the two summary figures. |
 | `data/pareto_updated.xlsx` | The 1000 screened compositions with E, G/B, σy and Pareto flags, copied from ML_RHEAs (CC BY 4.0). |
 | `results/` | Screening output for the 1000 compositions, `SUMMARY.md` and figures. |
+| `feasibility/` | How many experimentally characterised as-cast alloys open datasets provide for an ML phase classifier, by element set (6, 9, 9 + Al). See `feasibility/README.md`. |
 | `LICENSE`, `database/LICENSE`, `data/LICENSE` | MIT for code; CC BY 4.0 for the database and data. |
 
 ## Sources
