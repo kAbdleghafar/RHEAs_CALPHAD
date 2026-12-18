@@ -27,7 +27,8 @@ $     i:j = 2*GHSER_i+GHSER_j+60000 (pair has no such Laves phase)
 $   * C14_LAVES = (CR,HF,NB,TA,TI,ZR)2(CR,HF,NB,TA,TI,ZR)1;
 $     20 endmembers ESTIMATED: i:i = 3*GHSER_i+15000,
 $     i:j = 2*GHSER_i+GHSER_j+60000 (pair has no such Laves phase)
-$   * ternary parameters: none
+$   * ternary parameters: 1 (build/ternary/)
+$       L(BCC_A2,MO,TA,TI:VA;0) = 20000  [RHEA9-tmt_fit]
 $     all other ternaries: Muggianu extrapolation of the binaries
 $
 $  Binary assessments used:
@@ -69,7 +70,7 @@ $   Ti-W   TiW-96Jon-LB       S. Jonsson, Z. Metallkd., 87, 784-87(1996). Datase
 $   W-Zr   WZr-05Che-LB-C15   P.-Y. Chevalier, unpublished, 2005. Dataset created 2013.04.21 by Bengt Hallstedt. 2021.02.05: Modified for use with GES6. ------------------------------------------------------------------------------
 $ ======================================================================
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
-$ Date: 2026-12-18 14:45
+$ Date: 2026-12-18 17:22
 $ Components: CR, HF, MO, NB, TA, TI, V, VA, W, ZR
 $ Phases: BCC_A2, C14_LAVES, C15_LAVES, C36_LAVES, FCC_A1, HCP_A3, LIQUID,
 $  OMEGA_C32
@@ -984,3 +985,10 @@ PARAMETER L(FCC_A1,W,ZR:VA;0) 0.01 100000.0; , N !
 PARAMETER L(HCP_A3,W,ZR:VA;0) 0.01 100000.0; , N !
 PARAMETER L(LIQUID,W,ZR;0) 0.01 9409.795; , N !
 PARAMETER L(LIQUID,W,ZR;1) 0.01 -3495.42; , N !
+
+
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+$                                  MO-TA-TI                                  $
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+
+PARAMETER L(BCC_A2,MO,TA,TI:VA;0) 298.15 20000; 6000 N !

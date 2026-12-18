@@ -1,0 +1,4 @@
+ML_RHEAs (PBEsol)  A: RHEA9 binaries as is            T =    26476 +-  15748 J/mol;  rms ternary cells 1.28 -> 1.18 kJ/mol
+ML_RHEAs (PBEsol)  B: + regular binary corrections    T =    16108 +-  23027 J/mol;  rms ternary cells 1.18 -> 1.15 kJ/mol  dW (kJ/mol): Ti-Mo -1.9, Ti-Ta +4.1, Mo-Ta +0.8
+Marker 2018 (PBE)  A: RHEA9 binaries as is            T =    -3505 +-  38642 J/mol;  rms ternary cells 0.10 -> 0.04 kJ/mol
+Marker 2018 (PBE)  B: + regular binary corrections    T =    53633 +-  15559 J/mol;  rms ternary cells 0.92 -> 0.24 kJ/mol  dW (kJ/mol): Ti-Mo +3.6, Ti-Ta -9.4, Mo-Ta -17.7

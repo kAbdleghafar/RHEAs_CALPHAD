@@ -62,11 +62,13 @@ The ternary points are SQS at Ti0.33X0.33Y0.33, Ti0.50X0.25Y0.25 and Ti0.74X0.13
      would widen the split. The cause is open. Candidates are the transfer of a ternary
      parameter fitted at 823 K to 1500 K, missing Hf/Zr-containing ternaries, or excess
      entropy that 0 K DFT does not see. The parameter stays a candidate.
-   - **Ti–Mo–Ta: candidate, not adopted.** The Marker et al. value (−154731.2) removes the bcc
-     miscibility gap at 873 K, as the experiments show. But it was fitted with a different
-     Mo–Ta description, it overshoots the DFT enthalpy by up to 5 kJ/mol on RHEA9 (mean
-     |error| rises from 1.77 to 2.71 kJ/mol), and DFT implies the opposite sign. It needs a refit to the phase-boundary data on the RHEA9
-     binaries.
+   - **Ti–Mo–Ta: refitted on the RHEA9 binaries and adopted, L0 = +20000** (`../tmt_fit/`).
+     The Marker et al. value (−154731.2) was fitted with a different Mo–Ta and Mo–Ti and is now
+     **rejected**: on RHEA9 it opens a bcc miscibility gap at 1073–1273 K and has the opposite
+     sign to DFT. The refit takes its sign and size from the DFT ternary excess (ML_RHEAs SQS
+     +21 ± 9 kJ/mol, Marker SQS +61, joint +37 ± 7). The Nikitin 873 K data cap it at about
+     +25 kJ/mol: above that a bcc gap opens at 873 K, and above +40 a two-phase sample leaves
+     bcc+hcp.
    - **Ti–Nb–Zr and Ti–Mo–Zr DFT values: rejected.** Both are large and positive. Ti–Nb–Zr
      would make the whole ternary two-phase bcc at 1273 K, and Ti–Mo–Zr would open bcc
      miscibility gaps at 1273 K. The binary extrapolation reproduces the experimental
@@ -77,9 +79,11 @@ The ternary points are SQS at Ti0.33X0.33Y0.33, Ti0.50X0.25Y0.25 and Ti0.74X0.13
    - **Ti–Mo–Nb, Ti–Ta–Zr: none.** DFT shows no consistent signal, and the binary
      extrapolation reproduces the experiments.
 
-Result: the released RHEA9 has **no ternary parameters**. The one change that came out of this
-round is a binary one, Mo–Ta. Its effect on multicomponent alloys is documented in
-`validation/mota_switch/README.md`.
+Result of the first round: no ternary was adopted. The one change that came out of it was a
+binary one, Mo–Ta, whose effect on multicomponent alloys is documented in
+`validation/mota_switch/README.md`. After the Mo–Ti and Mo–Ta refits, Ti–Mo–Ta was refitted on
+the RHEA9 binaries (`../tmt_fit/`). It is RHEA9's first and only ternary parameter:
+`L(BCC_A2,MO,TA,TI;0) = +20000`.
 
 ## Next
 
@@ -89,8 +93,10 @@ round is a binary one, Mo–Ta. Its effect on multicomponent alloys is documente
     (`../mota_refit/`).
   - Hf/Zr pairs: done. Checked against their phase diagrams (`../hfzr_check/`); the DFT
     shift contradicts them, so all nine are kept.
-- Refit Ti–Mo–Ta on the RHEA9 binaries (now both refitted) to the Nikitin 873 K data and the
-  DFT points (ESPEI).
+- Ti–Mo–Ta: done. Refitted on the RHEA9 binaries to the Nikitin 873 K data and the DFT
+  (`../tmt_fit/`); L0 = +20000 adopted. Nikitin's hcp solvus (1.5–3 at.%) remains
+  unreproduced (model 0.4–0.7 at.%). That is an hcp question (the Ti–Mo hcp binary, or an hcp
+  ternary), still open.
 - Add ternaries beyond Ti–X–Y. The priorities are those that control Laves and HCP
   formation in the as-cast failures: Hf–Ti–Zr–Ta, Hf/Zr–V–Nb, and Cr–Nb–Ti.
   These need open phase-equilibrium data or new DFT.

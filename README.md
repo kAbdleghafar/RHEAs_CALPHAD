@@ -16,7 +16,7 @@ solvus of alloys that contain them (see
 | `database/RHEA6-SGTE.tdb` | The database: 6 elements, 7 phases (LIQUID, BCC_A2, HCP_A3, FCC_A1, C15_LAVES, C36_LAVES, OMEGA_C32), 141 parameters. |
 | `database/RHEA6-SGTE_provenance.csv` | Source binary dataset for every parameter. |
 | `build/build_tdb.py` | Rebuilds the database from the 15 source files. Checks that the unary functions, phase definitions and parameters of each source agree. |
-| `database/RHEA9-SGTE.tdb` | The 9-element database: 8 phases (adds C14_LAVES), 481 parameters, 36 binaries. |
+| `database/RHEA9-SGTE.tdb` | The 9-element database: 8 phases (adds C14_LAVES), 482 parameters (36 binaries, one ternary). |
 | `database/RHEA9-SGTE_provenance.csv` | Source dataset (or estimate) for every RHEA9 parameter. |
 | `build/build_rhea9.py` | Rebuilds RHEA9 from the 36 source files; same checks as `build_tdb.py`, plus the Laves rules below. |
 | `build/harmonise_laves.py`, `build/harmonised/` | Puts the Cr–Hf and W–Zr Laves descriptions on the common convention; harmonised files and fitted values (`HARMONISATION.txt`). |
@@ -32,6 +32,7 @@ solvus of alloys that contain them (see
 | `build/mota_refit/`, `validation/mota_refit/` | Mo–Ta refit: survey of six assessments, fit to DFT, the 1200 K thermochemistry and the consensus lens, the refitted TDB, figure, DFT functional test (`dft_b2/`), and its effect on RHEA9. |
 | `build/timo_refit/`, `validation/timo_refit/` | Mo–Ti refit: survey of eight assessments, fit to DFT and the consensus phase diagram, the refitted TDB, figure, and its effect on RHEA9. |
 | `build/ternary/` | Ternary parameters: rule, DFT data (Marker et al. 2018), scripts, and the list of adopted/candidate/rejected parameters. |
+| `build/tmt_fit/`, `validation/tmt_fit/` | Ti–Mo–Ta bcc ternary fitted on the RHEA9 binaries: DFT ternary excess, Nikitin 873 K data (digitized), scan of L0, figure, and its effect on RHEA9. Adopted L0 = +20000. |
 | `validation/binary_reproduction.csv` | The result: 15 binaries, 0 mismatches. |
 | `validation/equiatomic_HfMoNbTaTiZr*.csv` | Predictions for six as-cast equiatomic alloys from the literature. |
 | `validation/annealed_HfNbTaTiZr.py`, `*_output.txt` | Phases and phase compositions of HfNbTaTiZr at 427–1227 °C, compared with annealing studies. |
@@ -152,8 +153,8 @@ in `sigma_y.py` and match the flags in `pareto_updated.xlsx`:
 
 ## Limitations
 
-- **No ternary or higher-order parameters.** Multicomponent solution phases are extrapolated
-  from the binaries (Muggianu). This is adequate for ranking compositions, but expect errors of
+- **One ternary parameter only** (bcc Ti–Mo–Ta, `build/tmt_fit/`). Otherwise multicomponent
+  solution phases are extrapolated from the binaries (Muggianu). This is adequate for ranking compositions, but expect errors of
   roughly 50–150 K in solvus temperatures and in the extent of miscibility gaps. Published
   ternary assessments, such as Marker et al., Calphad 61 (2018) 72 for Ti–Mo–Nb–Ta–Zr, are not
   in the open SGTE collection.
@@ -333,12 +334,20 @@ temperature limits only keep the widest range.
 `build/ternary/` holds the ternary work. It contains the rule (no ternary may compensate for a
 binary error), the DFT data (Marker et al. 2018, bcc SQS for Ti–X–Y, X, Y = Mo, Nb, Ta, Zr),
 the scripts, and `ternary_parameters.csv`, which lists every parameter considered with its
-status. `build_rhea9.py` adds the rows marked `adopted`. **None are adopted at present:**
+status. `build_rhea9.py` adds the rows marked `adopted`. **One is adopted:**
 
+- **Ti–Mo–Ta, bcc L0 = +20000 J/mol** (`build/tmt_fit/`). It was fitted on the RHEA9
+  binaries after the Mo–Ti and Mo–Ta refits. DFT gives a positive ternary excess (ML_RHEAs SQS
+  +21 ± 9 kJ/mol, Marker SQS +61). Nikitin's 873 K data (Ti corner: bcc+hcp, no bcc gap)
+  allow at most about +25. Its effect on the as-cast set is small: the solvus of the 17 alloys
+  with Ti, Mo and Ta moves by −55 to +36 K, and no prediction changes class.
+
+Not adopted:
+
+- Ti–Mo–Ta (Marker 2018, −154731.2): rejected. On RHEA9 it opens a bcc gap at 1073–1273 K,
+  and DFT has the opposite sign.
 - Ti–Nb–Ta (Marker 2018) agrees with DFT, but it raises the HfNbTaTiZr solvus to 1530 K,
   above the 1473 K at which the alloy is single BCC.
-- Ti–Mo–Ta (Marker 2018) was fitted with a different Mo–Ta (Xiong 2004) and overshoots DFT on
-  RHEA9.
 - The large positive Ti–Nb–Zr and Ti–Mo–Zr values implied by DFT contradict the experimental
   sections.
 
@@ -466,7 +475,7 @@ The RHEA6 limitations apply. In addition:
   at high temperature.
 - **Laves phases in V- and W-containing alloys are under-predicted** in the few as-cast cases
   available (HfNbTiVZr; HfNbTaTiWZr; HfMoNbTaTiWZr), consistent with the conservative
-  estimates above and the lack of ternary parameters.
+  estimates above and the lack of ternary parameters for these systems.
 - **Al is not included.** Al-containing RHEAs (often B2-ordered) need Al binaries and an
   ordered BCC model.
 

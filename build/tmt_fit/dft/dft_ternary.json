@@ -1,0 +1,101 @@
+{
+ "ML_RHEAs (PBEsol)": {
+  "tern=None": {
+   "e_Ti": -8709,
+   "L0_TiMo": -28614,
+   "L1_TiMo": 27021,
+   "L0_TiTa": 21610,
+   "L1_TiTa": 1180,
+   "L0_MoTa": -43254,
+   "L1_MoTa": -17881,
+   "rms_ternary_kJ": 0.438
+  },
+  "tern=T0": {
+   "e_Ti": -7672,
+   "L0_TiMo": -31824,
+   "L1_TiMo": 23736,
+   "L0_TiTa": 18536,
+   "L1_TiTa": -1203,
+   "L0_MoTa": -44084,
+   "L1_MoTa": -18313,
+   "T": 20883,
+   "rms_ternary_kJ": 0.352
+  },
+  "tern=T0 +L2(Ti-Mo)": {
+   "e_Ti": -3141,
+   "L0_TiMo": -41077,
+   "L1_TiMo": 27906,
+   "L2_TiMo": -48595,
+   "L0_TiTa": 9082,
+   "L1_TiTa": -8224,
+   "L0_MoTa": -43210,
+   "L1_MoTa": -15313,
+   "T": 39694,
+   "rms_ternary_kJ": 0.276
+  },
+  "tern=T3": {
+   "e_Ti": -8855,
+   "L0_TiMo": -29846,
+   "L1_TiMo": 31623,
+   "L0_TiTa": 21185,
+   "L1_TiTa": 3115,
+   "L0_MoTa": -44327,
+   "L1_MoTa": -17813,
+   "T_Ti": -33962,
+   "T_Mo": 26921,
+   "T_Ta": 65645,
+   "rms_ternary_kJ": 0.322
+  },
+  "loo_T_range": [
+   16821,
+   21793
+  ]
+ },
+ "Marker 2018 (PBE)": {
+  "tern=None": {
+   "e_Ti": 6812,
+   "L0_TiMo": -26572,
+   "L1_TiMo": 17553,
+   "L0_TiTa": 4764,
+   "L1_TiTa": -6500,
+   "L0_MoTa": -59191,
+   "L1_MoTa": 0,
+   "rms_ternary_kJ": 0.947
+  },
+  "tern=T0": {
+   "e_Ti": 7295,
+   "L0_TiMo": -29781,
+   "L1_TiMo": 14336,
+   "L0_TiTa": 1556,
+   "L1_TiTa": -9717,
+   "L0_MoTa": -62549,
+   "L1_MoTa": 0,
+   "T": 61327,
+   "rms_ternary_kJ": 0.084
+  },
+  "tern=T0 +L2(Ti-Mo)": {
+   "e_Ti": 7310,
+   "L0_TiMo": -29499,
+   "L1_TiMo": 14427,
+   "L2_TiMo": -2248,
+   "L0_TiTa": 1539,
+   "L1_TiTa": -9626,
+   "L0_MoTa": -62560,
+   "L1_MoTa": 0,
+   "T": 60663,
+   "rms_ternary_kJ": 0.104
+  },
+  "loo_T_range": [
+   59552,
+   63132
+  ]
+ },
+ "joint": {
+  "T": 37189,
+  "se": 7082
+ },
+ "joint +L2(Ti-Mo)": {
+  "T": 50358,
+  "se": 5676
+ }
+}

@@ -1,0 +1,40 @@
+== ML_RHEAs (PBEsol): 26 points, 12 ternary
+  tern=None              rms all 0.36  rms ternary 0.44 kJ/mol
+  tern=T0                rms all 0.31  rms ternary 0.35 kJ/mol
+      T      =     20883 +-    8565 J/mol
+  tern=T0 +L2(Ti-Mo)     rms all 0.23  rms ternary 0.28 kJ/mol
+      T      =     39694 +-    8296 J/mol
+  tern=T3                rms all 0.29  rms ternary 0.32 kJ/mol
+      T_Ti   =    -33962 +-   35382 J/mol
+      T_Mo   =     26921 +-   46580 J/mol
+      T_Ta   =     65645 +-   42626 J/mol
+  leave-one-out T (T0): min 16821  max 21793  J/mol
+
+== Marker 2018 (PBE): 13 points, 3 ternary
+  tern=None              rms all 0.62  rms ternary 0.95 kJ/mol
+  tern=T0                rms all 0.07  rms ternary 0.08 kJ/mol
+      T      =     61327 +-    3312 J/mol
+  tern=T0 +L2(Ti-Mo)     rms all 0.07  rms ternary 0.10 kJ/mol
+      T      =     60663 +-    3429 J/mol
+  leave-one-out T (T0): min 59552  max 63132  J/mol
+
+== joint: T =     37189 +-    7082 J/mol  (rms 0.40 kJ/mol)
+== joint +L2(Ti-Mo): T =     50358 +-    5676 J/mol  (rms 0.28 kJ/mol)
+
+Per-cell ternary excess (binaries fitted on binary cells only):
+              set              label   x_Ti   x_Mo   x_Ta  excess_kJ  implied_T_J
+ML_RHEAs (PBEsol)           Alloy_15 0.6875 0.1875 0.1250      -0.44     -27100.0
+ML_RHEAs (PBEsol)           Alloy_16 0.6250 0.1250 0.2500      -0.06      -3000.0
+ML_RHEAs (PBEsol)           Alloy_20 0.5625 0.2500 0.1875       0.02        800.0
+ML_RHEAs (PBEsol)          Alloy_211 0.1875 0.4062 0.4062       0.51      16500.0
+ML_RHEAs (PBEsol)          Alloy_212 0.1250 0.4375 0.4375       1.04      43300.0
+ML_RHEAs (PBEsol)          Alloy_246 0.0312 0.2500 0.7188       0.13      22400.0
+ML_RHEAs (PBEsol)          Alloy_251 0.0312 0.7188 0.2500      -0.52     -93100.0
+ML_RHEAs (PBEsol)          Alloy_255 0.0625 0.6875 0.2500      -0.62     -57500.0
+ML_RHEAs (PBEsol)           Alloy_29 0.5000 0.1250 0.3750      -0.29     -12500.0
+ML_RHEAs (PBEsol)           Alloy_30 0.5000 0.3750 0.1250      -0.02      -1000.0
+ML_RHEAs (PBEsol)           Alloy_31 0.4375 0.2500 0.3125       0.78      22900.0
+ML_RHEAs (PBEsol)           Alloy_37 0.3125 0.3750 0.3125       0.83      22800.0
+Marker 2018 (PBE) Ti0.33Mo0.33Ta0.33 0.3334 0.3333 0.3333       2.32      62600.0
+Marker 2018 (PBE) Ti0.50Mo0.25Ta0.25 0.5000 0.2500 0.2500       1.84      58900.0
+Marker 2018 (PBE) Ti0.74Mo0.13Ta0.13 0.7400 0.1300 0.1300       0.90      71900.0

@@ -1,0 +1,16 @@
+# Nikitin & Mikheyev, Russ. Metall. (1971) 144-147, Ti corner of Ti-Mo-Ta at 873 K.
+# Read off Marker et al. (Calphad 2018; OSTI 1543515) Fig. 9b, a vector figure: marker
+# centres located on a 600 dpi render, calibrated on the Ti vertex and the x(Mo) = 0.05 tick.
+# Reading uncertainty about +-0.001 mole fraction. type: hcp_boundary = hcp solvus point
+# (open circle); bcc+hcp = two-phase sample (half-filled circle).
+type,x_Mo,x_Ta
+hcp_boundary,0.0093,0.0206
+hcp_boundary,0.0040,0.0109
+hcp_boundary,0.0089,0.0061
+bcc+hcp,0.0120,0.0378
+bcc+hcp,0.0241,0.0254
+bcc+hcp,0.0188,0.0206
+bcc+hcp,0.0129,0.0157
+bcc+hcp,0.0375,0.0117
+bcc+hcp,0.0290,0.0109
+bcc+hcp,0.0135,0.0013
