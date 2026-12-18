@@ -1,0 +1,16 @@
+&control
+  calculation='scf', prefix='Mo_ref', pseudo_dir='./pseudo', outdir='./tmp_Mo_ref'
+/
+&system
+  ibrav=3, celldm(1)=5.914800, nat=1, ntyp=1, ecutwfc=55, ecutrho=550,
+  occupations='smearing', smearing='gaussian', degauss=0.009, input_dft='pbesol'
+/
+&electrons
+  conv_thr=1e-10, mixing_beta=0.3
+/
+ATOMIC_SPECIES
+Mo 95.95 Mo.pbesol-spn-kjpaw_psl.1.0.0.UPF
+ATOMIC_POSITIONS crystal
+Mo 0 0 0
+K_POINTS automatic
+20 20 20 0 0 0

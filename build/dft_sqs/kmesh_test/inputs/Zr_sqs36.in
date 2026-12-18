@@ -1,0 +1,17 @@
+&control
+  calculation='scf', prefix='Zr_sqs36', pseudo_dir='./pseudo', outdir='./tmp_Zr_sqs36'
+/
+&system
+  ibrav=1, celldm(1)=6.746300, nat=2, ntyp=1, ecutwfc=55, ecutrho=550,
+  occupations='smearing', smearing='gaussian', degauss=0.009, input_dft='pbesol'
+/
+&electrons
+  conv_thr=1e-10, mixing_beta=0.3
+/
+ATOMIC_SPECIES
+Zr 91.224 Zr.pbesol-spn-kjpaw_psl.1.0.0.UPF
+ATOMIC_POSITIONS crystal
+Zr 0 0 0
+Zr 0.5 0.5 0.5
+K_POINTS automatic
+12 12 10 0 0 0

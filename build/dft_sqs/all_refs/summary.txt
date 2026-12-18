@@ -1,0 +1,21 @@
+bcc references: fixed to TI, ZR, HF, MO, TA, NB from ML_RHEAs data/pure_elements.csv + kmesh_test/pure_elements_NbTa.csv
+DFT regular-solution fit: residual rms 0.90 kJ/mol
+RHEA9-SGTE: CALPHAD - DFT mixing enthalpy over 252 alloys: mean +2.42, rms 5.08, max |12.56| kJ/mol; binaries only rms 6.41; after pair correction rms 0.79 kJ/mol
+RHEA9_KaufmanMoTa: CALPHAD - DFT mixing enthalpy over 252 alloys: mean +4.76, rms 5.18, max |12.56| kJ/mol; binaries only rms 6.09; after pair correction rms 0.93 kJ/mol
+
+ pair  n_alloys  W_DFT_kJ  W_DFT_se  dW_RHEA9-SGTE_kJ  dW_RHEA9-SGTE_se  dW_RHEA9_KaufmanMoTa_kJ  dW_RHEA9_KaufmanMoTa_se
+Hf-Mo        62     -10.5       3.6               3.8               3.2                      3.3                      3.8
+Hf-Nb        44       4.9       4.7             -17.8               4.1                    -17.7                      4.9
+Hf-Ta        62      12.6       2.0             -10.6               1.7                     -9.9                      2.0
+Hf-Ti       105     -16.9       2.5             -21.2               2.2                    -21.3                      2.5
+Hf-Zr        59     -28.3       5.0             -27.4               4.4                    -27.6                      5.2
+Mo-Nb        65     -16.2       4.1              20.3               3.6                     19.7                      4.2
+Mo-Ta       102     -43.3       0.8              33.8               0.7                    -23.2                      0.8
+Mo-Ti       128     -44.7       1.3             -46.9               1.1                    -46.8                      1.3
+Mo-Zr        76      32.4       3.9              15.2               3.4                     13.4                      4.0
+Nb-Ta        61       6.8       4.0               2.1               3.6                      4.6                      4.2
+Nb-Ti       111      -7.5       1.3             -20.0               1.1                    -20.2                      1.3
+Nb-Zr        63      36.6       4.2              21.2               3.7                     21.1                      4.4
+Ta-Ti       118       4.3       1.3              -8.0               1.1                     -8.2                      1.3
+Ta-Zr        67      37.8       4.2               8.4               3.7                      8.1                      4.4
+Ti-Zr       121     -12.1       1.4              -8.0               1.3                     -7.6                      1.5

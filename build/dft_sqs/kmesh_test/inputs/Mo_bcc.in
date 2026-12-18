@@ -1,0 +1,22 @@
+&control
+  calculation='vc-relax', prefix='Mo_bcc', pseudo_dir='./pseudo', outdir='./tmp',
+  etot_conv_thr=1e-6, forc_conv_thr=1e-4
+/
+&system
+  ibrav=3, celldm(1)=5.914843, nat=1, ntyp=1, ecutwfc=55, ecutrho=550,
+  occupations='smearing', smearing='gaussian', degauss=0.009, input_dft='pbesol'
+/
+&electrons
+  conv_thr=1e-10, mixing_beta=0.3
+/
+&ions
+/
+&cell
+  cell_dofree='ibrav', press_conv_thr=0.2
+/
+ATOMIC_SPECIES
+Mo 95.95 Mo.pbesol-spn-kjpaw_psl.1.0.0.UPF
+ATOMIC_POSITIONS crystal
+Mo 0.0000000000 0.0000000000 0.0000000000
+K_POINTS automatic
+20 20 20 0 0 0

@@ -15,7 +15,7 @@ of the mixing enthalpy at x = 0.5). If the TDB agreed with DFT, every dW would b
 within its standard error and the SQS scatter (about 1 kJ/mol between two SQS cells of the
 same alloy).
 
-    python compare_sqs.py DESCRIPTORS_CSV TDB [TDB ...] OUT_DIR [--pure PURE_ELEMENTS_CSV]
+    python compare_sqs.py DESCRIPTORS_CSV TDB [TDB ...] OUT_DIR [--pure CSV ...] [--fix Mo,Nb,Ta]
 
 With --pure, the bcc energies of the elements computed in ML_RHEAs (data/pure_elements.csv:
 Hf, Mo, Ti, Zr) are held fixed instead of fitted. Hf and Zr never exceed 50 at.% in the SQS
@@ -85,17 +85,19 @@ def fit(X, y, fixed=None):
     return coef, se, r
 
 
-def fixed_refs(pure_csv):
-    """bcc energies of ML_RHEAs data/pure_elements.csv (same settings, 1-atom cells)."""
-    p = pd.read_csv(pure_csv)
-    p = p[p.structure == "bcc"].set_index("element")["E_eV_per_atom"] * EV
-    return {ELS.index(e.upper()): val for e, val in p.items() if e.upper() in ELS}
+def fixed_refs(pure_csvs, only=None):
+    """bcc energies from ML_RHEAs data/pure_elements.csv-style files (same settings, 1-atom
+    cells). only: element symbols to fix (default: every bcc entry found)."""
+    p = pd.concat([pd.read_csv(f) for f in pure_csvs])
+    p = p[p.structure == "bcc"].drop_duplicates("element").set_index("element")["E_eV_per_atom"] * EV
+    keep = {e.upper() for e in only} if only else set(ELS)
+    return {ELS.index(e.upper()): val for e, val in p.items() if e.upper() in keep and e.upper() in ELS}
 
 
-def main(desc, tdbs, out, pure=None):
+def main(desc, tdbs, out, pure=None, only=None):
     os.makedirs(out, exist_ok=True)
     d, X, E = load(desc)
-    fixed = fixed_refs(pure) if pure else None
+    fixed = fixed_refs(pure, only) if pure else None
     count = [int(((X[:, i] > 0) & (X[:, j] > 0)).sum()) for i, j in PAIRS]
     binary = (X > 0).sum(axis=1) == 2
 
@@ -105,7 +107,7 @@ def main(desc, tdbs, out, pure=None):
     hmix_dft = E - X @ coef0[:6]
     alloys = pd.DataFrame({"alloy": d["alloy"], "formula": d["formula"],
                            "n_el": (X > 0).sum(axis=1), "dHmix_DFT_kJ": hmix_dft / 1e3})
-    lines = [("bcc references: " + ("fixed to " + ", ".join(ELS[i] for i in fixed) + " from " + pure
+    lines = [("bcc references: " + ("fixed to " + ", ".join(ELS[i] for i in fixed) + " from " + " + ".join(pure)
                                      if fixed else "all fitted")),
              f"DFT regular-solution fit: residual rms {np.sqrt(np.mean(r0**2))/1e3:.2f} kJ/mol"]
 
@@ -135,9 +137,13 @@ def main(desc, tdbs, out, pure=None):
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    pure = None
-    if "--pure" in args:
+    pure, only = [], None
+    while "--pure" in args:
         k = args.index("--pure")
-        pure = args[k + 1]
+        pure.append(args[k + 1])
         del args[k:k + 2]
-    main(args[0], args[1:-1], args[-1], pure)
+    if "--fix" in args:
+        k = args.index("--fix")
+        only = args[k + 1].split(",")
+        del args[k:k + 2]
+    main(args[0], args[1:-1], args[-1], pure or None, only)

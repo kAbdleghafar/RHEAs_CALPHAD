@@ -333,9 +333,16 @@ status. `build_rhea9.py` adds the rows marked `adopted`. **None are adopted at p
 The DFT comparison did show that Mo–Ta was the largest error, which is why it was replaced.
 
 A second check uses the 252 SQS energies of ML_RHEAs (PBEsol) for all 15 Hf–Mo–Nb–Ta–Ti–Zr
-pairs (`build/dft_sqs/`). It confirms that Ti–Mo is too repulsive in bcc (by 7–12 kJ/mol at
-x = 0.5) and that Nb–Ta is right. It puts Mo–Ta between Kaufman and Turchi. It cannot pin down
-the Hf pairs, because the result depends on the bcc element references.
+pairs (`build/dft_sqs/`). The stable bcc elements (Mo, Nb, Ta) are held at computed
+energies. A k-mesh test, run here with Quantum ESPRESSO, showed that the reference energies
+are consistent with the SQS cells to within 1.2 kJ/mol. Findings:
+- Ti–Mo is too repulsive in bcc by 8 kJ/mol at x = 0.5;
+- Nb–Ta is right;
+- Mo–Ta is −10.9 kJ/mol at x = 0.5, between Kaufman (−5) and Turchi (−19);
+- the pairs that link Hf/Zr with Mo/Nb/Ta are 3–5 kJ/mol *more* repulsive in DFT than in
+  RHEA9.
+These are 0 K enthalpies, and Marker's PBE data disagree for some pairs, so no binary has been
+changed yet.
 
 ### RHEA9 limitations
 
@@ -344,8 +351,8 @@ The RHEA6 limitations apply. In addition:
   appear 300–700 K higher than with Kaufman Mo–Ta. As-cast data slightly favour the old values
   (above), and the ML_RHEAs SQS energies put Mo–Ta between the two. Annealing data are needed
   to decide.
-- **Ti–Mo bcc is too repulsive** (Saunders 1998) by 7–12 kJ/mol at x = 0.5 according to both
-  DFT sets.
+- **Ti–Mo bcc is too repulsive** (Saunders 1998) by about 8 kJ/mol at x = 0.5 according to
+  both DFT sets.
 - **The 76 estimated Laves endmembers** decide how much of the elements without their own
   binary Laves phase (e.g. Nb in ZrW₂, Ti in HfV₂) a Laves phase can dissolve. They are set to
   be clearly unstable, so Laves solubilities and solvus temperatures in alloys where several

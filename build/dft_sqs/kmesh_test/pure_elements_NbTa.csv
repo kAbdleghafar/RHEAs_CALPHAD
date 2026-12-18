@@ -1,0 +1,4 @@
+element,structure,natoms,E_Ry_cell,E_eV_per_atom,final_alat_bohr,pseudopotentials
+Mo,bcc,1,-359.55756070,-4892.029831,5.9148,Mo.pbesol-spn-kjpaw_psl.1.0.0.UPF
+Ta,bcc,1,-1220.06478412,-16599.827043,6.2172,Ta.pbesol-spfn-kjpaw_psl.1.0.0.UPF
+Nb,bcc,1,-330.09715613,-4491.200607,6.2172,Nb.pbe-spn-kjpaw_psl.1.0.0.UPF
