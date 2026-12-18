@@ -30,7 +30,8 @@ The ternary points are SQS at Ti0.33X0.33Y0.33, Ti0.50X0.25Y0.25 and Ti0.74X0.13
 1. **Binaries first.** RHEA9 was compared with the DFT points (`compare_hform.py`). The
    largest errors were in the binaries: Mo–Ta was +10.9 kJ/mol at Mo0.5Ta0.5 with the LB set
    (Kaufman 1991). Mo–Ta was therefore switched to Turchi et al. (2005), which agrees with DFT
-   and with every later assessment. Remaining binary offsets are Ti–Mo (up to +7 kJ/mol; the
+   and with every later assessment at 0 K. (It has since been refitted, `../mota_refit/`:
+   Turchi's interaction is too strong at high temperature.) Remaining binary offsets are Ti–Mo (up to +7 kJ/mol; the
    Saunders description has no bcc miscibility gap) and Ta–Zr (+5 kJ/mol). They are left for
    now: they are binary problems.
 2. **Ternary excess from DFT alone** (`ternary_excess.py`). The DFT binaries are fitted, then
@@ -84,10 +85,12 @@ round is a binary one, Mo–Ta. Its effect on multicomponent alloys is documente
 
 - Binaries, from the check against the ML_RHEAs SQS energies (`../dft_sqs/`):
   - Ti–Mo: done. Refitted to DFT and the consensus phase diagram (`../timo_refit/`).
-  - Mo–Ta: DFT gives −10.9 kJ/mol at x = 0.5, between Kaufman 1991 and Turchi 2005.
+  - Mo–Ta: done. Refitted to DFT, the 1200 K thermochemistry and the consensus lens
+    (`../mota_refit/`).
   - The Hf/Zr–Mo/Nb/Ta pairs are 3–5 kJ/mol more repulsive in DFT than in RHEA9. Check them
     against their phase diagrams before changing anything.
-- Refit Ti–Mo–Ta on the RHEA9 binaries to the Nikitin 873 K data and the DFT points (ESPEI).
+- Refit Ti–Mo–Ta on the RHEA9 binaries (now both refitted) to the Nikitin 873 K data and the
+  DFT points (ESPEI).
 - Add ternaries beyond Ti–X–Y. The priorities are those that control Laves and HCP
   formation in the as-cast failures: Hf–Ti–Zr–Ta, Hf/Zr–V–Nb, and Cr–Nb–Ti.
   These need open phase-equilibrium data or new DFT.

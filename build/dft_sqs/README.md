@@ -8,9 +8,10 @@ PAW, 55/550 Ry, Gaussian smearing 0.009 Ry, 32–40 atoms, relaxed). There are 2
 101 ternary, 99 quaternary and 30 quinary/senary cells, and every pair appears in 44–128
 of them. The DFT data are not copied here; the outputs hold derived mixing enthalpies only.
 
-> The tables below are for RHEA9 **before the Mo–Ti refit** (Saunders 1998 Mo–Ti). After the
-> refit (`../timo_refit/`) the Mo–Ti difference is +0.8 ± 1.0 kJ/mol (was −32.5 in dW) and
-> the overall rms is 4.07 kJ/mol; see `../timo_refit/dft_sqs_after/`.
+> The tables below are for RHEA9 **before the Mo–Ti and Mo–Ta refits** (Saunders 1998 Mo–Ti,
+> Turchi 2005 Mo–Ta). After the Mo–Ti refit (`../timo_refit/`) the Mo–Ti dW is +0.8 ± 1.0
+> kJ/mol (was −32.5); after the Mo–Ta refit (`../mota_refit/`) the Mo–Ta dW is +2.2 ± 0.7
+> (was +33.4), and the overall rms is 2.73 kJ/mol (was 4.07). See `../mota_refit/dft_sqs_after/`.
 
     python build/dft_sqs/compare_sqs.py ML_RHEAs/data/C44_extended_2NN_network_descriptors.csv \
         database/RHEA9-SGTE.tdb OUT_DIR \
@@ -83,9 +84,9 @@ change sign, for the reason given above.
 1. **Ti–Mo (Saunders 1998) is too repulsive in bcc by about 8 kJ/mol at x = 0.5.** Both DFT
    sets agree. It is the clearest binary error in RHEA9.
 2. **Mo–Ta: DFT gives −10.9 kJ/mol at x = 0.5**, between Kaufman 1991 (−5) and Turchi 2005
-   (−19). Marker's PBE value (−15.6) is closer to Turchi. The 300–700 K rise of the BCC
-   solvus after the Mo–Ta switch (`validation/mota_switch/`) is therefore probably an upper
-   bound.
+   (−19). Marker's PBE value (−15.6) is closer to Turchi. (Now refitted, `../mota_refit/`.)
+   The 300–700 K rise of the BCC solvus after the Mo–Ta switch (`validation/mota_switch/`)
+   is therefore probably an upper bound.
 3. **The pairs that link Hf/Zr with Mo/Nb/Ta come out *more* repulsive in DFT than in
    RHEA9** (by 3–5 kJ/mol). This is the opposite of the hypothesis that they are too
    repulsive, and it would strengthen the Hf–Zr-rich / refractory-rich bcc splits, not

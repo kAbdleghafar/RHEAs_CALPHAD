@@ -3,8 +3,8 @@
 Two open thermodynamic databases (TDB), for Hf–Mo–Nb–Ta–Ti–Zr (**RHEA6-SGTE**) and for
 Cr–Hf–Mo–Nb–Ta–Ti–V–W–Zr (**RHEA9-SGTE**), and scripts that add phase stability to the
 [ML_RHEAs](https://github.com/kAbdleghafar/ML_RHEAs) screening. RHEA9 contains RHEA6 except for
-Mo–Ta, which RHEA9 takes from a newer assessment that agrees with DFT, and Mo–Ti, which this
-work refits to DFT and to the consensus of eight published phase diagrams. Both change the BCC
+Mo–Ta and Mo–Ti, which this work refits to DFT, to the available thermochemistry and to the
+consensus of the published phase diagrams. Both change the BCC
 solvus of alloys that contain them (see
 [RHEA9-SGTE](#rhea9-sgte-cr-hf-mo-nb-ta-ti-v-w-zr)). It runs with
 [pycalphad](https://pycalphad.org); no commercial software or database is needed.
@@ -16,7 +16,7 @@ solvus of alloys that contain them (see
 | `database/RHEA6-SGTE.tdb` | The database: 6 elements, 7 phases (LIQUID, BCC_A2, HCP_A3, FCC_A1, C15_LAVES, C36_LAVES, OMEGA_C32), 141 parameters. |
 | `database/RHEA6-SGTE_provenance.csv` | Source binary dataset for every parameter. |
 | `build/build_tdb.py` | Rebuilds the database from the 15 source files. Checks that the unary functions, phase definitions and parameters of each source agree. |
-| `database/RHEA9-SGTE.tdb` | The 9-element database: 8 phases (adds C14_LAVES), 483 parameters, 36 binaries. |
+| `database/RHEA9-SGTE.tdb` | The 9-element database: 8 phases (adds C14_LAVES), 481 parameters, 36 binaries. |
 | `database/RHEA9-SGTE_provenance.csv` | Source dataset (or estimate) for every RHEA9 parameter. |
 | `build/build_rhea9.py` | Rebuilds RHEA9 from the 36 source files; same checks as `build_tdb.py`, plus the Laves rules below. |
 | `build/harmonise_laves.py`, `build/harmonised/` | Puts the Cr–Hf and W–Zr Laves descriptions on the common convention; harmonised files and fitted values (`HARMONISATION.txt`). |
@@ -28,6 +28,7 @@ solvus of alloys that contain them (see
 | `validation/mpea_ascast_9el*.csv`, `compare_ascast.py`, `ascast_validation.md` | 62 as-cast alloys from the MPEA dataset vs. RHEA9 predictions. |
 | `validation/mota_switch/` | Effect of the Mo–Ta switch (Kaufman 1991 → Turchi 2005) and of the Ti–Nb–Ta ternary on equiatomic and as-cast alloys. |
 | `build/dft_sqs/` | RHEA9 bcc binaries checked against the 252 SQS DFT energies of ML_RHEAs. |
+| `build/mota_refit/`, `validation/mota_refit/` | Mo–Ta refit: survey of six assessments, fit to DFT, the 1200 K thermochemistry and the consensus lens, the refitted TDB, figure, DFT functional test (`dft_b2/`), and its effect on RHEA9. |
 | `build/timo_refit/`, `validation/timo_refit/` | Mo–Ti refit: survey of eight assessments, fit to DFT and the consensus phase diagram, the refitted TDB, figure, and its effect on RHEA9. |
 | `build/ternary/` | Ternary parameters: rule, DFT data (Marker et al. 2018), scripts, and the list of adopted/candidate/rejected parameters. |
 | `validation/binary_reproduction.csv` | The result: 15 binaries, 0 mismatches. |
@@ -196,8 +197,7 @@ records which setting each alloy used. After the re-run:
 ## RHEA9-SGTE (Cr–Hf–Mo–Nb–Ta–Ti–V–W–Zr)
 
 RHEA9 adds Cr, V and W. It contains all 36 binaries of the nine elements: 13 of the 15 of
-RHEA6, unchanged, plus Mo–Ta from a newer assessment, Mo–Ti refitted in this work and the 21
-below, all from the same SGTE
+RHEA6, unchanged, plus Mo–Ta and Mo–Ti refitted in this work and the 21 below, all from the same SGTE
 collection (Hallstedt 2025, CC BY 4.0).
 
 | Binary | Dataset | Assessment |
@@ -223,7 +223,7 @@ collection (Hallstedt 2025, CC BY 4.0).
 | Ta–W | TaW-01Kau-LB | L. Kaufman, P.E.A. Turchi, W. Huang, Z.-K. Liu, Calphad 25 (2001) 419 |
 | Ti–W | TiW-96Jon-LB | S. Jonsson, Z. Metallkd. 87 (1996) 784 |
 | W–Zr | WZr-05Che-LB, **harmonised** | P.-Y. Chevalier, unpublished (2005) |
-| Mo–Ta (replaces RHEA6's) | MoTa-05Tur | P.E.A. Turchi, V. Drchal, J. Kudrnovský, C. Colinet, L. Kaufman, Z.-K. Liu, Phys. Rev. B 71 (2005) 094206 |
+| Mo–Ta (replaces RHEA6's) | MoTa-26fit, **refitted** | this work (`build/mota_refit/`), starting from L. Kaufman, Calphad 15 (1991) 243 |
 | Mo–Ti (replaces RHEA6's) | MoTi-26fit, **refitted** | this work (`build/timo_refit/`), starting from N. Saunders, COST 507 (1998) |
 
 Hf–V and V–Zr have no LB dataset; the Servant (2005) assessments use the same unary data and
@@ -277,12 +277,15 @@ temperature limits only keep the widest range.
 2. **RHEA9 vs RHEA6.** With the RHEA6 Mo–Ta (Kaufman 1991), RHEA9 gives the same liquidus,
    solidus, solvus and phases as RHEA6 for the six equiatomic Hf–Mo–Nb–Ta–Ti–Zr alloys: the
    extra Laves constituents and estimated endmembers change nothing in the six-element space.
-   The released RHEA9 uses Turchi 2005 Mo–Ta instead. Kaufman 1991 is +10.9 kJ/mol off the DFT
-   bcc enthalpy of mixing at Mo0.5Ta0.5 (Marker et al. 2018), and Turchi and every later
-   assessment agree with DFT. In alloys with both Mo and Ta this raises the BCC solvus by
-   300–700 K, through a Mo–Ta-rich / Hf–Zr–Ti-rich BCC split. In HfMoTaTiZr the split reaches
-   the solidus (`validation/mota_switch/`). The Mo–Ti refit (below) lowers the solvus of
-   alloys with Ti and Mo by 20–210 K (`validation/timo_refit/equiatomic_after_refit.csv`).
+   Mo–Ta decides the BCC solvus of alloys with both Mo and Ta, through a Mo–Ta-rich /
+   Hf–Zr–Ti-rich BCC split. An intermediate RHEA9 used Turchi 2005 Mo–Ta (−18 kJ/mol at
+   x = 0.5 at all temperatures), which raised that solvus by 300–700 K over Kaufman 1991
+   (−4.75 kJ/mol); in HfMoTaTiZr the split reached the solidus (`validation/mota_switch/`).
+   The released RHEA9 uses the Mo–Ta refit (−10 kJ/mol from 1200 to 2100 K, below). It
+   puts the solvus of the equiatomic Mo+Ta alloys 150–470 K below the Turchi values and
+   60–240 K above Kaufman 1991 with the same Mo–Ti (`validation/mota_refit/`). The Mo–Ti
+   refit (below) lowered the solvus of alloys with Ti and Mo by 20–210 K
+   (`validation/timo_refit/equiatomic_after_refit.csv`).
 3. **As-cast alloys.** 62 unique as-cast alloys from the MPEA dataset (Borg et al., Sci. Data
    7 (2020) 430; Apache-2.0) fall inside the nine elements: 29 with only the six original
    elements, 33 with Cr, V or W (`validation/mpea_ascast_9el*.csv`, `ascast_validation.md`).
@@ -291,21 +294,21 @@ temperature limits only keep the widest range.
 
    | | predicted single BCC | predicted not |
    |---|---|---|
-   | observed single BCC (50) | 47 | 3 |
+   | observed single BCC (50) | 49 | 1 |
    | observed multiphase (12) | 9 | 3 |
 
-   - The criterion is reliable for single-BCC alloys (47 of 50). The three misses:
-     - CrNbTaTi: the database puts C15 at the solidus, but the alloy was reported single BCC
-       as cast.
-     - HfMoTaTiZr (window 41 K) and CrMoTaTi (53 K) became misses with the Mo–Ta switch. With
-       Kaufman Mo–Ta they were predicted single BCC (49 of 50).
+   - The criterion is reliable for single-BCC alloys (49 of 50). The one miss is CrNbTaTi: the
+     database puts C15 at the solidus, but the alloy was reported single BCC as cast.
+     HfMoTaTiZr and CrMoTaTi were misses with Turchi Mo–Ta (windows 41 and 53 K); with the
+     Mo–Ta refit they have 531 and 238 K.
    - It does not detect most multiphase as-cast alloys. Of the 9 missed:
      - 3 are Hf–Ti–Zr–Ta alloys with 12–17% Ta, reported as BCC+HCP. The database places HCP or
        a second BCC below a solvus of 1080–1190 K. The HCP probably forms martensitically
        (α′) on cooling, which equilibrium calculations cannot describe.
      - 4 are BCC+BCC or BCC + an unidentified second phase. The database predicts the second BCC,
-       but only below the solvus (1060–1770 K). In MoNbTaTiZr (BCC+BCC) it is 228 K below
-       the solidus (119 K before the Mo–Ti refit, 609 K with Kaufman Mo–Ta).
+       but only below the solvus (1060–1530 K). In MoNbTaTiZr (BCC+BCC) it is 522 K below
+       the solidus (228 K with Turchi Mo–Ta, 609 K with Kaufman Mo–Ta and Saunders Mo–Ti).
+       Its two BCC phases as cast are probably dendritic segregation, not equilibrium.
      - HfTiZr (labelled "Other") is predicted to be single BCC down to 1217 K and HCP below.
        It is the same martensitic case as the Hf–Ti–Zr–Ta alloys above.
      - HfNbTiVZr is reported as BCC+Laves, but RHEA9 predicts no Laves phase in it.
@@ -314,9 +317,10 @@ temperature limits only keep the widest range.
      - The two W-containing alloys with Laves: the database predicts BCC+BCC, not Laves, at the
        solidus.
    - The solvus/solidus ratio separates single-BCC and multiphase as-cast alloys only weakly:
-     ROC AUC 0.69 across all 62 alloys and 0.48 within the six original elements (0.66 and
-     0.45 before the Mo–Ti refit; 0.70 and 0.53 with Kaufman Mo–Ta and Saunders Mo–Ti).
-     The refit changes no prediction class (`validation/timo_refit/`).
+     ROC AUC 0.72 across all 62 alloys and 0.52 within the six original elements. For the
+     intermediate versions: 0.66 / 0.45 with Turchi Mo–Ta and Saunders Mo–Ti, 0.69 / 0.48 with
+     Turchi Mo–Ta and the Mo–Ti refit, 0.70 / 0.53 with Kaufman Mo–Ta and Saunders Mo–Ti
+     (`validation/timo_refit/`, `validation/mota_refit/`). Accuracy is 0.84.
 
    Equilibrium CALPHAD can therefore tell whether an alloy can solidify as a single BCC phase.
    Whether it stays single phase as cast depends on transformations during cooling, which
@@ -332,11 +336,13 @@ status. `build_rhea9.py` adds the rows marked `adopted`. **None are adopted at p
 
 - Ti–Nb–Ta (Marker 2018) agrees with DFT, but it raises the HfNbTaTiZr solvus to 1530 K,
   above the 1473 K at which the alloy is single BCC.
-- Ti–Mo–Ta (Marker 2018) was fitted with a different Mo–Ta and overshoots DFT on RHEA9.
+- Ti–Mo–Ta (Marker 2018) was fitted with a different Mo–Ta (Xiong 2004) and overshoots DFT on
+  RHEA9.
 - The large positive Ti–Nb–Zr and Ti–Mo–Zr values implied by DFT contradict the experimental
   sections.
 
-The DFT comparison did show that Mo–Ta was the largest error, which is why it was replaced.
+The DFT comparison did show that Mo–Ta was the largest binary error; it has been refitted
+(below).
 
 A second check uses the 252 SQS energies of ML_RHEAs (PBEsol) for all 15 Hf–Mo–Nb–Ta–Ti–Zr
 pairs (`build/dft_sqs/`). The stable bcc elements (Mo, Nb, Ta) are held at computed
@@ -345,11 +351,48 @@ are consistent with the SQS cells to within 1.2 kJ/mol. Findings:
 - Ti–Mo was too repulsive in bcc by 8 kJ/mol at x = 0.5 (Saunders 1998); it has since been
   refitted (below), and the remaining difference is +0.8 ± 1.0 kJ/mol;
 - Nb–Ta is right;
-- Mo–Ta is −10.9 kJ/mol at x = 0.5, between Kaufman (−5) and Turchi (−19);
+- Mo–Ta is −10.9 kJ/mol at x = 0.5, between Kaufman (−5) and Turchi (−19); it has since been
+  refitted (below), and the remaining difference is +2.2 ± 0.7 kJ/mol in the pair parameter;
 - the pairs that link Hf/Zr with Mo/Nb/Ta are 3–5 kJ/mol *more* repulsive in DFT than in
   RHEA9.
 These are 0 K enthalpies, and Marker's PBE data disagree for some pairs, so a binary is
-changed only where the phase diagram allows it, as for Mo–Ti.
+changed only where the phase diagram and thermochemistry allow it, as for Mo–Ti and Mo–Ta.
+After both refits the rms difference over the 252 cells is 2.7 kJ/mol (4.1 before), and the
+largest remaining errors are in the Hf/Zr pairs.
+
+### Mo–Ta refit
+
+Mo–Ta is isomorphous, so its phase diagram cannot decide the bcc interaction; what matters for
+RHEAs is the bcc excess Gibbs energy at 1500–2100 K, where the Mo–Ta-rich / Hf–Zr–Ti-rich
+splits form. The six published assessments give −2 to −18 kJ/mol there (x = 0.5). The refit
+(`build/mota_refit/`) rests on three observations:
+
+- The three assessments with a temperature-dependent bcc interaction agree at 1200 K, where
+  the EMF measurements were made: G_ex(0.5) = −10.1 ± 0.6 kJ/mol.
+- They reach their large enthalpies (−18 to −21 kJ/mol) only with an excess entropy of −6 to
+  −9 J/mol/K. That exceeds the ideal mixing entropy (5.76 J/mol/K), so the disordered solid
+  solution would have zero or negative mixing entropy.
+- DFT puts the random alloy at −10.9 kJ/mol (ML_RHEAs, PBEsol) to −15.6 (Marker, PBE). Ordered
+  B2 MoTa is −18.4 kJ/mol (PBEsol, `build/mota_refit/dft_b2/`), so the large CALPHAD
+  enthalpies resemble the ordered compound, not the solid solution.
+
+The bcc and liquid interactions of the LB file were refitted to:
+- the DFT enthalpies;
+- G_ex at 1200 K (x = 0.25, 0.5, 0.75);
+- the median liquidus and solidus of the six assessments.
+
+| | Kaufman 1991 | Turchi 2005 | refit |
+|---|---|---|---|
+| bcc L0 (J/mol) | −19000 | ≈ −76000 | −44707 + 3.01 T |
+| bcc ΔH_mix, x = 0.5 (kJ/mol) | −4.75 | −19.0 | −11.2 |
+| bcc G_ex(0.5) at 1200 / 1800 K (kJ/mol) | −4.75 / −4.75 | −18.2 / −17.9 | −10.3 / −9.8 |
+| lens vs consensus (rms) | | | 13 K |
+
+Fits with PBEsol only, PBE only or no DFT give G_ex(0.5) = −9.3 to −10.6 kJ/mol over
+1200–2100 K. The 1200 K target is inferred from the three assessments, not from the original
+EMF data, which we could not obtain.
+
+![Mo–Ta refit](build/mota_refit/fig_mota_refit.png)
 
 ### Mo–Ti refit
 
@@ -381,10 +424,12 @@ boundaries, not raw experimental data.
 ### RHEA9 limitations
 
 The RHEA6 limitations apply. In addition:
-- **BCC miscibility gaps in Mo–Ta-containing alloys are uncertain.** With Turchi Mo–Ta they
-  appear 300–700 K higher than with Kaufman Mo–Ta. As-cast data slightly favour the old values
-  (above), and the ML_RHEAs SQS energies put Mo–Ta between the two. Annealing data are needed
-  to decide.
+- **Mo–Ta at high temperature rests on one thermochemical anchor.** The refit
+  (`build/mota_refit/`) matches DFT and the bcc excess Gibbs energy at 1200 K, which comes
+  from the agreement of three assessments rather than the EMF data themselves. No data
+  constrain the bcc between 1300 K and the solidus; the small excess entropy assumed there
+  is backed by DFT, not by measurement. Annealing data on Mo–Ta-containing RHEAs would test
+  it.
 - **Mo–Ti is a refit** (`build/timo_refit/`) to DFT and to calculated phase boundaries; the
   disputed bcc miscibility gap (Terauchi 1977) is not reproduced.
 - **The 76 estimated Laves endmembers** decide how much of the elements without their own

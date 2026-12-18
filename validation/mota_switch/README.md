@@ -1,5 +1,11 @@
 # Effect of the Mo–Ta switch and of the Ti–Nb–Ta ternary
 
+> **Superseded.** RHEA9 now uses a Mo–Ta refit (`../../build/mota_refit/`), not Turchi 2005.
+> The comparison below explains why Turchi was first adopted. The refit's survey shows that
+> its −18 kJ/mol is too strong at high temperature: at 1200 K the thermochemistry gives about
+> −10 kJ/mol. "Released" in the tables below refers to the intermediate version. Results
+> for the refit: `../mota_refit/`.
+
 In December 2026 the Mo–Ta binary of RHEA9 was switched from the LB set (Kaufman 1991) to
 Turchi et al. (2005), and the Marker et al. (2018) Ti–Nb–Ta ternary was tested
 (`build/ternary/`). Both mainly change BCC miscibility gaps, so the effect was checked on the six

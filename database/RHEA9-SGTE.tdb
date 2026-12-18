@@ -15,7 +15,7 @@ $     the LB convention, antisite interactions refitted to the source
 $     (see build/harmonised/HARMONISATION.txt)
 $   * W-Zr (Chevalier 2005): stoichiometric W2ZR_C15 folded into
 $     C15_LAVES with conventional endmembers and fitted antisite terms
-$   * Ta-W, Mo-Ta: phases A2_BCC and B2_BCC (B2 ordering) not included
+$   * Ta-W: phases A2_BCC and B2_BCC (B2 ordering) not included
 $   * parameters given by two sources with different temperature limits
 $     only: the widest range is kept (8 cases)
 $   * C15_LAVES = (CR,HF,MO,NB,TA,TI,V,W,ZR)2(CR,HF,MO,NB,TA,TI,V,W,ZR)1;
@@ -37,7 +37,7 @@ $   Hf-Ta  HfTa-95Fer-LB      A. Fernandez Guillermet, Z. Metallkd., 86, 382-87(
 $   Hf-Ti  HfTi-97Bit-LB      H. Bittermann, P. Rogl, J. Phase Equilib., 18, 24-47(1997). Dataset created 2014.04.06 by Bengt Hallstedt. 2021.01.17: Modified for use with GES6. ------------------------------------------------------------------------------
 $   Hf-Zr  HfZr-02Bit         H. Bittermann, P. Rogl, J. Phase Equilib., 23, 218-35(2002). Dataset created 2014.11.02 by Bengt Hallstedt. 2021.01.17: Modified for use with GES6. ------------------------------------------------------------------------------
 $   Mo-Nb  MoNb-80Che-LB      P.-Y. Chevalier, unpublished, 1980. Dataset created 2014.04.06 by Bengt Hallstedt. 2021.01.31: Modified for use with GES6. ------------------------------------------------------------------------------
-$   Mo-Ta  MoTa-05Tur         P.E.A. Turchi, V. Drchal, J. Kudrnovsky, C. Colinet, L. Kaufman, Z.-K. Liu, Phys. Rev. B, 71, 094206(2005). Dataset created 2023.10.20 by Bengt Hallstedt. Enthalpy of mixing in bcc and B2 ordering energies are supported by DFT
+$   Mo-Ta  MoTa-26fit         this work (build/mota_refit/): bcc and liquid interactions of MoTa-91Kau-LB refitted to DFT, the bcc excess Gibbs energy at 1200 K and the consensus liquidus/solidus; L. Kaufman, Calphad, 15, 243-59(1991). Dataset created 2010.02.14 by Bengt Hallstedt. 2021.01.31: Modified for use with GES6. ------------------------------------------------------------------------------
 $   Mo-Ti  MoTi-26fit         this work (build/timo_refit/): bcc, liquid and hcp interactions of MoTi-98Sau-LB refitted to DFT and the consensus phase diagram; N. Saunders, COST 507, Final report round 2, 1998. Dataset created 2014.04.06 by Bengt Hallstedt. 2021.01.31: Modified for use with GES6. ------------------------------------------------------------------------------
 $   Mo-Zr  MoZr-03Jer-LB      (Included in LB Vol. 5) R. Jerlerud Perez, B. Sundman, Calphad, 27, 253-62(2003). Dataset created 2010.09.27 by Bengt Hallstedt. 2021.01.31: Modified for use with GES6.
 $   Nb-Ta  NbTa-04Xio-LB      W. Xiong, Y. Du, Y. Li, B.Y. Huang, H.H. Xu, H.L. Chen, Z. Pan, Calphad, 28, 133-40(2004). Dataset created 2014.04.06 by Bengt Hallstedt. 2021.01.31: Modified for use with GES6.
@@ -69,7 +69,7 @@ $   Ti-W   TiW-96Jon-LB       S. Jonsson, Z. Metallkd., 87, 784-87(1996). Datase
 $   W-Zr   WZr-05Che-LB-C15   P.-Y. Chevalier, unpublished, 2005. Dataset created 2013.04.21 by Bengt Hallstedt. 2021.02.05: Modified for use with GES6. ------------------------------------------------------------------------------
 $ ======================================================================
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
-$ Date: 2026-12-18 13:25
+$ Date: 2026-12-18 14:45
 $ Components: CR, HF, MO, NB, TA, TI, V, VA, W, ZR
 $ Phases: BCC_A2, C14_LAVES, C15_LAVES, C36_LAVES, FCC_A1, HCP_A3, LIQUID,
 $  OMEGA_C32
@@ -88,7 +88,6 @@ ELEMENT W BLANK 0.0 0.0 0.0 !
 ELEMENT ZR BLANK 0.0 0.0 0.0 !
 
 
-FUNCTION GB2MOTA 298.15 -9000.0-2.13E-05*T**(2)-3.085*T; 6000.0 N !
 FUNCTION GB2TAWW 298.15 -3788.0-0.0006479*T**(2)-3.864*T; 6000.0 N !
 FUNCTION GBCCHF 298.15 5370.703-1.446E-10*T**(4)-0.004206605*T**(2)
   -22.8995*T*LOG(T)-22590.0*T**(-1)+8.71923E-07*T**(3)+103.836026*T; 2506.0 Y
@@ -173,13 +172,8 @@ FUNCTION GLIQZR 130.0 18147.69+1.6275E-22*T**(7)+GHSERZR-9.080812*T; 2128.0 Y
 FUNCTION GOMEZR 130.0 -8878.082-0.002799446*T**(2)-26.8556*T*LOG(T)
   +38376.0*T**(-1)+144.432234*T; 2128.0 Y -3414.603+8.517346E+31*T**(-9)
   +GHSERZR+2.566675*T; 6000.0 N !
-FUNCTION L0BMOTA 298.15 1778.0+0.00107*T**(2)-3.479*T; 6000.0 N !
 FUNCTION L0BTAWW 298.15 -838.0+2.697*T; 6000.0 N !
-FUNCTION LDB0MOTA 298.15 -76019.0-4.26E-05*T**(2)-8.23845E-08*T**(3)+2.721*T;
-   6000.0 N !
 FUNCTION LDB0TAWW 298.15 -54661.0-0.0012958*T**(2)+7.012*T; 6000.0 N !
-FUNCTION LDB1MOTA 298.15 -18025.0+0.0021399*T**(2)-3.24184E-08*T**(3)
-  -4.164*T; 6000.0 N !
 FUNCTION LDB1TAWW 298.15 29646.0-0.467*T; 6000.0 N !
 FUNCTION R 298.15 8.31451; 6000.0 N !
 FUNCTION UN_ASS 298.15 0.0; 6000.0 N !
@@ -692,16 +686,14 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 $                                   MO-TA                                    $
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-PARAMETER L(BCC_A2,MO,TA:VA;0) 0.01 LDB0MOTA; , N !
-PARAMETER L(BCC_A2,MO,TA:VA;1) 0.01 LDB1MOTA; , N !
+PARAMETER L(BCC_A2,MO,TA:VA;0) 0.01 -44706.98+3.01*T; , N !
+PARAMETER L(BCC_A2,MO,TA:VA;1) 0.01 3886.2; , N !
 PARAMETER G(C15_LAVES,MO:TA;0) 298.15 60000+GHSERTA+2*GHSERMO; 6000 N !
 PARAMETER G(C15_LAVES,TA:MO;0) 298.15 60000+GHSERMO+2*GHSERTA; 6000 N !
-PARAMETER L(FCC_A1,MO,TA:VA;0) 0.01 LDB0MOTA; , N !
-PARAMETER L(FCC_A1,MO,TA:VA;1) 0.01 LDB1MOTA; , N !
-PARAMETER L(HCP_A3,MO,TA:VA;0) 0.01 LDB0MOTA; , N !
-PARAMETER L(HCP_A3,MO,TA:VA;1) 0.01 LDB1MOTA; , N !
-PARAMETER L(LIQUID,MO,TA;0) 0.01 -3000.0+LDB0MOTA; , N !
-PARAMETER L(LIQUID,MO,TA;1) 0.01 LDB1MOTA; , N !
+PARAMETER L(FCC_A1,MO,TA:VA;0) 0.01 -6572.0; , N !
+PARAMETER L(HCP_A3,MO,TA:VA;0) 0.01 -6572.0; , N !
+PARAMETER L(LIQUID,MO,TA;0) 0.01 -39589.98+0.63*T; , N !
+PARAMETER L(LIQUID,MO,TA;1) 0.01 3571.87; , N !
 
 
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$

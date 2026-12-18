@@ -1,0 +1,24 @@
+&control
+  calculation='vc-relax', prefix='MoTa_pbe', pseudo_dir='PSEUDO_DIR', outdir='./tmp_MoTa_pbe'
+  etot_conv_thr=1e-6, forc_conv_thr=1e-4
+/
+&system
+  ibrav=1, celldm(1)=6.1, nat=2, ntyp=2, ecutwfc=55, ecutrho=550,
+  occupations='smearing', smearing='gaussian', degauss=0.009
+/
+&electrons
+  conv_thr=1e-10, mixing_beta=0.3
+/
+&ions
+/
+&cell
+  cell_dofree='ibrav', press_conv_thr=0.2
+/
+ATOMIC_SPECIES
+Mo 95.95 Mo.pbe-spn-kjpaw_psl.1.0.0.UPF
+Ta 180.948 Ta.pbe-spfn-kjpaw_psl.1.0.0.UPF
+ATOMIC_POSITIONS crystal
+Mo 0 0 0
+Ta 0.5 0.5 0.5
+K_POINTS automatic
+16 16 16 0 0 0

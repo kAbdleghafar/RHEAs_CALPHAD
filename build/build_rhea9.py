@@ -15,6 +15,8 @@ One assessment per binary (SELECTION, 36 binaries). Rules:
   * Mo-Ti is not taken as published: timo_refit/MoTi-26fit.tdb is Saunders
     1998 (MoTi-98Sau-LB) with the bcc, liquid and hcp interactions refitted to
     DFT and the consensus of eight assessments (see timo_refit/README.md).
+  * Mo-Ta likewise: mota_refit/MoTa-26fit.tdb is Kaufman 1991 (MoTa-91Kau-LB)
+    with the bcc and liquid interactions refitted (see mota_refit/README.md).
   * Symbols must be identical wherever repeated. Phases must have the same
     site ratios and model hints; constituents are merged (union).
   * A parameter given by several sources must have the same expression. If
@@ -58,9 +60,11 @@ SELECTION = {
     "Hf-Ti": ("sgte", "HfTi-97Bit-LB"),
     "Hf-Zr": ("sgte", "HfZr-02Bit"),
     "Mo-Nb": ("sgte", "MoNb-80Che-LB"),
-    "Mo-Ta": ("sgte", "MoTa-05Tur"),        # not the LB set (Kaufman 1991): its bcc
-                                            # mixing enthalpy (-4.7 kJ/mol at x=0.5) is far
-                                            # from DFT (-15.6) and all later assessments
+    "Mo-Ta": ("refit_mota", "MoTa-26fit"),  # Kaufman 1991 (LB) with bcc and liquid refitted
+                                            # to DFT, the 1200 K thermochemistry and the
+                                            # consensus lens (build/mota_refit/); Kaufman's bcc
+                                            # is too weak (-4.75 kJ/mol at x=0.5), Turchi 2005's
+                                            # too strong at high T (-18)
     "Mo-Ti": ("refit", "MoTi-26fit"),       # Saunders 1998 refitted to DFT and the consensus
                                             # phase diagram (build/timo_refit/); the LB set's bcc
                                             # is about 8 kJ/mol too repulsive at x = 0.5
@@ -110,8 +114,14 @@ DROP_PHASES = {"TaW-01Kau-LB": {"A2_BCC", "B2_BCC"}, "MoTa-05Tur": {"A2_BCC", "B
 # Ternary and higher-order parameters (see build/ternary/README.md). Set
 # RHEA9_NO_TERNARY=1 to build the binary-only database.
 REFIT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "timo_refit")
+REFIT_DIRS = {"refit": REFIT_DIR,
+              "refit_mota": os.path.join(os.path.dirname(os.path.abspath(__file__)), "mota_refit")}
+REFIT_NOTE = {"MoTi-26fit": ("build/timo_refit/", "bcc, liquid and hcp interactions", "DFT and the consensus phase diagram"),
+              "MoTa-26fit": ("build/mota_refit/", "bcc and liquid interactions",
+                             "DFT, the bcc excess Gibbs energy at 1200 K and the consensus liquidus/solidus")}
 TERNARY_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ternary", "ternary_parameters.csv")
-ORIGINAL = {"CrHf-10Pav-LBconv": "CrHf-10Pav", "WZr-05Che-LB-C15": "WZr-05Che-LB", "MoTi-26fit": "MoTi-98Sau-LB"}
+ORIGINAL = {"CrHf-10Pav-LBconv": "CrHf-10Pav", "WZr-05Che-LB-C15": "WZr-05Che-LB", "MoTi-26fit": "MoTi-98Sau-LB",
+            "MoTa-26fit": "MoTa-91Kau-LB"}
 
 
 def ghser(el):
@@ -190,7 +200,7 @@ def fmt_key(k):
 
 
 def main(sgte_dir, harm_dir, out_path):
-    dirs = {"sgte": sgte_dir, "harm": harm_dir, "refit": REFIT_DIR}
+    dirs = {"sgte": sgte_dir, "harm": harm_dir, **REFIT_DIRS}
     merged = Database()
     params, source = {}, {}
     refs, range_notes = {}, []
@@ -200,9 +210,10 @@ def main(sgte_dir, harm_dir, out_path):
         drop = DROP_PHASES.get(name, set())
         refpath = os.path.join(sgte_dir, ORIGINAL.get(name, name) + ".tdb")
         refs[system] = (name, header_reference(refpath))
-        if dkey == "refit":
-            refs[system] = (name, "this work (build/timo_refit/): bcc, liquid and hcp interactions of "
-                                  + ORIGINAL[name] + " refitted to DFT and the consensus phase diagram; "
+        if dkey.startswith("refit"):
+            where, what, to = REFIT_NOTE[name]
+            refs[system] = (name, f"this work ({where}): {what} of "
+                                  + ORIGINAL[name] + f" refitted to {to}; "
                                   + header_reference(refpath))
         merged.elements |= db.elements
         merged.species |= db.species
@@ -323,7 +334,7 @@ def main(sgte_dir, harm_dir, out_path):
         "$     (see build/harmonised/HARMONISATION.txt)",
         "$   * W-Zr (Chevalier 2005): stoichiometric W2ZR_C15 folded into",
         "$     C15_LAVES with conventional endmembers and fitted antisite terms",
-        "$   * Ta-W, Mo-Ta: phases A2_BCC and B2_BCC (B2 ordering) not included",
+        "$   * Ta-W: phases A2_BCC and B2_BCC (B2 ordering) not included",
         "$   * parameters given by two sources with different temperature limits",
         "$     only: the widest range is kept (" + str(len(range_notes)) + " cases)",
     ]
