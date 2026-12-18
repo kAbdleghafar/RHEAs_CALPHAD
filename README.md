@@ -34,6 +34,7 @@ solvus of alloys that contain them (see
 | `build/mota_refit/`, `validation/mota_refit/` | Mo–Ta refit: survey of six assessments, fit to DFT, the 1200 K thermochemistry and the consensus lens, the refitted TDB, figure, DFT functional test (`dft_b2/`), and its effect on RHEA9. |
 | `build/timo_refit/`, `validation/timo_refit/` | Mo–Ti refit: survey of eight assessments, fit to DFT and the consensus phase diagram, the refitted TDB, figure, and its effect on RHEA9. |
 | `build/ternary/` | Ternary parameters: rule, DFT data (Marker et al. 2018), scripts, and the list of adopted/candidate/rejected parameters. |
+| `build/tnt_fit/` | Ti–Nb–Ta bcc ternary checked on the RHEA9 binaries: DFT, Na & Warnes 823 K data (digitized), HfNbTaTiZr. No ternary adopted; Marker's rejected (it opens a bcc gap at 1073–1273 K). |
 | `build/tmt_fit/`, `validation/tmt_fit/` | Ti–Mo–Ta bcc ternary fitted on the RHEA9 binaries: DFT ternary excess, Nikitin 873 K data (digitized), scan of L0, figure, and its effect on RHEA9. Adopted L0 = +20000. |
 | `validation/binary_reproduction.csv` | The result: 15 binaries, 0 mismatches. |
 | `validation/equiatomic_HfMoNbTaTiZr*.csv` | Predictions for six as-cast equiatomic alloys from the literature. |
@@ -348,8 +349,11 @@ Not adopted:
 
 - Ti–Mo–Ta (Marker 2018, −154731.2): rejected. On RHEA9 it opens a bcc gap at 1073–1273 K,
   and DFT has the opposite sign.
-- Ti–Nb–Ta (Marker 2018) agrees with DFT, but it raises the HfNbTaTiZr solvus to 1530 K,
-  above the 1473 K at which the alloy is single BCC.
+- Ti–Nb–Ta (Marker 2018): rejected (`build/tnt_fit/`). On the RHEA9 binaries, which are also
+  Marker's, it opens a bcc miscibility gap inside Ti–Nb–Ta at 1073–1273 K. That gap is what
+  raises the HfNbTaTiZr solvus to 1530 K, above the 1473 K at which the alloy is single BCC.
+  No replacement is adopted: the two DFT sets disagree (ML_RHEAs ≈ 0, Marker negative), and
+  the 823 K data prefer only a small positive value, within their scatter.
 - The large positive Ti–Nb–Zr and Ti–Mo–Zr values implied by DFT contradict the experimental
   sections.
 

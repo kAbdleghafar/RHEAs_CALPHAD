@@ -3,11 +3,11 @@
 Base: RHEA9 without ternary parameters. DFT: Marker et al. (2018), bcc SQS, kJ/mol-atom relative to SER; CALPHAD at 300 K.
 
 
-## NB-TA-TI (Marker2018) - candidate
+## NB-TA-TI (Marker2018) - rejected
 
 Parameters: L(BCC_A2,NB,TA,TI;0) = -136603.3; L(BCC_A2,NB,TA,TI;1) = -136602.7
 
-Note: Marker et al., Calphad 61 (2018) 72, Table 4; fitted to Ti-Nb-Ta phase boundaries at 823 K (Na et al.) on the same three binaries as RHEA9; brings the DFT bcc enthalpies into line (mean |error| 2.64 -> 0.69 kJ/mol) but NOT adopted: in HfNbTaTiZr it raises the bcc solvus from 1288 to 1530 K, while the alloy is single bcc after 24-48 h at 1473 K; the Nb-Ta-rich / Hf-Zr-rich bcc split is not explained by too-repulsive Hf/Zr-Nb/Ta binaries (the ML_RHEAs SQS energies make them more repulsive, build/dft_sqs/); cause open; keep as candidate
+Note: Marker et al., Calphad 61 (2018) 72, Table 4 (Muggianu v_NB L0 + v_TA L1); fitted to Na & Warnes 823 K bcc boundaries; REJECTED on the RHEA9 binaries (build/tnt_fit/): it opens a bcc miscibility gap inside Ti-Nb-Ta at 1073-1273 K (Ti-rich vs Nb-Ta-rich bcc), which in HfNbTaTiZr becomes the Nb-Ta-rich / Hf-Zr-rich split and raises the solvus 1288 -> 1530 K, while the alloy is single bcc at 1473 K. A constant L0 of similar size opens no gap: the composition dependence is what fails
 
 | composition        |   DFT |   base |   with parameter |
 |:-------------------|------:|-------:|-----------------:|
@@ -21,6 +21,25 @@ mean |error|: base 2.64, with parameter 0.69 kJ/mol
 823 K (Na et al.: bcc/hcp phase boundaries): 12/171 grid points change their phase set.
 - base: [('BCC_A2', 105), ('BCC_A2+HCP_A3', 66)]
 - with parameter: [('BCC_A2', 93), ('BCC_A2+HCP_A3', 78)]
+
+## NB-TA-TI (RHEA9-tnt_fit) - rejected
+
+Parameters: L(BCC_A2,NB,TA,TI;0) = 7500.0
+
+Note: build/tnt_fit/: value the three Na & Warnes 823 K boundary points prefer on the RHEA9 binaries (+5 to +10 kJ/mol); NOT adopted: the gain (rms 0.10 -> 0.075 in 1 - x_Ti) is within the scatter of the points and of the low-temperature Ti-Nb/Ti-Ta beta boundaries (a 20-30 K shift does the same), and DFT does not support a ternary (ML_RHEAs +11 +- 11 kJ/mol, Marker -52 +- 36: opposite signs)
+
+| composition        |   DFT |   base |   with parameter |
+|:-------------------|------:|-------:|-----------------:|
+| Ti0.33Nb0.33Ta0.33 |  1.82 |   5.13 |             5.41 |
+| Ti0.50Nb0.25Ta0.25 |  3.8  |   6.57 |             6.81 |
+| Ti0.74Nb0.13Ta0.13 |  5.59 |   7.42 |             7.51 |
+
+mean |error|: base 2.64, with parameter 2.84 kJ/mol
+
+
+823 K (Na et al.: bcc/hcp phase boundaries): 15/171 grid points change their phase set.
+- base: [('BCC_A2', 105), ('BCC_A2+HCP_A3', 66)]
+- with parameter: [('BCC_A2', 90), ('BCC_A2+HCP_A3', 81)]
 
 ## MO-TA-TI (RHEA9-tmt_fit) - adopted
 

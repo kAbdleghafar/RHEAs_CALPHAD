@@ -50,18 +50,13 @@ The ternary points are SQS at Ti0.33X0.33Y0.33, Ti0.50X0.25Y0.25 and Ti0.74X0.13
    DFT for Ti- and Zr-rich bcc is unreliable at 0 K, because bcc Ti and Zr are mechanically
    unstable.
 3. **Tests against phase equilibria** (`evaluate_candidates.py`, `candidates_report.md`).
-   - **Ti–Nb–Ta: candidate, not adopted.** Marker et al. 2018 assessed L0 = −136603.3 and
-     L1 = −136602.7 against the 823 K phase boundaries of Na et al. They used the same three
-     binaries (Zhang 2001, Saunders 1998, Xiong 2004). On RHEA9 the parameters also bring the
-     bcc enthalpy close to DFT: the mean |error| at the three SQS points drops from 2.64 to
-     0.69 kJ/mol. But in the five-component alloy HfNbTaTiZr they raise the bcc solvus from
-     1288 K to 1530 K (a Nb–Ta–Ti-rich / Hf–Zr-rich split). The alloy is single bcc after
-     24–48 h at 1473 K. The parameter is probably right for Ti–Nb–Ta itself and exposes
-     a problem elsewhere. It is not too-repulsive Hf/Zr–Nb/Ta binaries: the ML_RHEAs SQS
-     energies make those pairs 3–5 kJ/mol *more* repulsive than RHEA9 (`../dft_sqs/`), which
-     would widen the split. The cause is open. Candidates are the transfer of a ternary
-     parameter fitted at 823 K to 1500 K, missing Hf/Zr-containing ternaries, or excess
-     entropy that 0 K DFT does not see. The parameter stays a candidate.
+   - **Ti–Nb–Ta: checked on the RHEA9 binaries; no ternary adopted, Marker's rejected**
+     (`../tnt_fit/`). Marker et al. 2018 assessed L0 = −136603.3 and L1 = −136602.7 (Muggianu
+     v_Nb, v_Ta) against the 823 K boundaries of Na & Warnes. They used the same three binaries
+     as RHEA9. At their three SQS points the parameter brings the bcc enthalpy close to their DFT.
+     - **The cause of the HfNbTaTiZr split (formerly open).** The parameter opens a bcc miscibility gap inside Ti–Nb–Ta at 1073–1273 K, between a Ti-rich and a Nb–Ta-rich bcc. In HfNbTaTiZr this becomes the Nb–Ta-rich / Hf–Zr-rich split (solvus 1288 → 1530 K). Read as one constant, it opens no gap but raises the solvus to 1552 K.
+     - **DFT gives no consistent ternary.** ML_RHEAs gives +11 ± 11 kJ/mol; Marker gives −52 ± 36.
+     - **The 823 K points prefer +5 to +10 kJ/mol, within their scatter.** That is also within the temperature sensitivity of the low-T β boundaries of Ti–Nb and Ti–Ta.
    - **Ti–Mo–Ta: refitted on the RHEA9 binaries and adopted, L0 = +20000** (`../tmt_fit/`).
      The Marker et al. value (−154731.2) was fitted with a different Mo–Ta and Mo–Ti and is now
      **rejected**: on RHEA9 it opens a bcc miscibility gap at 1073–1273 K and has the opposite
@@ -83,7 +78,8 @@ Result of the first round: no ternary was adopted. The one change that came out 
 binary one, Mo–Ta, whose effect on multicomponent alloys is documented in
 `validation/mota_switch/README.md`. After the Mo–Ti and Mo–Ta refits, Ti–Mo–Ta was refitted on
 the RHEA9 binaries (`../tmt_fit/`). It is RHEA9's first and only ternary parameter:
-`L(BCC_A2,MO,TA,TI;0) = +20000`.
+`L(BCC_A2,MO,TA,TI;0) = +20000`. Ti–Nb–Ta was then checked the same way (`../tnt_fit/`):
+no parameter is needed, and Marker's is rejected.
 
 ## Next
 
@@ -97,6 +93,9 @@ the RHEA9 binaries (`../tmt_fit/`). It is RHEA9's first and only ternary paramet
   (`../tmt_fit/`); L0 = +20000 adopted. Nikitin's hcp solvus (1.5–3 at.%) remains
   unreproduced (model 0.4–0.7 at.%). That is an hcp question (the Ti–Mo hcp binary, or an hcp
   ternary), still open.
+- Ti–Nb–Ta: done (`../tnt_fit/`). No ternary adopted; Marker's rejected (it opens a bcc gap
+  inside Ti–Nb–Ta at 1073–1273 K). Open: the DFT disagreement (ML_RHEAs ≈ 0 vs Marker −52 kJ/mol)
+  could be settled by recomputing Marker's three compositions with the ML_RHEAs protocol.
 - Add ternaries beyond Ti–X–Y. The priorities are those that control Laves and HCP
   formation in the as-cast failures: Hf–Ti–Zr–Ta, Hf/Zr–V–Nb, and Cr–Nb–Ti.
   These need open phase-equilibrium data or new DFT.

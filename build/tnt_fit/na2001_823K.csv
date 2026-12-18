@@ -1,0 +1,9 @@
+# Na & Warnes, IEEE Trans. Appl. Supercond. 11 (2001) 3800, Nb-Ti-Ta, bcc phase-boundary points
+# (bcc / bcc+hcp) from XRD. Read off Marker et al. (Calphad 2018; OSTI 1543515) Fig. 11b, a vector
+# figure: circle centres located on a 600 dpi render, calibrated on lines fitted to the triangle
+# edges. Reading uncertainty about +-0.003 mole fraction. Only 823 K is used: Na & Warnes
+# considered their 673 K alloys not equilibrated, and Marker et al. left them out too.
+T_K,x_Nb,x_Ta
+823,0.4099,0.3748
+823,0.4887,0.2092
+823,0.4364,0.1770

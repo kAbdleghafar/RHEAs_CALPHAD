@@ -14,13 +14,14 @@ compensate for binary errors.
 - [x] Mo–Ta refit (`build/mota_refit/`).
 - [x] Hf/Zr binaries check: all nine kept (`build/hfzr_check/`).
 - [x] Ti–Mo–Ta bcc ternary: L0 = +20000 adopted, Marker's value rejected (`build/tmt_fit/`).
+- [x] Ti–Nb–Ta bcc ternary: none adopted; Marker's rejected, and the cause of the HfNbTaTiZr split found (`build/tnt_fit/`).
 
 ## Database: thermodynamics
 
-1. **Ti–Nb–Ta ternary (candidate, cause open).**
-   - Marker's L0/L1 (−136.6 kJ/mol) agrees with DFT, but it raises the HfNbTaTiZr solvus to 1530 K. The alloy is single bcc at 1473 K.
-   - Refit on the RHEA9 binaries, as for Ti–Mo–Ta: DFT excess from ML_RHEAs + Marker; Na et al. 823 K boundaries; the HfNbTaTiZr anneals as a constraint.
-   - `build/ternary/`
+1. **Ti–Nb–Ta: DFT disagreement (follow-up).**
+   - The ternary check is done (`build/tnt_fit/`): no ternary is adopted, and Marker's is rejected because it opens a bcc gap at 1073–1273 K, the cause of the HfNbTaTiZr split.
+   - Still open: ML_RHEAs gives about 0, Marker −52 kJ/mol. Recompute Marker's three compositions with the ML_RHEAs protocol (PBEsol and PBE).
+   - Ternary phase data near 1000–1200 K would constrain a ternary better than the 823 K points do.
 2. **Ti-corner hcp solvus.**
    - Nikitin's data put it at 1.5–3 at.%; the model gives 0.4–0.7 at.%.
    - Check the Ti–Mo hcp binary against the binary α-Ti solubility data first. Consider an hcp Ti–Mo–Ta ternary only if the binary is right.
