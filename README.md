@@ -28,6 +28,7 @@ solvus of alloys that contain them (see
 | `validation/mpea_ascast_9el*.csv`, `compare_ascast.py`, `ascast_validation.md` | 62 as-cast alloys from the MPEA dataset vs. RHEA9 predictions. |
 | `validation/mota_switch/` | Effect of the Mo–Ta switch (Kaufman 1991 → Turchi 2005) and of the Ti–Nb–Ta ternary on equiatomic and as-cast alloys. |
 | `build/dft_sqs/` | RHEA9 bcc binaries checked against the 252 SQS DFT energies of ML_RHEAs. |
+| `build/hfzr_check/` | The nine Hf/Zr binaries vs DFT: survey of 21 assessments, DFT-shifted variants, phase-diagram test; result: all kept. |
 | `build/mota_refit/`, `validation/mota_refit/` | Mo–Ta refit: survey of six assessments, fit to DFT, the 1200 K thermochemistry and the consensus lens, the refitted TDB, figure, DFT functional test (`dft_b2/`), and its effect on RHEA9. |
 | `build/timo_refit/`, `validation/timo_refit/` | Mo–Ti refit: survey of eight assessments, fit to DFT and the consensus phase diagram, the refitted TDB, figure, and its effect on RHEA9. |
 | `build/ternary/` | Ternary parameters: rule, DFT data (Marker et al. 2018), scripts, and the list of adopted/candidate/rejected parameters. |
@@ -353,12 +354,37 @@ are consistent with the SQS cells to within 1.2 kJ/mol. Findings:
 - Nb–Ta is right;
 - Mo–Ta is −10.9 kJ/mol at x = 0.5, between Kaufman (−5) and Turchi (−19); it has since been
   refitted (below), and the remaining difference is +2.2 ± 0.7 kJ/mol in the pair parameter;
-- the pairs that link Hf/Zr with Mo/Nb/Ta are 3–5 kJ/mol *more* repulsive in DFT than in
-  RHEA9.
+- the pairs that contain Hf or Zr are 1–6 kJ/mol (at x = 0.5) *more* repulsive in DFT than
+  in RHEA9. They were checked against their phase diagrams and kept (below).
 These are 0 K enthalpies, and Marker's PBE data disagree for some pairs, so a binary is
 changed only where the phase diagram and thermochemistry allow it, as for Mo–Ti and Mo–Ta.
 After both refits the rms difference over the 252 cells is 2.7 kJ/mol (4.1 before), and the
 largest remaining errors are in the Hf/Zr pairs.
+
+### Hf/Zr binaries: checked, kept
+
+The nine binaries with Hf or Zr were checked against their phase diagrams
+(`build/hfzr_check/`). All 21 SGTE assessments were mapped, together with each RHEA9 binary
+shifted to the DFT bcc enthalpy.
+
+- **The DFT shift contradicts the measured or agreed diagrams.** Examples:
+  - Nb–Zr bcc gap top: 1240 → 1710 K (experiment about 1250 K);
+  - Ti–Zr β-transus minimum: 880 → 1420 K (experiment 878 K);
+  - Ta–Zr gap: reaches the solidus (experiment: top 1775–1780 °C, about 100 K below the
+    solidus minimum);
+  - Hf–Mo eutectic: −260 K.
+- **Entropy cannot reconcile them.** Doing it through an excess entropy needs 2.7–5.6 J/mol/K
+  for four pairs and still misses other invariants by 70–210 K. For Ta–Zr, Mo–Zr and Hf–Ti,
+  where it roughly works, it leaves the bcc Gibbs energy at 1000–2000 K as it is in RHEA9.
+- **The DFT signal itself is not robust.** It changes sign for all Hf pairs (and Ti–Zr) when
+  the computed bcc Hf/Zr/Ti references replace the fitted ones, and Marker's PBE data point
+  the other way for Nb–Zr, Ta–Zr and Ti–Zr.
+
+All nine binaries are kept. Unlike Mo–Ti and Mo–Ta, their phase diagrams fix the
+high-temperature bcc interaction, and the 0 K references for bcc Hf, Zr and Ti are
+ill-defined (mechanically unstable).
+
+![Hf/Zr check](build/hfzr_check/fig_hfzr_check.png)
 
 ### Mo–Ta refit
 

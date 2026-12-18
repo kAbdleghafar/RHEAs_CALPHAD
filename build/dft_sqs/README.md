@@ -90,7 +90,8 @@ change sign, for the reason given above.
 3. **The pairs that link Hf/Zr with Mo/Nb/Ta come out *more* repulsive in DFT than in
    RHEA9** (by 3–5 kJ/mol). This is the opposite of the hypothesis that they are too
    repulsive, and it would strengthen the Hf–Zr-rich / refractory-rich bcc splits, not
-   weaken them.
+   weaken them. Checked against the phase diagrams in `../hfzr_check/`: the shift contradicts
+   them, and the signal changes sign with the bcc Hf/Zr/Ti references. All kept.
 4. These are 0 K enthalpies of relaxed SQS cells. CALPHAD L parameters also carry excess
    entropy and were fitted to phase diagrams, and the two DFT sets (PBEsol here, PBE in
    Marker) disagree on Mo–Nb, Nb–Zr and Ti–Zr by more than their scatter. **No binary is

@@ -87,8 +87,8 @@ round is a binary one, Mo–Ta. Its effect on multicomponent alloys is documente
   - Ti–Mo: done. Refitted to DFT and the consensus phase diagram (`../timo_refit/`).
   - Mo–Ta: done. Refitted to DFT, the 1200 K thermochemistry and the consensus lens
     (`../mota_refit/`).
-  - The Hf/Zr–Mo/Nb/Ta pairs are 3–5 kJ/mol more repulsive in DFT than in RHEA9. Check them
-    against their phase diagrams before changing anything.
+  - Hf/Zr pairs: done. Checked against their phase diagrams (`../hfzr_check/`); the DFT
+    shift contradicts them, so all nine are kept.
 - Refit Ti–Mo–Ta on the RHEA9 binaries (now both refitted) to the Nikitin 873 K data and the
   DFT points (ESPEI).
 - Add ternaries beyond Ti–X–Y. The priorities are those that control Laves and HCP
