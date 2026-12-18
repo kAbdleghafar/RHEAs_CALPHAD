@@ -8,6 +8,10 @@ PAW, 55/550 Ry, Gaussian smearing 0.009 Ry, 32–40 atoms, relaxed). There are 2
 101 ternary, 99 quaternary and 30 quinary/senary cells, and every pair appears in 44–128
 of them. The DFT data are not copied here; the outputs hold derived mixing enthalpies only.
 
+> The tables below are for RHEA9 **before the Mo–Ti refit** (Saunders 1998 Mo–Ti). After the
+> refit (`../timo_refit/`) the Mo–Ti difference is +0.8 ± 1.0 kJ/mol (was −32.5 in dW) and
+> the overall rms is 4.07 kJ/mol; see `../timo_refit/dft_sqs_after/`.
+
     python build/dft_sqs/compare_sqs.py ML_RHEAs/data/C44_extended_2NN_network_descriptors.csv \
         database/RHEA9-SGTE.tdb OUT_DIR \
         --pure ML_RHEAs/data/pure_elements.csv --pure build/dft_sqs/kmesh_test/pure_elements_NbTa.csv \
@@ -90,7 +94,8 @@ change sign, for the reason given above.
    entropy and were fitted to phase diagrams, and the two DFT sets (PBEsol here, PBE in
    Marker) disagree on Mo–Nb, Nb–Zr and Ti–Zr by more than their scatter. **No binary is
    changed on this basis alone.** A change must also keep the binary phase diagram:
-   "DFT proposes, phase equilibria decide." Ti–Mo is the first candidate for a refit.
+   "DFT proposes, phase equilibria decide." Ti–Mo has since been refitted that way
+   (`../timo_refit/`).
 
 ## `kmesh_test/`
 

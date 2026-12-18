@@ -83,8 +83,7 @@ round is a binary one, Mo–Ta. Its effect on multicomponent alloys is documente
 ## Next
 
 - Binaries, from the check against the ML_RHEAs SQS energies (`../dft_sqs/`):
-  - Ti–Mo is too repulsive in bcc by about 8 kJ/mol at x = 0.5. Both DFT sets agree, so it
-    is the first to refit (with the Ti–Mo phase diagram).
+  - Ti–Mo: done. Refitted to DFT and the consensus phase diagram (`../timo_refit/`).
   - Mo–Ta: DFT gives −10.9 kJ/mol at x = 0.5, between Kaufman 1991 and Turchi 2005.
   - The Hf/Zr–Mo/Nb/Ta pairs are 3–5 kJ/mol more repulsive in DFT than in RHEA9. Check them
     against their phase diagrams before changing anything.

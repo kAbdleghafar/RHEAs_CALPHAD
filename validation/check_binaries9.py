@@ -15,7 +15,7 @@ from pycalphad import Database, equilibrium, variables as v
 
 warnings.filterwarnings("ignore")
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "build"))
-from build_rhea9 import SELECTION, DROP_PHASES  # noqa: E402
+from build_rhea9 import SELECTION, DROP_PHASES, REFIT_DIR  # noqa: E402
 
 T_GRID = np.arange(500.0, 3501.0, 150.0)
 X_GRID = np.linspace(0.02, 0.98, 25)
@@ -36,7 +36,7 @@ def stable(db, comps, xel, drop=()):
 
 
 def main(merged_path, sgte_dir, harm_dir, out_csv):
-    dirs = {"sgte": sgte_dir, "harm": harm_dir}
+    dirs = {"sgte": sgte_dir, "harm": harm_dir, "refit": REFIT_DIR}
     merged = Database(merged_path)
     rows = []
     for system, (dkey, name) in SELECTION.items():

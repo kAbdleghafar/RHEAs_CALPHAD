@@ -1,6 +1,6 @@
 $ ======================================================================
 $  RHEA9-SGTE: open CALPHAD database for Cr-Hf-Mo-Nb-Ta-Ti-V-W-Zr
-$  Built 2026-12-17 by build_rhea9.py from
+$  Built 2026-12-18 by build_rhea9.py from
 $    B. Hallstedt, The SGTE collection of binary datasets,
 $    Calphad 89 (2025) 102833, doi:10.1016/j.calphad.2025.102833
 $  Licence: CC BY 4.0 (as the source). Cite Hallstedt (2025) and
@@ -38,7 +38,7 @@ $   Hf-Ti  HfTi-97Bit-LB      H. Bittermann, P. Rogl, J. Phase Equilib., 18, 24-
 $   Hf-Zr  HfZr-02Bit         H. Bittermann, P. Rogl, J. Phase Equilib., 23, 218-35(2002). Dataset created 2014.11.02 by Bengt Hallstedt. 2021.01.17: Modified for use with GES6. ------------------------------------------------------------------------------
 $   Mo-Nb  MoNb-80Che-LB      P.-Y. Chevalier, unpublished, 1980. Dataset created 2014.04.06 by Bengt Hallstedt. 2021.01.31: Modified for use with GES6. ------------------------------------------------------------------------------
 $   Mo-Ta  MoTa-05Tur         P.E.A. Turchi, V. Drchal, J. Kudrnovsky, C. Colinet, L. Kaufman, Z.-K. Liu, Phys. Rev. B, 71, 094206(2005). Dataset created 2023.10.20 by Bengt Hallstedt. Enthalpy of mixing in bcc and B2 ordering energies are supported by DFT
-$   Mo-Ti  MoTi-98Sau-LB      N. Saunders, COST 507, Final report round 2, 1998. Dataset created 2014.04.06 by Bengt Hallstedt. 2021.01.31: Modified for use with GES6. ------------------------------------------------------------------------------
+$   Mo-Ti  MoTi-26fit         this work (build/timo_refit/): bcc, liquid and hcp interactions of MoTi-98Sau-LB refitted to DFT and the consensus phase diagram; N. Saunders, COST 507, Final report round 2, 1998. Dataset created 2014.04.06 by Bengt Hallstedt. 2021.01.31: Modified for use with GES6. ------------------------------------------------------------------------------
 $   Mo-Zr  MoZr-03Jer-LB      (Included in LB Vol. 5) R. Jerlerud Perez, B. Sundman, Calphad, 27, 253-62(2003). Dataset created 2010.09.27 by Bengt Hallstedt. 2021.01.31: Modified for use with GES6.
 $   Nb-Ta  NbTa-04Xio-LB      W. Xiong, Y. Du, Y. Li, B.Y. Huang, H.H. Xu, H.L. Chen, Z. Pan, Calphad, 28, 133-40(2004). Dataset created 2014.04.06 by Bengt Hallstedt. 2021.01.31: Modified for use with GES6.
 $   Nb-Ti  NbTi-01Zha-LB      Y. Zhang, H. Liu, Z. Jin, Calphad, 25, 305-17(2001). Dataset created 2010.02.14 by Bengt Hallstedt. 2021.01.31: Modified for use with GES6. Original dataset includes the metastable (at normal pressure) omega phase.
@@ -69,7 +69,7 @@ $   Ti-W   TiW-96Jon-LB       S. Jonsson, Z. Metallkd., 87, 784-87(1996). Datase
 $   W-Zr   WZr-05Che-LB-C15   P.-Y. Chevalier, unpublished, 2005. Dataset created 2013.04.21 by Bengt Hallstedt. 2021.02.05: Modified for use with GES6. ------------------------------------------------------------------------------
 $ ======================================================================
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
-$ Date: 2026-12-17 22:14
+$ Date: 2026-12-18 13:25
 $ Components: CR, HF, MO, NB, TA, TI, V, VA, W, ZR
 $ Phases: BCC_A2, C14_LAVES, C15_LAVES, C36_LAVES, FCC_A1, HCP_A3, LIQUID,
 $  OMEGA_C32
@@ -708,13 +708,14 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 $                                   MO-TI                                    $
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-PARAMETER L(BCC_A2,MO,TI:VA;0) 0.01 2000.0; , N !
-PARAMETER L(BCC_A2,MO,TI:VA;1) 0.01 -2000.0; , N !
+PARAMETER L(BCC_A2,MO,TI:VA;0) 0.01 -32420.82+6.99*T; , N !
+PARAMETER L(BCC_A2,MO,TI:VA;1) 0.01 -12929.69; , N !
 PARAMETER G(C15_LAVES,MO:TI;0) 298.15 60000+GHSERTI+2*GHSERMO; 6000 N !
 PARAMETER G(C15_LAVES,TI:MO;0) 298.15 60000+GHSERMO+2*GHSERTI; 6000 N !
 PARAMETER L(FCC_A1,MO,TI:VA;0) 0.01 16500.0; , N !
-PARAMETER L(HCP_A3,MO,TI:VA;0) 0.01 22760.0-6.0*T; , N !
-PARAMETER L(LIQUID,MO,TI;0) 0.01 -9000.0+2.0*T; , N !
+PARAMETER L(HCP_A3,MO,TI:VA;0) 0.01 12314.89-10.22*T; , N !
+PARAMETER L(LIQUID,MO,TI;0) 0.01 -25800.26+2.09*T; , N !
+PARAMETER L(LIQUID,MO,TI;1) 0.01 -7549.31; , N !
 
 
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$

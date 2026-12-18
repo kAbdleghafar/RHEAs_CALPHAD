@@ -1,0 +1,263 @@
+{
+ "variant": "A",
+ "parameters": {
+  "a0": -32663.97,
+  "b0": 6.87,
+  "a1": -13272.27,
+  "c0": -26109.37,
+  "d0": 1.99,
+  "c1": -7905.04,
+  "e0": 12167.19,
+  "f0": -10.17
+ },
+ "std_errors": {
+  "a0": 2684.92,
+  "b0": 1.87,
+  "a1": 2399.1,
+  "c0": 7221.96,
+  "d0": 3.82,
+  "c1": 2386.53,
+  "e0": 4038.17,
+  "f0": 4.32
+ },
+ "cost": 11.73159955315621,
+ "nfev": 20,
+ "dft": [
+  {
+   "x": 0.125,
+   "src": "ML_RHEAs",
+   "dH_DFT": -3.39,
+   "dH_fit": -2.48,
+   "dH_Saunders": 0.38
+  },
+  {
+   "x": 0.1875,
+   "src": "ML_RHEAs",
+   "dH_DFT": -4.79,
+   "dH_fit": -3.71,
+   "dH_Saunders": 0.5
+  },
+  {
+   "x": 0.25,
+   "src": "ML_RHEAs",
+   "dH_DFT": -5.54,
+   "dH_fit": -4.88,
+   "dH_Saunders": 0.56
+  },
+  {
+   "x": 0.375,
+   "src": "ML_RHEAs",
+   "dH_DFT": -6.85,
+   "dH_fit": -6.88,
+   "dH_Saunders": 0.59
+  },
+  {
+   "x": 0.5,
+   "src": "ML_RHEAs",
+   "dH_DFT": -9.41,
+   "dH_fit": -8.17,
+   "dH_Saunders": 0.5
+  },
+  {
+   "x": 0.25,
+   "src": "Marker2018",
+   "dH_DFT": -4.35,
+   "dH_fit": -4.88,
+   "dH_Saunders": 0.56
+  },
+  {
+   "x": 0.5,
+   "src": "Marker2018",
+   "dH_DFT": -7.31,
+   "dH_fit": -8.17,
+   "dH_Saunders": 0.5
+  },
+  {
+   "x": 0.75,
+   "src": "Marker2018",
+   "dH_DFT": -7.0,
+   "dH_fit": -7.37,
+   "dH_Saunders": 0.19
+  }
+ ],
+ "boundaries": [
+  {
+   "quantity": "TL_0.1",
+   "target": 2050.0,
+   "sigma": 15.1,
+   "fit": 2044.0,
+   "Saunders_hull": 2026.0
+  },
+  {
+   "quantity": "TS_0.1",
+   "target": 2015.0,
+   "sigma": 17.7,
+   "fit": 2002.0,
+   "Saunders_hull": 1996.0
+  },
+  {
+   "quantity": "TL_0.2",
+   "target": 2145.0,
+   "sigma": 17.5,
+   "fit": 2161.0,
+   "Saunders_hull": 2137.0
+  },
+  {
+   "quantity": "TS_0.2",
+   "target": 2095.0,
+   "sigma": 21.0,
+   "fit": 2074.0,
+   "Saunders_hull": 2062.0
+  },
+  {
+   "quantity": "TL_0.3",
+   "target": 2260.0,
+   "sigma": 20.7,
+   "fit": 2272.0,
+   "Saunders_hull": 2251.0
+  },
+  {
+   "quantity": "TS_0.3",
+   "target": 2175.0,
+   "sigma": 21.9,
+   "fit": 2158.0,
+   "Saunders_hull": 2140.0
+  },
+  {
+   "quantity": "TL_0.4",
+   "target": 2370.0,
+   "sigma": 25.9,
+   "fit": 2377.0,
+   "Saunders_hull": 2365.0
+  },
+  {
+   "quantity": "TS_0.4",
+   "target": 2260.0,
+   "sigma": 25.5,
+   "fit": 2254.0,
+   "Saunders_hull": 2227.0
+  },
+  {
+   "quantity": "TL_0.5",
+   "target": 2480.0,
+   "sigma": 17.3,
+   "fit": 2476.0,
+   "Saunders_hull": 2470.0
+  },
+  {
+   "quantity": "TS_0.5",
+   "target": 2365.0,
+   "sigma": 48.1,
+   "fit": 2359.0,
+   "Saunders_hull": 2323.0
+  },
+  {
+   "quantity": "TL_0.6",
+   "target": 2570.0,
+   "sigma": 19.6,
+   "fit": 2572.0,
+   "Saunders_hull": 2572.0
+  },
+  {
+   "quantity": "TS_0.6",
+   "target": 2470.0,
+   "sigma": 18.5,
+   "fit": 2470.0,
+   "Saunders_hull": 2431.0
+  },
+  {
+   "quantity": "TL_0.7",
+   "target": 2670.0,
+   "sigma": 20.7,
+   "fit": 2662.0,
+   "Saunders_hull": 2662.0
+  },
+  {
+   "quantity": "TS_0.7",
+   "target": 2575.0,
+   "sigma": 19.6,
+   "fit": 2581.0,
+   "Saunders_hull": 2545.0
+  },
+  {
+   "quantity": "TL_0.8",
+   "target": 2755.0,
+   "sigma": 19.3,
+   "fit": 2749.0,
+   "Saunders_hull": 2749.0
+  },
+  {
+   "quantity": "TS_0.8",
+   "target": 2685.0,
+   "sigma": 16.9,
+   "fit": 2692.0,
+   "Saunders_hull": 2662.0
+  },
+  {
+   "quantity": "TL_0.9",
+   "target": 2835.0,
+   "sigma": 15.0,
+   "fit": 2827.0,
+   "Saunders_hull": 2827.0
+  },
+  {
+   "quantity": "TS_0.9",
+   "target": 2795.0,
+   "sigma": 15.0,
+   "fit": 2797.0,
+   "Saunders_hull": 2782.0
+  },
+  {
+   "quantity": "Tbeta_0.02",
+   "target": 1110.0,
+   "sigma": 15.0,
+   "fit": 1111.0,
+   "Saunders_hull": 1111.0
+  },
+  {
+   "quantity": "Tbeta_0.04",
+   "target": 1070.0,
+   "sigma": 18.5,
+   "fit": 1072.0,
+   "Saunders_hull": 1072.0
+  },
+  {
+   "quantity": "Tbeta_0.06",
+   "target": 1040.0,
+   "sigma": 23.9,
+   "fit": 1036.0,
+   "Saunders_hull": 1036.0
+  },
+  {
+   "quantity": "Tbeta_0.10",
+   "target": 975.0,
+   "sigma": 29.6,
+   "fit": 973.0,
+   "Saunders_hull": 973.0
+  },
+  {
+   "quantity": "Tbeta_0.14",
+   "target": 925.0,
+   "sigma": 45.0,
+   "fit": 913.0,
+   "Saunders_hull": 919.0
+  }
+ ],
+ "alpha_driving_force_J": [
+  {
+   "T": 800.0,
+   "x_alpha": 0.0017,
+   "fit": 219.9
+  },
+  {
+   "T": 900.0,
+   "x_alpha": 0.0031,
+   "fit": -136.6
+  },
+  {
+   "T": 1000.0,
+   "x_alpha": 0.0037,
+   "fit": -188.8
+  }
+ ]
+}

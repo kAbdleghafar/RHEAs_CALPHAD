@@ -88,11 +88,12 @@ parameter,source_dataset
 "L(FCC_A1,MO,TA:VA;1)",MoTa-05Tur
 "L(HCP_A3,MO,TA:VA;0)",MoTa-05Tur
 "L(HCP_A3,MO,TA:VA;1)",MoTa-05Tur
-"L(LIQUID,MO,TI;0)",MoTi-98Sau-LB
-"L(BCC_A2,MO,TI:VA;0)",MoTi-98Sau-LB
-"L(BCC_A2,MO,TI:VA;1)",MoTi-98Sau-LB
-"L(HCP_A3,MO,TI:VA;0)",MoTi-98Sau-LB
-"L(FCC_A1,MO,TI:VA;0)",MoTi-98Sau-LB
+"L(LIQUID,MO,TI;0)",MoTi-26fit
+"L(LIQUID,MO,TI;1)",MoTi-26fit
+"L(BCC_A2,MO,TI:VA;0)",MoTi-26fit
+"L(BCC_A2,MO,TI:VA;1)",MoTi-26fit
+"L(HCP_A3,MO,TI:VA;0)",MoTi-26fit
+"L(FCC_A1,MO,TI:VA;0)",MoTi-26fit
 "G(C15_LAVES,ZR:ZR;0)",MoZr-03Jer-LB
 "L(LIQUID,MO,ZR;0)",MoZr-03Jer-LB
 "L(LIQUID,MO,ZR;1)",MoZr-03Jer-LB
