@@ -1,0 +1,64 @@
+# Remaining tasks
+
+Pinned list of open work, as of 2026-12-18 (after commit 84f0dd1, the Ti–Mo–Ta ternary).
+Tick items off here when they are done. Each item names the evidence that should decide it,
+following the repository rule: **DFT proposes, phase equilibria decide**. Ternaries must not
+compensate for binary errors.
+
+## Done (for reference)
+
+- [x] RHEA6-SGTE and RHEA9-SGTE built from the SGTE binary collection. All 36 binaries are reproduced exactly.
+- [x] As-cast validation: 62 MPEA alloys; feasibility count for an ML classifier (`feasibility/`).
+- [x] DFT check of the bcc binaries against the ML_RHEAs SQS set, with a k-mesh test (`build/dft_sqs/`).
+- [x] Mo–Ti refit (`build/timo_refit/`).
+- [x] Mo–Ta refit (`build/mota_refit/`).
+- [x] Hf/Zr binaries check: all nine kept (`build/hfzr_check/`).
+- [x] Ti–Mo–Ta bcc ternary: L0 = +20000 adopted, Marker's value rejected (`build/tmt_fit/`).
+
+## Database: thermodynamics
+
+1. **Ti–Nb–Ta ternary (candidate, cause open).**
+   - Marker's L0/L1 (−136.6 kJ/mol) agrees with DFT, but it raises the HfNbTaTiZr solvus to 1530 K. The alloy is single bcc at 1473 K.
+   - Refit on the RHEA9 binaries, as for Ti–Mo–Ta: DFT excess from ML_RHEAs + Marker; Na et al. 823 K boundaries; the HfNbTaTiZr anneals as a constraint.
+   - `build/ternary/`
+2. **Ti-corner hcp solvus.**
+   - Nikitin's data put it at 1.5–3 at.%; the model gives 0.4–0.7 at.%.
+   - Check the Ti–Mo hcp binary against the binary α-Ti solubility data first. Consider an hcp Ti–Mo–Ta ternary only if the binary is right.
+   - Optional: obtain Nikitin & Mikheyev, Russ. Metall. (1971) 144, to replace the points read off Marker's figure.
+   - `build/tmt_fit/`
+3. **Ternaries beyond Ti–X–Y that control Laves/HCP in the as-cast failures.**
+   - Systems: Hf–Ti–Zr–Ta, Hf/Zr–V–Nb, Cr–Nb–Ti.
+   - Multiphase recall is only 3/12, and CrNbTaTi is the one single-bcc miss.
+   - These need open phase-equilibrium data or new DFT (SQS and Laves endmembers).
+4. **Laves solubility.**
+   - Laves dissolves only Hf, Mo and Zr (Nb, Ta and Ti are missing), and the 76 estimated endmembers are set clearly unstable.
+   - DFT C15/C14 endmember energies for Nb, Ta, Ti, V and W would replace the estimates.
+5. **Cr–Ti C36.**
+   - The selected assessment (Saunders 1998) has no C36, although TiCr₂ is C36 at high T.
+   - Check other open Cr–Ti assessments.
+6. **Hf/Zr references.**
+   - The DFT pair signal for Hf/Zr–Mo/Nb/Ta changes sign with the bcc Hf/Zr/Ti reference.
+   - Revisit only with a better reference (e.g. phonon-stabilised bcc or AIMD), not by refitting the binaries.
+7. **Ti–Mo bcc gap.** The disputed bcc miscibility gap (Terauchi 1977) is not reproduced. Keep it documented; no action unless new data appear.
+8. **Al (9 + Al).** Al binaries and an ordered bcc (A2/B2) model are needed for Al-containing RHEAs.
+
+## Validation
+
+9. **Annealed-alloy benchmark.**
+   - Use equilibrium (annealed) phase data rather than as-cast; this is the proper test of CALPHAD.
+   - Start from HfNbTaTiZr (`validation/annealed_HfNbTaTiZr.py`) and extend it to Mo-, V-, Cr- and W-containing alloys.
+10. **Curation of the as-cast set.** Resolve the conflicting labels (`conflict` column) and add DOIs for each observation before using it for the ML model or the paper.
+
+## ML and paper
+
+11. **ML as-cast phase model.**
+    - Feasibility is done.
+    - Train it on composition + CALPHAD features (solvus, bcc window, freezing range) plus the ML_RHEAs descriptors, and compare with CALPHAD alone (AUC 0.72 overall, 0.52 within six elements).
+12. **Paper: an open CALPHAD database for RHEAs.**
+    - Methods: sources, merging, Laves harmonisation, the DFT checks, and the refits (Mo–Ti, Mo–Ta), the Hf/Zr check and the Ti–Mo–Ta ternary.
+    - Validation: binaries, as-cast and annealed.
+    - Limitations.
+    - Figures exist in each `build/*/` folder.
+13. **Release.**
+    - Open a pull request from `claude/rhea6-sgte-database-1797526242` when ready (not opened yet).
+    - Tag a version, and archive it with a DOI (e.g. Zenodo).

@@ -9,6 +9,8 @@ solvus of alloys that contain them (see
 [RHEA9-SGTE](#rhea9-sgte-cr-hf-mo-nb-ta-ti-v-w-zr)). It runs with
 [pycalphad](https://pycalphad.org); no commercial software or database is needed.
 
+**Open work is pinned in [`TASKS.md`](TASKS.md).**
+
 ## Contents
 
 | Path | Description |
