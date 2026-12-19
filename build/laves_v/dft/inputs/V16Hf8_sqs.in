@@ -18,7 +18,9 @@
 /
 &electrons
   conv_thr=1e-8
-  mixing_beta=0.3
+  mixing_beta=0.2
+  mixing_mode='local-TF'
+  mixing_ndim=12
 /
 &ions
 /
