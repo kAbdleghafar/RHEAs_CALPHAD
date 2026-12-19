@@ -1,0 +1,4 @@
+bcc V16Nb8 SQS, first SCF step (unrelaxed): E_f = +7.45 kJ/mol-atom (P = -15.91 kbar, total force 0.137283 Ry/bohr)
+C15 V2Nb (relaxed): E_f = -4.14 kJ/mol-atom
+C15 - bcc <= -11.59 kJ/mol-atom: PBE puts a V2Nb Laves phase below the bcc solid solution,
+but the V-Nb system has no Laves phase.

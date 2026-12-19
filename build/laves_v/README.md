@@ -54,16 +54,25 @@ Nb–V–Zr / Ti–V–Zr alloys, or new DFT. The ML_RHEAs SQS set has no V.
 For the CrTaVW alloys the analogous question is the solubility of W in (Cr,V)₂Ta. The Cr:W and
 V:W endmembers are also +60 kJ/mol estimates, which is TASKS.md item 4.
 
+## 4. DFT for the Laves endmembers and site mixing (`dft/`, `apply_dft.py`, `apply_W/`)
+
+- 0 K PBE C15 energies for 22 cells: the assessed compounds, the estimated endmembers, and mixed-site cells.
+- **Calibration fails.** On the assessed compounds PBE is off by ±9–11 kJ/mol-atom in both directions: ZrV₂ and HfV₂ come out unstable, while TaV₂, Cr₂Ti and ZrW₂ are overbound.
+- **False Laves phases.** PBE puts a V₂Nb Laves at least 11.6 kJ/mol-atom below the bcc solid solution, and the raw V₂W energy makes Laves stable in binary V–W. Neither system has a Laves phase.
+- **Below DFT resolution.** The 2–7 kJ/mol the alloys need is smaller than the DFT error, so no DFT Laves parameter is adopted.
+- **Indicative:** Zr–Nb and Zr–Ti mixing on the Laves large site is repulsive (+6 to +7 kJ/mol-formula), so the Laves is unlikely to dissolve Nb or Ti alongside Zr. Details in `dft/README.md`.
+
 ## Decision
 
 - RHEA9 is not changed. A fix would mean adding ternary parameters fitted to compiled, partly ambiguous labels: "Sec.", unknown anneal times, possible cooling products.
 - Next steps (TASKS.md items 3 and 4):
   - measured Laves compositions in NbTiV2Zr / HfNbTiVZr (Senkov 2013; Fazakas 2014);
-  - Nb–V–Zr and Ti–V–Zr ternary isothermal sections;
-  - DFT for C15 V₄(Zr,Nb)₂ / V₄(Zr,Ti)₂ cells (6-atom primitive C15: cheap) and the W endmembers.
+  - Nb–V–Zr and Ti–V–Zr ternary isothermal sections.
+- The C15 DFT has been done (section 4). It cannot decide the question.
 
 ## Files
 
 - `v_laves_df.py`: C15 driving forces in the V alloys; ZrV₂ / HfV₂ stability limits.
 - `crtavw_df.py`: C15 driving force in the CrTaVW alloys and in Cr₂Ta / V₂Ta.
 - `sensitivity.py sensitivity.csv`: the V:Nb / V:Ti endmember scan.
+- `dft/`: C15 and reference DFT (see `dft/README.md`); `apply_dft.py` → `apply_W/checks.csv`, `apply_W/parameters.csv`.

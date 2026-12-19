@@ -38,7 +38,7 @@ solvus of alloys that contain them (see
 | `build/tmt_fit/`, `validation/tmt_fit/` | Ti–Mo–Ta bcc ternary fitted on the RHEA9 binaries: DFT ternary excess, Nikitin 873 K data (digitized), scan of L0, figure, and its effect on RHEA9. Adopted L0 = +20000. |
 | `build/hcp_check/` | Ti-corner hcp (α-Ti) solvus: Mo and Ta α solubility vs binary data and assessments, Ti–Mo–Ta corner at 873 K vs Nikitin. RHEA9 unchanged; no hcp ternary. |
 | `validation/annealed/` | Annealed-alloy benchmark: 29 heat-treated alloys (compiled list, primary references), RHEA9 phases at the anneal temperature; class accuracy 0.92. |
-| `build/laves_v/` | Why RHEA9 misses the V- and W-Laves: driving forces, binary checks, endmember sensitivity. Result: a ternary description is needed; RHEA9 unchanged. |
+| `build/laves_v/` | Why RHEA9 misses the V- and W-Laves: driving forces, binary checks, endmember sensitivity, and C15 DFT (`dft/`, PBE, 22 cells). Result: a ternary description is needed; DFT is too inaccurate for it; RHEA9 unchanged. |
 | `validation/binary_reproduction.csv` | The result: 15 binaries, 0 mismatches. |
 | `validation/equiatomic_HfMoNbTaTiZr*.csv` | Predictions for six as-cast equiatomic alloys from the literature. |
 | `validation/annealed_HfNbTaTiZr.py`, `*_output.txt` | Phases and phase compositions of HfNbTaTiZr at 427–1227 °C, compared with annealing studies. |
@@ -501,7 +501,9 @@ The RHEA6 limitations apply. In addition:
 - **Laves phases in V- and W-containing alloys are under-predicted.** This holds as cast
   (HfNbTiVZr; HfNbTaTiWZr; HfMoNbTaTiWZr) and annealed (NbTiV2Zr, HfNbTiVZr, CrTaVW
   family): the C15 is 2–5 kJ/mol short (`build/laves_v/`). The estimated endmembers alone
-  cannot fix it; ternary data or DFT are needed.
+  cannot fix it. 0 K DFT of the C15 cells (`build/laves_v/dft/`) is off by about ±10 kJ/mol-atom on
+  the assessed Laves phases and predicts false V₂Nb / V₂W Laves, so it cannot fix it either.
+  Ternary phase data are needed.
 - **Al is not included.** Al-containing RHEAs (often B2-ordered) need Al binaries and an
   ordered BCC model.
 

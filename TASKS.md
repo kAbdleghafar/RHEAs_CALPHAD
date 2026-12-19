@@ -16,6 +16,7 @@ compensate for binary errors.
 - [x] Ti–Mo–Ta bcc ternary: L0 = +20000 adopted, Marker's value rejected (`build/tmt_fit/`).
 - [x] Ti–Nb–Ta bcc ternary: none adopted; Marker's rejected, and the cause of the HfNbTaTiZr split found (`build/tnt_fit/`).
 - [x] Ti–Nb–Ta DFT disagreement traced to one Marker binary energy (Ti0.5Nb0.5), checked by a PBE recalculation (`build/tnt_fit/dft_relax/`).
+- [x] C15 Laves DFT (22 cells and references): too inaccurate (±10 kJ/mol-atom) for the V/W-Laves question; no parameters adopted (`build/laves_v/dft/`).
 - [x] Annealed benchmark started (29 entries) and the as-cast misses sorted into kinetic vs thermodynamic (`validation/annealed/`, `build/laves_v/`).
 - [x] Ti-corner hcp solvus: both binaries match the α-Ti data, and Nikitin's corner points are internally inconsistent; no hcp ternary (`build/hcp_check/`).
 
@@ -32,12 +33,18 @@ compensate for binary errors.
 
 3. **V-Laves ternaries (narrowed by the annealed benchmark).**
    - `validation/annealed/`, `build/laves_v/`: the real thermodynamic gap is the (Zr,Hf)V₂ Laves in NbTiV2Zr (1473 K) and HfNbTiVZr (1073 K, also as cast). RHEA9's C15 is short by 5.0 and 1.8 kJ/mol; the ZrV₂ and HfV₂ binaries are right.
-   - The V:Nb / V:Ti endmembers cannot close the gap without making Laves stable in binary V–Nb / V–Ti. It needs a ternary (Laves large-site mixing, or bcc Nb–V–Zr / Ti–V–Zr / Hf–Nb–V), from ternary phase data (Laves compositions in Senkov 2013 and Fazakas 2014; Nb–V–Zr and Ti–V–Zr sections) or DFT (the 6-atom C15 V₄(Zr,X)₂ cells are cheap). ML_RHEAs has no V.
+   - The V:Nb / V:Ti endmembers cannot close the gap without making Laves stable in binary V–Nb / V–Ti. It needs a ternary (Laves large-site mixing, or bcc Nb–V–Zr / Ti–V–Zr / Hf–Nb–V).
+   - C15 DFT done (`build/laves_v/dft/`): it cannot decide this. PBE is off by ±9–11 kJ/mol-atom on the assessed Laves phases, and it predicts false V₂Nb / V₂W Laves phases. Indicatively, Zr–Nb / Zr–Ti large-site mixing is repulsive, so a bcc-side ternary is more likely.
+   - What remains: ternary phase data (Laves compositions in Senkov 2013 and Fazakas 2014; Nb–V–Zr and Ti–V–Zr isothermal sections).
    - Dropped from this item: Cr–Nb–Ti (the CrNbTaTi as-cast miss is kinetic; RHEA9 predicts the Laves seen after 1673 K) and Hf–Ti–Zr–Ta (the as-cast hcp is martensite).
 4. **Laves solubility.**
    - Laves dissolves only Hf, Mo and Zr (Nb, Ta and Ti are missing), and the 76 estimated endmembers are set clearly unstable.
    - DFT C15/C14 endmember energies for Nb, Ta, Ti, V and W would replace the estimates.
    - W first: the sintered CrTaVW alloys show (Cr,V)₂Ta Laves, but RHEA9 gives bcc+bcc, missing by 3.3–4.1 kJ/mol at 1773 K, because Cr:W and V:W are estimates (`build/laves_v/`).
+   - 0 K DFT endmembers are not accurate enough (`build/laves_v/dft/`): the raw V₂W / Cr₂W values create Laves phases in binary V–W / Cr–W, and they still give no Laves in CrTaVW.
+   - Options:
+     - finite-temperature DFT (phonons or AIMD) for a few key endmembers, with full SQS bcc references (costly);
+     - fit the estimates to measured Laves solubilities, where they exist.
 5. **Cr–Ti C36.**
    - The selected assessment (Saunders 1998) has no C36, although TiCr₂ is C36 at high T.
    - Check other open Cr–Ti assessments.
