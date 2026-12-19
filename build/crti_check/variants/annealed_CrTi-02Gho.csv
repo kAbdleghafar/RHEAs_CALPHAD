@@ -1,0 +1,30 @@
+alloy,T_K,process,observed,T_solidus_K,T_solvus_K,first_second_phase,predicted,bcc_frac,laves_frac,hcp_frac,status,exclude,note
+CrMoNbTi,1673,anneal,BCC,1923.4,1598.4,C15_LAVES,BCC_A2,1.0,0.0,0.0,ok,False,
+CrMoTaTi,1673,anneal,BCC+Laves,1951.6,1723.4,C15_LAVES,BCC_A2+C15_LAVES,0.9271,0.0729,0.0,ok,False,
+CrNbTaTi,1673,anneal,BCC+Sec.,1820.3,1820.3,C15_LAVES,BCC_A2+C15_LAVES,0.8013,0.1987,0.0,ok,False,
+CrNbTiW,1673,anneal,BCC+Sec.,1839.1,1662.9,C15_LAVES,BCC_A2,1.0,0.0,0.0,ok,False,
+Cr3NbTiZr,1473,anneal,BCC+Laves,1648.4,1648.4,C15_LAVES,BCC_A2+C15_LAVES,0.2201,0.7799,0.0,ok,False,
+CrNbTiZr,1473,anneal,BCC+Sec.,1635.9,1635.9,C15_LAVES,BCC_A2+C15_LAVES,0.6803,0.3197,0.0,ok,False,
+CrNbTiVZr,1473,anneal,BCC+Sec.,1576.6,1576.6,C15_LAVES,BCC_A2+C15_LAVES,0.8093,0.1907,0.0,ok,False,
+NbTiVZr,1473,anneal,BCC+Sec.,1732.8,723.4,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,True,fine intragranular precipitates in an essentially single bcc; likely formed on cooling (King et al. Data Brief 24 (2019) 103921: bcc + hcp after 2 K/min cooling)
+NbTiV2Zr,1473,anneal,2BCC+Sec.,1665.8,814.1,C15_LAVES,BCC_A2,1.0,0.0,0.0,ok,False,
+CrHfNbTiZr,1173,anneal,BCC+Laves,1654.3,1654.3,C15_LAVES,BCC_A2+C15_LAVES,0.7073,0.2927,0.0,ok,False,
+HfNbTiVZr,1073,anneal,BCC+Laves,1760.1,1010.9,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
+HfNbTiVZr,873,anneal,BCC,1760.1,1010.9,BCC_A2#2,BCC_A2+HCP_A3,0.5872,0.0,0.4128,ok,True,low T: may be kinetically limited
+HfNbTaTi,1673,anneal,BCC,2264.1,1165.8,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
+HfNbTaZr,2073,anneal,BCC+HCP,2242.2,1510.9,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,True,hcp cannot be stable at 2073 K: formed on cooling
+HfNbTiZr,1073,anneal,BCC,2048.4,1048.4,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
+HfMoNbTiZr,1373,anneal,BCC,2045.3,1252.5,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
+HfNbTaTiZr,1473,anneal,BCC,2120.3,1288.2,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
+HfNbTaTiZr,1073,anneal,BCC+HCP,2120.3,1288.2,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,nanocrystalline: fast kinetics
+HfNbTaTiZr,773,anneal,2BCC+HCP,2120.3,1288.2,BCC_A2#2,BCC_A2+HCP_A3,0.4364,0.0,0.5636,ok,False,nanocrystalline: fast kinetics
+Hf15Nb20Ta10Ti30Zr25,1270,anneal,BCC,2029.7,1120.3,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
+Hf28Nb5Ta5Ti35Zr28,1270,anneal,BCC,1998.4,1045.3,HCP_A3,BCC_A2,1.0,0.0,0.0,ok,False,reference attribution uncertain
+MoNbTaTi,1673,anneal,BCC,2520.3,700.0,none above 700 K,BCC_A2,1.0,0.0,0.0,ok,False,
+NbTaTiW,1673,anneal,BCC,2535.9,1391.6,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
+MoNbTaTiW,1673,anneal,BCC,2629.7,1078.1,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
+MoNbTaTiZr,1273,anneal,BCC+BCC,2048.4,1517.2,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,
+CrTaVW,1773,sintered,BCC+Laves,2198.4,2198.4,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,
+Cr24Ta24Ti4V24W24,1773,sintered,BCC+Laves,2114.1,2114.1,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,
+Cr23Ta23Ti7V23W23,1773,sintered,BCC+Laves,2068.7,2068.7,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,
+CrMoNbTiW,1273,sintered,BCC+Laves,2104.7,1474.7,C15_LAVES,BCC_A2+C15_LAVES,0.7806,0.2194,0.0,ok,False,

@@ -1,6 +1,6 @@
 $ ======================================================================
 $  RHEA9-SGTE: open CALPHAD database for Cr-Hf-Mo-Nb-Ta-Ti-V-W-Zr
-$  Built 2026-12-18 by build_rhea9.py from
+$  Built 2026-12-19 by build_rhea9.py from
 $    B. Hallstedt, The SGTE collection of binary datasets,
 $    Calphad 89 (2025) 102833, doi:10.1016/j.calphad.2025.102833
 $  Licence: CC BY 4.0 (as the source). Cite Hallstedt (2025) and
@@ -13,16 +13,17 @@ $     were checked to be identical in every source file
 $   * Cr-Hf (Pavlu 2010): Laves pure and antisite endmembers replaced by
 $     the LB convention, antisite interactions refitted to the source
 $     (see build/harmonised/HARMONISATION.txt)
+$   * Cr-Ti (Flores 2024): the same for C14, C15 and C36
 $   * W-Zr (Chevalier 2005): stoichiometric W2ZR_C15 folded into
 $     C15_LAVES with conventional endmembers and fitted antisite terms
 $   * Ta-W: phases A2_BCC and B2_BCC (B2 ordering) not included
 $   * parameters given by two sources with different temperature limits
-$     only: the widest range is kept (8 cases)
+$     only: the widest range is kept (11 cases)
 $   * C15_LAVES = (CR,HF,MO,NB,TA,TI,V,W,ZR)2(CR,HF,MO,NB,TA,TI,V,W,ZR)1;
 $     48 endmembers ESTIMATED: i:i = 3*GHSER_i+15000,
 $     i:j = 2*GHSER_i+GHSER_j+60000 (pair has no such Laves phase)
-$   * C36_LAVES = (CR,HF,MO,ZR)2(CR,HF,MO,ZR)1;
-$     8 endmembers ESTIMATED: i:i = 3*GHSER_i+15000,
+$   * C36_LAVES = (CR,HF,MO,TI,ZR)2(CR,HF,MO,TI,ZR)1;
+$     14 endmembers ESTIMATED: i:i = 3*GHSER_i+15000,
 $     i:j = 2*GHSER_i+GHSER_j+60000 (pair has no such Laves phase)
 $   * C14_LAVES = (CR,HF,NB,TA,TI,ZR)2(CR,HF,NB,TA,TI,ZR)1;
 $     20 endmembers ESTIMATED: i:i = 3*GHSER_i+15000,
@@ -51,7 +52,7 @@ $   Cr-Hf  CrHf-10Pav-LBconv  J. Pavlu, J. Vrestal, M. Sob, Calphad, 34, 215-21(
 $   Cr-Mo  CrMo-88Fri-LB      (Included in LB Vol. 2) K. Frisk, P. Gustafson, Calphad, 12, 247-254(1988). Dataset created 2009.10.20 by Bengt Hallstedt. 2020.12.25: Modified for use with GES6.
 $   Cr-Nb  CrNb-93Cos-LB      J.G. Costa Neto, S.G. Fries, H.L. Lukas, S. Garna, G. Effenberg, Calphad, 17, 219-28(1993). Dataset created 2010.02.10 by Bengt Hallstedt. 2020.08.09: Modified for use with GES6.
 $   Cr-Ta  CrTa-93Dup-LB      N. Dupin, I. Ansara, J. Phase Equilib., 14, 451-56(1993), addendum, ibid, 15, 135(1994). Dataset created 2009.11.15 by Bengt Hallstedt. 2020.08.09: Modified for use with GES6.
-$   Cr-Ti  CrTi-98Sau-LB      N. Saunders, COST 507, Final report round 2, 1998. Dataset created 2011.03.07 by Bengt Hallstedt. 2020.08.30: Modified for use with GES6. Invariants in LB are exactly reproduced, but not in COST. Published COST
+$   Cr-Ti  CrTi-24Flo-LBconv  A. Flores, S. Chatain, P. Fossati, F. Stein, J.-M. Joubert, J. Phase Equilib. Diffus., 45, 417-32(2024). Dataset created 2025.01.16 by Bengt Hallstedt. There are no parameters in the paper. They are included in a supplemental tdb.
 $   Cr-V   CrV-92Lee-LB       B.-J. Lee, Z. Metallkd., 83, 292-99(1992). Dataset created 2012.08.29 by Bengt Hallstedt. 2020.10.16: Modified for use with GES6. In LBall-v7+fun.tdb there is a slight change of the bcc interaction
 $   Cr-W   CrW-88Gus-LB       P. Gustafson, Calphad, 12, 277-92(1988). Dataset created 2009.11.15 by Bengt Hallstedt. 2020.12.26: Modified for use with GES6. ------------------------------------------------------------------------------
 $   Cr-Zr  CrZr-98Zen-LB      K. Zeng, M. Hamalainen, I. Ansara, COST 507, Final report round 2, 1998. 2020.08.14: Modified for use with GES6. Dataset created 2011.03.12 by Bengt Hallstedt. Changed to standard 2-SL models for C14 and C36. Also changed to standard
@@ -70,7 +71,7 @@ $   Ti-W   TiW-96Jon-LB       S. Jonsson, Z. Metallkd., 87, 784-87(1996). Datase
 $   W-Zr   WZr-05Che-LB-C15   P.-Y. Chevalier, unpublished, 2005. Dataset created 2013.04.21 by Bengt Hallstedt. 2021.02.05: Modified for use with GES6. ------------------------------------------------------------------------------
 $ ======================================================================
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
-$ Date: 2026-12-18 17:22
+$ Date: 2026-12-19 22:30
 $ Components: CR, HF, MO, NB, TA, TI, V, VA, W, ZR
 $ Phases: BCC_A2, C14_LAVES, C15_LAVES, C36_LAVES, FCC_A1, HCP_A3, LIQUID,
 $  OMEGA_C32
@@ -198,7 +199,7 @@ CONSTITUENT C15_LAVES :CR, HF, MO, NB, TA, TI, V, W, ZR:CR, HF, MO, NB, TA,
    TI, V, W, ZR: !
 
 PHASE C36_LAVES %  2 2.0 1.0 !
-CONSTITUENT C36_LAVES :CR, HF, MO, ZR:CR, HF, MO, ZR: !
+CONSTITUENT C36_LAVES :CR, HF, MO, TI, ZR:CR, HF, MO, TI, ZR: !
 
 PHASE FCC_A1 %&  2 1.0 1.0 !
 CONSTITUENT FCC_A1 :CR, HF, MO, NB, TA, TI, V, W, ZR:VA: !
@@ -288,8 +289,9 @@ $                                     TI                                     $
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 PARAMETER G(BCC_A2,TI:VA;0) 0.01 GBCCTI; 4000.0 N !
-PARAMETER G(C14_LAVES,TI:TI;0) 0.01 15000.0+3.0*GHSERTI; , N !
-PARAMETER G(C15_LAVES,TI:TI;0) 0.01 15000.0+3.0*GHSERTI; , N !
+PARAMETER G(C14_LAVES,TI:TI;0) 298.15 15000.0+3.0*GHSERTI; 6000.0 N !
+PARAMETER G(C15_LAVES,TI:TI;0) 298.15 15000.0+3.0*GHSERTI; 6000.0 N !
+PARAMETER G(C36_LAVES,TI:TI;0) 298.15 15000.0+3.0*GHSERTI; 6000.0 N !
 PARAMETER G(FCC_A1,TI:VA;0) 0.01 6000.0-0.1*T+GHSERTI; 4000.0 N !
 PARAMETER G(HCP_A3,TI:VA;0) 0.01 GHSERTI; 4000.0 N !
 PARAMETER G(LIQUID,TI;0) 0.01 GLIQTI; 4000.0 N !
@@ -440,25 +442,31 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 $                                   CR-TI                                    $
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-PARAMETER L(BCC_A2,CR,TI:VA;0) 0.01 19100.0; , N !
-PARAMETER L(BCC_A2,CR,TI:VA;1) 0.01 5500.0; , N !
-PARAMETER L(BCC_A2,CR,TI:VA;2) 0.01 1750.0; , N !
-PARAMETER G(C14_LAVES,CR:TI;0) 0.01 -1440.0-6.75*T+GHSERTI+2.0*GHSERCR; , N !
-PARAMETER G(C14_LAVES,TI:CR;0) 0.01 15000.0+GHSERCR+2.0*GHSERTI; , N !
-PARAMETER L(C14_LAVES,CR:CR,TI;0) 0.01 60000.0; , N !
-PARAMETER L(C14_LAVES,CR,TI:CR;0) 0.01 60000.0; , N !
-PARAMETER L(C14_LAVES,CR,TI:TI;0) 0.01 60000.0; , N !
-PARAMETER L(C14_LAVES,TI:CR,TI;0) 0.01 60000.0; , N !
-PARAMETER G(C15_LAVES,CR:TI;0) 0.01 -1780.0-6.3*T+GHSERTI+2.0*GHSERCR; , N !
-PARAMETER G(C15_LAVES,TI:CR;0) 0.01 15000.0+GHSERCR+2.0*GHSERTI; , N !
-PARAMETER L(C15_LAVES,CR:CR,TI;0) 0.01 50000.0; , N !
-PARAMETER L(C15_LAVES,CR,TI:CR;0) 0.01 10800.0+27.0*T; , N !
-PARAMETER L(C15_LAVES,CR,TI:TI;0) 0.01 10800.0+27.0*T; , N !
-PARAMETER L(C15_LAVES,TI:CR,TI;0) 0.01 50000.0; , N !
-PARAMETER L(FCC_A1,CR,TI:VA;0) 0.01 32000.0; , N !
-PARAMETER L(HCP_A3,CR,TI:VA;0) 0.01 32500.0; , N !
-PARAMETER L(LIQUID,CR,TI;0) 0.01 5250.0; , N !
-PARAMETER L(LIQUID,CR,TI;1) 0.01 1500.0; , N !
+PARAMETER L(BCC_A2,CR,TI:VA;0) 0.01 6611.0; , N !
+PARAMETER L(BCC_A2,CR,TI:VA;1) 0.01 2935.0; , N !
+PARAMETER L(BCC_A2,CR,TI:VA;2) 0.01 892.0; , N !
+PARAMETER G(C14_LAVES,CR:TI;0) 0.01 -25626.0+2.0*GHSERCR+GHSERTI+2.709*T; , N
+   !
+PARAMETER G(C14_LAVES,TI:CR;0) 298.15 30000.0+2.0*GHSERTI+GHSERCR
+  -1.0*(-25626.0+2.709*T); 6000.0 N !
+PARAMETER L(C14_LAVES,CR:CR,TI;0) 298.15 39007.0; 6000.0 N !
+PARAMETER L(C14_LAVES,CR,TI:TI;0) 298.15 41417.0; 6000.0 N !
+PARAMETER G(C15_LAVES,CR:TI;0) 0.01 -30735.0+2.0*GHSERCR+GHSERTI+6.117*T; , N
+   !
+PARAMETER G(C15_LAVES,TI:CR;0) 298.15 30000.0+2.0*GHSERTI+GHSERCR
+  -1.0*(-30735.0+6.117*T); 6000.0 N !
+PARAMETER L(C15_LAVES,CR:CR,TI;0) 298.15 36900.0; 6000.0 N !
+PARAMETER L(C15_LAVES,CR,TI:TI;0) 298.15 42991.0; 6000.0 N !
+PARAMETER G(C36_LAVES,CR:TI;0) 0.01 -28695.0+2.0*GHSERCR+GHSERTI+4.651*T; , N
+   !
+PARAMETER G(C36_LAVES,TI:CR;0) 298.15 30000.0+2.0*GHSERTI+GHSERCR
+  -1.0*(-28695.0+4.651*T); 6000.0 N !
+PARAMETER L(C36_LAVES,CR:CR,TI;0) 298.15 40860.0; 6000.0 N !
+PARAMETER L(C36_LAVES,CR,TI:TI;0) 298.15 43405.0; 6000.0 N !
+PARAMETER L(FCC_A1,CR,TI:VA;0) 0.01 25154.0; , N !
+PARAMETER L(HCP_A3,CR,TI:VA;0) 0.01 25154.0; , N !
+PARAMETER L(LIQUID,CR,TI;0) 0.01 -7046.0; , N !
+PARAMETER L(LIQUID,CR,TI;1) 0.01 -513.0; , N !
 
 
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -602,6 +610,8 @@ PARAMETER G(C14_LAVES,HF:TI;0) 298.15 60000+GHSERTI+2*GHSERHF; 6000 N !
 PARAMETER G(C14_LAVES,TI:HF;0) 298.15 60000+GHSERHF+2*GHSERTI; 6000 N !
 PARAMETER G(C15_LAVES,HF:TI;0) 298.15 60000+GHSERTI+2*GHSERHF; 6000 N !
 PARAMETER G(C15_LAVES,TI:HF;0) 298.15 60000+GHSERHF+2*GHSERTI; 6000 N !
+PARAMETER G(C36_LAVES,HF:TI;0) 298.15 60000+GHSERTI+2*GHSERHF; 6000 N !
+PARAMETER G(C36_LAVES,TI:HF;0) 298.15 60000+GHSERHF+2*GHSERTI; 6000 N !
 PARAMETER L(FCC_A1,HF,TI:VA;0) 0.01 13644.0-10.6383*T; , N !
 PARAMETER L(HCP_A3,HF,TI:VA;0) 0.01 13644.0-10.6383*T; , N !
 PARAMETER L(LIQUID,HF,TI;0) 0.01 -4993.5-7.10316*T; , N !
@@ -705,6 +715,8 @@ PARAMETER L(BCC_A2,MO,TI:VA;0) 0.01 -32420.82+6.99*T; , N !
 PARAMETER L(BCC_A2,MO,TI:VA;1) 0.01 -12929.69; , N !
 PARAMETER G(C15_LAVES,MO:TI;0) 298.15 60000+GHSERTI+2*GHSERMO; 6000 N !
 PARAMETER G(C15_LAVES,TI:MO;0) 298.15 60000+GHSERMO+2*GHSERTI; 6000 N !
+PARAMETER G(C36_LAVES,MO:TI;0) 298.15 60000+GHSERTI+2*GHSERMO; 6000 N !
+PARAMETER G(C36_LAVES,TI:MO;0) 298.15 60000+GHSERMO+2*GHSERTI; 6000 N !
 PARAMETER L(FCC_A1,MO,TI:VA;0) 0.01 16500.0; , N !
 PARAMETER L(HCP_A3,MO,TI:VA;0) 0.01 12314.89-10.22*T; , N !
 PARAMETER L(LIQUID,MO,TI;0) 0.01 -25800.26+2.09*T; , N !
@@ -930,6 +942,8 @@ PARAMETER G(C14_LAVES,TI:ZR;0) 298.15 60000+GHSERZR+2*GHSERTI; 6000 N !
 PARAMETER G(C14_LAVES,ZR:TI;0) 298.15 60000+GHSERTI+2*GHSERZR; 6000 N !
 PARAMETER G(C15_LAVES,TI:ZR;0) 298.15 60000+GHSERZR+2*GHSERTI; 6000 N !
 PARAMETER G(C15_LAVES,ZR:TI;0) 298.15 60000+GHSERTI+2*GHSERZR; 6000 N !
+PARAMETER G(C36_LAVES,TI:ZR;0) 298.15 60000+GHSERZR+2*GHSERTI; 6000 N !
+PARAMETER G(C36_LAVES,ZR:TI;0) 298.15 60000+GHSERTI+2*GHSERZR; 6000 N !
 PARAMETER L(FCC_A1,TI,ZR:VA;0) 0.01 5133.0; , N !
 PARAMETER L(HCP_A3,TI,ZR:VA;0) 0.01 5133.0; , N !
 PARAMETER L(LIQUID,TI,ZR;0) 0.01 -968.0; , N !

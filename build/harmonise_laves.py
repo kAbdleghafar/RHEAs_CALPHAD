@@ -1,7 +1,7 @@
 """
 Bring the Laves-phase descriptions of two SGTE binaries onto the convention
 used by the SGTE Landolt-Boernstein (LB) datasets, so that they can share one
-C14/C15 phase with the other binaries of RHEA9:
+Laves phase with the other binaries of RHEA9:
 
     G(LAVES, i:i) = 3*GHSER_i + 15000                     (pure endmembers)
     G(LAVES, j:i) = G(i:i) + G(j:j) - G(i:j)              (zero reciprocal energy)
@@ -12,6 +12,12 @@ C14/C15 phase with the other binaries of RHEA9:
   antisite interactions L(CR,HF:HF;0) and L(CR:CR,HF;0) of each Laves phase are
   refitted so that the Gibbs energy of the phase (minimised over its internal
   degrees of freedom) matches the source at x(Hf) = 0.28-0.40, T = 800-2200 K.
+* Cr-Ti (Flores, Chatain, Fossati, Stein, Joubert, JPED 45 (2024) 417): C14, C15 and C36 with
+  fitted pure endmembers (+70 to +86 kJ/mol) and antisite interactions on both sublattices.
+  Treated as Cr-Hf: the pure endmembers follow the convention, G(CR:TI) is kept, TI:CR follows
+  the zero-reciprocal rule, the four antisite interactions are removed, and L(CR,TI:TI;0) and
+  L(CR:CR,TI;0) of each phase are refitted to the source G at x(Ti) = 0.28-0.40, 800-2200 K
+  (build/crti_check/README.md).
 * W-Zr (Chevalier 2005, LB): ZrW2 is a stoichiometric phase W2ZR_C15 (W)2(Zr)1.
   It becomes the W:ZR endmember of C15_LAVES (W,ZR)2(W,ZR)1; W:W and ZR:ZR
   follow the convention and ZR:W the zero-reciprocal rule. Without further
@@ -20,7 +26,7 @@ C14/C15 phase with the other binaries of RHEA9:
   with p chosen so that the C15 composition range at 2000 K is
   1/3 +- 0.005 (the source treats ZrW2 as a line compound).
 
-Both results are compared with the source binary phase diagram by
+The results are compared with the source binary phase diagram by
 validation/compare_binary.py.
 
 Usage: python harmonise_laves.py <SGTE dataset dir> <output dir>
@@ -81,10 +87,10 @@ def first_branch(expr):
     return expr.args[0] if isinstance(expr, symengine.Piecewise) else expr
 
 
-# ----------------------------------------------------------------- Cr-Hf
+# ----------------------------------------------------------------- Cr-Hf, Cr-Ti
 def laves_grid(x_grid, ny=201):
-    """Site fractions (y_Cr', y_Hf', y_Cr'', y_Hf'') for (CR,HF)2(CR,HF)1 at the
-    given overall x(Hf); one internal degree of freedom, sampled on y_Hf'."""
+    """Site fractions (y_Cr', y_X', y_Cr'', y_X'') for (CR,X)2(CR,X)1 at the
+    given overall x(X); one internal degree of freedom, sampled on y_X'."""
     pts, idx = [], []
     for i, x in enumerate(x_grid):
         y1 = np.linspace(0, 1, ny)
@@ -95,8 +101,8 @@ def laves_grid(x_grid, ny=201):
     return np.array(pts), np.array(idx)
 
 
-def gm_points(db, phase, pts):
-    r = calculate(db, ["CR", "HF", "VA"], phase, T=T_FIT, P=101325, N=1, points=pts)
+def gm_points(db, phase, pts, el="HF"):
+    r = calculate(db, ["CR", el, "VA"], phase, T=T_FIT, P=101325, N=1, points=pts)
     return np.squeeze(r.GM.values)          # (nT, npts)
 
 
@@ -107,48 +113,59 @@ def lower_envelope(gm, idx, n):
     return out
 
 
-def harmonise_crhf(src, out):
-    orig = Database(os.path.join(src, "CrHf-10Pav.tdb"))
-    new = Database(os.path.join(src, "CrHf-10Pav.tdb"))
+def harmonise_cr_x(src, out, name, el, phases, outname, starts):
+    """Cr-X Laves phases (CR,X)2(CR,X)1 onto the convention; returns (path, report)."""
+    orig = Database(os.path.join(src, name + ".tdb"))
+    new = Database(os.path.join(src, name + ".tdb"))
     pts, idx = laves_grid(X_FIT)
     y = pts
     # basis functions of the two fitted interactions, per mole of atoms
-    f_hfside = y[:, 0] * y[:, 1] * y[:, 3] / 3.0      # L(CR,HF:HF;0)
-    f_crside = y[:, 0] * y[:, 2] * y[:, 3] / 3.0      # L(CR:CR,HF;0)
+    f_xside = y[:, 0] * y[:, 1] * y[:, 3] / 3.0       # L(CR,X:X;0)
+    f_crside = y[:, 0] * y[:, 2] * y[:, 3] / 3.0      # L(CR:CR,X;0)
     report = []
-    for phase in ("C15_LAVES", "C14_LAVES"):
-        g_crhf = first_branch(get_param(orig, phase, [["CR"], ["HF"]]))
-        d_crhf = symengine.expand(g_crhf - 2 * ghser("CR") - ghser("HF"))
+    for phase in phases:
+        g_crx = first_branch(get_param(orig, phase, [["CR"], [el]]))
+        d_crx = symengine.expand(g_crx - 2 * ghser("CR") - ghser(el))
         set_param(new, phase, [["CR"], ["CR"]], 3 * ghser("CR") + 15000)
-        set_param(new, phase, [["HF"], ["HF"]], 3 * ghser("HF") + 15000)
-        set_param(new, phase, [["HF"], ["CR"]], 2 * ghser("HF") + ghser("CR") + 30000 - d_crhf)
-        set_param(new, phase, [["CR", "HF"], ["HF"]], None, "L", 0)
-        set_param(new, phase, [["CR"], ["CR", "HF"]], None, "L", 0)
-        target = lower_envelope(gm_points(orig, phase, pts), idx, len(X_FIT))
-        base = gm_points(new, phase, pts)
+        set_param(new, phase, [[el], [el]], 3 * ghser(el) + 15000)
+        set_param(new, phase, [[el], ["CR"]], 2 * ghser(el) + ghser("CR") + 30000 - d_crx)
+        for cons in ([["CR", el], [el]], [["CR"], ["CR", el]], [["CR", el], ["CR"]], [[el], ["CR", el]]):
+            set_param(new, phase, cons, None, "L", 0)
+        target = lower_envelope(gm_points(orig, phase, pts, el), idx, len(X_FIT))
+        base = gm_points(new, phase, pts, el)
 
         def loss(p):
-            g = base + p[0] * f_hfside + p[1] * f_crside
+            g = base + p[0] * f_xside + p[1] * f_crside
             env = lower_envelope(g, idx, len(X_FIT))
             return float(np.mean((env - target) ** 2))
 
         best = None
-        for start in ([0, 0], [-2e4, 2e4], [-4e4, 4e4], [2e4, 6e4]):
+        for start in starts:
             r = minimize(loss, start, method="Nelder-Mead",
                          options={"xatol": 1, "fatol": 1e-3, "maxiter": 4000})
             if best is None or r.fun < best.fun:
                 best = r
         a, b = [float(round(p)) for p in best.x]
-        set_param(new, phase, [["CR", "HF"], ["HF"]], symengine.Integer(int(a)), "L", 0)
-        set_param(new, phase, [["CR"], ["CR", "HF"]], symengine.Integer(int(b)), "L", 0)
-        chk = lower_envelope(gm_points(new, phase, pts), idx, len(X_FIT))
+        set_param(new, phase, [["CR", el], [el]], symengine.Integer(int(a)), "L", 0)
+        set_param(new, phase, [["CR"], ["CR", el]], symengine.Integer(int(b)), "L", 0)
+        chk = lower_envelope(gm_points(new, phase, pts, el), idx, len(X_FIT))
         rms = float(np.sqrt(np.mean((chk - target) ** 2)))
         mx = float(np.max(np.abs(chk - target)))
-        report.append(f"{phase}: L(CR,HF:HF;0) = {a:.0f}, L(CR:CR,HF;0) = {b:.0f}; "
-                      f"G(x) match over x(Hf) 0.28-0.40, 800-2200 K: rms {rms:.0f}, max {mx:.0f} J/mol")
-    path = os.path.join(out, "CrHf-10Pav-LBconv.tdb")
+        report.append(f"{phase}: L(CR,{el}:{el};0) = {a:.0f}, L(CR:CR,{el};0) = {b:.0f}; "
+                      f"G(x) match over x({el.capitalize()}) 0.28-0.40, 800-2200 K: rms {rms:.0f}, max {mx:.0f} J/mol")
+    path = os.path.join(out, outname)
     new.to_file(path, fmt="tdb", if_exists="overwrite")
     return path, report
+
+
+def harmonise_crhf(src, out):
+    return harmonise_cr_x(src, out, "CrHf-10Pav", "HF", ("C15_LAVES", "C14_LAVES"), "CrHf-10Pav-LBconv.tdb",
+                          ([0, 0], [-2e4, 2e4], [-4e4, 4e4], [2e4, 6e4]))
+
+
+def harmonise_crti(src, out):
+    return harmonise_cr_x(src, out, "CrTi-24Flo", "TI", ("C14_LAVES", "C15_LAVES", "C36_LAVES"),
+                          "CrTi-24Flo-LBconv.tdb", ([0, 0], [-2e4, 2e4], [-4e4, 4e4], [2e4, 6e4], [6e4, 6e4]))
 
 
 # ----------------------------------------------------------------- W-Zr
@@ -201,7 +218,7 @@ def harmonise_wzr(src, out):
 def main(src, out):
     os.makedirs(out, exist_ok=True)
     lines = []
-    for fn in (harmonise_crhf, harmonise_wzr):
+    for fn in (harmonise_crhf, harmonise_crti, harmonise_wzr):
         path, rep = fn(src, out)
         lines.append(os.path.basename(path))
         lines += ["  " + r for r in rep]

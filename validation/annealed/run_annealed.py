@@ -42,12 +42,12 @@ def main():
     for _, r in b.iterrows():
         rec = recs[list(comps).index(r.alloy)]
         tag = f"{int(r.T_K)}K"
-        rows.append(dict(alloy=r.alloy, T_K=r.T_K, process=r.process, observed=r.observed, flag=r.flag,
+        rows.append(dict(alloy=r.alloy, T_K=r.T_K, process=r.process, observed=r.observed,
                          T_solidus_K=rec.get("T_solidus_K"), T_solvus_K=rec.get("T_solvus_K"),
                          first_second_phase=rec.get("first_second_phase"),
                          predicted=rec.get(f"phases_{tag}"), bcc_frac=rec.get(f"bcc_frac_{tag}"),
                          laves_frac=rec.get(f"laves_frac_{tag}"), hcp_frac=rec.get(f"hcp_frac_{tag}"),
-                         status=rec.get("status")))
+                         status=rec.get("status"), exclude=r.exclude, note=r.note))
     pd.DataFrame(rows).to_csv(a.out, index=False)
     print(pd.DataFrame(rows)[["alloy", "T_K", "observed", "predicted", "T_solvus_K"]].to_string())
 

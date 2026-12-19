@@ -36,9 +36,9 @@ Output: `annealed_rhea9.csv` and `annealed_validation.md`.
 - This is much better than the as-cast test (multiphase recall 0.25), as expected for an equilibrium model.
 
 **Correct, including the phase:**
-- **Cr-containing Laves alloys:** all seven annealed (CrMoTaTi, CrNbTaTi, CrNbTiW, Cr3NbTiZr, CrNbTiZr, CrNbTiVZr, CrHfNbTiZr) and the sintered CrMoNbTiW.
+- **Cr-containing alloys with a second phase:** all seven annealed (CrMoTaTi, CrNbTaTi, CrNbTiW, Cr3NbTiZr, CrNbTiZr, CrNbTiVZr, CrHfNbTiZr) and the sintered CrMoNbTiW. All get C15 except CrNbTiW, which gets a second bcc (observed: an unidentified second phase). Its solvus, 1678 K, is only 5 K above the anneal.
 - **MoNbTaTiZr (BCC+BCC at 1273 K).**
-- **The single-bcc alloys:** HfNbTaTi, HfNbTiZr, HfMoNbTiZr, HfNbTaTiZr at 1473 K, MoNbTaTi, NbTaTiW, MoNbTaTiW and CrMoNbTi. The CrMoNbTi solvus is 1636 K, 37 K below its 1673 K anneal.
+- **The single-bcc alloys:** HfNbTaTi, HfNbTiZr, HfMoNbTiZr, HfNbTaTiZr at 1473 K, MoNbTaTi, NbTaTiW, MoNbTaTiW and CrMoNbTi. The CrMoNbTi solvus is 1580 K, 93 K below its 1673 K anneal (1636 K before the Cr–Ti swap to Flores 2024, `build/crti_check/`).
 
 **Misses** (all are Laves or hcp phases that RHEA9 does not form):
 
@@ -51,7 +51,7 @@ Output: `annealed_rhea9.csv` and `annealed_validation.md`.
 
 ## What this says about the as-cast misses (TASKS.md item 3)
 
-- **CrNbTaTi** (the one single-bcc as-cast miss) is kinetic. It is bcc as cast but bcc + Laves after 1673 K (Coury 2018). RHEA9 predicts 22% C15 at 1673 K. No Cr–Nb–Ti ternary is needed for it.
+- **CrNbTaTi** (the one single-bcc as-cast miss) is kinetic. It is bcc as cast but bcc + Laves after 1673 K (Coury 2018). RHEA9 predicts 16% C15 at 1673 K. No Cr–Nb–Ti ternary is needed for it.
 - **Hf–Ta–Ti–Zr with 12–17% Ta** (as-cast BCC+HCP, Huang et al., Adv. Mater. 2017) are metastability-engineered alloys: the hcp is martensite. That is outside equilibrium CALPHAD, so no Hf–Ti–Zr–Ta ternary is indicated.
 - **The V-Laves alloys** (HfNbTiVZr as cast and annealed; NbTiV2Zr annealed) are the real thermodynamic gap. The binaries ZrV₂ and HfV₂ are right. The multicomponent Laves is a few kJ/mol short, and the V:Nb and V:Ti endmembers cannot close that gap without creating Laves phases in binary V–Nb and V–Ti. A ternary description is needed (Nb/Ti–V–Zr, Hf–V–Nb), from ternary phase data or new DFT. The ML_RHEAs SQS set has no V.
 - **W-containing Laves alloys** (as-cast HfNbTaTiWZr, HfMoNbTaTiWZr; sintered CrTaVW family) need W solubility in the Laves phase. All W endmembers except Hf–W are the +60 kJ/mol estimates (TASKS.md item 4).

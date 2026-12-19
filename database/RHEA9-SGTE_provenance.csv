@@ -223,27 +223,29 @@ parameter,source_dataset
 "L(HCP_A3,CR,TA:VA;0)",CrTa-93Dup-LB
 "L(HCP_A3,CR,TA:VA;1)",CrTa-93Dup-LB
 "L(HCP_A3,CR,TA:VA;2)",CrTa-93Dup-LB
-"G(C14_LAVES,TI:TI;0)",CrTi-98Sau-LB
-"G(C15_LAVES,TI:TI;0)",CrTi-98Sau-LB
-"L(LIQUID,CR,TI;0)",CrTi-98Sau-LB
-"L(LIQUID,CR,TI;1)",CrTi-98Sau-LB
-"L(BCC_A2,CR,TI:VA;0)",CrTi-98Sau-LB
-"L(BCC_A2,CR,TI:VA;1)",CrTi-98Sau-LB
-"L(BCC_A2,CR,TI:VA;2)",CrTi-98Sau-LB
-"L(HCP_A3,CR,TI:VA;0)",CrTi-98Sau-LB
-"G(C14_LAVES,CR:TI;0)",CrTi-98Sau-LB
-"G(C14_LAVES,TI:CR;0)",CrTi-98Sau-LB
-"L(C14_LAVES,CR,TI:CR;0)",CrTi-98Sau-LB
-"L(C14_LAVES,CR,TI:TI;0)",CrTi-98Sau-LB
-"L(C14_LAVES,CR:CR,TI;0)",CrTi-98Sau-LB
-"L(C14_LAVES,TI:CR,TI;0)",CrTi-98Sau-LB
-"G(C15_LAVES,CR:TI;0)",CrTi-98Sau-LB
-"G(C15_LAVES,TI:CR;0)",CrTi-98Sau-LB
-"L(C15_LAVES,CR,TI:CR;0)",CrTi-98Sau-LB
-"L(C15_LAVES,CR,TI:TI;0)",CrTi-98Sau-LB
-"L(C15_LAVES,CR:CR,TI;0)",CrTi-98Sau-LB
-"L(C15_LAVES,TI:CR,TI;0)",CrTi-98Sau-LB
-"L(FCC_A1,CR,TI:VA;0)",CrTi-98Sau-LB
+"G(C36_LAVES,CR:CR;0)",CrTi-24Flo-LBconv
+"G(C14_LAVES,TI:TI;0)",CrTi-24Flo-LBconv
+"G(C15_LAVES,TI:TI;0)",CrTi-24Flo-LBconv
+"G(C36_LAVES,TI:TI;0)",CrTi-24Flo-LBconv
+"L(BCC_A2,CR,TI:VA;0)",CrTi-24Flo-LBconv
+"L(BCC_A2,CR,TI:VA;1)",CrTi-24Flo-LBconv
+"L(BCC_A2,CR,TI:VA;2)",CrTi-24Flo-LBconv
+"G(C14_LAVES,CR:TI;0)",CrTi-24Flo-LBconv
+"G(C14_LAVES,TI:CR;0)",CrTi-24Flo-LBconv
+"L(C14_LAVES,CR:CR,TI;0)",CrTi-24Flo-LBconv
+"L(C14_LAVES,CR,TI:TI;0)",CrTi-24Flo-LBconv
+"G(C15_LAVES,CR:TI;0)",CrTi-24Flo-LBconv
+"G(C15_LAVES,TI:CR;0)",CrTi-24Flo-LBconv
+"L(C15_LAVES,CR:CR,TI;0)",CrTi-24Flo-LBconv
+"L(C15_LAVES,CR,TI:TI;0)",CrTi-24Flo-LBconv
+"G(C36_LAVES,CR:TI;0)",CrTi-24Flo-LBconv
+"G(C36_LAVES,TI:CR;0)",CrTi-24Flo-LBconv
+"L(C36_LAVES,CR:CR,TI;0)",CrTi-24Flo-LBconv
+"L(C36_LAVES,CR,TI:TI;0)",CrTi-24Flo-LBconv
+"L(FCC_A1,CR,TI:VA;0)",CrTi-24Flo-LBconv
+"L(HCP_A3,CR,TI:VA;0)",CrTi-24Flo-LBconv
+"L(LIQUID,CR,TI;0)",CrTi-24Flo-LBconv
+"L(LIQUID,CR,TI;1)",CrTi-24Flo-LBconv
 "G(BCC_A2,V:VA;0)",CrV-92Lee-LB
 "G(FCC_A1,V:VA;0)",CrV-92Lee-LB
 "G(HCP_A3,V:VA;0)",CrV-92Lee-LB
@@ -268,7 +270,6 @@ parameter,source_dataset
 "L(FCC_A1,CR,W:VA;1)",CrW-88Gus-LB
 "L(HCP_A3,CR,W:VA;0)",CrW-88Gus-LB
 "L(HCP_A3,CR,W:VA;1)",CrW-88Gus-LB
-"G(C36_LAVES,CR:CR;0)",CrZr-98Zen-LB
 "G(C14_LAVES,ZR:ZR;0)",CrZr-98Zen-LB
 "G(C36_LAVES,ZR:ZR;0)",CrZr-98Zen-LB
 "L(LIQUID,CR,ZR;0)",CrZr-98Zen-LB
@@ -455,11 +456,17 @@ parameter,source_dataset
 "G(C36_LAVES,CR:HF;0)",estimate (convention)
 "G(C36_LAVES,CR:MO;0)",estimate (convention)
 "G(C36_LAVES,HF:CR;0)",estimate (convention)
+"G(C36_LAVES,HF:TI;0)",estimate (convention)
 "G(C36_LAVES,HF:ZR;0)",estimate (convention)
 "G(C36_LAVES,MO:CR;0)",estimate (convention)
+"G(C36_LAVES,MO:TI;0)",estimate (convention)
 "G(C36_LAVES,MO:ZR;0)",estimate (convention)
+"G(C36_LAVES,TI:HF;0)",estimate (convention)
+"G(C36_LAVES,TI:MO;0)",estimate (convention)
+"G(C36_LAVES,TI:ZR;0)",estimate (convention)
 "G(C36_LAVES,ZR:HF;0)",estimate (convention)
 "G(C36_LAVES,ZR:MO;0)",estimate (convention)
+"G(C36_LAVES,ZR:TI;0)",estimate (convention)
 "G(C14_LAVES,HF:NB;0)",estimate (convention)
 "G(C14_LAVES,HF:TA;0)",estimate (convention)
 "G(C14_LAVES,HF:TI;0)",estimate (convention)

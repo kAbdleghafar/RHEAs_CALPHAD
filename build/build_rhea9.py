@@ -9,9 +9,10 @@ One assessment per binary (SELECTION, 36 binaries). Rules:
   * Landolt-Boernstein ("-LB") datasets are preferred: they share one set of
     unary functions, phase names and one Laves-phase convention,
         G(LAVES,i:i) = 3*GHSER_i + 15000 J/mol of formula units.
-  * Two binaries are first brought onto that convention by
-    harmonise_laves.py (Cr-Hf: refitted antisite terms; W-Zr: stoichiometric
-    W2ZR_C15 folded into C15_LAVES). Their harmonised files are used here.
+  * Three binaries are first brought onto that convention by
+    harmonise_laves.py (Cr-Hf and Cr-Ti: refitted antisite terms; W-Zr:
+    stoichiometric W2ZR_C15 folded into C15_LAVES). Their harmonised files are
+    used here.
   * Mo-Ti is not taken as published: timo_refit/MoTi-26fit.tdb is Saunders
     1998 (MoTi-98Sau-LB) with the bcc, liquid and hcp interactions refitted to
     DFT and the consensus of eight assessments (see timo_refit/README.md).
@@ -80,7 +81,9 @@ SELECTION = {
     "Cr-Mo": ("sgte", "CrMo-88Fri-LB"),
     "Cr-Nb": ("sgte", "CrNb-93Cos-LB"),
     "Cr-Ta": ("sgte", "CrTa-93Dup-LB"),
-    "Cr-Ti": ("sgte", "CrTi-98Sau-LB"),
+    "Cr-Ti": ("harm", "CrTi-24Flo-LBconv"),   # Flores 2024 (C14, C15, C36), harmonised; replaces
+                                            # Saunders 1998 (no C36, Cr2Ti enthalpy -0.6 vs PBE -11
+                                            # kJ/mol-atom; build/crti_check/)
     "Cr-V": ("sgte", "CrV-92Lee-LB"),
     "Cr-W": ("sgte", "CrW-88Gus-LB"),
     "Cr-Zr": ("sgte", "CrZr-98Zen-LB"),
@@ -120,7 +123,7 @@ REFIT_NOTE = {"MoTi-26fit": ("build/timo_refit/", "bcc, liquid and hcp interacti
               "MoTa-26fit": ("build/mota_refit/", "bcc and liquid interactions",
                              "DFT, the bcc excess Gibbs energy at 1200 K and the consensus liquidus/solidus")}
 TERNARY_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ternary", "ternary_parameters.csv")
-ORIGINAL = {"CrHf-10Pav-LBconv": "CrHf-10Pav", "WZr-05Che-LB-C15": "WZr-05Che-LB", "MoTi-26fit": "MoTi-98Sau-LB",
+ORIGINAL = {"CrHf-10Pav-LBconv": "CrHf-10Pav", "CrTi-24Flo-LBconv": "CrTi-24Flo", "WZr-05Che-LB-C15": "WZr-05Che-LB", "MoTi-26fit": "MoTi-98Sau-LB",
             "MoTa-26fit": "MoTa-91Kau-LB"}
 
 
@@ -332,6 +335,7 @@ def main(sgte_dir, harm_dir, out_path):
         "$   * Cr-Hf (Pavlu 2010): Laves pure and antisite endmembers replaced by",
         "$     the LB convention, antisite interactions refitted to the source",
         "$     (see build/harmonised/HARMONISATION.txt)",
+        "$   * Cr-Ti (Flores 2024): the same for C14, C15 and C36",
         "$   * W-Zr (Chevalier 2005): stoichiometric W2ZR_C15 folded into",
         "$     C15_LAVES with conventional endmembers and fitted antisite terms",
         "$   * Ta-W: phases A2_BCC and B2_BCC (B2 ordering) not included",

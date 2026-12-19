@@ -18,7 +18,7 @@ solvus of alloys that contain them (see
 | `database/RHEA6-SGTE.tdb` | The database: 6 elements, 7 phases (LIQUID, BCC_A2, HCP_A3, FCC_A1, C15_LAVES, C36_LAVES, OMEGA_C32), 141 parameters. |
 | `database/RHEA6-SGTE_provenance.csv` | Source binary dataset for every parameter. |
 | `build/build_tdb.py` | Rebuilds the database from the 15 source files. Checks that the unary functions, phase definitions and parameters of each source agree. |
-| `database/RHEA9-SGTE.tdb` | The 9-element database: 8 phases (adds C14_LAVES), 482 parameters (36 binaries, one ternary). |
+| `database/RHEA9-SGTE.tdb` | The 9-element database: 8 phases (adds C14_LAVES), 489 parameters (36 binaries, one ternary). |
 | `database/RHEA9-SGTE_provenance.csv` | Source dataset (or estimate) for every RHEA9 parameter. |
 | `build/build_rhea9.py` | Rebuilds RHEA9 from the 36 source files; same checks as `build_tdb.py`, plus the Laves rules below. |
 | `build/harmonise_laves.py`, `build/harmonised/` | Puts the Cr–Hf and W–Zr Laves descriptions on the common convention; harmonised files and fitted values (`HARMONISATION.txt`). |
@@ -38,6 +38,7 @@ solvus of alloys that contain them (see
 | `build/tmt_fit/`, `validation/tmt_fit/` | Ti–Mo–Ta bcc ternary fitted on the RHEA9 binaries: DFT ternary excess, Nikitin 873 K data (digitized), scan of L0, figure, and its effect on RHEA9. Adopted L0 = +20000. |
 | `build/hcp_check/` | Ti-corner hcp (α-Ti) solvus: Mo and Ta α solubility vs binary data and assessments, Ti–Mo–Ta corner at 873 K vs Nikitin. RHEA9 unchanged; no hcp ternary. |
 | `validation/annealed/` | Annealed-alloy benchmark: 29 heat-treated alloys (compiled list, primary references), RHEA9 phases at the anneal temperature; class accuracy 0.92. |
+| `build/crti_check/` | Cr–Ti: the eight open assessments compared (polytypes, invariants, Cr₂Ti enthalpy vs PBE), two RHEA9 variants benchmarked. Result: Flores 2024 (harmonised) replaces Saunders 1998. |
 | `build/laves_v/` | Why RHEA9 misses the V- and W-Laves: driving forces, binary checks, endmember sensitivity, and C15 DFT (`dft/`, PBE, 22 cells). Result: a ternary description is needed; DFT is too inaccurate for it; RHEA9 unchanged. |
 | `validation/binary_reproduction.csv` | The result: 15 binaries, 0 mismatches. |
 | `validation/equiatomic_HfMoNbTaTiZr*.csv` | Predictions for six as-cast equiatomic alloys from the literature. |
@@ -214,7 +215,7 @@ collection (Hallstedt 2025, CC BY 4.0).
 | Cr–Mo | CrMo-88Fri-LB | K. Frisk, P. Gustafson, Calphad 12 (1988) 247 |
 | Cr–Nb | CrNb-93Cos-LB | J.G. Costa Neto et al., Calphad 17 (1993) 219 |
 | Cr–Ta | CrTa-93Dup-LB | N. Dupin, I. Ansara, J. Phase Equilib. 14 (1993) 451 |
-| Cr–Ti | CrTi-98Sau-LB | N. Saunders, COST 507 final report (1998) |
+| Cr–Ti | CrTi-24Flo, **harmonised** | A. Flores, S. Chatain, P. Fossati, F. Stein, J.-M. Joubert, J. Phase Equilib. Diffus. 45 (2024) 417 (replaces Saunders 1998, below) |
 | Cr–V | CrV-92Lee-LB | B.-J. Lee, Z. Metallkd. 83 (1992) 292 |
 | Cr–W | CrW-88Gus-LB | P. Gustafson, Calphad 12 (1988) 277 |
 | Cr–Zr | CrZr-98Zen-LB | K. Zeng, M. Hämäläinen, I. Ansara, COST 507 final report (1998) |
@@ -243,7 +244,7 @@ phase that could not share the C15 phase.
 Eleven of the 36 binaries have Laves phases (C15, C14, C36). For a Laves phase to be shared by
 all of them, every source must describe the pure endmembers (e.g. HF:HF) the same way.
 The LB datasets all use one convention, G(i:i) = 3·GHSER_i + 15000 J per mole of formula
-units, so it is adopted throughout. Two sources had to be adapted (`build/harmonise_laves.py`):
+units, so it is adopted throughout. Three sources had to be adapted (`build/harmonise_laves.py`):
 
 - **Cr–Hf** (Pavlů 2010) uses DFT-based endmembers. The pure endmembers and HF:CR are replaced
   by the convention; G(CR:HF), the energy of stoichiometric HfCr₂, is kept. The two
@@ -252,13 +253,17 @@ units, so it is adopted throughout. Two sources had to be adapted (`build/harmon
   Result: the phase sets of the original and harmonised Cr–Hf diagrams agree at 99.7% of grid
   points (800–2600 K). The C15 and C14 composition limits move by at most 0.003, and the C14
   melting range moves down by at most about 30 K (`validation/harmonised_vs_source.txt`).
+- **Cr–Ti** (Flores 2024) has DFT-based pure endmembers (+70 to +86 kJ per formula unit). It
+  is treated like Cr–Hf, for C14, C15 and C36 (rms 77–82 J/mol, max 439 J/mol). The
+  polytype transitions move by at most 32 K and the tie-lines by at most 0.004
+  (`build/crti_check/`).
 - **W–Zr** (Chevalier 2005) models ZrW₂ as a line compound W2ZR_C15. It is folded into
   C15_LAVES as the W:ZR endmember. ZR:W follows the zero-reciprocal rule, and two antisite
   interactions (144.6 kJ/mol) keep the composition range at 1/3 ± 0.005 up to 2000 K.
   The original and harmonised diagrams agree at 99.9% of grid points.
 
 The merged Laves phases are C15 (all 9 elements on both sublattices), C14 (Cr, Hf, Nb, Ta, Ti,
-Zr) and C36 (Cr, Hf, Mo, Zr). Of their 81, 36 and 16 endmembers, 76 have no source and are
+Zr) and C36 (Cr, Hf, Mo, Ti, Zr). Of their 81, 36 and 25 endmembers, 82 have no source and are
 **estimated**:
 - G(i:i) = 3·GHSER_i + 15000 (the convention);
 - G(i:j) = 2·GHSER_i + GHSER_j + 60000 for pairs whose binary has no such Laves phase.
@@ -280,8 +285,8 @@ temperature limits only keep the widest range.
 
 1. **The merge is exact.** All 36 binaries are reproduced: 18,900 grid points
    (25 compositions × 21 temperatures × 36 binaries), with no phase-set mismatches and
-   0 J/mol difference in Gibbs energy (`validation/binary_reproduction9.csv`). For Cr–Hf and
-   W–Zr the reference is the harmonised file.
+   0 J/mol difference in Gibbs energy (`validation/binary_reproduction9.csv`). For Cr–Hf,
+   Cr–Ti and W–Zr the reference is the harmonised file.
 2. **RHEA9 vs RHEA6.** With the RHEA6 Mo–Ta (Kaufman 1991), RHEA9 gives the same liquidus,
    solidus, solvus and phases as RHEA6 for the six equiatomic Hf–Mo–Nb–Ta–Ti–Zr alloys: the
    extra Laves constituents and estimated endmembers change nothing in the six-element space.
@@ -342,7 +347,7 @@ temperature limits only keep the widest range.
    | observed multiphase (16) | 2 | 14 |
 
    - Accuracy is 0.92, and the second-phase type is right in 9 of 16 multiphase entries.
-   - All eight Cr-Laves alloys are right, including CrNbTaTi: bcc as cast but bcc + Laves at 1673 K, so its as-cast "miss" is kinetic.
+   - All eight Cr alloys with a second phase are right. Seven get C15; CrNbTiW gets a second bcc, with its solvus only 5 K above the anneal. They include CrNbTaTi, which is bcc as cast but bcc + Laves at 1673 K, so its as-cast "miss" is kinetic.
    - The misses are Laves phases with V or W: NbTiV2Zr, HfNbTiVZr, and the sintered CrTaVW family. Plus hcp instead of a second bcc in nanocrystalline HfNbTaTiZr at 1073 K.
    - The ZrV₂ and HfV₂ binaries are right. The multicomponent Laves is 2–5 kJ/mol short, and the estimated V:Nb / V:Ti endmembers cannot close the gap without creating Laves in binary V–Nb / V–Ti (`build/laves_v/`). A ternary description is needed.
 
@@ -481,6 +486,30 @@ boundaries, not raw experimental data.
 
 ![Mo–Ti refit](build/timo_refit/fig_timo_refit.png)
 
+### Cr–Ti: Flores 2024 replaces Saunders 1998
+
+The first RHEA9 took Cr–Ti from Saunders 1998 (LB), which has no C36 phase, although TiCr₂ is
+C36 between about 1073–1493 K and 1543 K. All eight open Cr–Ti assessments were compared
+(`build/crti_check/`):
+- **Phase fields.** All eight give nearly the same bcc/Laves fields, Laves maximum (1620–1645 K;
+  experiment 1643 K) and liquid/bcc minimum.
+- **Energetics.** Saunders 1998 reaches that diagram with a Cr₂Ti formation enthalpy of only
+  −0.6 kJ/mol-atom and a strongly repulsive bcc (G_ex = +4.8 kJ/mol-atom at x = 0.5,
+  1273 K). The other assessments give −6.8 to −11.4 and +1.6 to +3.0. PBE (C15 Cr₂Ti,
+  `build/laves_v/dft/`) gives −11.0.
+- **Flores 2024.** Fitted to new DTA of the polytypes, Knudsen-cell bcc activities and DFT
+  Laves enthalpies. It places C15→C36 at about 1420–1450 K on both sides of TiCr₂, instead
+  of the older 1073/1493 K split.
+
+Flores 2024 is adopted after harmonising its Laves endmembers (above).
+- All 36 binaries are reproduced.
+- The annealed benchmark keeps accuracy 0.92 and 9/16 phase types. Ghosh 2002, which needs no
+  harmonisation, gives 0.88: it loses the borderline CrNbTiW.
+- The as-cast Cr+Ti alloys keep their class. Their solidus falls by 19–50 K.
+- The solvus of the annealed Cr+Ti alloys moves by −65 to +30 K.
+
+![Cr–Ti check](build/crti_check/fig_crti_check.png)
+
 ### RHEA9 limitations
 
 The RHEA6 limitations apply. In addition:
@@ -492,12 +521,10 @@ The RHEA6 limitations apply. In addition:
   it.
 - **Mo–Ti is a refit** (`build/timo_refit/`) to DFT and to calculated phase boundaries; the
   disputed bcc miscibility gap (Terauchi 1977) is not reproduced.
-- **The 76 estimated Laves endmembers** decide how much of the elements without their own
+- **The 82 estimated Laves endmembers** decide how much of the elements without their own
   binary Laves phase (e.g. Nb in ZrW₂, Ti in HfV₂) a Laves phase can dissolve. They are set to
   be clearly unstable, so Laves solubilities and solvus temperatures in alloys where several
   Laves formers meet are probably underestimated.
-- **Cr–Ti has no C36** in the selected assessment (Saunders 1998), although TiCr₂ is C36
-  at high temperature.
 - **Laves phases in V- and W-containing alloys are under-predicted.** This holds as cast
   (HfNbTiVZr; HfNbTaTiWZr; HfMoNbTaTiWZr) and annealed (NbTiV2Zr, HfNbTiVZr, CrTaVW
   family): the C15 is 2–5 kJ/mol short (`build/laves_v/`). The estimated endmembers alone

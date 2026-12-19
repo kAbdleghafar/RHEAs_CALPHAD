@@ -1,6 +1,6 @@
 # Remaining tasks
 
-Pinned list of open work, as of 2026-12-18 (after commit 84f0dd1, the Ti–Mo–Ta ternary).
+Pinned list of open work, as of 2026-12-19 (after the Cr–Ti swap to Flores 2024).
 Tick items off here when they are done. Each item names the evidence that should decide it,
 following the repository rule: **DFT proposes, phase equilibria decide**. Ternaries must not
 compensate for binary errors.
@@ -19,6 +19,7 @@ compensate for binary errors.
 - [x] C15 Laves DFT (22 cells and references): too inaccurate (±10 kJ/mol-atom) for the V/W-Laves question; no parameters adopted (`build/laves_v/dft/`).
 - [x] Annealed benchmark started (29 entries) and the as-cast misses sorted into kinetic vs thermodynamic (`validation/annealed/`, `build/laves_v/`).
 - [x] Ti-corner hcp solvus: both binaries match the α-Ti data, and Nikitin's corner points are internally inconsistent; no hcp ternary (`build/hcp_check/`).
+- [x] Cr–Ti: eight open assessments compared; Flores 2024 (C14/C15/C36, Cr₂Ti enthalpy consistent with PBE) harmonised and adopted in place of Saunders 1998 (no C36, Cr₂Ti enthalpy −0.6 vs PBE −11 kJ/mol-atom). Benchmarks unchanged (`build/crti_check/`).
 
 ## Database: thermodynamics
 
@@ -38,16 +39,16 @@ compensate for binary errors.
    - What remains: ternary phase data (Laves compositions in Senkov 2013 and Fazakas 2014; Nb–V–Zr and Ti–V–Zr isothermal sections).
    - Dropped from this item: Cr–Nb–Ti (the CrNbTaTi as-cast miss is kinetic; RHEA9 predicts the Laves seen after 1673 K) and Hf–Ti–Zr–Ta (the as-cast hcp is martensite).
 4. **Laves solubility.**
-   - Laves dissolves only Hf, Mo and Zr (Nb, Ta and Ti are missing), and the 76 estimated endmembers are set clearly unstable.
+   - The estimated Laves endmembers (82, set clearly unstable) leave most cross-solubilities out: e.g. Nb, Ta, V and W are not C36 constituents at all, and W has assessed endmembers only in HfW₂ and ZrW₂.
    - DFT C15/C14 endmember energies for Nb, Ta, Ti, V and W would replace the estimates.
    - W first: the sintered CrTaVW alloys show (Cr,V)₂Ta Laves, but RHEA9 gives bcc+bcc, missing by 3.3–4.1 kJ/mol at 1773 K, because Cr:W and V:W are estimates (`build/laves_v/`).
    - 0 K DFT endmembers are not accurate enough (`build/laves_v/dft/`): the raw V₂W / Cr₂W values create Laves phases in binary V–W / Cr–W, and they still give no Laves in CrTaVW.
    - Options:
      - finite-temperature DFT (phonons or AIMD) for a few key endmembers, with full SQS bcc references (costly);
      - fit the estimates to measured Laves solubilities, where they exist.
-5. **Cr–Ti C36.**
-   - The selected assessment (Saunders 1998) has no C36, although TiCr₂ is C36 at high T.
-   - Check other open Cr–Ti assessments.
+5. **Cr–Ti C36: done** (`build/crti_check/`).
+   - Flores 2024 replaces Saunders 1998, harmonised to the Laves convention. All 36 binaries are reproduced, and the annealed (0.92, 9/16) and as-cast scores are unchanged.
+   - Left open: the C15→C36 temperatures disagree between the older diagram (1073 K on one side and 1493 K on the other) and Flores' DTA (about 1420–1450 K on both sides). The full Flores paper (not reachable here) should be checked for the tie-line data before the paper is written.
 6. **Hf/Zr references.**
    - The DFT pair signal for Hf/Zr–Mo/Nb/Ta changes sign with the bcc Hf/Zr/Ti reference.
    - Revisit only with a better reference (e.g. phonon-stabilised bcc or AIMD), not by refitting the binaries.
@@ -67,7 +68,7 @@ compensate for binary errors.
     - Feasibility is done.
     - Train it on composition + CALPHAD features (solvus, bcc window, freezing range) plus the ML_RHEAs descriptors, and compare with CALPHAD alone (AUC 0.72 overall, 0.52 within six elements).
 12. **Paper: an open CALPHAD database for RHEAs.**
-    - Methods: sources, merging, Laves harmonisation, the DFT checks, and the refits (Mo–Ti, Mo–Ta), the Hf/Zr check and the Ti–Mo–Ta ternary.
+    - Methods: sources, merging, Laves harmonisation, the DFT checks, the refits (Mo–Ti, Mo–Ta), the Cr–Ti choice, the Hf/Zr check and the Ti–Mo–Ta ternary.
     - Validation: binaries, as-cast and annealed.
     - Limitations.
     - Figures exist in each `build/*/` folder.
