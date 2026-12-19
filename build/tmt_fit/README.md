@@ -80,7 +80,7 @@ fraction.
 - **Above about +40 kJ/mol a Nikitin sample leaves bcc+hcp.** At that point the gap contradicts the data directly.
 - **The adopted +20 kJ/mol keeps 873 K free of a gap.** Its first stable gap appears at 673 K; with the binaries alone there is none down to 648 K. No data exist there.
 - **Marker's −154.7 kJ/mol fails on these binaries.** It opens a gap at 1073–1273 K, which panel (d) shows.
-- **Nikitin's hcp solvus is not reproduced, with or without the ternary.** The data put it at 1.5–3 at.% solute; the model gives 0.4–0.7 at.%, and the bcc ternary moves it by less than 0.001. This is a property of the hcp phase: the Ti–Mo hcp binary, or an hcp ternary. A bcc parameter must not be used to fix it. Marker et al. also left these points unfitted, because solid-state boundaries at 873 K are uncertain.
+- **Nikitin's hcp solvus is not reproduced, with or without the ternary.** The data put it at 1.5–3 at.% solute; the model gives 0.4–0.7 at.%, and the bcc ternary moves it by less than 0.001. This is a property of the hcp phase: the Ti–Mo hcp binary, or an hcp ternary. A bcc parameter must not be used to fix it. Marker et al. also left these points unfitted, because solid-state boundaries at 873 K are uncertain. Follow-up in `../hcp_check/`: both hcp binaries match the binary α-Ti data, the three solvus points disagree with each other, and an hcp ternary cannot move the corner. No hcp parameter is changed.
 
 ### 3. Decision
 

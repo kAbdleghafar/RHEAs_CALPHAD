@@ -16,6 +16,7 @@ compensate for binary errors.
 - [x] Ti–Mo–Ta bcc ternary: L0 = +20000 adopted, Marker's value rejected (`build/tmt_fit/`).
 - [x] Ti–Nb–Ta bcc ternary: none adopted; Marker's rejected, and the cause of the HfNbTaTiZr split found (`build/tnt_fit/`).
 - [x] Ti–Nb–Ta DFT disagreement traced to one Marker binary energy (Ti0.5Nb0.5), checked by a PBE recalculation (`build/tnt_fit/dft_relax/`).
+- [x] Ti-corner hcp solvus: both binaries match the α-Ti data, and Nikitin's corner points are internally inconsistent; no hcp ternary (`build/hcp_check/`).
 
 ## Database: thermodynamics
 
@@ -23,11 +24,11 @@ compensate for binary errors.
    - Mostly resolved (`build/tnt_fit/dft_relax/`): Marker's Ti0.5Nb0.5 SQS energy is 4.0–4.5 kJ/mol too high (PBE recalculation, all three of their relaxation schemes). Corrected, their ternary is −20 ± 7 kJ/mol, against ML_RHEAs +11 ± 11 (−19 vs −9 with L2), and the decision (no ternary) stands.
    - Optional: recompute Marker's Ti0.75Nb0.25 and the Ti-rich ternary cell the same way; they look high too.
    - Ternary phase data near 1000–1200 K would constrain a ternary better than the 823 K points do.
-2. **Ti-corner hcp solvus.**
-   - Nikitin's data put it at 1.5–3 at.%; the model gives 0.4–0.7 at.%.
-   - Check the Ti–Mo hcp binary against the binary α-Ti solubility data first. Consider an hcp Ti–Mo–Ta ternary only if the binary is right.
-   - Optional: obtain Nikitin & Mikheyev, Russ. Metall. (1971) 144, to replace the points read off Marker's figure.
-   - `build/tmt_fit/`
+2. **Ti–Mo hcp binary: optional small refinement (low priority).**
+   - The Ti-corner check is done (`build/hcp_check/`): RHEA9 is unchanged and no hcp ternary is added.
+   - RHEA9 puts Mo in α-Ti at 0.26–0.29 at.%, against Hansen's ≈ 0.4 at.%; the assessments span 0.19–0.56 at.%. A shift of about −3 kJ/mol in L(HCP_A3,MO,TI;0) would match.
+   - Do it only if newer binary α-solubility data confirm the value (refit the α target in `build/timo_refit/`).
+
 3. **Ternaries beyond Ti–X–Y that control Laves/HCP in the as-cast failures.**
    - Systems: Hf–Ti–Zr–Ta, Hf/Zr–V–Nb, Cr–Nb–Ti.
    - Multiphase recall is only 3/12, and CrNbTaTi is the one single-bcc miss.
