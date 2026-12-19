@@ -1,0 +1,87 @@
+route,system,composition_at_frac,mpea_microstructure,mpea_class,doi,curated_microstructure,status,evidence,curated_class
+CAST,Hf-Nb-Ta-Ti-Zr,Hf0.200 Nb0.200 Ta0.200 Ti0.200 Zr0.200,BCC,single BCC,10.1016/j.jallcom.2014.11.064,BCC,unverified,,single BCC
+CAST,Hf-Nb-Ta-Ti-Zr,Hf0.200 Nb0.200 Ta0.200 Ti0.200 Zr0.200,BCC,single BCC,10.1016/j.matlet.2016.03.133,BCC,unverified,,single BCC
+CAST,Hf-Nb-Ta-Ti-Zr,Hf0.200 Nb0.200 Ta0.200 Ti0.200 Zr0.200,BCC,single BCC,10.1016/j.msea.2015.08.024,BCC,unverified,,single BCC
+CAST,Hf-Nb-Ta-Ti-Zr,Hf0.200 Nb0.200 Ta0.200 Ti0.200 Zr0.200,BCC,single BCC,10.1016/j.matchar.2015.11.018,BCC,unverified,,single BCC
+CAST,Hf-Nb-Ta-Ti-Zr,Hf0.200 Nb0.200 Ta0.200 Ti0.200 Zr0.200,BCC,single BCC,10.1016/j.msea.2015.12.017,BCC,unverified,,single BCC
+CAST,Hf-Nb-Ta-Ti-Zr,Hf0.200 Nb0.200 Ta0.200 Ti0.200 Zr0.200,BCC,single BCC,10.3390/e21020114,BCC,confirmed,same paper: single bcc as cast,single BCC
+CAST,Hf-Mo-Nb-Ti-Zr,Hf0.125 Mo0.125 Nb0.250 Ti0.250 Zr0.250,BCC,single BCC,10.1016/j.intermet.2015.09.011,BCC,unverified,,single BCC
+CAST,Hf-Mo-Nb-Ti-Zr,Hf0.125 Mo0.125 Nb0.250 Ti0.250 Zr0.250,BCC+Sec.,BCC + other IM,10.1016/j.jallcom.2015.11.091,BCC+Sec.,disputed,Si-free reference alloy of a M5Si3-composite paper; the same group's MC-carbide paper (10.1016/j.intermet.2015.09.011) reports it single BCC. Publisher pages not reachable.,BCC + other IM
+CAST,Hf-Mo-Nb-Ta-Ti-Zr,Hf0.190 Mo0.048 Nb0.190 Ta0.190 Ti0.190 Zr0.190,BCC,single BCC,10.1016/j.matlet.2016.03.133,BCC,unverified,,single BCC
+CAST,Hf-Mo-Nb-Ta-Ti-Zr,Hf0.182 Mo0.091 Nb0.182 Ta0.182 Ti0.182 Zr0.182,BCC,single BCC,10.1016/j.matlet.2016.03.133,BCC,unverified,,single BCC
+CAST,Hf-Mo-Nb-Ta-Ti-Zr,Hf0.174 Mo0.130 Nb0.174 Ta0.174 Ti0.174 Zr0.174,BCC,single BCC,10.1016/j.matlet.2016.03.133,BCC,unverified,,single BCC
+CAST,Hf-Mo-Nb-Ta-Ti-Zr,Hf0.167 Mo0.167 Nb0.167 Ta0.167 Ti0.167 Zr0.167,BCC,single BCC,10.1016/j.matlet.2016.03.133,BCC,unverified,,single BCC
+CAST,Hf-Mo-Nb-Ta-Ti-Zr,Hf0.167 Mo0.167 Nb0.167 Ta0.167 Ti0.167 Zr0.167,BCC,single BCC,10.1016/j.intermet.2015.03.013,BCC,unverified,,single BCC
+CAST,Hf-Mo-Nb-Ta-Ti-Zr,Hf0.167 Mo0.167 Nb0.167 Ta0.167 Ti0.167 Zr0.167,BCC,single BCC,10.1016/j.actamat.2019.06.032,BCC,unverified,,single BCC
+CAST,Hf-Mo-Nb-Ta-Ti-Zr,Hf0.167 Mo0.167 Nb0.167 Ta0.167 Ti0.167 Zr0.167,BCC,single BCC,10.3390/e21010015,BCC,unverified,,single BCC
+CAST,Hf-Mo-Ta-Ti-Zr,Hf0.200 Mo0.200 Ta0.200 Ti0.200 Zr0.200,BCC,single BCC,10.1016/j.intermet.2015.03.013,BCC,unverified,,single BCC
+CAST,Hf-Mo-Ta-Ti-Zr,Hf0.200 Mo0.200 Ta0.200 Ti0.200 Zr0.200,BCC,single BCC,10.1016/j.actamat.2019.06.032,BCC,unverified,,single BCC
+CAST,Hf-Mo-Ta-Ti-Zr,Hf0.200 Mo0.200 Ta0.200 Ti0.200 Zr0.200,BCC,single BCC,10.3390/e21010015,BCC,unverified,,single BCC
+CAST,Hf-Mo-Nb-Ti-Zr,Hf0.200 Mo0.200 Nb0.200 Ti0.200 Zr0.200,BCC,single BCC,10.1016/j.matdes.2015.05.019,BCC,unverified,,single BCC
+CAST,Hf-Mo-Nb-Ti-Zr,Hf0.200 Mo0.200 Nb0.200 Ti0.200 Zr0.200,BCC,single BCC,10.1016/j.actamat.2019.06.032,BCC,unverified,,single BCC
+CAST,Hf-Mo-Nb-Ti-Zr,Hf0.200 Mo0.200 Nb0.200 Ti0.200 Zr0.200,BCC,single BCC,10.1016/j.intermet.2015.10.011,BCC,unverified,,single BCC
+CAST,Hf-Mo-Nb-Ti-Zr,Hf0.200 Mo0.200 Nb0.200 Ti0.200 Zr0.200,BCC,single BCC,10.3390/e21010015,BCC,unverified,,single BCC
+CAST,Hf-Nb-Ta-Ti-Zr,Hf0.125 Nb0.125 Ta0.125 Ti0.375 Zr0.250,BCC,single BCC,10.1063/1.4966659,BCC,unverified,,single BCC
+CAST,Hf-Nb-Ti-Zr,Hf0.250 Nb0.250 Ti0.250 Zr0.250,BCC,single BCC,10.1016/j.matlet.2014.05.134,BCC,unverified,,single BCC
+CAST,Hf-Nb-Ti-Zr,Hf0.250 Nb0.250 Ti0.250 Zr0.250,BCC,single BCC,10.1007/s12598-019-01310-6,BCC,unverified,,single BCC
+CAST,Mo-Nb-Ti-Zr,Mo0.250 Nb0.250 Ti0.250 Zr0.250,BCC,single BCC,10.1007/s11837-012-0366-5,BCC,unverified,,single BCC
+CAST,Hf-Nb-Ta-Ti-Zr,Hf0.080 Nb0.307 Ta0.307 Ti0.178 Zr0.128,BCC,single BCC,10.1080/14786435.2015.1028506,BCC,unverified,,single BCC
+CAST,Hf-Nb-Ta-Zr,Hf0.250 Nb0.250 Ta0.250 Zr0.250,BCC,single BCC,10.1016/j.actamat.2016.01.018,BCC,confirmed,"Maiti & Steurer 2016 (arXiv:1510.09047 abstract): arc-melted, bcc solid solution; hcp appears only after 4 days at 1800 C. Couzinie 2018's BCC+HCP is the annealed state.",single BCC
+CAST,Hf-Ta-Ti-Zr,Hf0.294 Ta0.118 Ti0.294 Zr0.294,BCC+HCP,BCC + HCP,10.1002/adma.201701678,BCC+HCP(martensite),confirmed,"Huang et al. 2017 (OSTI 1364323 accepted manuscript): as-cast bcc + hcp; hcp from a diffusionless bcc->hcp transformation, no partitioning. Non-equilibrium.",BCC + HCP
+CAST,Hf-Ta-Ti-Zr,Hf0.286 Ta0.143 Ti0.286 Zr0.286,BCC+HCP,BCC + HCP,10.1002/adma.201701678,BCC+HCP(martensite),confirmed,same paper,BCC + HCP
+CAST,Hf-Ta-Ti-Zr,Hf0.278 Ta0.167 Ti0.278 Zr0.278,BCC+HCP,BCC + HCP,10.1002/adma.201701678,BCC+HCP(martensite),confirmed,same paper,BCC + HCP
+CAST,Hf-Ta-Ti-Zr,Hf0.250 Ta0.250 Ti0.250 Zr0.250,BCC,single BCC,10.1002/adma.201701678,BCC,unverified,,single BCC
+CAST,Mo-Nb-Ta-Ti-Zr,Mo0.200 Nb0.200 Ta0.200 Ti0.200 Zr0.200,BCC+BCC,BCC + BCC,10.1016/j.msec.2016.12.057,BCC+BCC,unverified,,BCC + BCC
+CAST,Mo-Nb-Ta-Ti-Zr,Mo0.200 Nb0.200 Ta0.200 Ti0.200 Zr0.200,BCC+BCC,BCC + BCC,10.1016/j.scriptamat.2016.10.028,BCC+BCC,unverified,,BCC + BCC
+CAST,Nb-Ti-Zr,Nb0.333 Ti0.333 Zr0.333,BCC,single BCC,10.1007/s12598-019-01310-6,BCC,unverified,,single BCC
+CAST,Nb-Ti-Zr,Nb0.333 Ti0.333 Zr0.333,BCC,single BCC,10.3390/e21020114,BCC,confirmed,same paper: single bcc as cast,single BCC
+CAST,Hf-Ti-Zr,Hf0.333 Ti0.333 Zr0.333,Other,other,10.1007/s00339-019-2484-1,HCP,corrected,Title: 'Effect of Sc and Y addition on the microstructure and properties of HCP-structured high-entropy alloys'; HfTiZr is single hcp.,single HCP
+CAST,Nb-Ta-Ti-Zr,Nb0.250 Ta0.250 Ti0.250 Zr0.250,BCC,single BCC,10.3390/e21020114,BCC+BCC(segregation),corrected,"same paper: NbTaTiZr shows two bcc phases (microsegregation), as TaTiZr; MPEA labels it single BCC, inconsistently with its TaTiZr entry from the same paper",BCC + BCC
+CAST,Nb-Ta-Ti,Nb0.333 Ta0.333 Ti0.333,BCC,single BCC,10.3390/e21020114,BCC,confirmed,same paper: single bcc as cast,single BCC
+CAST,Ta-Ti-Zr,Ta0.333 Ti0.333 Zr0.333,BCC+Sec.,BCC + other IM,10.3390/e21020114,BCC+BCC(segregation)+Sec.,corrected,"Entropy 21 (2019) 114 (open): as cast, no heat treatment; two bcc phases with slightly different lattice parameters, attributed to microsegregation; Ta-rich grain-boundary precipitates (structure not identified).",BCC + other IM
+CAST,Nb-Ta-Ti-Zr,Nb0.375 Ta0.250 Ti0.250 Zr0.125,BCC+Sec.,BCC + other IM,10.3390/e21020114,BCC+BCC(segregation)+Sec.,corrected,"same paper: three bcc phases (third <1%), Ta-rich grain-boundary precipitates",BCC + other IM
+CAST,Nb-Ta-Ti-Zr,Nb0.125 Ta0.250 Ti0.250 Zr0.375,BCC+Sec.,BCC + other IM,10.3390/e21020114,BCC+BCC(segregation)+Sec.,corrected,"same paper: three bcc phases (third about 2%), Ta-rich grain-boundary precipitates",BCC + other IM
+CAST,Hf-Mo-Nb-Ta-Zr,Hf0.200 Mo0.200 Nb0.200 Ta0.200 Zr0.200,BCC,single BCC,10.3390/e21010015,BCC,unverified,,single BCC
+CAST,Hf-Mo-Nb-Ta-Ti,Hf0.200 Mo0.200 Nb0.200 Ta0.200 Ti0.200,BCC,single BCC,10.3390/e21010015,BCC,unverified,,single BCC
+CAST,Hf-Nb-Ta-Ti,Hf0.250 Nb0.250 Ta0.250 Ti0.250,BCC,single BCC,10.1016/j.matdes.2018.06.003,BCC,unverified,,single BCC
+CAST,Mo-Nb-Ta-Ti,Mo0.250 Nb0.250 Ta0.250 Ti0.250,BCC,single BCC,10.1016/j.matdes.2018.06.003,BCC,unverified,,single BCC
+CAST,Mo-Nb-Ti-V,Mo0.250 Nb0.250 Ti0.250 V0.250,BCC,single BCC,10.3390/e16020870,BCC,unverified,,single BCC
+CAST,Nb-Ta-Ti-V,Nb0.250 Ta0.250 Ti0.250 V0.250,BCC,single BCC,10.1016/j.proeng.2012.03.043,BCC,unverified,,single BCC
+CAST,Nb-Ta-Ti-V,Nb0.250 Ta0.250 Ti0.250 V0.250,BCC,single BCC,10.1016/j.msea.2016.07.102,BCC,unverified,,single BCC
+CAST,Mo-Nb-Ta-V-W,Mo0.200 Nb0.200 Ta0.200 V0.200 W0.200,BCC,single BCC,10.1016/j.intermet.2011.01.004,BCC,unverified,,single BCC
+CAST,Mo-Nb-Ta-W,Mo0.250 Nb0.250 Ta0.250 W0.250,BCC,single BCC,10.1016/j.intermet.2011.01.004,BCC,unverified,,single BCC
+CAST,Mo-Nb-Ta-W,Mo0.250 Nb0.250 Ta0.250 W0.250,BCC,single BCC,10.1016/j.msea.2017.12.004,BCC,unverified,,single BCC
+CAST,Mo-Nb-Ti-V-Zr,Mo0.235 Nb0.235 Ti0.235 V0.059 Zr0.235,BCC,single BCC,10.1007/s11837-012-0366-5,BCC,unverified,,single BCC
+CAST,Mo-Nb-Ti-V-Zr,Mo0.222 Nb0.222 Ti0.222 V0.111 Zr0.222,BCC,single BCC,10.1007/s11837-012-0366-5,BCC,unverified,,single BCC
+CAST,Mo-Nb-Ti-V-Zr,Mo0.211 Nb0.211 Ti0.211 V0.158 Zr0.211,BCC,single BCC,10.1007/s11837-012-0366-5,BCC,unverified,,single BCC
+CAST,Mo-Nb-Ti-V-Zr,Mo0.200 Nb0.200 Ti0.200 V0.200 Zr0.200,BCC,single BCC,10.1007/s11837-012-0366-5,BCC,unverified,,single BCC
+CAST,Mo-Nb-Ti-V-Zr,Mo0.182 Nb0.182 Ti0.182 V0.273 Zr0.182,BCC,single BCC,10.1007/s11837-012-0366-5,BCC,unverified,,single BCC
+CAST,Mo-Nb-Ti-V-Zr,Mo0.167 Nb0.167 Ti0.167 V0.333 Zr0.167,BCC,single BCC,10.1007/s11837-012-0366-5,BCC,unverified,,single BCC
+CAST,Mo-Nb-Ti-V-Zr,Mo0.143 Nb0.143 Ti0.143 V0.429 Zr0.143,BCC,single BCC,10.1007/s11837-012-0366-5,BCC,unverified,,single BCC
+CAST,Cr-Hf-Nb-Ti-Zr,Cr0.200 Hf0.200 Nb0.200 Ti0.200 Zr0.200,BCC+Laves,BCC + Laves,10.1016/j.ijrmhm.2014.07.009,BCC+Laves,confirmed,Fazakas et al. 2014 abstract (as quoted in a search index; publisher page not reachable): the bcc matrix of the Cr alloy contains small amounts of Cr2Nb and Cr2Hf.,BCC + Laves
+CAST,Hf-Nb-Ti-V-Zr,Hf0.200 Nb0.200 Ti0.200 V0.200 Zr0.200,BCC+Laves,BCC + Laves,10.1016/j.ijrmhm.2014.07.009,BCC+Laves,disputed,"Same abstract calls the V alloy 'mainly bcc' and names Laves only for the Cr alloy; Feuerbacher et al. 2018 (arXiv:1803.07798) find single bcc after homogenisation. MPEA, Couzinie and Gorsse say multiphase. Needs the full text.",BCC + Laves
+CAST,Hf-Mo-Nb-Ti-V,Hf0.250 Mo0.125 Nb0.250 Ti0.250 V0.125,BCC,single BCC,10.1016/j.jallcom.2016.10.014,BCC,unverified,,single BCC
+CAST,Hf-Mo-Nb-Ti-V,Hf0.250 Mo0.125 Nb0.250 Ti0.250 V0.125,BCC,single BCC,10.1016/j.actamat.2019.06.032,BCC,unverified,,single BCC
+CAST,Mo-Ta-Ti-V,Mo0.250 Ta0.250 Ti0.250 V0.250,BCC,single BCC,10.4028/www.scientific.net/msf.898.638,BCC,unverified,,single BCC
+CAST,Mo-Nb-Ta-Ti-W,Mo0.235 Nb0.235 Ta0.235 Ti0.059 W0.235,BCC,single BCC,10.1016/j.msea.2017.12.004,BCC,unverified,,single BCC
+CAST,Mo-Nb-Ta-Ti-W,Mo0.222 Nb0.222 Ta0.222 Ti0.111 W0.222,BCC,single BCC,10.1016/j.msea.2017.12.004,BCC,unverified,,single BCC
+CAST,Mo-Nb-Ta-Ti-W,Mo0.211 Nb0.211 Ta0.211 Ti0.158 W0.211,BCC,single BCC,10.1016/j.msea.2017.12.004,BCC,unverified,,single BCC
+CAST,Mo-Nb-Ta-Ti-W,Mo0.200 Nb0.200 Ta0.200 Ti0.200 W0.200,BCC,single BCC,10.1016/j.msea.2017.12.004,BCC,unverified,,single BCC
+CAST,Mo-Nb-Ta-Ti-W,Mo0.200 Nb0.200 Ta0.200 Ti0.200 W0.200,BCC,single BCC,10.1016/j.intermet.2017.01.007,BCC,unverified,,single BCC
+CAST,Mo-Nb-Ta-Ti-W,Mo0.200 Nb0.200 Ta0.200 Ti0.200 W0.200,BCC,single BCC,10.1016/j.actamat.2019.06.032,BCC,unverified,,single BCC
+CAST,Mo-Nb-Ta-Ti-W,Mo0.200 Nb0.200 Ta0.200 Ti0.200 W0.200,BCC,single BCC,10.1016/j.matdes.2018.06.003,BCC,unverified,,single BCC
+CAST,Mo-Nb-Ta-Ti-V,Mo0.200 Nb0.200 Ta0.200 Ti0.200 V0.200,BCC,single BCC,10.1016/j.jallcom.2016.11.188,BCC,unverified,,single BCC
+CAST,Mo-Nb-Ta-Ti-V-W,Mo0.167 Nb0.167 Ta0.167 Ti0.167 V0.167 W0.167,BCC,single BCC,10.1016/j.intermet.2017.01.007,BCC,unverified,,single BCC
+CAST,Mo-Nb-Ta-Ti-V-W,Mo0.167 Nb0.167 Ta0.167 Ti0.167 V0.167 W0.167,BCC,single BCC,10.1016/j.actamat.2019.06.032,BCC,unverified,,single BCC
+CAST,Nb-Ta-Ti-V-W,Nb0.200 Ta0.200 Ti0.200 V0.200 W0.200,BCC,single BCC,10.1016/j.msea.2016.07.102,BCC,confirmed,"Yao et al. 2016 abstract (library catalogue): single bcc in the as-cast ingots (XRD, SEM). Gorsse 2018's BCC+HCP not supported.",single BCC
+CAST,Nb-Ta-V-W,Nb0.250 Ta0.250 V0.250 W0.250,BCC,single BCC,10.1016/j.msea.2016.07.102,BCC,unverified,,single BCC
+CAST,Hf-Nb-Ta-Ti-W-Zr,Hf0.167 Nb0.167 Ta0.167 Ti0.167 W0.167 Zr0.167,BCC+Laves,BCC + Laves,10.1016/j.jallcom.2019.06.138,BCC+Laves,unverified,,BCC + Laves
+CAST,Hf-Mo-Nb-Ta-Ti-W-Zr,Hf0.143 Mo0.143 Nb0.143 Ta0.143 Ti0.143 W0.143 Zr0.143,BCC+Laves,BCC + Laves,10.1016/j.jallcom.2019.06.138,BCC+Laves,unverified,,BCC + Laves
+CAST,Hf-Ti-V-Zr,Hf0.111 Ti0.444 V0.222 Zr0.222,BCC,single BCC,10.1007/s40195-019-00921-3,BCC,unverified,,single BCC
+CAST,Hf-Nb-Ti-V-Zr,Hf0.105 Nb0.053 Ti0.421 V0.211 Zr0.211,BCC,single BCC,10.1007/s40195-019-00921-3,BCC,unverified,,single BCC
+CAST,Hf-Nb-Ti-V-Zr,Hf0.100 Nb0.100 Ti0.400 V0.200 Zr0.200,BCC,single BCC,10.1007/s40195-019-00921-3,BCC,unverified,,single BCC
+CAST,Hf-Nb-Ti-V-Zr,Hf0.095 Nb0.143 Ti0.381 V0.190 Zr0.190,BCC,single BCC,10.1007/s40195-019-00921-3,BCC,unverified,,single BCC
+CAST,Hf-Nb-Ti-V-Zr,Hf0.091 Nb0.182 Ti0.364 V0.182 Zr0.182,BCC,single BCC,10.1007/s40195-019-00921-3,BCC,unverified,,single BCC
+CAST,Cr-Mo-Ta-Ti,Cr0.250 Mo0.250 Ta0.250 Ti0.250,BCC,single BCC,10.1016/j.matdes.2018.06.003,BCC,unverified,,single BCC
+CAST,Cr-Nb-Ta-Ti,Cr0.250 Nb0.250 Ta0.250 Ti0.250,BCC,single BCC,10.1016/j.matdes.2018.06.003,BCC,unverified,,single BCC
+CAST,Cr-Nb-Ti-W,Cr0.250 Nb0.250 Ti0.250 W0.250,BCC,single BCC,10.1016/j.matdes.2018.06.003,BCC,unverified,,single BCC

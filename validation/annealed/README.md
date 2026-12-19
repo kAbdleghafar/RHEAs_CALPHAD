@@ -33,7 +33,7 @@ Output: `annealed_rhea9.csv` and `annealed_validation.md`.
 
 - Class accuracy 0.92. Single-BCC recall 1.00, multiphase recall 0.88.
 - The second-phase type matches in 9 of 16 multiphase entries.
-- This is much better than the as-cast test (multiphase recall 0.25), as expected for an equilibrium model.
+- This is much better than the as-cast test (multiphase recall 0.23), as expected for an equilibrium model.
 
 **Correct, including the phase:**
 - **Cr-containing alloys with a second phase:** all seven annealed (CrMoTaTi, CrNbTaTi, CrNbTiW, Cr3NbTiZr, CrNbTiZr, CrNbTiVZr, CrHfNbTiZr) and the sintered CrMoNbTiW. All get C15 except CrNbTiW, which gets a second bcc (observed: an unidentified second phase). Its solvus, 1678 K, is only 5 K above the anneal.
