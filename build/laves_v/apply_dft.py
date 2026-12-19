@@ -39,6 +39,9 @@ VARIANTS = {
 
 
 def proposals(res, mix):
+    for col in ("E_C15_minus_bccSQS_DFT", "H_C15_minus_bcc_RHEA9"):
+        if col not in res:
+            res[col] = np.nan
     r = res.set_index("cell")
     m = mix.set_index("cell")
     P = {}
@@ -46,7 +49,7 @@ def proposals(res, mix):
            for c in ("V2Zr", "V2Hf", "V2Ta") if c in r.index and np.isfinite(r.at[c, "E_C15_minus_bccSQS_DFT"])]
     cV = float(np.mean(cal)) if cal else np.nan
     for cell, X in (("V2Nb", "NB"), ("V2Ti", "TI")):
-        if cell in r.index and np.isfinite(r.at[cell].get("E_C15_minus_bccSQS_DFT", np.nan)) and np.isfinite(cV):
+        if cell in r.index and np.isfinite(r.at[cell, "E_C15_minus_bccSQS_DFT"]) and np.isfinite(cV):
             Hb = r.at[cell, "dH_RHEA9_kJ_per_atom"] - r.at[cell, "H_C15_minus_bcc_RHEA9"]  # RHEA9 bcc H(V2X)
             H = Hb + r.at[cell, "E_C15_minus_bccSQS_DFT"] + cV
             P[f"V:{X}"] = ("G", 3e3 * H, f"bcc-relative: H_bcc {Hb:+.2f} + DFT {r.at[cell, 'E_C15_minus_bccSQS_DFT']:+.2f} + c_V {cV:+.2f} kJ/mol-atom")
