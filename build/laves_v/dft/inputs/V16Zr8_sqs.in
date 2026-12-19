@@ -1,0 +1,62 @@
+&control
+  calculation='vc-relax'
+  prefix='V16Zr8_sqs'
+  pseudo_dir='PSEUDO_DIR'
+  outdir='./tmp_V16Zr8_sqs'
+  etot_conv_thr=1e-4
+  forc_conv_thr=1e-3
+/
+&system
+  ibrav=0
+  nat=24
+  ntyp=2
+  ecutwfc=60
+  ecutrho=650
+  occupations='smearing'
+  smearing='mv'
+  degauss=0.02
+/
+&electrons
+  conv_thr=1e-8
+  mixing_beta=0.3
+/
+&ions
+/
+&cell
+  cell_dofree='all'
+  press_conv_thr=0.5
+/
+ATOMIC_SPECIES
+  V 50.942 V.pbe-spnl-kjpaw_psl.1.0.0.UPF
+  Zr 91.224 Zr.pbe-spn-kjpaw_psl.1.0.0.UPF
+CELL_PARAMETERS angstrom
+  6.50000 0 0
+  0 6.50000 0
+  0 0 9.75000
+ATOMIC_POSITIONS crystal
+  Zr 0.000000 0.000000 0.000000
+  Zr 0.250000 0.250000 0.166667
+  Zr 0.000000 0.000000 0.333333
+  Zr 0.250000 0.250000 0.500000
+  Zr 0.000000 0.000000 0.666667
+  V 0.250000 0.250000 0.833333
+  Zr 0.000000 0.500000 0.000000
+  V 0.250000 0.750000 0.166667
+  V 0.000000 0.500000 0.333333
+  V 0.250000 0.750000 0.500000
+  V 0.000000 0.500000 0.666667
+  Zr 0.250000 0.750000 0.833333
+  V 0.500000 0.000000 0.000000
+  V 0.750000 0.250000 0.166667
+  V 0.500000 0.000000 0.333333
+  V 0.750000 0.250000 0.500000
+  V 0.500000 0.000000 0.666667
+  Zr 0.750000 0.250000 0.833333
+  V 0.500000 0.500000 0.000000
+  V 0.750000 0.750000 0.166667
+  V 0.500000 0.500000 0.333333
+  V 0.750000 0.750000 0.500000
+  V 0.500000 0.500000 0.666667
+  V 0.750000 0.750000 0.833333
+K_POINTS automatic
+  6 6 4 0 0 0
