@@ -4,6 +4,9 @@ Collect the C15 DFT results and compare them with RHEA9.
     python collect.py OUT_DIR_WITH_.out_FILES results.csv mixing.csv
 
 - E_f: formation energy per atom relative to the SER structures (bcc V, Nb, Ta, Cr, W; hcp Ti, Zr, Hf).
+- V2X endmembers with a 24-atom bcc SQS (V16X8): E_C15_minus_bccSQS_DFT, the C15 energy relative to the
+  bcc solid solution of the same composition, next to the same quantity in RHEA9 (H_C15_minus_bcc_RHEA9,
+  298.15 K enthalpies). Negative means C15 is lower in enthalpy than the bcc solution.
 - dH_RHEA9: formation enthalpy per atom of the same C15 endmember in RHEA9 at 298.15 K
   (pycalphad HM of the endmember minus the SER enthalpies). Estimated endmembers give +20 kJ/mol-atom.
 - Mixed cells: the excess energy of the ordered cell over the two endmembers, converted to a regular
@@ -59,6 +62,23 @@ def rhea9_dH(A, B):
     return (h - (2 * href[A] + href[B]) / 3) / 1e3
 
 
+def rhea9_bcc(X):
+    """RHEA9 bcc enthalpy of V(2/3)X(1/3) relative to the SER at 298.15 K (kJ/mol-atom)"""
+    from pycalphad import Database, calculate
+    db = Database(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "database",
+                               "RHEA9-SGTE.tdb"))
+    X = X.upper()
+    comps = sorted(["V", X]) + ["VA"]
+    y = [2 / 3 if c == "V" else 1 / 3 for c in comps[:2]] + [1.0]
+    h = float(calculate(db, comps, "BCC_A2", T=298.15, P=101325, N=1, points=np.array([y]),
+                        output="HM").HM.values.squeeze())
+    href = {}
+    for e in ("V", X):
+        ph = "HCP_A3" if e in ("TI", "ZR", "HF") else "BCC_A2"
+        href[e] = float(calculate(db, [e, "VA"], ph, T=298.15, P=101325, N=1, output="HM").HM.values.squeeze().ravel()[0])
+    return (h - (2 * href["V"] + href[X]) / 3) / 1e3
+
+
 def main(d, out, outmix):
     R = {os.path.basename(p)[:-4]: parse(p) for p in sorted(glob.glob(os.path.join(d, "*.out")))}
     R = {k: v for k, v in R.items() if v}
@@ -69,7 +89,7 @@ def main(d, out, outmix):
             ref[e] = R[k]["E_Ry"] / R[k]["nat"]
     rows = []
     for k, r in R.items():
-        if "_" in k:
+        if k.endswith(("_bcc", "_hcp")):
             continue
         if not all(e in ref for e in r["comp"]):
             continue
@@ -87,6 +107,13 @@ def main(d, out, outmix):
                 rows.append(dict(cell=k, comp=e, E_f_kJ_per_atom=round((R[k]["E_Ry"] / R[k]["nat"] - ref[e]) * RY, 2),
                                  V_A3_per_atom=round(R[k]["V_A3_per_atom"], 3), E_Ry=R[k]["E_Ry"]))
     df = pd.DataFrame(rows)
+    # C15 relative to the bcc solid solution at the same composition (24-atom SQS, x = 1/3), DFT and RHEA9
+    sq = {r["cell"]: r["E_f_kJ_per_atom"] for r in rows if r["cell"].endswith("_sqs")}
+    for i, r in df.iterrows():
+        m = re.fullmatch(r"V2([A-Z][a-z]?)", r["cell"])
+        if m and f"V16{m.group(1)}8_sqs" in sq:
+            df.loc[i, "E_C15_minus_bccSQS_DFT"] = round(r["E_f_kJ_per_atom"] - sq[f"V16{m.group(1)}8_sqs"], 2)
+            df.loc[i, "H_C15_minus_bcc_RHEA9"] = round(r["dH_RHEA9_kJ_per_atom"] - rhea9_bcc(m.group(1)), 2)
     df.to_csv(out, index=False)
     print(df.drop(columns="E_Ry").to_string(index=False))
     # mixing
