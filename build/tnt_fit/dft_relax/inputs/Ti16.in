@@ -1,0 +1,54 @@
+&control
+  calculation='vc-relax'
+  prefix='Ti16'
+  pseudo_dir='PSEUDO_DIR'
+  outdir='./tmp_Ti16'
+  etot_conv_thr=1e-5
+  forc_conv_thr=1e-3
+  tprnfor=.true.
+  tstress=.true.
+/
+&system
+  ibrav=1
+  celldm(1)=12.396603
+  nat=16
+  ntyp=1
+  ecutwfc=55
+  ecutrho=580
+  occupations='smearing'
+  smearing='mv'
+  degauss=0.01
+/
+&electrons
+  conv_thr=1e-8
+  mixing_beta=0.3
+/
+&ions
+  ion_dynamics='bfgs'
+/
+&cell
+  cell_dynamics='bfgs'
+  cell_dofree='ibrav'
+  press_conv_thr=0.5
+/
+ATOMIC_SPECIES
+  Ti 47.867 Ti.pbe-spn-kjpaw_psl.1.0.0.UPF
+ATOMIC_POSITIONS crystal
+  Ti 0.000000 0.000000 0.000000 0 0 0
+  Ti 0.250000 0.250000 0.250000 0 0 0
+  Ti 0.000000 0.000000 0.500000 0 0 0
+  Ti 0.250000 0.250000 0.750000 0 0 0
+  Ti 0.000000 0.500000 0.000000 0 0 0
+  Ti 0.250000 0.750000 0.250000 0 0 0
+  Ti 0.000000 0.500000 0.500000 0 0 0
+  Ti 0.250000 0.750000 0.750000 0 0 0
+  Ti 0.500000 0.000000 0.000000 0 0 0
+  Ti 0.750000 0.250000 0.250000 0 0 0
+  Ti 0.500000 0.000000 0.500000 0 0 0
+  Ti 0.750000 0.250000 0.750000 0 0 0
+  Ti 0.500000 0.500000 0.000000 0 0 0
+  Ti 0.750000 0.750000 0.250000 0 0 0
+  Ti 0.500000 0.500000 0.500000 0 0 0
+  Ti 0.750000 0.750000 0.750000 0 0 0
+K_POINTS automatic
+  4 4 4 0 0 0

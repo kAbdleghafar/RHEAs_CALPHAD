@@ -1,0 +1,8 @@
+scheme,E_Ry_per_cell,volume_bohr3,converged,dH_mix_kJ_per_mol
+TiNb_vol,-4143.631075,1895.4336,True,-0.780
+TiNb_volshape,-4143.631094,1895.3109,True,-0.781
+TiNb_full,-4143.637540,1902.6527,True,-1.310
+# bcc - hcp Ti: 10.67 kJ/mol (1-atom bcc, 20^3 k); 10.66 (16-atom bcc cell, 4^3 k)
+# TiNb_vol: relative to hcp Ti and bcc Nb 4.55 kJ/mol (Marker et al. 2018 Table 2: 8.54)
+# TiNb_volshape: relative to hcp Ti and bcc Nb 4.55 kJ/mol (Marker et al. 2018 Table 2: 8.54)
+# TiNb_full: relative to hcp Ti and bcc Nb 4.02 kJ/mol (Marker et al. 2018 Table 2: 8.54)

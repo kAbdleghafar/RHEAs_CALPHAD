@@ -52,7 +52,7 @@ Ti reference, fixed bcc Nb and Ta, and one ternary term T.
 - `../ternary/candidates_report.md` shows RHEA9 3 kJ/mol above Marker's DFT at their three points (mean |error| 2.64 kJ/mol, before any ternary). That comparison holds bcc Ti at the SGTE lattice stability relative to hcp Ti. Most of the offset is in that reference, which `dft_vs_rhea9.py` fits; there the ML_RHEAs ternary cells are matched to 0.36 kJ/mol rms without a ternary.
 - **ML_RHEAs gives no ternary excess.** It fits with an rms of 0.06 kJ/mol, and every cell's excess is under 0.21 kJ/mol (`dft/implied_ternary.csv`).
 - **Marker gives −1.3 to −1.9 kJ/mol** per cell.
-- **The two sets disagree in sign and size.** By the rule in `../ternary/README.md`, DFT therefore does not support a ternary. A functional difference alone is unlikely to explain it: PBE and PBEsol differed by 0.4 kJ/mol for B2 MoTa (`../mota_refit/dft_b2/`). The difference more likely comes from the cells or the binary fits (Marker has a single Nb–Ta SQS).
+- **The two sets disagree in sign and size, and most of the disagreement is one bad binary energy** (`dft_relax/`). Marker's Ti0.5Nb0.5 SQS is 4.0–4.5 kJ/mol too high: our PBE recalculation (their functional and cell size, all three of their relaxation schemes) gives 4.0–4.6 kJ/mol relative to hcp Ti, against their 8.54. With that point corrected, Marker's ternary becomes −20 ± 7 kJ/mol (−19 ± 7 with L2), within 1–2σ of ML_RHEAs (+11 ± 11, or −9 ± 8 with L2). Both then say |T| ≲ 20 kJ/mol, i.e. under 0.75 kJ/mol at the equiatomic composition.
 
 ### Phase equilibria (`scan.py`, `fine_823K.py` → `scan/`)
 
@@ -108,8 +108,10 @@ So **L0 = 0** (no parameter) is kept. The data-preferred +7.5 kJ/mol is recorded
 - `scan.py` → `scan/scan.csv`, `scan/scan_boundary_823K.csv`; `fine_823K.py` → `scan/fine_823K.csv`.
 - `scan/hfnbtatizr_solvus.csv`: `calphad_screen.py` on equiatomic HfNbTaTiZr with RHEA9 plus each variant, built with `common.tdb_text`.
 - `plot_tnt.py` → `fig_tnt_fit.png` and `sections/*.csv`.
+- `dft_relax/`: PBE recalculation of Ti0.5Nb0.5 (16-atom SQS, three relaxation schemes, Ti/Nb references, bcc − hcp Ti), with inputs, compressed outputs and `results.csv`.
+- `marker_corrected.py` → `dft/marker_corrected.txt`: Marker's ternary with the corrected Ti0.5Nb0.5 point.
 
 ## Open
 
-- The DFT disagreement could be settled by recomputing the three Marker compositions with the ML_RHEAs protocol, in both PBEsol and PBE.
+- The DFT disagreement is mostly resolved (`dft_relax/`). A residual 1–2σ difference remains; Marker's other Ti-rich cells (e.g. Ti0.75Nb0.25, +2.1 kJ/mol vs bcc Ti, against about −2.9 in ML_RHEAs, interpolated) may carry the same problem.
 - The 823 K points are only three, read from a figure, and very temperature-sensitive. Better ternary data near 1000–1200 K, where the boundaries move slowly, would constrain a ternary far better than the 823 K points do.

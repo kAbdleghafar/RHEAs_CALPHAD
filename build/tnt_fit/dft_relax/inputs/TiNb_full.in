@@ -1,0 +1,58 @@
+&control
+  calculation='vc-relax'
+  prefix='TiNb_full'
+  pseudo_dir='PSEUDO_DIR'
+  outdir='./tmp_TiNb_full'
+  etot_conv_thr=1e-5
+  forc_conv_thr=1e-3
+  tprnfor=.true.
+  tstress=.true.
+/
+&system
+  ibrav=0
+  nat=16
+  ntyp=2
+  ecutwfc=55
+  ecutrho=580
+  occupations='smearing'
+  smearing='mv'
+  degauss=0.01
+/
+&electrons
+  conv_thr=1e-8
+  mixing_beta=0.3
+/
+&ions
+  ion_dynamics='bfgs'
+/
+&cell
+  cell_dynamics='bfgs'
+  cell_dofree='all'
+  press_conv_thr=0.5
+/
+ATOMIC_SPECIES
+  Nb 92.906 Nb.pbe-spn-kjpaw_psl.1.0.0.UPF
+  Ti 47.867 Ti.pbe-spn-kjpaw_psl.1.0.0.UPF
+CELL_PARAMETERS angstrom
+  6.560000 0 0
+  0 6.560000 0
+  0 0 6.560000
+ATOMIC_POSITIONS crystal
+  Ti 0.000000 0.000000 0.000000
+  Ti 0.250000 0.250000 0.250000
+  Ti 0.000000 0.000000 0.500000
+  Ti 0.250000 0.250000 0.750000
+  Ti 0.000000 0.500000 0.000000
+  Ti 0.250000 0.750000 0.250000
+  Nb 0.000000 0.500000 0.500000
+  Nb 0.250000 0.750000 0.750000
+  Ti 0.500000 0.000000 0.000000
+  Ti 0.750000 0.250000 0.250000
+  Nb 0.500000 0.000000 0.500000
+  Nb 0.750000 0.250000 0.750000
+  Nb 0.500000 0.500000 0.000000
+  Nb 0.750000 0.750000 0.250000
+  Nb 0.500000 0.500000 0.500000
+  Nb 0.750000 0.750000 0.750000
+K_POINTS automatic
+  4 4 4 0 0 0

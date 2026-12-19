@@ -15,12 +15,13 @@ compensate for binary errors.
 - [x] Hf/Zr binaries check: all nine kept (`build/hfzr_check/`).
 - [x] Ti–Mo–Ta bcc ternary: L0 = +20000 adopted, Marker's value rejected (`build/tmt_fit/`).
 - [x] Ti–Nb–Ta bcc ternary: none adopted; Marker's rejected, and the cause of the HfNbTaTiZr split found (`build/tnt_fit/`).
+- [x] Ti–Nb–Ta DFT disagreement traced to one Marker binary energy (Ti0.5Nb0.5), checked by a PBE recalculation (`build/tnt_fit/dft_relax/`).
 
 ## Database: thermodynamics
 
-1. **Ti–Nb–Ta: DFT disagreement (follow-up).**
-   - The ternary check is done (`build/tnt_fit/`): no ternary is adopted, and Marker's is rejected because it opens a bcc gap at 1073–1273 K, the cause of the HfNbTaTiZr split.
-   - Still open: ML_RHEAs gives about 0, Marker −52 kJ/mol. Recompute Marker's three compositions with the ML_RHEAs protocol (PBEsol and PBE).
+1. **Ti–Nb–Ta: remaining DFT difference (low priority).**
+   - Mostly resolved (`build/tnt_fit/dft_relax/`): Marker's Ti0.5Nb0.5 SQS energy is 4.0–4.5 kJ/mol too high (PBE recalculation, all three of their relaxation schemes). Corrected, their ternary is −20 ± 7 kJ/mol, against ML_RHEAs +11 ± 11 (−19 vs −9 with L2), and the decision (no ternary) stands.
+   - Optional: recompute Marker's Ti0.75Nb0.25 and the Ti-rich ternary cell the same way; they look high too.
    - Ternary phase data near 1000–1200 K would constrain a ternary better than the 823 K points do.
 2. **Ti-corner hcp solvus.**
    - Nikitin's data put it at 1.5–3 at.%; the model gives 0.4–0.7 at.%.

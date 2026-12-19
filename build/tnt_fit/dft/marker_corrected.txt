@@ -1,0 +1,8 @@
+as published (8.54)                                  T =   -51733 +-  35916 J/mol
+as published (8.54)                      +L2(Ti-Nb)  T =   -68064 +-  11261 J/mol
+PBE here, full relaxation (4.02)                     T =   -20219 +-   6779 J/mol
+PBE here, full relaxation (4.02)         +L2(Ti-Nb)  T =   -18543 +-   6604 J/mol
+PBE here, volume only (4.55)                         T =   -23914 +-   4559 J/mol
+PBE here, volume only (4.55)             +L2(Ti-Nb)  T =   -24350 +-   5103 J/mol
+point left out                                       T =   -24114 +-   5386 J/mol
+point left out                           +L2(Ti-Nb)  T =   -35501 +-   7485 J/mol

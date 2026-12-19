@@ -55,7 +55,7 @@ The ternary points are SQS at Ti0.33X0.33Y0.33, Ti0.50X0.25Y0.25 and Ti0.74X0.13
      v_Nb, v_Ta) against the 823 K boundaries of Na & Warnes. They used the same three binaries
      as RHEA9. At their three SQS points the parameter brings the bcc enthalpy close to their DFT.
      - **The cause of the HfNbTaTiZr split (formerly open).** The parameter opens a bcc miscibility gap inside Ti–Nb–Ta at 1073–1273 K, between a Ti-rich and a Nb–Ta-rich bcc. In HfNbTaTiZr this becomes the Nb–Ta-rich / Hf–Zr-rich split (solvus 1288 → 1530 K). Read as one constant, it opens no gap but raises the solvus to 1552 K.
-     - **DFT gives no consistent ternary.** ML_RHEAs gives +11 ± 11 kJ/mol; Marker gives −52 ± 36.
+     - **DFT gives no consistent ternary.** ML_RHEAs gives +11 ± 11 kJ/mol; Marker gives −52 ± 36, or −20 ± 7 once their Ti0.5Nb0.5 energy, found 4–4.5 kJ/mol too high, is corrected (`../tnt_fit/dft_relax/`).
      - **The 823 K points prefer +5 to +10 kJ/mol, within their scatter.** That is also within the temperature sensitivity of the low-T β boundaries of Ti–Nb and Ti–Ta.
    - **Ti–Mo–Ta: refitted on the RHEA9 binaries and adopted, L0 = +20000** (`../tmt_fit/`).
      The Marker et al. value (−154731.2) was fitted with a different Mo–Ta and Mo–Ti and is now
@@ -94,8 +94,9 @@ no parameter is needed, and Marker's is rejected.
   unreproduced (model 0.4–0.7 at.%). That is an hcp question (the Ti–Mo hcp binary, or an hcp
   ternary), still open.
 - Ti–Nb–Ta: done (`../tnt_fit/`). No ternary adopted; Marker's rejected (it opens a bcc gap
-  inside Ti–Nb–Ta at 1073–1273 K). Open: the DFT disagreement (ML_RHEAs ≈ 0 vs Marker −52 kJ/mol)
-  could be settled by recomputing Marker's three compositions with the ML_RHEAs protocol.
+  inside Ti–Nb–Ta at 1073–1273 K). The DFT disagreement (ML_RHEAs ≈ 0 vs Marker −52 kJ/mol)
+  comes mostly from Marker's Ti0.5Nb0.5 SQS energy, which is 4.0–4.5 kJ/mol too high
+  (`../tnt_fit/dft_relax/`). Corrected, Marker gives −20 ± 7 kJ/mol, close to ML_RHEAs.
 - Add ternaries beyond Ti–X–Y. The priorities are those that control Laves and HCP
   formation in the as-cast failures: Hf–Ti–Zr–Ta, Hf/Zr–V–Nb, and Cr–Nb–Ti.
   These need open phase-equilibrium data or new DFT.
