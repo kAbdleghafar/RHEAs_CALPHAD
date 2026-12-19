@@ -5,7 +5,7 @@ reference at the composition of the C15 V2X endmembers.
 Exhaustive search over the C(24,8) = 735471 configurations for the smallest weighted deviation of the
 pair correlations of shells 1-3 from the random alloy ((1-2x)^2 = 1/9 with spins +-1); weights 1, 0.5, 0.25.
 Settings as make_inputs.py (PBE PSlibrary PAW, 60/650 Ry, MV 0.02 Ry); full vc-relax (cell and ions),
-6x6x4 k-points.
+4x4x3 k-points (6x6x4 was too slow: about 5 h per relaxation on 4 cores).
 
     python make_sqs24.py OUT_DIR X [X ...]      (e.g. Nb Ti Zr Hf Ta)
 """
@@ -112,7 +112,7 @@ ATOMIC_POSITIONS crystal
 """
         for k, p in enumerate(pos):
             t += f"  {X if k in xs else 'V'} {p[0]:.6f} {p[1]:.6f} {p[2]:.6f}\n"
-        t += "K_POINTS automatic\n  6 6 4 0 0 0\n"
+        t += "K_POINTS automatic\n  4 4 3 0 0 0\n"
         with open(os.path.join(out, f"{name}.in"), "w") as f:
             f.write(t)
 
