@@ -1,0 +1,35 @@
+&control
+  calculation='vc-relax'
+  prefix='Ta_bcc'
+  pseudo_dir='PSEUDO_DIR'
+  outdir='./tmp_Ta_bcc'
+  etot_conv_thr=1e-5
+  forc_conv_thr=1e-4
+/
+&system
+  ibrav=3
+  celldm(1)=6.2550
+  nat=1
+  ntyp=1
+  ecutwfc=60
+  ecutrho=650
+  occupations='smearing'
+  smearing='mv'
+  degauss=0.02
+/
+&electrons
+  conv_thr=1e-9
+  mixing_beta=0.4
+/
+&ions
+/
+&cell
+  cell_dofree='ibrav'
+  press_conv_thr=0.2
+/
+ATOMIC_SPECIES
+  Ta 180.948 Ta.pbe-spfn-kjpaw_psl.1.0.0.UPF
+ATOMIC_POSITIONS crystal
+  Ta 0 0 0
+K_POINTS automatic
+  18 18 18 0 0 0

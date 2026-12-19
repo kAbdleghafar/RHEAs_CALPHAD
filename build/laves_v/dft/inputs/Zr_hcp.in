@@ -1,0 +1,37 @@
+&control
+  calculation='vc-relax'
+  prefix='Zr_hcp'
+  pseudo_dir='PSEUDO_DIR'
+  outdir='./tmp_Zr_hcp'
+  etot_conv_thr=1e-5
+  forc_conv_thr=1e-4
+/
+&system
+  ibrav=4
+  celldm(1)=6.1038
+  celldm(3)=1.6000
+  nat=2
+  ntyp=1
+  ecutwfc=60
+  ecutrho=650
+  occupations='smearing'
+  smearing='mv'
+  degauss=0.02
+/
+&electrons
+  conv_thr=1e-9
+  mixing_beta=0.4
+/
+&ions
+/
+&cell
+  cell_dofree='all'
+  press_conv_thr=0.2
+/
+ATOMIC_SPECIES
+  Zr 91.224 Zr.pbe-spn-kjpaw_psl.1.0.0.UPF
+ATOMIC_POSITIONS crystal
+  Zr 0.333333333 0.666666667 0.25
+  Zr 0.666666667 0.333333333 0.75
+K_POINTS automatic
+  16 16 10 0 0 0
