@@ -42,7 +42,7 @@ accuracy 0.94; single-BCC recall 0.97; multiphase recall 0.75
 | Ta0.333 Ti0.333 Zr0.333                                | BCC+Sec.                  |        1979.7 |       1414.1 |          565.6 | BCC_A2#2             | BCC_A2#2         |
 | Nb0.375 Ta0.250 Ti0.250 Zr0.125                        | BCC+Sec.                  |        2201.6 |       1057.2 |         1144.4 | BCC_A2#2             | BCC_A2           |
 | Nb0.125 Ta0.250 Ti0.250 Zr0.375                        | BCC+Sec.                  |        2001.6 |       1376.6 |          625   | BCC_A2#2             | BCC_A2#2         |
-| Cr0.200 Hf0.200 Nb0.200 Ti0.200 Zr0.200                | BCC+Laves                 |        1670.3 |       1670.3 |            0   | C15_LAVES            | BCC_A2+C15_LAVES |
+| Cr0.200 Hf0.200 Nb0.200 Ti0.200 Zr0.200                | BCC+Laves                 |        1639.1 |       1639.1 |            0   | C15_LAVES            | BCC_A2+C15_LAVES |
 | Hf0.200 Nb0.200 Ti0.200 V0.200 Zr0.200                 | BCC+Laves                 |        1760.9 |       1010.9 |          750   | BCC_A2#2             | BCC_A2           |
 | Hf0.167 Nb0.167 Ta0.167 Ti0.167 W0.167 Zr0.167         | BCC+Laves                 |        2051.6 |       2051.6 |            0   | BCC_A2#2             | BCC_A2#2         |
 | Hf0.143 Mo0.143 Nb0.143 Ta0.143 Ti0.143 W0.143 Zr0.143 | BCC+Laves                 |        2042.2 |       2042.2 |            0   | BCC_A2#2             | BCC_A2#2         |
@@ -51,7 +51,7 @@ accuracy 0.94; single-BCC recall 0.97; multiphase recall 0.75
 
 | composition                     | observed_microstructure   |   T_solidus_K |   T_solvus_K |   bcc_window_K | first_second_phase   | phases_1273K     |
 |:--------------------------------|:--------------------------|--------------:|-------------:|---------------:|:---------------------|:-----------------|
-| Cr0.250 Nb0.250 Ta0.250 Ti0.250 | BCC                       |        1857.8 |       1857.8 |              0 | C15_LAVES            | BCC_A2+C15_LAVES |
+| Cr0.250 Nb0.250 Ta0.250 Ti0.250 | BCC                       |        1807.8 |       1807.8 |              0 | C15_LAVES            | BCC_A2+C15_LAVES |
 
 ## Window distribution of observed single-BCC alloys
 
