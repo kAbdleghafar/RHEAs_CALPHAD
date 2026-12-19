@@ -1,0 +1,40 @@
+variant,check,result,passed
+RHEA9,binary V-NB: no C15,none,True
+RHEA9,binary V-TI: no C15,none,True
+RHEA9,NbTiV2Zr 1473 K: Laves observed,BCC_A2 1.00,False
+RHEA9,NbTiVZr 1473 K: Laves not observed,BCC_A2 1.00,True
+RHEA9,HfNbTiVZr 1073 K: Laves observed,BCC_A2 1.00,False
+RHEA9,CrNbTiVZr 1473 K: Laves observed,BCC_A2 0.78+C15_LAVES 0.22,True
+RHEA9,binary W-TA: no C15,none,True
+RHEA9,binary W-NB: no C15,none,True
+RHEA9,binary CR-W: no C15,none,True
+RHEA9,binary V-W: no C15,none,True
+RHEA9,CrTaVW 1773 K: Laves observed,BCC_A2 1.00,False
+RHEA9,Cr24Ta24Ti4V24W24 1773 K: Laves observed,BCC_A2 1.00,False
+RHEA9,NbTaTiW 1673 K: Laves not observed,BCC_A2 1.00,True
+RHEA9,MoNbTaTiW 1673 K: Laves not observed,BCC_A2 1.00,True
+RHEA9,CrNbTiW 1673 K: Laves observed,BCC_A2 0.98+C15_LAVES 0.02,True
+V_L_only,binary V-NB: no C15,none,True
+V_L_only,binary V-TI: no C15,none,True
+V_L_only,NbTiV2Zr 1473 K: Laves observed,BCC_A2 1.00,False
+V_L_only,NbTiVZr 1473 K: Laves not observed,BCC_A2 1.00,True
+V_L_only,HfNbTiVZr 1073 K: Laves observed,BCC_A2 1.00,False
+V_L_only,CrNbTiVZr 1473 K: Laves observed,BCC_A2 0.78+C15_LAVES 0.22,True
+W_end,binary W-TA: no C15,none,True
+W_end,binary W-NB: no C15,none,True
+W_end,binary CR-W: no C15,C15 at 1800K xCR=0.30,False
+W_end,binary V-W: no C15,C15 at 800K xV=0.10; 1000K xV=0.10; 1200K xV=0.10; 1400K xV=0.15; 1600K xV=0.15; 1800K xV=0.20; 2000K xV=0.20,False
+W_end,CrTaVW 1773 K: Laves observed,BCC_A2 1.00,False
+W_end,Cr24Ta24Ti4V24W24 1773 K: Laves observed,BCC_A2 1.00,False
+W_end,NbTaTiW 1673 K: Laves not observed,BCC_A2 1.00,True
+W_end,MoNbTaTiW 1673 K: Laves not observed,BCC_A2 1.00,True
+W_end,CrNbTiW 1673 K: Laves observed,BCC_A2 0.88+C15_LAVES 0.12,True
+W_end+L,binary W-TA: no C15,none,True
+W_end+L,binary W-NB: no C15,none,True
+W_end+L,binary CR-W: no C15,C15 at 1800K xCR=0.30,False
+W_end+L,binary V-W: no C15,C15 at 800K xV=0.10; 1000K xV=0.10; 1200K xV=0.10; 1400K xV=0.15; 1600K xV=0.15; 1800K xV=0.20; 2000K xV=0.20,False
+W_end+L,CrTaVW 1773 K: Laves observed,BCC_A2 1.00,False
+W_end+L,Cr24Ta24Ti4V24W24 1773 K: Laves observed,BCC_A2 1.00,False
+W_end+L,NbTaTiW 1673 K: Laves not observed,BCC_A2 1.00,True
+W_end+L,MoNbTaTiW 1673 K: Laves not observed,BCC_A2 1.00,True
+W_end+L,CrNbTiW 1673 K: Laves observed,BCC_A2 0.88+C15_LAVES 0.12,True

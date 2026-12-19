@@ -1,0 +1,11 @@
+parameter,kind,value_J,source
+W:TA,G,15030,raw DFT E_f +5.01 kJ/mol-atom
+W:NB,G,27420,raw DFT E_f +9.14 kJ/mol-atom
+CR:W,G,18390,raw DFT E_f +6.13 kJ/mol-atom
+V:W,G,-10350,raw DFT E_f -3.45 kJ/mol-atom
+"V:NB,ZR",L,7427,DFT V4ZrNb (ordered cell)
+"V:TI,ZR",L,6261,DFT V4ZrTi (ordered cell)
+"V:HF,NB",L,-11979,DFT V4HfNb (ordered cell)
+"V:HF,TI",L,3878,DFT V4HfTi (ordered cell)
+"CR,W:TA",L,6796,DFT Cr2W2Ta2 (ordered cell)
+"V,W:TA",L,-58961,DFT V2W2Ta2 (ordered cell)
