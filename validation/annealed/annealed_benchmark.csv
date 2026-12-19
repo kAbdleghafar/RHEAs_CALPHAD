@@ -1,0 +1,34 @@
+# Heat-treated (annealed or sintered) RCCAs within Cr-Hf-Mo-Nb-Ta-Ti-V-W-Zr.
+# Compiled by Omprakash et al., arXiv:2611.26866 (2026), Table 1 (entries with processing Anneal or Powder);
+# primary references given per row. observed: BCC = single disordered bcc; BCC+Sec. = bcc + unspecified
+# second phase(s). exclude = True: the observation is probably not the equilibrium state at T_K (see note).
+alloy,T_K,process,observed,ref,note,exclude
+CrMoNbTi,1673,anneal,BCC,"Coury, Kaufman, Clarke, Acta Mater. 175 (2019) 66",,False
+CrMoTaTi,1673,anneal,BCC+Laves,"Coury, Kaufman, Clarke, Acta Mater. 175 (2019) 66",,False
+CrNbTaTi,1673,anneal,BCC+Sec.,"Coury et al., Mater. Des. 155 (2018) 244",,False
+CrNbTiW,1673,anneal,BCC+Sec.,"Coury et al., Mater. Des. 155 (2018) 244",,False
+Cr3NbTiZr,1473,anneal,BCC+Laves,"Senkov, Gorsse, Miracle, Acta Mater. 175 (2019) 394",,False
+CrNbTiZr,1473,anneal,BCC+Sec.,"Senkov et al., Mater. Sci. Eng. A 565 (2013) 51",,False
+CrNbTiVZr,1473,anneal,BCC+Sec.,"Senkov et al., Mater. Sci. Eng. A 565 (2013) 51",,False
+NbTiVZr,1473,anneal,BCC+Sec.,"Senkov et al., Mater. Sci. Eng. A 565 (2013) 51",fine intragranular precipitates in an essentially single bcc; likely formed on cooling (King et al. Data Brief 24 (2019) 103921: bcc + hcp after 2 K/min cooling),True
+NbTiV2Zr,1473,anneal,2BCC+Sec.,"Senkov et al., Mater. Sci. Eng. A 565 (2013) 51",,False
+CrHfNbTiZr,1173,anneal,BCC+Laves,"Fazakas et al., Int. J. Refract. Met. Hard Mater. 47 (2014) 131",,False
+HfNbTiVZr,1073,anneal,BCC+Laves,"Fazakas et al., Int. J. Refract. Met. Hard Mater. 47 (2014) 131",,False
+HfNbTiVZr,873,anneal,BCC,"Fazakas et al., Int. J. Refract. Met. Hard Mater. 47 (2014) 131",low T: may be kinetically limited,True
+HfNbTaTi,1673,anneal,BCC,"Coury, Kaufman, Clarke, Acta Mater. 175 (2019) 66",,False
+HfNbTaZr,2073,anneal,BCC+HCP,"Maiti, Steurer, Acta Mater. 106 (2016) 87",hcp cannot be stable at 2073 K: formed on cooling,True
+HfNbTiZr,1073,anneal,BCC,"Hu et al., Rare Met. 38 (2019) 840",,False
+HfMoNbTiZr,1373,anneal,BCC,"Guo et al., Mater. Des. 81 (2015) 87",,False
+HfNbTaTiZr,1473,anneal,BCC,"Senkov, Semiatin, J. Alloys Compd. 649 (2015) 1110",,False
+HfNbTaTiZr,1073,anneal,BCC+HCP,"Schuh et al., Acta Mater. 142 (2018) 201",nanocrystalline: fast kinetics,False
+HfNbTaTiZr,773,anneal,2BCC+HCP,"Schuh et al., Acta Mater. 142 (2018) 201",nanocrystalline: fast kinetics,False
+Hf15Nb20Ta10Ti30Zr25,1270,anneal,BCC,"Podolskiy et al., Mater. Sci. Eng. A 710 (2018) 136",,False
+Hf28Nb5Ta5Ti35Zr28,1270,anneal,BCC,as cited in the compilation (ref. 60),reference attribution uncertain,False
+MoNbTaTi,1673,anneal,BCC,"Coury, Kaufman, Clarke, Acta Mater. 175 (2019) 66",,False
+NbTaTiW,1673,anneal,BCC,"Coury, Kaufman, Clarke, Acta Mater. 175 (2019) 66",,False
+MoNbTaTiW,1673,anneal,BCC,"Coury et al., Mater. Des. 155 (2018) 244",,False
+MoNbTaTiZr,1273,anneal,BCC+BCC,"Todai et al., Scr. Mater. 129 (2017) 65",,False
+CrTaVW,1773,sintered,BCC+Laves,"Waseem et al., Mater. Chem. Phys. 210 (2018) 87",,False
+Cr24Ta24Ti4V24W24,1773,sintered,BCC+Laves,"Waseem et al., Mater. Chem. Phys. 210 (2018) 87",,False
+Cr23Ta23Ti7V23W23,1773,sintered,BCC+Laves,"Waseem et al., Mater. Chem. Phys. 210 (2018) 87",,False
+CrMoNbTiW,1273,sintered,BCC+Laves,"Yan et al., JOM 71 (2019) 2489",,False

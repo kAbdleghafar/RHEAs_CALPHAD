@@ -16,6 +16,7 @@ compensate for binary errors.
 - [x] Ti–Mo–Ta bcc ternary: L0 = +20000 adopted, Marker's value rejected (`build/tmt_fit/`).
 - [x] Ti–Nb–Ta bcc ternary: none adopted; Marker's rejected, and the cause of the HfNbTaTiZr split found (`build/tnt_fit/`).
 - [x] Ti–Nb–Ta DFT disagreement traced to one Marker binary energy (Ti0.5Nb0.5), checked by a PBE recalculation (`build/tnt_fit/dft_relax/`).
+- [x] Annealed benchmark started (29 entries) and the as-cast misses sorted into kinetic vs thermodynamic (`validation/annealed/`, `build/laves_v/`).
 - [x] Ti-corner hcp solvus: both binaries match the α-Ti data, and Nikitin's corner points are internally inconsistent; no hcp ternary (`build/hcp_check/`).
 
 ## Database: thermodynamics
@@ -29,13 +30,14 @@ compensate for binary errors.
    - RHEA9 puts Mo in α-Ti at 0.26–0.29 at.%, against Hansen's ≈ 0.4 at.%; the assessments span 0.19–0.56 at.%. A shift of about −3 kJ/mol in L(HCP_A3,MO,TI;0) would match.
    - Do it only if newer binary α-solubility data confirm the value (refit the α target in `build/timo_refit/`).
 
-3. **Ternaries beyond Ti–X–Y that control Laves/HCP in the as-cast failures.**
-   - Systems: Hf–Ti–Zr–Ta, Hf/Zr–V–Nb, Cr–Nb–Ti.
-   - Multiphase recall is only 3/12, and CrNbTaTi is the one single-bcc miss.
-   - These need open phase-equilibrium data or new DFT (SQS and Laves endmembers).
+3. **V-Laves ternaries (narrowed by the annealed benchmark).**
+   - `validation/annealed/`, `build/laves_v/`: the real thermodynamic gap is the (Zr,Hf)V₂ Laves in NbTiV2Zr (1473 K) and HfNbTiVZr (1073 K, also as cast). RHEA9's C15 is short by 5.0 and 1.8 kJ/mol; the ZrV₂ and HfV₂ binaries are right.
+   - The V:Nb / V:Ti endmembers cannot close the gap without making Laves stable in binary V–Nb / V–Ti. It needs a ternary (Laves large-site mixing, or bcc Nb–V–Zr / Ti–V–Zr / Hf–Nb–V), from ternary phase data (Laves compositions in Senkov 2013 and Fazakas 2014; Nb–V–Zr and Ti–V–Zr sections) or DFT (the 6-atom C15 V₄(Zr,X)₂ cells are cheap). ML_RHEAs has no V.
+   - Dropped from this item: Cr–Nb–Ti (the CrNbTaTi as-cast miss is kinetic; RHEA9 predicts the Laves seen after 1673 K) and Hf–Ti–Zr–Ta (the as-cast hcp is martensite).
 4. **Laves solubility.**
    - Laves dissolves only Hf, Mo and Zr (Nb, Ta and Ti are missing), and the 76 estimated endmembers are set clearly unstable.
    - DFT C15/C14 endmember energies for Nb, Ta, Ti, V and W would replace the estimates.
+   - W first: the sintered CrTaVW alloys show (Cr,V)₂Ta Laves, but RHEA9 gives bcc+bcc, missing by 3.3–4.1 kJ/mol at 1773 K, because Cr:W and V:W are estimates (`build/laves_v/`).
 5. **Cr–Ti C36.**
    - The selected assessment (Saunders 1998) has no C36, although TiCr₂ is C36 at high T.
    - Check other open Cr–Ti assessments.
@@ -47,9 +49,9 @@ compensate for binary errors.
 
 ## Validation
 
-9. **Annealed-alloy benchmark.**
-   - Use equilibrium (annealed) phase data rather than as-cast; this is the proper test of CALPHAD.
-   - Start from HfNbTaTiZr (`validation/annealed_HfNbTaTiZr.py`) and extend it to Mo-, V-, Cr- and W-containing alloys.
+9. **Annealed-alloy benchmark (started).**
+   - `validation/annealed/`: 29 heat-treated alloys (compiled by Omprakash et al. 2026, primary references per row). 26 scored: class accuracy 0.92, single-bcc recall 1.00, multiphase recall 0.88; second-phase type right in 9/16.
+   - Extend it: more annealed data without Cr (Mo-, V-, W-containing), anneal times, and the labels checked against the primary papers ("Sec." entries).
 10. **Curation of the as-cast set.** Resolve the conflicting labels (`conflict` column) and add DOIs for each observation before using it for the ML model or the paper.
 
 ## ML and paper

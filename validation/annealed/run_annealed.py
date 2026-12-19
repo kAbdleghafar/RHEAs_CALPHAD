@@ -1,0 +1,56 @@
+"""
+Equilibrium phases of RHEA9 at the anneal/sintering temperature of each alloy in annealed_benchmark.csv.
+
+    python run_annealed.py ../../database/RHEA9-SGTE.tdb annealed_rhea9.csv [--workers 4]
+
+Uses the screening engine of ../../calphad_screen.py (seeded repeated equilibria, so that bcc
+miscibility gaps are found), with the anneal temperatures added to its report temperatures.
+"""
+import argparse
+import os
+import re
+import sys
+from multiprocessing import Pool
+
+import pandas as pd
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", ".."))
+import calphad_screen as cs  # noqa: E402
+
+
+def parse(name):
+    parts = re.findall(r"([A-Z][a-z]?)([0-9.]*)", name)
+    x = {e: float(n) if n else 1.0 for e, n in parts}
+    s = sum(x.values())
+    return {e: v / s for e, v in x.items()}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("tdb")
+    ap.add_argument("out")
+    ap.add_argument("--workers", type=int, default=4)
+    a = ap.parse_args()
+    b = pd.read_csv(os.path.join(HERE, "annealed_benchmark.csv"), comment="#")
+    comps = b.alloy.unique()
+    cs.REPORT_T = sorted(set(float(t) for t in b.T_K))
+    jobs = [(i, parse(c)) for i, c in enumerate(comps)]
+    with Pool(a.workers, initializer=cs._init, initargs=(a.tdb,)) as pool:
+        recs = {r["row"]: r for r in pool.imap_unordered(cs.screen_alloy, jobs, chunksize=1)}
+    rows = []
+    for _, r in b.iterrows():
+        rec = recs[list(comps).index(r.alloy)]
+        tag = f"{int(r.T_K)}K"
+        rows.append(dict(alloy=r.alloy, T_K=r.T_K, process=r.process, observed=r.observed, flag=r.flag,
+                         T_solidus_K=rec.get("T_solidus_K"), T_solvus_K=rec.get("T_solvus_K"),
+                         first_second_phase=rec.get("first_second_phase"),
+                         predicted=rec.get(f"phases_{tag}"), bcc_frac=rec.get(f"bcc_frac_{tag}"),
+                         laves_frac=rec.get(f"laves_frac_{tag}"), hcp_frac=rec.get(f"hcp_frac_{tag}"),
+                         status=rec.get("status")))
+    pd.DataFrame(rows).to_csv(a.out, index=False)
+    print(pd.DataFrame(rows)[["alloy", "T_K", "observed", "predicted", "T_solvus_K"]].to_string())
+
+
+if __name__ == "__main__":
+    main()

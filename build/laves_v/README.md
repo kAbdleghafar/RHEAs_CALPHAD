@@ -1,0 +1,69 @@
+# Why RHEA9 misses the V- and W-Laves phases
+
+Follow-up to the annealed benchmark (`../../validation/annealed/`): NbTiV2Zr (1473 K) and HfNbTiVZr
+(1073 K) form a Laves phase, and so do the sintered CrTaVW alloys (1773 K). RHEA9 does not.
+
+## 1. The binaries are right (`v_laves_df.py`)
+
+| compound | RHEA9: C15 disappears at | measured |
+|---|---|---|
+| ZrV₂ | 1573–1598 K | peritectic about 1573 K (1300 °C) |
+| HfV₂ | 1798–1823 K | peritectic about 1823 K (1550 °C) |
+
+The Cr–Ta (Cr₂Ta) and Ta–V (V₂Ta) Laves phases come from their SGTE assessments unchanged
+(`crtavw_df.py`).
+
+## 2. In the alloys the Laves is short by a few kJ/mol
+
+The C15 driving force (positive means C15 should form) is the minimum over C15 compositions of
+G − Σ μᵢxᵢ, with μ from the equilibrium without C15.
+
+| alloy, T | C15 driving force | most favourable C15 |
+|---|---|---|
+| NbTiVZr, 1473 K | −7.4 kJ/mol | V 0.58, Zr 0.29, Nb 0.07, Ti 0.05 |
+| NbTiV2Zr, 1473 K | −5.0 kJ/mol | V 0.65, Zr 0.32, Nb 0.03 |
+| HfNbTiVZr, 1073 K | −1.8 kJ/mol | V 0.67, Hf 0.21, Zr 0.13 |
+| CrNbTiVZr, 1473 K (Laves observed and predicted) | +3.0 kJ/mol | Cr 0.60, Zr 0.30, V 0.07 |
+| CrTaVW, 1273 / 1473 / 1773 K | −0.5 / −1.4 / −3.3 kJ/mol | (Cr,V)₂Ta |
+| Cr24Ta24Ti4V24W24, 1773 K | −4.1 kJ/mol | (Cr,V)₂Ta |
+
+The favourable C15 is essentially ZrV₂/HfV₂ or (Cr,V)₂Ta. In RHEA9 it can barely dissolve Nb, Ti
+or W, because those endmembers are the estimated +60 kJ/mol-formula values.
+
+## 3. The estimated endmembers alone cannot fix it (`sensitivity.py` → `sensitivity.csv`)
+
+G(C15,V:NB) and G(C15,V:TI) were set to E + 2 GHSER_V + GHSER_X:
+
+| E (J/mol-formula) | C15 in binary V–Nb / V–Ti (must be none) | NbTiV2Zr 1473 K | HfNbTiVZr 1073 K |
+|---|---|---|---|
+| +60000 (RHEA9) | none | BCC | BCC |
+| +30000, +15000 | none | BCC | BCC |
+| 0 | none | BCC | BCC |
+| −15000 | **C15 in both binaries** | BCC + 23% C15 | BCC + 22% C15 |
+| −30000 | C15 in both binaries | BCC + 64% C15 | BCC + 32% C15 |
+
+Laves appears in the alloys only once V₂Nb and V₂Ti become stable in their own binaries. Neither
+binary has a Laves phase, so that is not allowed. The missing stability is therefore ternary,
+not an endmember problem. Two descriptions could supply it, and the data cannot yet tell them apart:
+- **Laves-side:** mixing interactions on the large-atom site, such as L(C15,V:NB,ZR) or L(C15,V:HF,NB).
+- **bcc-side:** positive bcc ternaries in Nb–V–Zr, Ti–V–Zr or Hf–Nb–V.
+
+Either needs ternary phase data, such as the Laves composition and phase fractions in annealed
+Nb–V–Zr / Ti–V–Zr alloys, or new DFT. The ML_RHEAs SQS set has no V.
+
+For the CrTaVW alloys the analogous question is the solubility of W in (Cr,V)₂Ta. The Cr:W and
+V:W endmembers are also +60 kJ/mol estimates, which is TASKS.md item 4.
+
+## Decision
+
+- RHEA9 is not changed. A fix would mean adding ternary parameters fitted to compiled, partly ambiguous labels: "Sec.", unknown anneal times, possible cooling products.
+- Next steps (TASKS.md items 3 and 4):
+  - measured Laves compositions in NbTiV2Zr / HfNbTiVZr (Senkov 2013; Fazakas 2014);
+  - Nb–V–Zr and Ti–V–Zr ternary isothermal sections;
+  - DFT for C15 V₄(Zr,Nb)₂ / V₄(Zr,Ti)₂ cells (6-atom primitive C15: cheap) and the W endmembers.
+
+## Files
+
+- `v_laves_df.py`: C15 driving forces in the V alloys; ZrV₂ / HfV₂ stability limits.
+- `crtavw_df.py`: C15 driving force in the CrTaVW alloys and in Cr₂Ta / V₂Ta.
+- `sensitivity.py sensitivity.csv`: the V:Nb / V:Ti endmember scan.
