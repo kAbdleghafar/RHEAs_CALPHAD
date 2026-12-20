@@ -1,0 +1,10 @@
+key,action,reason
+Cr0.233 Ta0.233 Ti0.070 V0.233 W0.233,exclude,"Cr-Ta-V-W(-Ti) family of Waseem et al. 2018 (Mater. Chem. Phys. 210, 87): spark-plasma sintered, not cast (see ../validation/annealed/annealed_benchmark.csv)"
+Cr0.238 Ta0.238 Ti0.048 V0.238 W0.238,exclude,"same sintered Cr-Ta-V-W-Ti family"
+Cr0.240 Ta0.240 Ti0.041 V0.240 W0.240,exclude,"same sintered Cr-Ta-V-W-Ti family"
+Cr0.250 Ta0.250 V0.250 W0.250,exclude,"records mix routes: BCC+IM from the sintered family, BCC elsewhere; arc-melted CrTaVW is reported single bcc in several 2021-2023 papers (LLM-extracted leads, unverified)"
+Ti0.500 Zr0.500,drop,"labelled single bcc; T0(bcc/hcp) 870 K, and binary TiZr is normally hcp (alpha/alpha') at room temperature; source unknown ('search')"
+Nb0.021 Ta0.021 Ti0.937 Zr0.021,drop,"labelled single bcc with 2-3 at.% each of Nb, Ta, Zr; T0 1020 K; such dilute beta stabiliser contents normally give alpha' martensite; source not traceable"
+Nb0.023 Ta0.023 Ti0.931 Zr0.023,drop,"as above; T0 1005 K"
+Nb0.026 Ta0.026 Ti0.922 Zr0.026,drop,"as above; T0 985 K"
+Nb0.030 Ta0.030 Ti0.910 Zr0.030,drop,"as above; T0 960 K"

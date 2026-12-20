@@ -29,7 +29,7 @@ from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from features import CALPHAD, ELEMENTS, EMPIRICAL
+from features import CALPHAD, ELEMENTS, EMPIRICAL, SCHEIL
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPEATS = 20
@@ -43,7 +43,10 @@ SETS = {
     "calphad without T0": [c for c in CALPHAD if c != "T0_bcc_hcp_K"],
     "empirical+calphad": EMPIRICAL + CALPHAD,
     "composition+empirical+calphad": ELEMENTS + EMPIRICAL + CALPHAD,
+    "calphad+scheil": CALPHAD + SCHEIL,
+    "empirical+calphad+scheil": EMPIRICAL + CALPHAD + SCHEIL,
 }
+SMALL = ("empirical", "calphad", "calphad without T0", "empirical+calphad", "calphad+scheil")
 MODELS = {
     "logistic": lambda: make_pipeline(StandardScaler(), LogisticRegression(C=0.3, class_weight="balanced",
                                                                            max_iter=5000)),
@@ -101,11 +104,14 @@ def main():
         rows.append(dict(regime="none", features="CALPHAD alone + T0", model=f"window rule or T0 > {T0_K:.0f} K",
                          evaluated_on=ev, repeat=0, auc=np.nan,
                          bal_acc=balanced_accuracy_score(y, rule_t0[m]), mcc=matthews_corrcoef(y, rule_t0[m])))
+        for col, label in (("T0_bcc_hcp_K", "T0(bcc/hcp)"), ("scheil_da_rel", "Scheil lattice-parameter spread")):
+            rows.append(dict(regime="none", features=f"CALPHAD score: {label}", model="score only", evaluated_on=ev,
+                             repeat=0, auc=roc_auc_score(y, d[col].values[m]), bal_acc=np.nan, mcc=np.nan))
     regimes = {"A+B": np.ones(len(d), bool), "A only": A}
     for regime, train_mask in regimes.items():
         for fs, cols in SETS.items():
             for model in MODELS:
-                if regime == "A only" and fs not in ("empirical", "calphad", "calphad without T0", "empirical+calphad"):
+                if regime != "A+B" and fs not in SMALL:
                     continue
                 ps = []
                 for rep in range(REPEATS):

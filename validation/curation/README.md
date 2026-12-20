@@ -150,6 +150,11 @@ c(interdendrite), shown here with the RHEA9 values at two temperatures.
   calculation (TCHEA1) opens the bcc gap of HfNbTaTiWZr at 2013 K; RHEA9 opens it at the
   solidus, 2052 K.
 
+A Scheil (solidification-path) simulation with RHEA9 (`../../ml/scheil.py`) is closer to the
+as-cast state. For MoNbTaTiZr its first solid (Ti 11, Zr 6, Nb 26, Ta 31, Mo 26 at.%) and last
+30 % of solid (Ti 30, Zr 44, Nb 10, Ta 6, Mo 10) bracket the measured dendrite and interdendrite
+compositions closely. In the W alloys, without back-diffusion, it overstates the segregation.
+
 ## Limits and worklist
 
 - 43 alloys rest on the MPEA label alone. Most of their papers are Elsevier papers whose text

@@ -50,7 +50,7 @@ solvus of alloys that contain them (see
 | `data/pareto_updated.xlsx` | The 1000 screened compositions with E, G/B, σy and Pareto flags, copied from ML_RHEAs (CC BY 4.0). |
 | `results/` | Screening output for the 1000 compositions, `SUMMARY.md` and figures. |
 | `feasibility/` | How many experimentally characterised as-cast alloys open datasets provide for an ML phase classifier, by element set (6, 9, 9 + Al). See `feasibility/README.md`. |
-| `ml/` | As-cast phase classifier (single BCC vs multiphase) on 196 alloys vs. CALPHAD alone, with grouped cross-validation, and the T0(bcc/hcp) martensite criterion. See `ml/README.md`. |
+| `ml/` | As-cast phase classifier (single BCC vs multiphase) on 179 reliable alloys vs. CALPHAD alone, with grouped cross-validation; the T0(bcc/hcp) martensite criterion and a Scheil solidification model. See `ml/README.md`. |
 | `LICENSE`, `database/LICENSE`, `data/LICENSE` | MIT for code; CC BY 4.0 for the database and data. |
 
 ## Sources
@@ -372,10 +372,15 @@ temperature limits only keep the widest range.
        of 3, with the same single false alarm. Balanced accuracy becomes 0.76 and MCC 0.63
        (from 0.61 and 0.35).
      - What remains missed is the segregation bcc + bcc and the metastable phase in HfNbTiVZr.
-   - **Machine learning does not improve on this yet** (`ml/`). With 196 alloys (30 multiphase),
-     trained on composition, empirical descriptors and RHEA9 features with grouped
-     cross-validation, no model beats CALPHAD alone on the curated alloys. The best gain in
-     AUC is +0.05 (95 % interval −0.13 to +0.22).
+   - **Machine learning does not improve on this yet** (`ml/`).
+     - The models were trained on 179 alloys (23 multiphase), after dropping 17 unreliable
+       ones: sintered, untraceable or with self-contradictory labels. They used composition,
+       empirical descriptors, and RHEA9 features including T0 and a Scheil simulation, with
+       grouped cross-validation.
+     - No model beats CALPHAD alone on the curated alloys. The best gain in AUC is +0.07
+       (95 % interval −0.07 to +0.22), and the rule with T0 stays better in MCC (0.66 vs 0.31).
+     - Scheil reproduces the measured MoNbTaTiZr dendrite / interdendrite compositions. Its
+       segregation spread does not predict which alloys are reported as bcc + bcc.
 
 4. **Annealed alloys** (`validation/annealed/`). 29 heat-treated alloys (25 annealed, 4
    sintered) from the compilation of Omprakash et al. (arXiv:2611.26866, 2026), with the

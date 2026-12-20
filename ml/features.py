@@ -10,6 +10,11 @@ Features for the as-cast phase classifier.
                freezing range, solidus, the type of the first second phase (Laves / hcp / bcc#2)
                and the phase fractions at 1273 K; T0(bcc/hcp) from t0.py (martensite tendency).
 
+Unreliable alloys are dropped (list in data/dropped.csv): the tier-B rows of tierB_review.csv (not cast,
+or labels that contradict the physics with no traceable source) and every alloy whose own records
+disagree (tier-B mixed records, the tier-A curation conflict).
+Scheil features (scheil.py -> data/scheil.csv) are added when that file exists.
+
     python features.py      -> data/features.csv (tiers A and B)
 """
 import os
@@ -41,6 +46,7 @@ EMPIRICAL = ["S_mix", "VEC", "H_mix", "log_Omega", "delta_r", "Tm_avg", "chi_avg
 CALPHAD = ["bcc_window_K", "solvus_over_solidus", "freezing_range_K", "T_solidus_K",
            "first_laves", "first_hcp", "first_bcc2", "laves_frac_1273K", "hcp_frac_1273K", "bcc2_1273K",
            "T0_bcc_hcp_K"]
+SCHEIL = ["scheil_range_K", "scheil_da_rel", "scheil_nonbcc_frac", "scheil_bcc2_frac"]
 
 
 def empirical(x):
@@ -89,6 +95,19 @@ def main():
                          **x, **empirical(x), **calphad(r)))
     d = pd.DataFrame(rows).merge(pd.read_csv(os.path.join(HERE, "data", "t0.csv"))[["key", "T0_bcc_hcp_K"]],
                                  on="key", how="left", validate="1:1")
+    # drop unreliable alloys: tier-B rows reviewed as not cast or with doubtful labels (tierB_review.csv),
+    # and every alloy whose own records disagree (tier B mixed records, tier A 'conflict')
+    rev = pd.read_csv(os.path.join(HERE, "tierB_review.csv"))
+    drop = d.key.isin(rev.key) | d.mixed
+    print(f"dropped as unreliable: {int(drop.sum())} alloys "
+          f"({int((drop & (d.tier == 'A')).sum())} tier A, {int((drop & (d.tier == 'B')).sum())} tier B)")
+    pd.concat([rev, pd.DataFrame({"key": d.key[d.mixed & ~d.key.isin(rev.key)], "action": "drop",
+                                  "reason": "records disagree"})]).to_csv(
+        os.path.join(HERE, "data", "dropped.csv"), index=False)
+    d = d[~drop].reset_index(drop=True)
+    sp = os.path.join(HERE, "data", "scheil.csv")
+    if os.path.exists(sp):
+        d = d.merge(pd.read_csv(sp)[["key"] + SCHEIL], on="key", how="left", validate="1:1")
     d.to_csv(os.path.join(HERE, "data", "features.csv"), index=False)
     print(d.groupby("tier").agg(n=("multiphase", "size"), multiphase=("multiphase", "sum"),
                                 systems=("system", "nunique")).to_string())
