@@ -50,6 +50,7 @@ solvus of alloys that contain them (see
 | `data/pareto_updated.xlsx` | The 1000 screened compositions with E, G/B, σy and Pareto flags, copied from ML_RHEAs (CC BY 4.0). |
 | `results/` | Screening output for the 1000 compositions, `SUMMARY.md` and figures. |
 | `feasibility/` | How many experimentally characterised as-cast alloys open datasets provide for an ML phase classifier, by element set (6, 9, 9 + Al). See `feasibility/README.md`. |
+| `ml/` | As-cast phase classifier (single BCC vs multiphase) on 196 alloys vs. CALPHAD alone, with grouped cross-validation, and the T0(bcc/hcp) martensite criterion. See `ml/README.md`. |
 | `LICENSE`, `database/LICENSE`, `data/LICENSE` | MIT for code; CC BY 4.0 for the database and data. |
 
 ## Sources
@@ -363,6 +364,18 @@ temperature limits only keep the widest range.
      Turchi Mo–Ta and the Mo–Ti refit, 0.70 / 0.53 with Kaufman Mo–Ta and Saunders Mo–Ti
      (`validation/timo_refit/`, `validation/mota_refit/`). Accuracy is 0.82 (0.84 with the
      uncurated labels).
+   - **A martensite criterion from the same database** (`ml/`): T0(bcc/hcp) is the temperature
+     below which hcp has a lower Gibbs energy than bcc at the alloy composition.
+     - It is 675–1165 K for the four hcp-containing alloys and at most 445 K for all 49
+       single-bcc alloys.
+     - Adding "or T0 > 600 K" to the window rule finds 7 of the 13 multiphase alloys instead
+       of 3, with the same single false alarm. Balanced accuracy becomes 0.76 and MCC 0.63
+       (from 0.61 and 0.35).
+     - What remains missed is the segregation bcc + bcc and the metastable phase in HfNbTiVZr.
+   - **Machine learning does not improve on this yet** (`ml/`). With 196 alloys (30 multiphase),
+     trained on composition, empirical descriptors and RHEA9 features with grouped
+     cross-validation, no model beats CALPHAD alone on the curated alloys. The best gain in
+     AUC is +0.05 (95 % interval −0.13 to +0.22).
 
 4. **Annealed alloys** (`validation/annealed/`). 29 heat-treated alloys (25 annealed, 4
    sintered) from the compilation of Omprakash et al. (arXiv:2611.26866, 2026), with the

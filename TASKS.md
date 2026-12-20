@@ -20,6 +20,7 @@ compensate for binary errors.
 - [x] Annealed benchmark started (29 entries) and the as-cast misses sorted into kinetic vs thermodynamic (`validation/annealed/`, `build/laves_v/`).
 - [x] Ti-corner hcp solvus: both binaries match the α-Ti data, and Nikitin's corner points are internally inconsistent; no hcp ternary (`build/hcp_check/`).
 - [x] As-cast curation: 87 observations with DOIs; 19 alloys checked against the papers (10 confirmed, 8 corrected, 1 conflict). All 10 multiphase misses have a non-equilibrium origin (martensite, segregation, a metastable phase); the as-cast "Laves" of HfNbTiVZr and the two W alloys were wrong. The measured bcc + bcc partitioning follows the RHEA9 tie-lines (`validation/curation/`).
+- [x] ML as-cast classifier, first round (196 alloys, grouped CV): no trained model beats CALPHAD alone; the T0(bcc/hcp) martensite criterion raises the CALPHAD rule from MCC 0.35 to 0.63 on the curated alloys (`ml/`).
 - [x] Cr–Ti: eight open assessments compared; Flores 2024 (C14/C15/C36, Cr₂Ti enthalpy consistent with PBE) harmonised and adopted in place of Saunders 1998 (no C36, Cr₂Ti enthalpy −0.6 vs PBE −11 kJ/mol-atom). Benchmarks unchanged (`build/crti_check/`).
 
 ## Database: thermodynamics
@@ -70,12 +71,16 @@ compensate for binary errors.
 
 ## ML and paper
 
-11. **ML as-cast phase model.**
-    - Feasibility is done.
-    - Train it on composition + CALPHAD features (solvus, bcc window, freezing range) plus the ML_RHEAs descriptors, and compare with CALPHAD alone (AUC 0.70 overall, 0.51 within six elements, curated labels). Use the mechanism tags (martensite, segregation) of the curated labels.
+11. **ML as-cast phase model (first round done, `ml/`).**
+    - 196 alloys (62 curated, 134 from the Peivaste compilation), 30 multiphase. With grouped CV by element system, no trained model beats CALPHAD alone on the curated tier (best AUC gain +0.05, interval −0.13 to +0.22). The empirical descriptors invert between the tiers.
+    - T0(bcc/hcp) adds real information: "window < 100 K or T0 > 600 K" gives balanced accuracy 0.76 and MCC 0.63 on the curated alloys (from 0.61 and 0.35).
+    - Next:
+      - a Scheil (solidification-path) feature for segregation bcc + bcc: does the last liquid end in the bcc miscibility gap? This targets the five remaining tier-A misses.
+      - check the tier-B labels that T0 flags: Ti0.5Zr0.5, the Ti-92 % Nb–Ta–Zr alloys and Hf0.275Nb0.05Ta0.05Ti0.35Zr0.275, all "single bcc" with T0 815–1020 K. Also drop the sintered CrTaVW rows.
+      - more curated data (the LLM-set leads, post-2020 papers) before any larger model.
 12. **Paper: an open CALPHAD database for RHEAs.**
     - Methods: sources, merging, Laves harmonisation, the DFT checks, the refits (Mo–Ti, Mo–Ta), the Cr–Ti choice, the Hf/Zr check and the Ti–Mo–Ta ternary.
-    - Validation: binaries, as-cast (curated labels) and annealed.
+    - Validation: binaries, as-cast (curated labels, T0 criterion, ML comparison) and annealed.
     - Limitations.
     - Figures exist in each `build/*/` folder.
 13. **Release.**
