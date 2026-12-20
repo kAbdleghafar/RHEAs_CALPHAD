@@ -1,6 +1,6 @@
 # Heat-treated (annealed or sintered) RCCAs within Cr-Hf-Mo-Nb-Ta-Ti-V-W-Zr.
 # Compiled by Omprakash et al., arXiv:2611.26866 (2026), Table 1 (entries with processing Anneal or Powder);
-# primary references given per row. observed: BCC = single disordered bcc; BCC+Sec. = bcc + unspecified
+# primary references given per row; rows checked against the primary paper are corrected and say so in the note. observed: BCC = single disordered bcc; BCC+Sec. = bcc + unspecified
 # second phase(s). exclude = True: the observation is probably not the equilibrium state at T_K (see note).
 alloy,T_K,process,observed,ref,note,exclude
 CrMoNbTi,1673,anneal,BCC,"Coury, Kaufman, Clarke, Acta Mater. 175 (2019) 66",,False
@@ -12,9 +12,9 @@ CrNbTiZr,1473,anneal,BCC+Sec.,"Senkov et al., Mater. Sci. Eng. A 565 (2013) 51",
 CrNbTiVZr,1473,anneal,BCC+Sec.,"Senkov et al., Mater. Sci. Eng. A 565 (2013) 51",,False
 NbTiVZr,1473,anneal,BCC+Sec.,"Senkov et al., Mater. Sci. Eng. A 565 (2013) 51",fine intragranular precipitates in an essentially single bcc; likely formed on cooling (King et al. Data Brief 24 (2019) 103921: bcc + hcp after 2 K/min cooling),True
 NbTiV2Zr,1473,anneal,2BCC+Sec.,"Senkov et al., Mater. Sci. Eng. A 565 (2013) 51",,False
-CrHfNbTiZr,1173,anneal,BCC+Laves,"Fazakas et al., Int. J. Refract. Met. Hard Mater. 47 (2014) 131",,False
-HfNbTiVZr,1073,anneal,BCC+Laves,"Fazakas et al., Int. J. Refract. Met. Hard Mater. 47 (2014) 131",,False
-HfNbTiVZr,873,anneal,BCC,"Fazakas et al., Int. J. Refract. Met. Hard Mater. 47 (2014) 131",low T: may be kinetically limited,True
+CrHfNbTiZr,1173,anneal,BCC+Laves,"Fazakas et al., Int. J. Refract. Met. Hard Mater. 47 (2014) 131",600 s; Laves already present as cast,False
+HfNbTiVZr,1173,anneal,BCC+Laves,"Fazakas et al., Int. J. Refract. Met. Hard Mater. 47 (2014) 131",600 s; C15 HfV2 precipitates (the compilation gives 1073 K; the paper anneals at 573/773/973/1173 K),False
+HfNbTiVZr,973,anneal,BCC,"Fazakas et al., Int. J. Refract. Met. Hard Mater. 47 (2014) 131",600 s only: probably kinetically limited (the compilation gives 873 K),True
 HfNbTaTi,1673,anneal,BCC,"Coury, Kaufman, Clarke, Acta Mater. 175 (2019) 66",,False
 HfNbTaZr,2073,anneal,BCC+HCP,"Maiti, Steurer, Acta Mater. 106 (2016) 87",hcp cannot be stable at 2073 K: formed on cooling,True
 HfNbTiZr,1073,anneal,BCC,"Hu et al., Rare Met. 38 (2019) 840",,False

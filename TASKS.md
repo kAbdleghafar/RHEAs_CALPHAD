@@ -19,7 +19,7 @@ compensate for binary errors.
 - [x] C15 Laves DFT (22 cells and references): too inaccurate (±10 kJ/mol-atom) for the V/W-Laves question; no parameters adopted (`build/laves_v/dft/`).
 - [x] Annealed benchmark started (29 entries) and the as-cast misses sorted into kinetic vs thermodynamic (`validation/annealed/`, `build/laves_v/`).
 - [x] Ti-corner hcp solvus: both binaries match the α-Ti data, and Nikitin's corner points are internally inconsistent; no hcp ternary (`build/hcp_check/`).
-- [x] As-cast curation: 86 observations with DOIs; 16 alloys checked against the papers (9 confirmed, 5 corrected, 2 disputed). 9 of the 10 multiphase misses are cooling products (martensite, segregation) (`validation/curation/`).
+- [x] As-cast curation: 87 observations with DOIs; 19 alloys checked against the papers (10 confirmed, 8 corrected, 1 conflict). All 10 multiphase misses have a non-equilibrium origin (martensite, segregation, a metastable phase); the as-cast "Laves" of HfNbTiVZr and the two W alloys were wrong. The measured bcc + bcc partitioning follows the RHEA9 tie-lines (`validation/curation/`).
 - [x] Cr–Ti: eight open assessments compared; Flores 2024 (C14/C15/C36, Cr₂Ti enthalpy consistent with PBE) harmonised and adopted in place of Saunders 1998 (no C36, Cr₂Ti enthalpy −0.6 vs PBE −11 kJ/mol-atom). Benchmarks unchanged (`build/crti_check/`).
 
 ## Database: thermodynamics
@@ -34,7 +34,7 @@ compensate for binary errors.
    - Do it only if newer binary α-solubility data confirm the value (refit the α target in `build/timo_refit/`).
 
 3. **V-Laves ternaries (narrowed by the annealed benchmark).**
-   - `validation/annealed/`, `build/laves_v/`: the real thermodynamic gap is the (Zr,Hf)V₂ Laves in NbTiV2Zr (1473 K) and HfNbTiVZr (1073 K; its as-cast Laves label is disputed, `validation/curation/`). RHEA9's C15 is short by 5.0 and 1.8 kJ/mol; the ZrV₂ and HfV₂ binaries are right.
+   - `validation/annealed/`, `build/laves_v/`: the real thermodynamic gap is the (Zr,Hf)V₂ Laves in NbTiV2Zr (1473 K) and HfNbTiVZr (1173 K, 600 s; the as-cast "Laves" is an unknown metastable phase, `validation/curation/`). RHEA9's C15 is short by 5.0 and 2.8 kJ/mol; the ZrV₂ and HfV₂ binaries are right.
    - The V:Nb / V:Ti endmembers cannot close the gap without making Laves stable in binary V–Nb / V–Ti. It needs a ternary (Laves large-site mixing, or bcc Nb–V–Zr / Ti–V–Zr / Hf–Nb–V).
    - C15 DFT done (`build/laves_v/dft/`): it cannot decide this. PBE is off by ±9–11 kJ/mol-atom on the assessed Laves phases, and it predicts false V₂Nb / V₂W Laves phases. Indicatively, Zr–Nb / Zr–Ti large-site mixing is repulsive, so a bcc-side ternary is more likely.
    - What remains: ternary phase data (Laves compositions in Senkov 2013 and Fazakas 2014; Nb–V–Zr and Ti–V–Zr isothermal sections).
@@ -60,15 +60,13 @@ compensate for binary errors.
 
 9. **Annealed-alloy benchmark (started).**
    - `validation/annealed/`: 29 heat-treated alloys (compiled by Omprakash et al. 2026, primary references per row). 26 scored: class accuracy 0.92, single-bcc recall 1.00, multiphase recall 0.88; second-phase type right in 9/16.
-   - Extend it: more annealed data without Cr (Mo-, V-, W-containing), anneal times, and the labels checked against the primary papers ("Sec." entries).
+   - Extend it: more annealed data without Cr (Mo-, V-, W-containing), anneal times, and the labels checked against the primary papers ("Sec." entries). Fazakas 2014 is checked: the HfNbTiVZr temperatures were corrected to 1173 K and 973 K (600 s); the scores are unchanged.
 10. **Curation of the as-cast set: done as far as reachable** (`validation/curation/`).
-    - All 86 observations carry a DOI. The labels are curated, the MPEA label is kept as `observed_class_mpea`, and `curation_status` is added.
-    - Open points need the papers in a browser or with institutional access; the worklist is in `validation/curation/README.md`:
-      - HfNbTiVZr as-cast Laves (disputed);
-      - the second phase of HfMoNb2Ti2Zr2 (disputed);
-      - the bcc + bcc mechanism in MoNbTaTiZr;
-      - Laves in the W alloys;
-      - the 46 alloys verified only by the MPEA label.
+    - All 87 observations carry a DOI. The labels are curated, the MPEA label is kept as `observed_class_mpea`, and `curation_status` is added.
+    - The five user-supplied papers resolved the disputes (HfNbTiVZr, HfMoNb2Ti2Zr2), the MoNbTaTiZr mechanism and the W alloys.
+    - Open:
+      - NbTaTiZr is in conflict between two papers (two bcc vs one bcc);
+      - 43 alloys are verified only by the MPEA label.
 
 ## ML and paper
 

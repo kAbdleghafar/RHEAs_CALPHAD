@@ -1,7 +1,13 @@
 # Why RHEA9 misses the V- and W-Laves phases
 
 Follow-up to the annealed benchmark (`../../validation/annealed/`): NbTiV2Zr (1473 K) and HfNbTiVZr
-(1073 K) form a Laves phase, and so do the sintered CrTaVW alloys (1773 K). RHEA9 does not.
+(1173 K) form a Laves phase, and so do the sintered CrTaVW alloys (1773 K). RHEA9 does not.
+
+The compilation gave 1073 K for HfNbTiVZr. The paper (Fazakas et al. 2014) anneals for 600 s at
+573, 773, 973 and 1173 K, and the HfV₂ Laves appears only at 1173 K. The calculations below
+were made at 1073 K, except the 1173 K row of the table in section 2. At 1173 K the shortfall is
+1.0 kJ/mol larger, so the conclusions hold with a larger margin. The as-cast "Laves" of HfNbTiVZr
+in the MPEA dataset is an unknown metastable phase (`../../validation/curation/`).
 
 ## 1. The binaries are right (`v_laves_df.py`)
 
@@ -23,6 +29,7 @@ G − Σ μᵢxᵢ, with μ from the equilibrium without C15.
 | NbTiVZr, 1473 K | −7.4 kJ/mol | V 0.58, Zr 0.29, Nb 0.07, Ti 0.05 |
 | NbTiV2Zr, 1473 K | −5.0 kJ/mol | V 0.65, Zr 0.32, Nb 0.03 |
 | HfNbTiVZr, 1073 K | −1.8 kJ/mol | V 0.67, Hf 0.21, Zr 0.13 |
+| HfNbTiVZr, 1173 K (the paper's temperature) | −2.8 kJ/mol | V 0.67, Hf 0.20, Zr 0.13 |
 | CrNbTiVZr, 1473 K (Laves observed and predicted) | +3.0 kJ/mol | Cr 0.60, Zr 0.30, V 0.07 |
 | CrTaVW, 1273 / 1473 / 1773 K | −0.5 / −1.4 / −3.3 kJ/mol | (Cr,V)₂Ta |
 | Cr24Ta24Ti4V24W24, 1773 K | −4.1 kJ/mol | (Cr,V)₂Ta |

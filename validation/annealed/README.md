@@ -8,10 +8,10 @@ directly: the phases present at the anneal temperature should be the equilibrium
 - **29 entries:** 25 annealed and 4 sintered, 26 compositions.
 - **Elements:** all within Cr–Hf–Mo–Nb–Ta–Ti–V–W–Zr.
 - **Source:** the compilation of Omprakash et al., arXiv:2611.26866 (2026), Table 1. Entries with processing "Anneal" or "Powder" were taken; each row names the primary reference.
-- **Observed labels:** as compiled. "Sec." is an unspecified second phase.
+- **Observed labels:** as compiled. "Sec." is an unspecified second phase. The Fazakas et al. (2014) rows were checked against the paper: it anneals for 600 s at 573, 773, 973 and 1173 K, so the compilation's 1073 K and 873 K for HfNbTiVZr are corrected to 1173 K and 973 K.
 - **Three entries are excluded** from the scores (`exclude = True`), because the observation is probably not the equilibrium state at T:
   - **HfNbTaZr at 2073 K, BCC+HCP:** hcp cannot be stable at 2073 K, so it formed on cooling.
-  - **HfNbTiVZr at 873 K, BCC:** the same paper finds Laves at 1073 K, so 873 K is likely kinetically limited.
+  - **HfNbTiVZr at 973 K, BCC:** 600 s only, and the same paper finds Laves at 1173 K, so 973 K is likely kinetically limited.
   - **NbTiVZr at 1473 K, BCC+Sec.:** Senkov et al. (2013) call it essentially single-phase bcc, with fine intragranular precipitates. King et al. (Data in Brief 24 (2019) 103921) find bcc + hcp after cooling at 2 K/min from the same anneal. The precipitates are therefore likely cooling products.
 
 ## Method
@@ -45,7 +45,7 @@ Output: `annealed_rhea9.csv` and `annealed_validation.md`.
 | entry | observed | RHEA9 | diagnosis (`../../build/laves_v/`) |
 |---|---|---|---|
 | NbTiV2Zr, 1473 K | 2BCC + Sec. | BCC | C15 (≈ZrV₂) short by 5.0 kJ/mol |
-| HfNbTiVZr, 1073 K | BCC + Laves | BCC (solvus 1011 K, second bcc) | C15 (≈(Hf,Zr)V₂) short by 1.8 kJ/mol |
+| HfNbTiVZr, 1173 K (600 s) | BCC + Laves | BCC (solvus 1011 K, second bcc) | C15 (≈(Hf,Zr)V₂) short by 2.8 kJ/mol (1.8 at 1073 K) |
 | CrTaVW, Cr24Ta24Ti4V24W24, Cr23Ta23Ti7V23W23 (sintered 1773 K) | BCC + Laves | BCC + BCC | C15 ((Cr,V)₂Ta) short by 3.3–4.1 kJ/mol; class right, phase wrong |
 | HfNbTaTiZr, 1073 K (nanocrystalline) | BCC + HCP | BCC + BCC | hcp appears only lower (773 K: BCC + HCP, matching apart from the second bcc) |
 
@@ -53,8 +53,8 @@ Output: `annealed_rhea9.csv` and `annealed_validation.md`.
 
 - **CrNbTaTi** (the one single-bcc as-cast miss) is kinetic. It is bcc as cast but bcc + Laves after 1673 K (Coury 2018). RHEA9 predicts 16% C15 at 1673 K. No Cr–Nb–Ti ternary is needed for it.
 - **Hf–Ta–Ti–Zr with 12–17% Ta** (as-cast BCC+HCP, Huang et al., Adv. Mater. 2017) are metastability-engineered alloys: the hcp is martensite. That is outside equilibrium CALPHAD, so no Hf–Ti–Zr–Ta ternary is indicated.
-- **The V-Laves alloys** (HfNbTiVZr as cast and annealed; NbTiV2Zr annealed) are the real thermodynamic gap. The binaries ZrV₂ and HfV₂ are right. The multicomponent Laves is a few kJ/mol short, and the V:Nb and V:Ti endmembers cannot close that gap without creating Laves phases in binary V–Nb and V–Ti. A ternary description is needed (Nb/Ti–V–Zr, Hf–V–Nb), from ternary phase data or new DFT. The ML_RHEAs SQS set has no V.
-- **W-containing Laves alloys** (as-cast HfNbTaTiWZr, HfMoNbTaTiWZr; sintered CrTaVW family) need W solubility in the Laves phase. All W endmembers except Hf–W are the +60 kJ/mol estimates (TASKS.md item 4).
+- **The V-Laves alloys** (HfNbTiVZr and NbTiV2Zr, annealed) are the real thermodynamic gap. The as-cast "Laves" of HfNbTiVZr is an unknown metastable phase (Fazakas 2014; `../curation/`). The binaries ZrV₂ and HfV₂ are right. The multicomponent Laves is a few kJ/mol short, and the V:Nb and V:Ti endmembers cannot close that gap without creating Laves phases in binary V–Nb and V–Ti. A ternary description is needed (Nb/Ti–V–Zr, Hf–V–Nb), from ternary phase data or new DFT. The ML_RHEAs SQS set has no V.
+- **W-containing Laves alloys** (sintered CrTaVW family) need W solubility in the Laves phase. The as-cast HfNbTaTiWZr and HfMoNbTaTiWZr are two disordered bcc phases, not Laves (Wang et al. 2019; `../curation/`), and RHEA9 predicts bcc + bcc for them. All W endmembers except Hf–W are the +60 kJ/mol estimates (TASKS.md item 4).
 
 ## Limits
 

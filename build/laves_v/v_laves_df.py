@@ -22,7 +22,8 @@ def df(x, T):
 
 for name, x, T in (("NbTiVZr", dict(NB=.25, TI=.25, V=.25, ZR=.25), 1473),
                    ("NbTiV2Zr", dict(NB=.2, TI=.2, V=.4, ZR=.2), 1473),
-                   ("HfNbTiVZr", dict(HF=.2, NB=.2, TI=.2, V=.2, ZR=.2), 1073),
+                   ("HfNbTiVZr", dict(HF=.2, NB=.2, TI=.2, V=.2, ZR=.2), 1073),   # compilation's temperature
+                   ("HfNbTiVZr", dict(HF=.2, NB=.2, TI=.2, V=.2, ZR=.2), 1173),   # Fazakas 2014: 600 s at 1173 K
                    ("CrNbTiVZr", dict(CR=.2, NB=.2, TI=.2, V=.2, ZR=.2), 1473)):
     d, comp = df(x, T)
     print(f"{name:10s} {T} K: C15 driving force {d/1e3:+.2f} kJ/mol; most favourable C15 composition {comp}")

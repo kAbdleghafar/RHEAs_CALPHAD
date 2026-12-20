@@ -8,9 +8,9 @@ CrNbTiZr,1473,anneal,BCC+Sec.,1617.2,1617.2,C15_LAVES,BCC_A2+C15_LAVES,0.6929,0.
 CrNbTiVZr,1473,anneal,BCC+Sec.,1567.2,1567.2,C15_LAVES,BCC_A2+C15_LAVES,0.8268,0.1732,0.0,ok,False,
 NbTiVZr,1473,anneal,BCC+Sec.,1732.8,723.4,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,True,fine intragranular precipitates in an essentially single bcc; likely formed on cooling (King et al. Data Brief 24 (2019) 103921: bcc + hcp after 2 K/min cooling)
 NbTiV2Zr,1473,anneal,2BCC+Sec.,1665.8,814.1,C15_LAVES,BCC_A2,1.0,0.0,0.0,ok,False,
-CrHfNbTiZr,1173,anneal,BCC+Laves,1639.1,1639.1,C15_LAVES,BCC_A2+C15_LAVES,0.7086,0.2914,0.0,ok,False,
-HfNbTiVZr,1073,anneal,BCC+Laves,1760.1,1010.9,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
-HfNbTiVZr,873,anneal,BCC,1760.1,1010.9,BCC_A2#2,BCC_A2+HCP_A3,0.5872,0.0,0.4128,ok,True,low T: may be kinetically limited
+CrHfNbTiZr,1173,anneal,BCC+Laves,1639.1,1639.1,C15_LAVES,BCC_A2+C15_LAVES,0.7086,0.2914,0.0,ok,False,600 s; Laves already present as cast
+HfNbTiVZr,1173,anneal,BCC+Laves,1760.1,1010.9,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,600 s; C15 HfV2 precipitates (the compilation gives 1073 K; the paper anneals at 573/773/973/1173 K)
+HfNbTiVZr,973,anneal,BCC,1760.1,1010.9,BCC_A2#2,BCC_A2#2+HCP_A3,0.8496,0.0,0.1504,ok,True,600 s only: probably kinetically limited (the compilation gives 873 K)
 HfNbTaTi,1673,anneal,BCC,2264.1,1165.8,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
 HfNbTaZr,2073,anneal,BCC+HCP,2242.2,1510.9,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,True,hcp cannot be stable at 2073 K: formed on cooling
 HfNbTiZr,1073,anneal,BCC,2048.4,1048.4,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,

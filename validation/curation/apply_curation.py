@@ -4,12 +4,14 @@ Apply overrides.csv to the MPEA as-cast observations of the 62 validation alloys
   ../mpea_ascast_9el.csv    observed_class / observed_microstructure / conflict from the curated
                             labels, plus observed_class_mpea and curation_status;
   ../mpea_ascast_9el_calphad.csv  the same columns updated (the CALPHAD columns are unchanged).
-Alloy class = majority over its observations; disputed observations do not vote unless all are
+Override rows with status 'added' are observations that are not in the MPEA dataset; they are
+appended. Alloy class = majority over its observations; disputed observations do not vote unless all are
 disputed; ties -> multiphase. Status 'conflict' if the voting observations disagree.
 
     python apply_curation.py
 """
 import os
+import re
 import sys
 
 import pandas as pd
@@ -22,7 +24,7 @@ from count_mpea import label_class  # noqa: E402
 
 
 def cls(m):
-    m = m.replace("(martensite)", "").replace("(segregation)", "")
+    m = re.sub(r"\([a-z]+\)", "", m)  # mechanism tags: (martensite), (segregation), (metastable)
     return "single HCP" if m == "HCP" else label_class(m)
 
 
@@ -30,6 +32,11 @@ def main():
     e = pd.read_csv(os.path.join(HERE, "out", "entries.csv"))
     o = pd.read_csv(os.path.join(HERE, "overrides.csv"))
     o["key"] = o.composition.map(key)
+    add = o[o.status == "added"]
+    e = pd.concat([e, pd.DataFrame({
+        "route": "CAST", "composition_at_frac": add.composition, "doi": add.doi, "key": add.key,
+        "system": add.composition.map(lambda c: "-".join(t.rstrip("0123456789.") for t in c.split())),
+    })], ignore_index=True)
     e = e.merge(o[["key", "doi", "curated_microstructure", "status", "evidence"]], on=["key", "doi"], how="left")
     e["curated_microstructure"] = e.curated_microstructure.fillna(e.microstructure)
     e["status"] = e.status.fillna("unverified")
