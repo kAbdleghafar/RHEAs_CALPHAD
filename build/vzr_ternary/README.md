@@ -85,6 +85,13 @@ The misses lie next to a measured three-phase field, where one phase is lost or 
 The Nb–Ti–V–Zr rows are from the benchmark, which repeats each equilibrium from several starting points. `validate.py` solves each
 point once and is only a quick check; it misses the bcc gap in NbTiVZr₀.₅ at 973 K (solvus 992 K).
 
+## Cost: as-cast ranking
+
+The as-cast rule (single-bcc window of at least 100 K) finds the same alloys as before on all checked labels. The ranking score T_solvus/T_solidus is worse:
+AUC 0.75 → 0.71 on the 62 as-cast alloys, and 0.74 → 0.67 on the 82 checked alloys of `../../ml/`. The solvus of single-bcc alloys with
+V and Zr rises, because the bcc separation is now in the database. Anneals show that separation, but casting is too fast for it.
+The change is kept because the annealed alloys and the tie-lines test equilibrium directly and the as-cast alloys do not.
+
 ## Limits
 
 - **hcp in Nb–Ti–V–Zr:** the Zr-rich phase is hcp in the experiments and a second bcc in RHEA9.

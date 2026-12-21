@@ -40,6 +40,7 @@ compensate for binary errors.
    - **V–Zr, Nb–V–Zr and Ti–V–Zr done** (`build/vzr_ternary/`), from the full texts of Cui 2016, Sun 2024 and King 2019 supplied by the user:
      - V–Zr replaced by Cui 2016; Sun's C15/C14 parameters added (V is now in C14); a Ti–V–Zr bcc term of +26 kJ/mol fitted.
      - Annealed benchmark accuracy 0.71 → 0.83 on the same 41 entries. As-cast accuracy is unchanged (0.85), but its AUC falls from 0.75 to 0.71.
+     - Cost: single-bcc as-cast Nb–Ti–V–Zr alloys rank less stable, and the T_solvus/T_solidus AUC on the 82 checked ML alloys falls from 0.74 to 0.67. The window rule finds the same alloys.
      - Correction: the V–Zr binary was partly to blame (eutectoid 1046 K against about 1070 K measured).
    - **Still open:** C15 is 1.9 kJ/mol short in NbTiV2Zr and 1.4 in HfNbTiVZr; the Zr-rich hcp in NbTiVZr appears as a second bcc. Next candidates: Hf–Nb–V and Hf–V–Zr data, and hcp in Ti–V–Zr.
    - To add when the as-cast and ML sets are next extended: NbVZr (bcc + C14 + C15 as cast, Li 2021), and NbTiVZr₀.₅ and NbTiVZr₂ (single bcc by XRD, King 2019).
@@ -80,8 +81,8 @@ compensate for binary errors.
 
 11. **ML as-cast phase model (done for the available data, `ml/`).**
     - 200 reliable alloys (60 curated, 118 from the Peivaste compilation, 22 from the user spreadsheet with labels checked in the papers), 37 multiphase. 18 were dropped as unreliable (`ml/data/dropped.csv`): sintered CrTaVW, untraceable Ti-rich / TiZr "single bcc" labels, and self-contradictory records.
-    - With grouped CV by element system, no trained model beats CALPHAD alone on the checked labels (best AUC difference 0.00, interval −0.09 to +0.08). The empirical descriptors do not transfer between the tiers.
-    - On the 22 new alloys, unseen when the rules were set, T_solvus/T_solidus has AUC 0.96, but they are only four composition series.
+    - With grouped CV by element system, no trained model beats CALPHAD alone on the checked labels (best AUC difference +0.04, interval −0.08 to +0.16). The empirical descriptors do not transfer between the tiers.
+    - On the 22 new alloys, unseen when the rules were set, T_solvus/T_solidus had AUC 0.96, but only 0.59 after the V–Zr change (0.90 without the five doubtful alloys). They are only four composition series.
     - T0(bcc/hcp) adds real information: "window < 100 K or T0 > 600 K" gives balanced accuracy 0.79 and MCC 0.73 on the curated tier (0.73 and 0.61 with the new alloys).
     - Scheil (`ml/scheil.py`) reproduces the measured MoNbTaTiZr segregation, but its spread does not predict the reported bcc + bcc (AUC 0.46).
     - Revisit only with more curated data (the LLM-set leads, post-2020 papers; arc-melted CrTaVW is a lead) or uniform characterisation.
