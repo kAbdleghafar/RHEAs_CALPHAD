@@ -3,6 +3,7 @@ RHEA9,bcc 11/11; C15 0/5; C14 0/5,bcc 23/23; C15 1/3,1481
 all of Sun + Ti-V-Zr,bcc 9/11; C15 5/5; C14 5/5,bcc 23/23; C15 3/3,1453
 Laves only,bcc 11/11; C15 5/5; C14 3/5,bcc 23/23; C15 3/3,1453
 Laves + liquid of Sun,bcc 11/11; C15 5/5; C14 5/5,bcc 23/23; C15 3/3,1453
+"Laves only, L(liq,Ti,V,Zr)=13",,bcc 23/23; C15 3/3,1484
 "Laves only, L(liq,Ti,V,Zr)=20",,bcc 23/23; C15 3/3,1501
 "Laves only, L(liq,Ti,V,Zr)=40",,bcc 23/23; C15 2/3,1529
 "Laves only, L(liq,Ti,V,Zr)=60",,bcc 23/23; C15 0/3,1560

@@ -55,7 +55,8 @@ The misses lie next to a measured three-phase field, where one phase is lost or 
 
 - **Nb–V–Zr: only Sun's Laves parameters.** Their liquid, bcc and hcp ternaries are left out. They do not improve the
   tie-lines (8/11 with them, 9/11 without). Their bcc term also changes sign on cooling (−42.5 + 0.039·T kJ/mol for the first
-  one), which works against the bcc separation measured in NbTiVZr at 1073 K. The cost: 3/5 instead of 5/5 of the C14-primary as-cast alloys.
+  one), which works against the bcc separation measured in NbTiVZr at 1073 K. The cost is in the as-cast primary phases: 3/5 of the C14-primary alloys are right. Adding Sun's liquid terms alone
+  would give 5/5, but the largest reaches about +155 kJ/mol at 1500 K, too large to extrapolate to five-component alloys.
 - **Ti–V–Zr: not Cui's own ternary.** It is −254 kJ/mol and compensates a Ti–Zr binary very different from the one in
   RHEA9, so it cannot be transferred. It was refitted on the RHEA9 Ti–V and Ti–Zr binaries (`fit_tivzr.py` → `fit_tivzr.csv`):
   - One constant bcc term gives +26.0 to +26.3 kJ/mol from every start. A temperature slope adds nothing.
@@ -80,6 +81,9 @@ The misses lie next to a measured three-phase field, where one phase is lost or 
 | HfNbTiVZr, 1173 K | bcc + Laves | bcc | bcc (missed; solvus 1172 K, was 1011) |
 | Ti–V–Zr three-phase reaction (Cui, DTA) | 803 K | above 1000 K | 840 K |
 | Ti–V–Zr, 1023 K, 14 alloys (Nowikow and Baer 1958): one or two phases | – | 10/14 | 12/14 |
+
+The Nb–Ti–V–Zr rows are from the benchmark, which repeats each equilibrium from several starting points. `validate.py` solves each
+point once and is only a quick check; it misses the bcc gap in NbTiVZr₀.₅ at 973 K (solvus 992 K).
 
 ## Limits
 
