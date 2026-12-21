@@ -10,7 +10,7 @@ Prediction: single-BCC window >= 100 K below the solidus.
 | observed single BCC | 49 | 0 |
 | observed multiphase | 9 | 4 |
 
-accuracy 0.85; single-BCC recall 1.00; multiphase recall 0.31; ROC AUC of T_solvus/T_solidus 0.75
+accuracy 0.85; single-BCC recall 1.00; multiphase recall 0.31; ROC AUC of T_solvus/T_solidus 0.71
 
 ## Within Ti-Zr-Hf-Nb-Ta-Mo (29 alloys)
 
@@ -42,8 +42,8 @@ accuracy 0.97; single-BCC recall 1.00; multiphase recall 0.80; ROC AUC of T_solv
 | Ta0.333 Ti0.333 Zr0.333                                | BCC+BCC(segregation)+Sec. |        1979.7 |       1414.1 |          565.6 | BCC_A2#2             | BCC_A2#2         |
 | Nb0.375 Ta0.250 Ti0.250 Zr0.125                        | BCC+BCC(segregation)+Sec. |        2201.6 |       1057.2 |         1144.4 | BCC_A2#2             | BCC_A2           |
 | Nb0.125 Ta0.250 Ti0.250 Zr0.375                        | BCC+BCC(segregation)+Sec. |        2001.6 |       1376.6 |          625   | BCC_A2#2             | BCC_A2#2         |
-| Cr0.200 Hf0.200 Nb0.200 Ti0.200 Zr0.200                | BCC+Laves                 |        1639.1 |       1639.1 |            0   | C15_LAVES            | BCC_A2+C15_LAVES |
-| Hf0.200 Nb0.200 Ti0.200 V0.200 Zr0.200                 | BCC+Sec.(metastable)      |        1760.9 |       1010.9 |          750   | BCC_A2#2             | BCC_A2           |
+| Cr0.200 Hf0.200 Nb0.200 Ti0.200 Zr0.200                | BCC+Laves                 |        1657.8 |       1657.8 |            0   | C15_LAVES            | BCC_A2+C15_LAVES |
+| Hf0.200 Nb0.200 Ti0.200 V0.200 Zr0.200                 | BCC+Sec.(metastable)      |        1767.2 |       1170.3 |          596.9 | BCC_A2#2             | BCC_A2           |
 | Hf0.167 Nb0.167 Ta0.167 Ti0.167 W0.167 Zr0.167         | BCC+BCC(segregation)      |        2051.6 |       2051.6 |            0   | BCC_A2#2             | BCC_A2#2         |
 | Hf0.143 Mo0.143 Nb0.143 Ta0.143 Ti0.143 W0.143 Zr0.143 | BCC+BCC(segregation)      |        2042.2 |       2042.2 |            0   | BCC_A2#2             | BCC_A2#2         |
 | Cr0.250 Nb0.250 Ta0.250 Ti0.250                        | BCC | BCC+BCC+Laves       |        1807.8 |       1807.8 |            0   | C15_LAVES            | BCC_A2+C15_LAVES |
@@ -57,4 +57,4 @@ accuracy 0.97; single-BCC recall 1.00; multiphase recall 0.80; ROC AUC of T_solv
 
 |   count |   mean |   std |   min |   25% |   50% |   75% |   max |
 |--------:|-------:|------:|------:|------:|------:|------:|------:|
-|      49 |   1006 |   481 |   169 |   675 |   910 |  1281 |  2367 |
+|      49 |    964 |   508 |   169 |   627 |   794 |  1281 |  2367 |

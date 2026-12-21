@@ -14,7 +14,7 @@ from pycalphad import Database, calculate, equilibrium, variables as v
 warnings.filterwarnings("ignore")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TDB = open(os.path.join(HERE, "..", "..", "database", "RHEA9-SGTE.tdb")).read()
+TDB = open(os.path.join(HERE, "RHEA9_before.tdb")).read()
 PIVOT, COEF = 1503.0, {0: (2253.9668, 19.4731), 1: (-9657.3231, 10.8995)}
 Q = ["NB", "TI", "V", "ZR"]
 MEASURED = {1273: [(45.5, 5.8, 46.0, 2.7), (7.5, 10.4, 2.2, 79.9)], 1073: [(33.0, 29.5, 35.0, 2.5), (9.3, 7.5, 12.3, 70.9)]}

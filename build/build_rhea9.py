@@ -94,8 +94,9 @@ SELECTION = {
     "Ta-V": ("sgte", "TaV-04Dan-LB"),
     "Ti-V": ("sgte", "TiV-02Gho-LB"),
     "V-W": ("sgte", "VW-05Bra-LB"),
-    "V-Zr": ("sgte", "VZr-05Ser"),          # LB set has stoichiometric V2ZR_C15; 05Ser
-                                            # (same authors as Hf-V) has C15_LAVES 2SL
+    "V-Zr": ("vzr", "VZr-16Cui"),           # Cui et al. 2016 (build/vzr_ternary/): fits the measured
+                                            # eutectoid (1070 K; VZr-05Ser: 1046 K), and the Nb-V-Zr
+                                            # Laves description below is built on it
     # W
     "Hf-W": ("sgte", "HfW-02Sha-LB"),
     "Mo-W": ("sgte", "MoW-88Gus-LB"),
@@ -118,13 +119,17 @@ DROP_PHASES = {"TaW-01Kau-LB": {"A2_BCC", "B2_BCC"}, "MoTa-05Tur": {"A2_BCC", "B
 # RHEA9_NO_TERNARY=1 to build the binary-only database.
 REFIT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "timo_refit")
 REFIT_DIRS = {"refit": REFIT_DIR,
-              "refit_mota": os.path.join(os.path.dirname(os.path.abspath(__file__)), "mota_refit")}
+              "refit_mota": os.path.join(os.path.dirname(os.path.abspath(__file__)), "mota_refit"),
+              "vzr": os.path.join(os.path.dirname(os.path.abspath(__file__)), "vzr_ternary")}
 REFIT_NOTE = {"MoTi-26fit": ("build/timo_refit/", "bcc, liquid and hcp interactions", "DFT and the consensus phase diagram"),
               "MoTa-26fit": ("build/mota_refit/", "bcc and liquid interactions",
                              "DFT, the bcc excess Gibbs energy at 1200 K and the consensus liquidus/solidus")}
 TERNARY_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ternary", "ternary_parameters.csv")
 ORIGINAL = {"CrHf-10Pav-LBconv": "CrHf-10Pav", "CrTi-24Flo-LBconv": "CrTi-24Flo", "WZr-05Che-LB-C15": "WZr-05Che-LB", "MoTi-26fit": "MoTi-98Sau-LB",
             "MoTa-26fit": "MoTa-91Kau-LB"}
+# Laves parameters from ternary systems: extra constituents, endmembers (value = excess over 2*GHSER_i + GHSER_j,
+# replacing the estimate) and interactions
+LAVES_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ternary", "laves_parameters.csv")
 
 
 def ghser(el):
@@ -211,7 +216,7 @@ def main(sgte_dir, harm_dir, out_path):
         path = os.path.join(dirs[dkey], name + ".tdb")
         db = Database(path)
         drop = DROP_PHASES.get(name, set())
-        refpath = os.path.join(sgte_dir, ORIGINAL.get(name, name) + ".tdb")
+        refpath = path if dkey == "vzr" else os.path.join(sgte_dir, ORIGINAL.get(name, name) + ".tdb")
         refs[system] = (name, header_reference(refpath))
         if dkey.startswith("refit"):
             where, what, to = REFIT_NOTE[name]
@@ -266,6 +271,26 @@ def main(sgte_dir, harm_dir, out_path):
     # ---- Laves phases: complete set of endmembers (estimates by convention)
     sp = {s.name: s for s in merged.species}
     rng = symengine.And(v.T >= 298.15, v.T < 6000)
+    laves_rows = []
+    if not os.environ.get("RHEA9_NO_TERNARY") and os.path.exists(LAVES_CSV):
+        import csv
+        for row in csv.DictReader(open(LAVES_CSV)):
+            if row["status"].strip() != "adopted":
+                continue
+            ph = merged.phases[row["phase"]]
+            arr = tuple(tuple(sp[e] for e in sorted(s.split(","))) for s in row["constituents"].split(":"))
+            ph.constituents = tuple(a | frozenset(b) for a, b in zip(ph.constituents, arr))
+            expr = symengine.sympify(row["value"]).xreplace({symengine.Symbol("T"): v.T})
+            if row["type"] == "G":
+                expr += 2 * ghser(arr[0][0].name) + ghser(arr[1][0].name)
+            k = (row["phase"], arr, row["type"], int(row["order"]), Species(None))
+            if k in params:
+                raise SystemExit(f"Laves parameter {fmt_key(k)} already present")
+            params[k] = {"phase_name": row["phase"], "constituent_array": arr, "parameter_type": row["type"],
+                         "parameter_order": int(row["order"]), "parameter": symengine.Piecewise((expr, rng), (0, True)),
+                         "diffusing_species": Species(None), "reference": row["source"].strip()}
+            source[k] = row["source"].strip()
+            laves_rows.append(f"{fmt_key(k)}  [{source[k]}]")
     estimated = {}
     for pname, ph in merged.phases.items():
         if "LAVES" not in pname:
@@ -349,6 +374,7 @@ def main(sgte_dir, harm_dir, out_path):
     hdr += [
         "$   * ternary parameters: " + (str(len(tern_rows)) + " (build/ternary/)" if tern_rows else "none"),
     ] + [f"$       {t}" for t in tern_rows] + [
+        f"$   * Laves parameters from ternary systems: {len(laves_rows)} (build/ternary/laves_parameters.csv)",
         "$     all other ternaries: Muggianu extrapolation of the binaries",
         "$",
         "$  Binary assessments used:",
@@ -369,7 +395,7 @@ def main(sgte_dir, harm_dir, out_path):
     for pname, (els, n) in estimated.items():
         print(f"  {pname}: {len(els)} constituents, {n} endmembers estimated")
     print(f"  range-only differences resolved: {len(range_notes)}")
-    print(f"  ternary parameters: {len(tern_rows)}")
+    print(f"  ternary parameters: {len(tern_rows)}; Laves parameters from ternaries: {len(laves_rows)}")
     for t in tern_rows:
         print("    " + t)
     for r in range_notes:

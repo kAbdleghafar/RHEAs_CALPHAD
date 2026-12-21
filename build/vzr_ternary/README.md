@@ -1,74 +1,95 @@
-# RHEA9 against published Nb–V–Zr and Ti–V–Zr data
+# V–Zr, Nb–V–Zr and Ti–V–Zr in RHEA9
 
-Question (TASKS.md item 3): is the 1–3 kJ/mol bcc demixing shortfall seen in NbTiVZr
-(`../laves_v/`) already present in the ternaries, and does it justify a bcc ternary parameter?
+Question (TASKS.md item 3): why does RHEA9 miss the Laves phase in NbVZr and the bcc separation in NbTiVZr, and do
+published ternary data justify new parameters?
 
-**Answer: RHEA9 is not changed.**
-- **Nb–V–Zr:** the main error is a missing C14 Laves phase, not the bcc.
-- **Ti–V–Zr:** the high-temperature reaction is right. The low-temperature one suggests a small positive bcc
-  ternary, but that would not repair NbTiVZr.
+**Answer: yes. RHEA9 was changed in three places** (`models.py`, entry "adopted"):
 
-## Data found
-
-| system | source | what it gives | how it was read |
-|---|---|---|---|
-| Nb–V–Zr | Li et al., Acta Mater. 213 (2021) 116919; accepted manuscript at NSF PAR 10228632 | NbVZr after 72 h at 1373 K: 28% bcc Nb46±2 V12±4 Zr42±8, 67% C14, 5% C15 (area). As cast and laser melted: bcc + C14 + C15 | full text |
-| Nb–V–Zr | Sun et al., J. Nucl. Mater. (2024), 10.1016/j.jnucmat.2024.155160; preprint SSRN 4727532 | 1473 K: C15 dissolves up to 16.9 at.% Nb; a C14 phase τ with 19.8–40.5 at.% Nb. Full CALPHAD assessment | **abstract only**, as quoted by a search engine |
-| Ti–V–Zr | Cui et al., Calphad (2016), 10.1016/j.calphad.2016.09.003 | L → bcc(V) + bcc(Zr) + V₂Zr at 1485 K; V₂Zr + bcc(Zr) → bcc(V) + hcp(Zr) at 803 K. Sections at 1073 and 1273 K, and a CALPHAD assessment | **abstract only**, as quoted by a search engine |
-
-The two assessments are what a fit needs. No open full text could be reached: SSRN refuses automated access, and the
-Calphad paper is not open. Abstract-only numbers are used here as checks, never as fitting targets.
-King et al., Acta Mater. 166 (2019) 435 (Nb–Ti–V–Zr alloys, accepted manuscript at Bangor and Imperial) is open, but
-the copies tried (Bangor, CORE) also refuse automated access.
-
-## Nb–V–Zr: a Laves phase is missing (`compare_vzr.py` → `compare_vzr_output.txt`)
-
-| | measured | RHEA9 |
+| change | parameters | from |
 |---|---|---|
-| NbVZr, 1373 K | bcc + 72% Laves (mostly C14) | 100% bcc |
-| Nb in C15, 1473 K | up to 16.9 at.% | up to 0.9 at.% |
-| C14 with V | stable, 19.8–40.5 at.% Nb | impossible: V is not a constituent of C14_LAVES |
+| V–Zr binary replaced | `VZr-16Cui.tdb` instead of VZr-05Ser | Cui et al. 2016, Table 5 |
+| Nb–V–Zr Laves phases: C15 dissolves Nb, and V is now a constituent of C14 | `../ternary/laves_parameters.csv` | Sun et al. 2024, Table 4 |
+| Ti–V–Zr: bcc L0 = +26 kJ/mol, liquid L0 = +13 kJ/mol, Ti:Zr endmember of C15 = +28.5 kJ/mol | `../ternary/` | fitted here to the tie-lines of Cui et al. 2016 |
 
-- The mass balance puts the average Laves composition near Nb28 V42 Zr30 (area taken as atomic fraction). With only
-  42% V, Nb must share the V sites.
-- If the RHEA9 bcc is right, the Laves phase must have −8.2 kJ/mol-atom there (relative to the bcc elements).
-  RHEA9 gives −5.9 for bcc and −0.2 for C15. So the C15 is about 8 kJ/mol too high.
-- The measured bcc composition is only 1.0 kJ/mol above the RHEA9 equilibrium. The bcc error is the smaller one.
-- This contradicts the DFT hint in `../laves_v/dft/` that the Laves phase would hardly dissolve Nb alongside Zr.
-  That calculation only covers mixing on the Zr site.
-- The same C14 phase may be what is missing in NbTiV2Zr. This is untested.
+`RHEA9_before.tdb` is the database before the change. All scripts here start from it.
 
-## Ti–V–Zr and the bcc (`bcc_trials.py` → `bcc_trials.csv`)
+## Data (full texts, supplied by the user; the PDFs are not in the repository)
 
-| trial | V–Zr eutectoid (measured ≈1050 K) | bcc + bcc + C15 down to (abstract: 803 K) | liquid + C15 down to (abstract: 1485 K) | NbTiVZr solvus | Zr-rich phase above the plane, 1273 / 1073 K |
-|---|---|---|---|---|---|
-| RHEA9 | 1047 K | 1020 K | 1481 K | 735 K | 2.9 / 2.0 kJ/mol |
-| V–Zr slope × 0.75 | 1063 | 880 | 1480 | 855 | 2.7 / 1.8 |
-| V–Zr slope × 0.5 | 1078 | 760 | 1478 | 950 | 2.6 / 1.7 |
-| V–Zr slope × 0 | 1104 | 820 | 1474 | 1094 | 2.4 / 1.5 |
-| L(Ti,V,Zr) +5 kJ/mol | 1047 | 920 | 1476 | 778 | 2.7 / 1.9 |
-| L(Ti,V,Zr) +10 | 1047 | 760 | 1470 | 823 | 2.6 / 1.8 |
-| L(Ti,V,Zr) +20 | 1047 | 820 | 1457 | 932 | 2.4 / 1.6 |
-| L(Ti,V,Zr) +30 | 1047 | 860 | 1440 | 1055 | 2.1 / 1.4 |
-| L(Ti,V,Zr) +40 | 1047 | 900 | 1429 | 1192 | 1.9 / 1.3 |
+| system | source | what is used |
+|---|---|---|
+| Nb–V–Zr | Sun et al., J. Nucl. Mater. 598 (2024) 155160 | 11 alloys at 1473 K, primary phases of 21 as-cast alloys, CALPHAD parameters |
+| Ti–V–Zr | Cui et al., Calphad 55 (2016) 189 | 10 alloys each at 1073 and 1273 K, primary phases of 26 as-cast alloys, invariants from DTA, CALPHAD parameters |
+| Nb–Ti–V–Zr | King et al., Acta Mater. 166 (2019) 435 | NbTiVZr₀.₅, NbTiVZr, NbTiVZr₂ after 100 h at 1473 K and 973 K; used only as a test |
+| Nb–V–Zr | Li et al., Acta Mater. 213 (2021) 116919 (accepted manuscript, NSF PAR 10228632) | NbVZr after 72 h at 1373 K; used only as a test |
 
-- **High temperature is right.** RHEA9 gives the same ternary eutectic, 4 K from the reported temperature.
-- **Low temperature is not.** In RHEA9 the V-rich and Zr-rich bcc merge on cooling (below about 1020 K), because the
-  V–Zr bcc interaction falls with temperature. The paper keeps them separate down to 803 K.
-- **The V–Zr binary is not to blame.** A weaker slope would separate the bcc, but it moves the V–Zr eutectoid away from
-  the measured value, which RHEA9 meets.
-- **A ternary of about +10 to +20 kJ/mol fits the 803 K reaction**, at the cost of 11–24 K in the eutectic (a liquid
-  ternary could restore it).
-- **It does not repair NbTiVZr.** The Zr-rich phase stays 2.4–2.6 kJ/mol short at 1273 K, and the solvus stays below the
-  1073 K anneal. The rest is either Nb–V–Zr, or oxygen or nitrogen in the alloy.
+**Errors found in the printed tables** (`tielines.csv` has a note on each):
+- Sun Table 3: overall V of b3 is 56.0, not 44.0; overall Zr of b10 is 49.3, not 42.3. The lever rule confirms both.
+- Sun Table 4: the liquid V–Zr L0 is printed as −160000; the source (Cui) has −15999.99.
+- Cui Tables 2 and 3: alloys 6, 17 and 19 have identical compositions at 1073 and 1273 K, probably copied. The 1073 K rows are
+  not used. Three more rows fail the lever rule and are not used (13 at 1073 K; 5 and 6 at 1273 K).
 
-Limits: the 803 K value is read on a composition grid in 20 K steps. The one bcc + bcc result for NbVZr at slope × 0.75
-in the CSV is isolated (none at 0.5 or 0) and is not interpreted. The RHEA9 V–Zr eutectic, unchanged from its SGTE
-assessment, is 1526 K against 1503 K quoted in the literature.
+## Correction: the V–Zr binary was partly to blame
 
-## Next
+An earlier version of this file said it was not, using a eutectoid of about 1050 K. Cui et al. show that both their own DTA
+and Williams (1955) are near 1070 K (`vzr_binary.py`):
 
-With the full text of Sun et al. (2024) and Cui et al. (2016):
-1. Add V to C14_LAVES, and test the published Nb–V–Zr Laves parameters against NbVZr and NbTiV2Zr.
-2. Compare RHEA9 with the measured 1073 and 1273 K Ti–V–Zr sections, then decide on L(BCC_A2,TI,V,ZR).
-3. Rerun the as-cast and annealed benchmarks before accepting anything.
+| | measured | old (Servant 2005) | now (Cui 2016) |
+|---|---|---|---|
+| eutectoid | ≈1070 K | 1046 K | 1070 K |
+
+The old bcc interaction also falls too fast on cooling, so the V-rich and Zr-rich bcc merged below about 1020 K in Ti–V–Zr.
+
+## Tie-lines (`score_tielines.py`)
+
+Phase sets reproduced, and rms composition error:
+
+| | Nb–V–Zr 1473 K | Ti–V–Zr 1073 K | Ti–V–Zr 1273 K |
+|---|---|---|---|
+| RHEA9 before | 0/11, 7.6 at.% | 2/6, 11.9 | 4/8, 11.6 |
+| with V–Zr of Cui only | 0/11, 7.9 | 5/6, 7.5 | 3/8, 9.7 |
+| **adopted** | **9/11, 2.3** | **5/6, 4.6** | **6/8, 6.4** |
+
+The misses lie next to a measured three-phase field, where one phase is lost or gained.
+
+## Why these parameters
+
+- **Nb–V–Zr: only Sun's Laves parameters.** Their liquid, bcc and hcp ternaries are left out. They do not improve the
+  tie-lines (8/11 with them, 9/11 without). Their bcc term also changes sign on cooling (−42.5 + 0.039·T kJ/mol for the first
+  one), which works against the bcc separation measured in NbTiVZr at 1073 K. The cost: 3/5 instead of 5/5 of the C14-primary as-cast alloys.
+- **Ti–V–Zr: not Cui's own ternary.** It is −254 kJ/mol and compensates a Ti–Zr binary very different from the one in
+  RHEA9, so it cannot be transferred. It was refitted on the RHEA9 Ti–V and Ti–Zr binaries (`fit_tivzr.py` → `fit_tivzr.csv`):
+  - One constant bcc term gives +26.0 to +26.3 kJ/mol from every start. A temperature slope adds nothing.
+  - Three composition-dependent terms fit better (13/14 phase sets with the C15 terms, against 12/14), but reach +100 to +140 kJ/mol. They are
+    not used: too large to trust in five-component alloys.
+  - The C15 endmember stands for the measured 3.5–9.7 at.% Ti in V₂Zr. The model still gives only 2–4%.
+- **The liquid term** (`liquidus.py` → `liquidus.csv`) restores the ternary eutectic after the bcc term: 1453 K without it,
+  1484 K with it, 1485 K measured. All 26 Ti–V–Zr primary phases are right with it.
+
+## Tests on data that were not fitted (`validate.py` → `validate.csv`; benchmark in `../../validation/annealed/`)
+
+| | measured | before | now |
+|---|---|---|---|
+| NbVZr, 1373 K | bcc + 72% C14/C15 | bcc | 100% C14 |
+| NbTiVZr, 1073 K | Nb–V-rich bcc + Zr-rich phase | bcc | bcc + bcc |
+| NbTiVZr₂, 973 K | 2 bcc + hcp + C15 | bcc | 2 bcc + C15 |
+| NbTiVZr, 973 K | bcc + hcp + C15 | bcc | bcc + bcc |
+| NbTiVZr₀.₅, 973 K | bcc + hcp | bcc | bcc + bcc |
+| NbTiVZr₀.₅, NbTiVZr, NbTiVZr₂, 1473 K | bcc | bcc | bcc |
+| NbTiVZr, 1273 K | bcc + Zr-rich phase | bcc | bcc (missed; solvus 1163 K) |
+| NbTiV2Zr, 1473 K | 2 bcc + second phase | bcc | bcc (missed; solvus 1298 K, was 814) |
+| HfNbTiVZr, 1173 K | bcc + Laves | bcc | bcc (missed; solvus 1172 K, was 1011) |
+| Ti–V–Zr three-phase reaction (Cui, DTA) | 803 K | above 1000 K | 840 K |
+| Ti–V–Zr, 1023 K, 14 alloys (Nowikow and Baer 1958): one or two phases | – | 10/14 | 12/14 |
+
+## Limits
+
+- **hcp in Nb–Ti–V–Zr:** the Zr-rich phase is hcp in the experiments and a second bcc in RHEA9.
+- **NbVZr** comes out as all Laves; about 28% bcc is measured.
+- **Laves driving force:** C15 is still 1.9 kJ/mol short in NbTiV2Zr (was 5.0) and 1.4 in HfNbTiVZr (was 2.8).
+- **V in C14 with other elements:** every C14 V cross endmember except those with Nb and Zr is the +60 kJ/mol estimate.
+- The invariant temperatures are read on composition grids, in 20 K steps for the 803 K reaction.
+
+## Files
+
+`compare_vzr.py` and `bcc_trials.py` (with their outputs) are the earlier study, made before the full texts were available. Its trial values
+of L(Ti,V,Zr) = 10–20 kJ/mol came from the 803 K reaction alone and are superseded by the fit above.

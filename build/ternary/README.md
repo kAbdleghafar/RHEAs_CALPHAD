@@ -4,6 +4,11 @@
 rejected. `build_rhea9.py` uses only the rows with status `adopted`. Set `RHEA9_NO_TERNARY=1`
 to build the database without them.
 
+`laves_parameters.csv` does the same for the Laves phases (C14, C15): endmembers and interactions that come from
+ternary systems. For a row of type G, `value` is the excess over 2·GHSER_i + GHSER_j, and it replaces the +60000 estimate.
+The adopted rows come from `../vzr_ternary/`. Sun et al. (2024) did not use exactly the RHEA9 binaries, so their Laves
+parameters were accepted only after they reproduced the measured tie-lines on the RHEA9 binaries.
+
 ## Rule
 
 A ternary parameter must not compensate for errors in the binaries. Parameters therefore come

@@ -79,7 +79,7 @@ binary has a Laves phase, so that is not allowed. The missing stability is there
 not an endmember problem. Two descriptions could supply it, and the data cannot yet tell them apart:
 - **Laves-side:** mixing interactions on the large-atom site, such as L(C15,V:NB,ZR) or L(C15,V:HF,NB).
 - **bcc-side:** positive bcc ternaries in Nb–V–Zr, Ti–V–Zr or Hf–Nb–V. The NbTiVZr data above point this way, but annealed NbVZr
-  points to the Laves side: RHEA9 lacks its C14 phase (`../vzr_ternary/`).
+  points to the Laves side: RHEA9 lacked its C14 phase (`../vzr_ternary/`). Both were found to be needed.
 
 Either needs ternary phase data, such as the Laves composition and phase fractions in annealed
 Nb–V–Zr / Ti–V–Zr alloys, or new DFT. The ML_RHEAs SQS set has no V.
@@ -100,7 +100,8 @@ V:W endmembers are also +60 kJ/mol estimates, which is TASKS.md item 4.
 - RHEA9 is not changed. A fix would mean adding ternary parameters fitted to compiled, partly ambiguous labels: "Sec.", unknown anneal times, possible cooling products.
 - Next steps (TASKS.md items 3 and 4):
   - measured Laves compositions in NbTiV2Zr / HfNbTiVZr (Senkov 2013; Fazakas 2014);
-  - Nb–V–Zr and Ti–V–Zr ternary isothermal sections (open data compared in `../vzr_ternary/`; the two full assessments are still needed).
+  - Nb–V–Zr and Ti–V–Zr ternary isothermal sections: **done since**, and RHEA9 was changed (`../vzr_ternary/`). The numbers in this
+    file are for the database before that change. Now C15 is 1.9 kJ/mol short in NbTiV2Zr and 1.4 in HfNbTiVZr.
 - The C15 DFT has been done (section 4). It cannot decide the question.
 
 ## Files

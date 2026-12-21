@@ -343,20 +343,20 @@ parameter,source_dataset
 "L(BCC_A2,V,W:VA;0)",VW-05Bra-LB
 "L(FCC_A1,V,W:VA;0)",VW-05Bra-LB
 "L(HCP_A3,V,W:VA;0)",VW-05Bra-LB
-"L(LIQUID,V,ZR;0)",VZr-05Ser
-"L(LIQUID,V,ZR;1)",VZr-05Ser
-"L(LIQUID,V,ZR;2)",VZr-05Ser
-"L(BCC_A2,V,ZR:VA;0)",VZr-05Ser
-"L(BCC_A2,V,ZR:VA;1)",VZr-05Ser
-"L(BCC_A2,V,ZR:VA;2)",VZr-05Ser
-"L(HCP_A3,V,ZR:VA;0)",VZr-05Ser
-"G(C15_LAVES,V:ZR;0)",VZr-05Ser
-"G(C15_LAVES,ZR:V;0)",VZr-05Ser
-"L(C15_LAVES,V,ZR:V;0)",VZr-05Ser
-"L(C15_LAVES,V,ZR:ZR;0)",VZr-05Ser
-"L(C15_LAVES,V:V,ZR;0)",VZr-05Ser
-"L(C15_LAVES,ZR:V,ZR;0)",VZr-05Ser
-"L(FCC_A1,V,ZR:VA;0)",VZr-05Ser
+"L(LIQUID,V,ZR;0)",VZr-16Cui
+"L(LIQUID,V,ZR;1)",VZr-16Cui
+"L(LIQUID,V,ZR;2)",VZr-16Cui
+"L(BCC_A2,V,ZR:VA;0)",VZr-16Cui
+"L(BCC_A2,V,ZR:VA;1)",VZr-16Cui
+"L(HCP_A3,V,ZR:VA;0)",VZr-16Cui
+"L(HCP_A3,V,ZR:VA;1)",VZr-16Cui
+"G(C15_LAVES,V:ZR;0)",VZr-16Cui
+"G(C15_LAVES,ZR:V;0)",VZr-16Cui
+"L(C15_LAVES,V:V,ZR;0)",VZr-16Cui
+"L(C15_LAVES,ZR:V,ZR;0)",VZr-16Cui
+"L(C15_LAVES,V,ZR:ZR;0)",VZr-16Cui
+"L(C15_LAVES,V,ZR:V;0)",VZr-16Cui
+"L(FCC_A1,V,ZR:VA;0)",VZr-16Cui
 "G(C15_LAVES,W:W;0)",HfW-02Sha-LB
 "L(LIQUID,HF,W;0)",HfW-02Sha-LB
 "L(LIQUID,HF,W;1)",HfW-02Sha-LB
@@ -405,6 +405,30 @@ parameter,source_dataset
 "L(HCP_A3,W,ZR:VA;0)",WZr-05Che-LB-C15
 "L(LIQUID,W,ZR;0)",WZr-05Che-LB-C15
 "L(LIQUID,W,ZR;1)",WZr-05Che-LB-C15
+"G(C15_LAVES,ZR:NB;0)",Sun2024
+"G(C15_LAVES,NB:ZR;0)",Sun2024
+"G(C15_LAVES,V:NB;0)",Sun2024
+"G(C15_LAVES,NB:V;0)",Sun2024
+"L(C15_LAVES,V,ZR:NB;0)",Sun2024
+"L(C15_LAVES,V:NB,ZR;0)",Sun2024
+"L(C15_LAVES,NB,V:ZR;0)",Sun2024
+"G(C14_LAVES,V:V;0)",Sun2024
+"G(C14_LAVES,ZR:NB;0)",Sun2024
+"G(C14_LAVES,V:ZR;0)",Sun2024
+"G(C14_LAVES,ZR:V;0)",Sun2024
+"G(C14_LAVES,V:NB;0)",Sun2024
+"G(C14_LAVES,NB:V;0)",Sun2024
+"G(C14_LAVES,NB:ZR;0)",Sun2024
+"L(C14_LAVES,V,ZR:ZR;0)",Sun2024
+"L(C14_LAVES,V,ZR:V;0)",Sun2024
+"L(C14_LAVES,V:V,ZR;0)",Sun2024
+"L(C14_LAVES,ZR:V,ZR;0)",Sun2024
+"L(C14_LAVES,NB,ZR:ZR;0)",Sun2024
+"L(C14_LAVES,NB,ZR:NB;0)",Sun2024
+"L(C14_LAVES,V,ZR:NB;0)",Sun2024
+"L(C14_LAVES,NB,V:ZR;0)",Sun2024
+"L(C14_LAVES,V:NB,ZR;0)",Sun2024
+"G(C15_LAVES,TI:ZR;0)",RHEA9-vzr_ternary
 "G(C15_LAVES,CR:MO;0)",estimate (convention)
 "G(C15_LAVES,CR:V;0)",estimate (convention)
 "G(C15_LAVES,CR:W;0)",estimate (convention)
@@ -422,9 +446,7 @@ parameter,source_dataset
 "G(C15_LAVES,NB:MO;0)",estimate (convention)
 "G(C15_LAVES,NB:TA;0)",estimate (convention)
 "G(C15_LAVES,NB:TI;0)",estimate (convention)
-"G(C15_LAVES,NB:V;0)",estimate (convention)
 "G(C15_LAVES,NB:W;0)",estimate (convention)
-"G(C15_LAVES,NB:ZR;0)",estimate (convention)
 "G(C15_LAVES,TA:HF;0)",estimate (convention)
 "G(C15_LAVES,TA:MO;0)",estimate (convention)
 "G(C15_LAVES,TA:NB;0)",estimate (convention)
@@ -437,10 +459,8 @@ parameter,source_dataset
 "G(C15_LAVES,TI:TA;0)",estimate (convention)
 "G(C15_LAVES,TI:V;0)",estimate (convention)
 "G(C15_LAVES,TI:W;0)",estimate (convention)
-"G(C15_LAVES,TI:ZR;0)",estimate (convention)
 "G(C15_LAVES,V:CR;0)",estimate (convention)
 "G(C15_LAVES,V:MO;0)",estimate (convention)
-"G(C15_LAVES,V:NB;0)",estimate (convention)
 "G(C15_LAVES,V:TI;0)",estimate (convention)
 "G(C15_LAVES,V:W;0)",estimate (convention)
 "G(C15_LAVES,W:CR;0)",estimate (convention)
@@ -450,7 +470,6 @@ parameter,source_dataset
 "G(C15_LAVES,W:TI;0)",estimate (convention)
 "G(C15_LAVES,W:V;0)",estimate (convention)
 "G(C15_LAVES,ZR:HF;0)",estimate (convention)
-"G(C15_LAVES,ZR:NB;0)",estimate (convention)
 "G(C15_LAVES,ZR:TA;0)",estimate (convention)
 "G(C15_LAVES,ZR:TI;0)",estimate (convention)
 "G(C36_LAVES,CR:HF;0)",estimate (convention)
@@ -467,24 +486,32 @@ parameter,source_dataset
 "G(C36_LAVES,ZR:HF;0)",estimate (convention)
 "G(C36_LAVES,ZR:MO;0)",estimate (convention)
 "G(C36_LAVES,ZR:TI;0)",estimate (convention)
+"G(C14_LAVES,CR:V;0)",estimate (convention)
 "G(C14_LAVES,HF:NB;0)",estimate (convention)
 "G(C14_LAVES,HF:TA;0)",estimate (convention)
 "G(C14_LAVES,HF:TI;0)",estimate (convention)
+"G(C14_LAVES,HF:V;0)",estimate (convention)
 "G(C14_LAVES,HF:ZR;0)",estimate (convention)
 "G(C14_LAVES,NB:HF;0)",estimate (convention)
 "G(C14_LAVES,NB:TA;0)",estimate (convention)
 "G(C14_LAVES,NB:TI;0)",estimate (convention)
-"G(C14_LAVES,NB:ZR;0)",estimate (convention)
 "G(C14_LAVES,TA:HF;0)",estimate (convention)
 "G(C14_LAVES,TA:NB;0)",estimate (convention)
 "G(C14_LAVES,TA:TI;0)",estimate (convention)
+"G(C14_LAVES,TA:V;0)",estimate (convention)
 "G(C14_LAVES,TA:ZR;0)",estimate (convention)
 "G(C14_LAVES,TI:HF;0)",estimate (convention)
 "G(C14_LAVES,TI:NB;0)",estimate (convention)
 "G(C14_LAVES,TI:TA;0)",estimate (convention)
+"G(C14_LAVES,TI:V;0)",estimate (convention)
 "G(C14_LAVES,TI:ZR;0)",estimate (convention)
+"G(C14_LAVES,V:CR;0)",estimate (convention)
+"G(C14_LAVES,V:HF;0)",estimate (convention)
+"G(C14_LAVES,V:TA;0)",estimate (convention)
+"G(C14_LAVES,V:TI;0)",estimate (convention)
 "G(C14_LAVES,ZR:HF;0)",estimate (convention)
-"G(C14_LAVES,ZR:NB;0)",estimate (convention)
 "G(C14_LAVES,ZR:TA;0)",estimate (convention)
 "G(C14_LAVES,ZR:TI;0)",estimate (convention)
 "L(BCC_A2,MO,TA,TI:VA;0)",RHEA9-tmt_fit
+"L(BCC_A2,TI,V,ZR:VA;0)",RHEA9-vzr_ternary
+"L(LIQUID,TI,V,ZR;0)",RHEA9-vzr_ternary

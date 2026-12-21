@@ -99,7 +99,7 @@ The DOIs of all 89 observations are in `out/entries_curated.csv`.
 
 With the curated labels (`../ascast_validation.md`):
 - accuracy is 0.85, single-BCC recall 1.00 and multiphase recall 0.31;
-- the ROC AUC of T_solvus/T_solidus is 0.75 (0.71 with the MPEA labels);
+- the ROC AUC of T_solvus/T_solidus is 0.71 (0.67 with the MPEA labels), after the V–Zr change of `../../build/vzr_ternary/`; it was 0.75 (0.71) at the time of the curation;
 - the confusion matrix is 49|0 / 9|4.
 
 Two disputed alloys carry the difference from the earlier 0.82, 0.70 and 48|1 / 10|3:
@@ -117,7 +117,7 @@ errors mean did:
   - solidification segregation, bcc + bcc: TaTiZr and its two variants, and MoNbTaTiZr;
   - a metastable phase: HfNbTiVZr.
 - In each of these alloys RHEA9 predicts a second phase (hcp, a second bcc, or for HfNbTiVZr a
-  second bcc below 1011 K) only below the single-bcc window.
+  second bcc below 1170 K) only below the single-bcc window.
 - No as-cast observation is left that shows a V- or W-Laves phase RHEA9 misses. The V-Laves
   gap (TASKS item 3) rests on the annealed data alone: NbTiV2Zr at 1473 K and HfNbTiVZr at
   1173 K.

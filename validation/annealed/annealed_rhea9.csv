@@ -3,14 +3,14 @@ CrMoNbTi,1673,anneal,BCC,1957.8,1579.7,C15_LAVES,BCC_A2,1.0,0.0,0.0,ok,False,
 CrMoTaTi,1673,anneal,BCC+Laves,1989.1,1694.9,C15_LAVES,BCC_A2+C15_LAVES,0.9652,0.0348,0.0,ok,False,
 CrNbTaTi,1673,anneal,BCC+Sec.,1807.8,1807.8,C15_LAVES,BCC_A2+C15_LAVES,0.8354,0.1646,0.0,ok,False,
 CrNbTiW,1673,anneal,BCC+Sec.,1845.3,1678.1,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,
-Cr3NbTiZr,1473,anneal,BCC+Laves,1629.7,1629.7,C15_LAVES,BCC_A2+C15_LAVES,0.2256,0.7744,0.0,ok,False,
-CrNbTiZr,1473,anneal,BCC+Sec.,1617.2,1617.2,C15_LAVES,BCC_A2+C15_LAVES,0.6929,0.3071,0.0,ok,False,
-CrNbTiVZr,1473,anneal,BCC+Sec.,1567.2,1567.2,C15_LAVES,BCC_A2+C15_LAVES,0.8268,0.1732,0.0,ok,False,
-NbTiVZr,1473,anneal,BCC+Sec.,1732.8,723.4,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,True,fine intragranular precipitates in an essentially single bcc; likely formed on cooling (King et al. Data Brief 24 (2019) 103921: bcc + hcp after 2 K/min cooling)
-NbTiV2Zr,1473,anneal,2BCC+Sec.,1665.8,814.1,C15_LAVES,BCC_A2,1.0,0.0,0.0,ok,False,
-CrHfNbTiZr,1173,anneal,BCC+Laves,1639.1,1639.1,C15_LAVES,BCC_A2+C15_LAVES,0.7086,0.2914,0.0,ok,False,600 s; Laves already present as cast
-HfNbTiVZr,1173,anneal,BCC+Laves,1760.1,1010.9,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,600 s; C15 HfV2 precipitates (the compilation gives 1073 K; the paper anneals at 573/773/973/1173 K)
-HfNbTiVZr,973,anneal,BCC,1760.1,1010.9,BCC_A2#2,BCC_A2#2+HCP_A3,0.8496,0.0,0.1504,ok,True,600 s only: probably kinetically limited (the compilation gives 873 K)
+Cr3NbTiZr,1473,anneal,BCC+Laves,1651.4,1651.4,C15_LAVES,BCC_A2+C15_LAVES,0.1012,0.8988,0.0,ok,False,
+CrNbTiZr,1473,anneal,BCC+Sec.,1648.4,1648.4,C15_LAVES,BCC_A2+C15_LAVES,0.5728,0.4272,0.0,ok,False,
+CrNbTiVZr,1473,anneal,BCC+Sec.,1598.4,1598.4,C15_LAVES,BCC_A2+C15_LAVES,0.6394,0.3606,0.0,ok,False,
+NbTiVZr,1473,anneal,BCC+Sec.,1739.1,1162.9,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,True,fine intragranular precipitates in an essentially single bcc; likely formed on cooling (King et al. Data Brief 24 (2019) 103921: bcc + hcp after 2 K/min cooling)
+NbTiV2Zr,1473,anneal,2BCC+Sec.,1665.8,1298.3,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
+CrHfNbTiZr,1173,anneal,BCC+Laves,1657.2,1657.2,C15_LAVES,BCC_A2+C15_LAVES,0.6563,0.3437,0.0,ok,False,600 s; Laves already present as cast
+HfNbTiVZr,1173,anneal,BCC+Laves,1765.8,1171.6,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,600 s; C15 HfV2 precipitates (the compilation gives 1073 K; the paper anneals at 573/773/973/1173 K)
+HfNbTiVZr,973,anneal,BCC,1765.8,1171.6,BCC_A2#2,BCC_A2#2+HCP_A3,0.6962,0.0,0.3038,ok,True,600 s only: probably kinetically limited (the compilation gives 873 K)
 HfNbTaTi,1673,anneal,BCC,2264.1,1165.8,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
 HfNbTaZr,2073,anneal,BCC+HCP,2242.2,1510.9,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,True,hcp cannot be stable at 2073 K: formed on cooling
 HfNbTiZr,1073,anneal,BCC,2048.4,1048.4,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
@@ -28,13 +28,18 @@ CrTaVW,1773,sintered,BCC+Laves,2198.4,2198.4,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,Fa
 Cr24Ta24Ti4V24W24,1773,sintered,BCC+Laves,2123.4,2123.4,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,
 Cr23Ta23Ti7V23W23,1773,sintered,BCC+Laves,2081.4,2081.4,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,
 CrMoNbTiW,1273,sintered,BCC+Laves,2142.2,1481.4,C15_LAVES,BCC_A2+C15_LAVES,0.7715,0.2285,0.0,ok,False,
-NbTiVZr,1073,anneal,BCC+HCP+Sec.,1732.8,723.4,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"100 h after 24 h at 1473 K, air cooled (full text): Nb-V-rich bcc + Zr-rich hcp + a Ti-rich fcc phase. The paper calls the last one C15 Laves, but its composition Ti56Zr36Nb5V3 is not that of a Laves phase, so it is scored as Sec."
-NbTiVZr,1273,anneal,BCC+HCP+Sec.,1732.8,723.4,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"100 h after 24 h at 1473 K, air cooled (full text): Nb-V-rich bcc + Zr-rich hcp + a Ti-rich fcc phase. The paper calls the last one C15 Laves, but its composition Ti77Nb9V9Zr5 is not that of a Laves phase, so it is scored as Sec."
-NbTiVZr,1473,anneal,BCC,1732.8,723.4,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"24 h (full text): single bcc, with a very thin grain-boundary layer and split bcc XRD peaks"
+NbTiVZr,1073,anneal,BCC+HCP+Sec.,1739.1,1162.9,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,"100 h after 24 h at 1473 K, air cooled (full text): Nb-V-rich bcc + Zr-rich hcp + a Ti-rich fcc phase. The paper calls the last one C15 Laves, but its composition Ti56Zr36Nb5V3 is not that of a Laves phase, so it is scored as Sec."
+NbTiVZr,1273,anneal,BCC+HCP+Sec.,1739.1,1162.9,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"100 h after 24 h at 1473 K, air cooled (full text): Nb-V-rich bcc + Zr-rich hcp + a Ti-rich fcc phase. The paper calls the last one C15 Laves, but its composition Ti77Nb9V9Zr5 is not that of a Laves phase, so it is scored as Sec."
+NbTiVZr,1473,anneal,BCC,1739.1,1162.9,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"24 h (full text): single bcc, with a very thin grain-boundary layer and split bcc XRD peaks"
 CrNbTaTi,1473,anneal,BCC+Laves,1807.8,1807.8,C15_LAVES,BCC_A2+C15_LAVES,0.7305,0.2695,0.0,ok,False,"96 h, water quenched (full text): bcc1 + bcc2 + Cr2Ta Laves; still dendritic, so the second bcc is probably remaining segregation"
 V10Ti35Cr5Nb35Mo15,1473,anneal,BCC+Sec.,2129.7,1032.8,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"8 h, water quenched (full text): reported bcc + hcp + C14 Laves; scored as BCC+Sec. because an hcp phase at 1473 K in this alloy (Mo-equivalent above 40 wt.%) is doubtful"
 V15Ti30Cr5Nb35Mo15,1473,anneal,BCC+Sec.,2132.8,1094.9,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"8 h, water quenched: reported bcc + hcp + C14 Laves; scored as BCC+Sec. (hcp identity doubtful)"
 V15Ti35Cr5Nb30Mo15,1473,anneal,BCC+Sec.,2104.7,1057.2,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"8 h, water quenched: reported bcc + hcp + C14 Laves; scored as BCC+Sec. (hcp identity doubtful)"
 V5Ti35Cr5Nb40Mo15,1473,anneal,BCC+Sec.,2164.1,1081.4,C15_LAVES,BCC_A2,1.0,0.0,0.0,ok,False,"8 h, water quenched: reported bcc + hcp; scored as BCC+Sec. (hcp identity doubtful)"
 V5Ti40Cr5Nb35Mo15,1473,anneal,BCC,2132.8,1048.4,C15_LAVES,BCC_A2,1.0,0.0,0.0,ok,False,"8 h, water quenched: single bcc"
-NbVZr,1373,anneal,BCC+Laves,1662.9,1307.8,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"72 h in flowing argon (accepted manuscript read, NSF PAR 10228632): 28% bcc Nb46V12Zr42 + 67% C14 + 5% C15 by area; Laves also as cast"
+NbVZr,1373,anneal,BCC+Laves,1754.3,1754.3,C14_LAVES,C14_LAVES,0.0,1.0,0.0,ok,False,"72 h in flowing argon (accepted manuscript read, NSF PAR 10228632): 28% bcc Nb46V12Zr42 + 67% C14 + 5% C15 by area; Laves also as cast"
+Nb2Ti2V2Zr,1473,anneal,BCC,1807.8,991.6,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"NbTiVZr0.5: 100 h, single bcc (full text; user-supplied PDF)"
+NbTiVZr2,1473,anneal,BCC,1694.9,1262.5,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"100 h, single bcc (full text)"
+Nb2Ti2V2Zr,973,anneal,BCC+HCP,1807.8,991.6,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,"NbTiVZr0.5: 100 h after 100 h at 1473 K (XRD and TEM-EDS, full text)"
+NbTiVZr,973,anneal,BCC+HCP+Laves,1739.1,1162.9,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,"100 h after 100 h at 1473 K (full text): V-rich bcc + (Ti,Zr)-rich hcp + C15 V2Zr"
+NbTiVZr2,973,anneal,BCC+BCC+HCP+Laves,1694.9,1262.5,BCC_A2#2,BCC_A2#2+C15_LAVES,0.8821,0.1179,0.0,ok,False,100 h after 100 h at 1473 K (full text): two bcc + hcp + C15 V2Zr

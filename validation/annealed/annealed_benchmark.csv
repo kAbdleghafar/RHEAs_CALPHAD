@@ -42,3 +42,8 @@ V15Ti35Cr5Nb30Mo15,1473,anneal,BCC+Sec.,"Liang et al., Materials 18 (2025) 2479"
 V5Ti35Cr5Nb40Mo15,1473,anneal,BCC+Sec.,"Liang et al., Materials 18 (2025) 2479","8 h, water quenched: reported bcc + hcp; scored as BCC+Sec. (hcp identity doubtful)",False
 V5Ti40Cr5Nb35Mo15,1473,anneal,BCC,"Liang et al., Materials 18 (2025) 2479","8 h, water quenched: single bcc",False
 NbVZr,1373,anneal,BCC+Laves,"Li et al., Acta Mater. 213 (2021) 116919","72 h in flowing argon (accepted manuscript read, NSF PAR 10228632): 28% bcc Nb46V12Zr42 + 67% C14 + 5% C15 by area; Laves also as cast",False
+Nb2Ti2V2Zr,1473,anneal,BCC,"King et al., Acta Mater. 166 (2019) 435","NbTiVZr0.5: 100 h, single bcc (full text; user-supplied PDF)",False
+NbTiVZr2,1473,anneal,BCC,"King et al., Acta Mater. 166 (2019) 435","100 h, single bcc (full text)",False
+Nb2Ti2V2Zr,973,anneal,BCC+HCP,"King et al., Acta Mater. 166 (2019) 435","NbTiVZr0.5: 100 h after 100 h at 1473 K (XRD and TEM-EDS, full text)",False
+NbTiVZr,973,anneal,BCC+HCP+Laves,"King et al., Acta Mater. 166 (2019) 435","100 h after 100 h at 1473 K (full text): V-rich bcc + (Ti,Zr)-rich hcp + C15 V2Zr",False
+NbTiVZr2,973,anneal,BCC+BCC+HCP+Laves,"King et al., Acta Mater. 166 (2019) 435",100 h after 100 h at 1473 K (full text): two bcc + hcp + C15 V2Zr,False

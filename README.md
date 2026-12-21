@@ -38,10 +38,10 @@ solvus of alloys that contain them (see
 | `build/tnt_fit/` | Ti–Nb–Ta bcc ternary checked on the RHEA9 binaries: DFT, Na & Warnes 823 K data (digitized), HfNbTaTiZr. No ternary adopted; Marker's rejected (it opens a bcc gap at 1073–1273 K). |
 | `build/tmt_fit/`, `validation/tmt_fit/` | Ti–Mo–Ta bcc ternary fitted on the RHEA9 binaries: DFT ternary excess, Nikitin 873 K data (digitized), scan of L0, figure, and its effect on RHEA9. Adopted L0 = +20000. |
 | `build/hcp_check/` | Ti-corner hcp (α-Ti) solvus: Mo and Ta α solubility vs binary data and assessments, Ti–Mo–Ta corner at 873 K vs Nikitin. RHEA9 unchanged; no hcp ternary. |
-| `validation/annealed/` | Annealed-alloy benchmark: 39 entries for heat-treated alloys (primary references), RHEA9 phases at the anneal temperature; class accuracy 0.75 (0.92 on the 29 compiled entries). |
+| `validation/annealed/` | Annealed-alloy benchmark: 44 entries for heat-treated alloys (primary references), RHEA9 phases at the anneal temperature; class accuracy 0.83 (0.92 on the 29 compiled entries). |
 | `build/crti_check/` | Cr–Ti: the eight open assessments compared (polytypes, invariants, Cr₂Ti enthalpy vs PBE), two RHEA9 variants benchmarked. Result: Flores 2024 (harmonised) replaces Saunders 1998. |
 | `build/laves_v/` | Why RHEA9 misses the V- and W-Laves: driving forces, binary checks, endmember sensitivity, and C15 DFT (`dft/`, PBE, 22 cells). Result: a ternary description is needed; DFT is too inaccurate for it; RHEA9 unchanged. |
-| `build/vzr_ternary/` | RHEA9 against published Nb–V–Zr and Ti–V–Zr data. A C14 Laves phase with V is missing in Nb–V–Zr; the Ti–V–Zr eutectic is right to 4 K; RHEA9 unchanged. |
+| `build/vzr_ternary/` | V–Zr, Nb–V–Zr and Ti–V–Zr fitted to or taken from published ternary data (Sun 2024, Cui 2016). Adopted in RHEA9. |
 | `validation/binary_reproduction.csv` | The result: 15 binaries, 0 mismatches. |
 | `validation/equiatomic_HfMoNbTaTiZr*.csv` | Predictions for six as-cast equiatomic alloys from the literature. |
 | `validation/annealed_HfNbTaTiZr.py`, `*_output.txt` | Phases and phase compositions of HfNbTaTiZr at 427–1227 °C, compared with annealing studies. |
@@ -228,7 +228,7 @@ collection (Hallstedt 2025, CC BY 4.0).
 | Ta–V | TaV-04Dan-LB | C.A. Danon, C. Servant, J. Alloys Compd. 366 (2004) 191 |
 | Ti–V | TiV-02Gho-LB | G. Ghosh, J. Phase Equilib. 23 (2002) 310 |
 | V–W | VW-05Bra-LB | J. Bratberg, Z. Metallkd. 96 (2005) 335 |
-| V–Zr | VZr-05Ser | C. Servant, J. Phase Equilib. Diffus. 26 (2005) 39 |
+| V–Zr | VZr-16Cui (`build/vzr_ternary/`) | J. Cui et al., Calphad 55 (2016) 189; transcribed here |
 | Hf–W | HfW-02Sha-LB | G. Shao, Intermetallics 10 (2002) 429 |
 | Mo–W | MoW-88Gus-LB | P. Gustafson, Z. Metallkd. 79 (1988) 388 |
 | Nb–W | NbW-97Hua-LB | W. Huang, M. Selleby, Z. Metallkd. 88 (1997) 55 |
@@ -238,9 +238,10 @@ collection (Hallstedt 2025, CC BY 4.0).
 | Mo–Ta (replaces RHEA6's) | MoTa-26fit, **refitted** | this work (`build/mota_refit/`), starting from L. Kaufman, Calphad 15 (1991) 243 |
 | Mo–Ti (replaces RHEA6's) | MoTi-26fit, **refitted** | this work (`build/timo_refit/`), starting from N. Saunders, COST 507 (1998) |
 
-Hf–V and V–Zr have no LB dataset; the Servant (2005) assessments use the same unary data and
-Laves convention. For V–Zr it is preferred to the LB set, which models ZrV₂ as a stoichiometric
-phase that could not share the C15 phase.
+Hf–V has no LB dataset; the Servant (2005) assessment uses the same unary data and Laves
+convention. The LB set for V–Zr models ZrV₂ as a stoichiometric phase that could not share the C15
+phase, and Servant's V–Zr puts the eutectoid at 1046 K (measured: about 1070 K), so Cui et al. (2016)
+is used (`build/vzr_ternary/`).
 
 ### Harmonising the Laves phases
 
@@ -266,7 +267,7 @@ units, so it is adopted throughout. Three sources had to be adapted (`build/harm
   The original and harmonised diagrams agree at 99.9% of grid points.
 
 The merged Laves phases are C15 (all 9 elements on both sublattices), C14 (Cr, Hf, Nb, Ta, Ti,
-Zr) and C36 (Cr, Hf, Mo, Ti, Zr). Of their 81, 36 and 25 endmembers, 82 have no source and are
+V, Zr) and C36 (Cr, Hf, Mo, Ti, Zr). Of their 81, 49 and 25 endmembers, 83 have no source and are
 **estimated**:
 - G(i:i) = 3·GHSER_i + 15000 (the convention);
 - G(i:j) = 2·GHSER_i + GHSER_j + 60000 for pairs whose binary has no such Laves phase.
@@ -362,8 +363,9 @@ temperature limits only keep the widest range.
        below the solidus). That paper's own TCHEA1 calculation opens the bcc gap at 2013 K;
        RHEA9 opens it at the solidus, 2052 K.
    - The solvus/solidus ratio separates single-BCC and multiphase as-cast alloys only weakly:
-     ROC AUC 0.75 across all 62 alloys (0.71 with CrNbTaTi as single bcc) and 0.52 within the six
-     original elements (0.71 / 0.52 with the uncurated labels). For the
+     ROC AUC 0.71 across all 62 alloys (0.67 with CrNbTaTi as single bcc) and 0.52 within the six
+     original elements. It was 0.75 before the V–Zr change (`build/vzr_ternary/`), which raises the
+     solvus of single-bcc alloys with V and Zr. For the
      intermediate versions: 0.66 / 0.45 with Turchi Mo–Ta and Saunders Mo–Ti, 0.69 / 0.48 with
      Turchi Mo–Ta and the Mo–Ti refit, 0.70 / 0.53 with Kaufman Mo–Ta and Saunders Mo–Ti
      (`validation/timo_refit/`, `validation/mota_refit/`). Accuracy is 0.85 (0.84 with
@@ -390,24 +392,25 @@ temperature limits only keep the widest range.
      - Scheil reproduces the measured MoNbTaTiZr dendrite / interdendrite compositions. Its
        segregation spread does not predict which alloys are reported as bcc + bcc.
 
-4. **Annealed alloys** (`validation/annealed/`). 39 entries (35 annealed, 4 sintered): 29 from
-   the compilation of Omprakash et al. (arXiv:2611.26866, 2026) and 10 from four papers, with
+4. **Annealed alloys** (`validation/annealed/`). 44 entries (40 annealed, 4 sintered): 29 from
+   the compilation of Omprakash et al. (arXiv:2611.26866, 2026) and 15 from five papers, with
    the primary reference for each. RHEA9 phases were taken at the heat-treatment temperature;
    3 entries whose observation is probably not the equilibrium state are excluded.
 
    | | predicted single BCC | predicted multiphase |
    |---|---|---|
-   | observed single BCC (12) | 12 | 0 |
-   | observed multiphase (24) | 9 | 15 |
+   | observed single BCC (14) | 14 | 0 |
+   | observed multiphase (27) | 7 | 20 |
 
-   - Accuracy is 0.75, and the second-phase type is right in 10 of 24 multiphase entries. On the 29
-     compiled entries alone it is 0.92 and 9 of 16.
-   - Of the seven misses among the added entries, one is NbVZr at 1373 K, which is 72% Laves (mostly C14; `build/vzr_ternary/`), two are a separation of the bcc into Nb–V-rich and Zr-rich
-     phases (NbTiVZr at 1073 and 1273 K; RHEA9 is short by 1–3 kJ/mol, `build/laves_v/`) and four are V–Ti–Cr–Nb–Mo alloys with a doubtful hcp phase at 1473 K (Liang et
-     al. 2025). Without those four, accuracy is 0.84.
+   - Accuracy is 0.83 (0.71 before the V–Zr change, `build/vzr_ternary/`), and the second-phase type is
+     right in 11 of 27 multiphase entries. On the 29 compiled entries alone it is 0.92 and 9 of 16.
+   - Four of the seven misses are V–Ti–Cr–Nb–Mo alloys with a doubtful hcp phase at 1473 K (Liang et
+     al. 2025). Without those four, accuracy is 0.92. The others are NbTiV2Zr, HfNbTiVZr and NbTiVZr at 1273 K.
+   - In NbTiVZr-type alloys RHEA9 now separates the bcc at 973 and 1073 K, but the Zr-rich phase is a second bcc instead of
+     the measured hcp.
    - All eight Cr-rich alloys with a second phase are right. Seven get C15; CrNbTiW gets a second bcc, with its solvus only 5 K above the anneal. They include CrNbTaTi, which has Laves at 1473 and 1673 K.
-   - The other misses are Laves phases with V or W: NbTiV2Zr, HfNbTiVZr, and the sintered CrTaVW family. Plus hcp instead of a second bcc in nanocrystalline HfNbTaTiZr at 1073 K.
-   - The ZrV₂ and HfV₂ binaries are right. The multicomponent Laves is 3–5 kJ/mol short, and the estimated V:Nb / V:Ti endmembers cannot close the gap without creating Laves in binary V–Nb / V–Ti (`build/laves_v/`). A ternary description is needed.
+   - The wrong phases elsewhere are Laves phases with V or W (NbTiV2Zr, HfNbTiVZr, and the sintered CrTaVW family), plus hcp instead of a second bcc in nanocrystalline HfNbTaTiZr at 1073 K.
+   - The ZrV₂ and HfV₂ binaries are right. The multicomponent Laves is 1.4–4.1 kJ/mol short, and the estimated V:Nb / V:Ti endmembers cannot close the gap without creating Laves in binary V–Nb / V–Ti (`build/laves_v/`). A ternary description is needed.
 
    Equilibrium CALPHAD can therefore tell whether an alloy can solidify as a single BCC phase.
    Whether it stays single phase as cast depends on transformations during cooling, which
@@ -419,13 +422,17 @@ temperature limits only keep the widest range.
 `build/ternary/` holds the ternary work. It contains the rule (no ternary may compensate for a
 binary error), the DFT data (Marker et al. 2018, bcc SQS for Ti–X–Y, X, Y = Mo, Nb, Ta, Zr),
 the scripts, and `ternary_parameters.csv`, which lists every parameter considered with its
-status. `build_rhea9.py` adds the rows marked `adopted`. **One is adopted:**
+status. `build_rhea9.py` adds the rows marked `adopted`. **Adopted:**
 
 - **Ti–Mo–Ta, bcc L0 = +20000 J/mol** (`build/tmt_fit/`). It was fitted on the RHEA9
   binaries after the Mo–Ti and Mo–Ta refits. DFT gives a positive ternary excess (ML_RHEAs SQS
   +21 ± 9 kJ/mol, Marker SQS +61). Nikitin's 873 K data (Ti corner: bcc+hcp, no bcc gap)
   allow at most about +25. Its effect on the as-cast set is small: the solvus of the 17 alloys
   with Ti, Mo and Ta moves by −55 to +36 K, and no prediction changes class.
+- **Ti–V–Zr, bcc L0 = +26000 and liquid L0 = +13000 J/mol** (`build/vzr_ternary/`), fitted to 14 tie-lines
+  and the DTA eutectic of Cui et al. (2016).
+- **Laves phases in Nb–V–Zr and Ti–V–Zr** (`laves_parameters.csv`): the C15 and C14 parameters of Sun et al. (2024), and
+  a fitted Ti:Zr endmember of C15. They reproduce 9 of 11 measured phase sets at 1473 K (0 before).
 
 Not adopted:
 
@@ -584,13 +591,14 @@ The RHEA6 limitations apply. In addition:
   be clearly unstable, so Laves solubilities and solvus temperatures in alloys where several
   Laves formers meet are probably underestimated.
 - **Laves phases in V- and W-containing alloys are under-predicted** in annealed and sintered
-  alloys (NbTiV2Zr, HfNbTiVZr, CrTaVW family): the C15 is 2–5 kJ/mol short (`build/laves_v/`).
+  alloys (NbTiV2Zr, HfNbTiVZr, CrTaVW family): the C15 is 1.4–4.1 kJ/mol short (`build/laves_v/`,
+  `build/vzr_ternary/`).
   The as-cast "Laves" of HfNbTiVZr and of the two HfNbTaTiZr–W alloys were mislabelled in the
   source data (`validation/curation/`). The estimated endmembers alone cannot fix it. 0 K DFT of the C15 cells (`build/laves_v/dft/`) is off by about ±10 kJ/mol-atom on
   the assessed Laves phases and predicts false V₂Nb / V₂W Laves, so it cannot fix it either.
   Ternary phase data are needed.
-- **Nb–V–Zr has no C14 Laves phase in RHEA9** (V is not a C14 constituent), although annealed NbVZr is
-  72% Laves at 1373 K (`build/vzr_ternary/`). Do not use RHEA9 for Laves fractions in Nb–V–Zr-rich alloys.
+- **Nb–Ti–V–Zr:** the hcp phase seen after anneals at 973–1273 K comes out as a second bcc, and NbVZr comes out as 100%
+  C14 Laves at 1373 K, where 72% Laves is measured (`build/vzr_ternary/`).
 - **Al is not included.** Al-containing RHEAs (often B2-ordered) need Al binaries and an
   ordered BCC model.
 

@@ -9,7 +9,7 @@ from pycalphad import Database, calculate, equilibrium, variables as v
 warnings.filterwarnings("ignore")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-db = Database(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "..", "database", "RHEA9-SGTE.tdb"))
+db = Database(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "RHEA9_before.tdb"))
 PH = ["BCC_A2", "HCP_A3", "C14_LAVES", "C15_LAVES", "C36_LAVES", "LIQUID"]
 
 
