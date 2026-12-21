@@ -41,3 +41,4 @@ V15Ti30Cr5Nb35Mo15,1473,anneal,BCC+Sec.,"Liang et al., Materials 18 (2025) 2479"
 V15Ti35Cr5Nb30Mo15,1473,anneal,BCC+Sec.,"Liang et al., Materials 18 (2025) 2479","8 h, water quenched: reported bcc + hcp + C14 Laves; scored as BCC+Sec. (hcp identity doubtful)",False
 V5Ti35Cr5Nb40Mo15,1473,anneal,BCC+Sec.,"Liang et al., Materials 18 (2025) 2479","8 h, water quenched: reported bcc + hcp; scored as BCC+Sec. (hcp identity doubtful)",False
 V5Ti40Cr5Nb35Mo15,1473,anneal,BCC,"Liang et al., Materials 18 (2025) 2479","8 h, water quenched: single bcc",False
+NbVZr,1373,anneal,BCC+Laves,"Li et al., Acta Mater. 213 (2021) 116919","72 h in flowing argon (accepted manuscript read, NSF PAR 10228632): 28% bcc Nb46V12Zr42 + 67% C14 + 5% C15 by area; Laves also as cast",False

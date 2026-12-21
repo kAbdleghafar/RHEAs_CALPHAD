@@ -36,11 +36,15 @@ compensate for binary errors.
 
 3. **V-Laves ternaries (narrowed by the annealed benchmark).**
    - `validation/annealed/`, `build/laves_v/`: the real thermodynamic gap is the (Zr,Hf)V₂ Laves in NbTiV2Zr (1473 K) and HfNbTiVZr (1173 K, 600 s; the as-cast "Laves" is an unknown metastable phase, `validation/curation/`). RHEA9's C15 is short by 5.0 and 2.8 kJ/mol; the ZrV₂ and HfV₂ binaries are right.
-   - NbTiVZr (Yurchenko 2016, full text) is not a V-Laves case: its "C15" is Ti-rich (Ti77Nb9V9Zr5 at 1273 K). It shows the bcc separating into Nb–V-rich and Zr-rich phases, which RHEA9 misses by only 1–3 kJ/mol. This favours a bcc-side fix, e.g. an Nb–V–Zr or Ti–V–Zr bcc ternary. The earlier 5.8–7.4 kJ/mol limit is withdrawn.
-   - Next: compare RHEA9 with measured Nb–V–Zr and Ti–V–Zr isothermal sections, to see whether the shortfall is there in the ternaries.
+   - NbTiVZr (Yurchenko 2016, full text) is not a V-Laves case: its "C15" is Ti-rich (Ti77Nb9V9Zr5 at 1273 K). It shows the bcc separating into Nb–V-rich and Zr-rich phases, which RHEA9 misses by only 1–3 kJ/mol. The earlier 5.8–7.4 kJ/mol limit is withdrawn.
+   - Ternaries compared with the open data (`build/vzr_ternary/`):
+     - **Nb–V–Zr:** the main error is a missing C14 Laves phase. NbVZr is 72% Laves after 72 h at 1373 K (Li 2021, full text); RHEA9 gives single bcc, because V is not a C14 constituent and C15 is about 8 kJ/mol too high there.
+     - **Ti–V–Zr:** the eutectic is right to 4 K. The reported 803 K reaction suggests a bcc ternary of +10 to +20 kJ/mol, but this does not repair NbTiVZr, and the value comes from an abstract. Not adopted.
+   - **Next (needs PDFs from the user):** Sun et al. 2024 (J. Nucl. Mater., 10.1016/j.jnucmat.2024.155160; free preprint SSRN 4727532) and Cui et al. 2016 (Calphad, 10.1016/j.calphad.2016.09.003). Add V to C14, test the published parameters on NbVZr and NbTiV2Zr, then rerun the benchmarks. King et al. 2019 (Acta Mater. 166, 435) would add Nb–Ti–V–Zr anneals.
+   - NbVZr is also bcc + C14 + C15 as cast (Li 2021): add it at the next rebuild of the as-cast and ML sets.
    - The V:Nb / V:Ti endmembers cannot close the gap without making Laves stable in binary V–Nb / V–Ti. It needs a ternary (Laves large-site mixing, or bcc Nb–V–Zr / Ti–V–Zr / Hf–Nb–V).
-   - C15 DFT done (`build/laves_v/dft/`): it cannot decide this. PBE is off by ±9–11 kJ/mol-atom on the assessed Laves phases, and it predicts false V₂Nb / V₂W Laves phases. Indicatively, Zr–Nb / Zr–Ti large-site mixing is repulsive, so a bcc-side ternary is more likely.
-   - What remains: ternary phase data (Laves compositions in Senkov 2013, and Fazakas 2014; Nb–V–Zr and Ti–V–Zr isothermal sections).
+   - C15 DFT done (`build/laves_v/dft/`): it cannot decide this. PBE is off by ±9–11 kJ/mol-atom on the assessed Laves phases, and it predicts false V₂Nb / V₂W Laves phases. It found Zr–Nb / Zr–Ti large-site mixing repulsive, but the measured Laves phases in Nb–V–Zr dissolve much Nb, so this does not rule out a Laves-side fix.
+   - What remains: ternary phase data (Laves compositions in Senkov 2013, and Fazakas 2014; the full Nb–V–Zr and Ti–V–Zr sections).
    - Dropped from this item: Cr–Nb–Ti (CrNbTaTi as cast is disputed, single bcc or with Laves; RHEA9 predicts the Laves seen after 1673 K) and Hf–Ti–Zr–Ta (the as-cast hcp is martensite).
 4. **Laves solubility.**
    - The estimated Laves endmembers (82, set clearly unstable) leave most cross-solubilities out: e.g. Nb, Ta, V and W are not C36 constituents at all, and W has assessed endmembers only in HfW₂ and ZrW₂.
@@ -62,7 +66,7 @@ compensate for binary errors.
 ## Validation
 
 9. **Annealed-alloy benchmark (started).**
-   - `validation/annealed/`: 38 entries (29 compiled by Omprakash et al. 2026, 9 added from Yurchenko 2016, Gupta 2024 and Liang 2025). 35 scored: class accuracy 0.77, single-bcc recall 1.00, multiphase recall 0.65; second-phase type right in 10/23. The compiled entries alone give 0.92 and 9/16; without the four doubtful Liang entries, 0.87.
+   - `validation/annealed/`: 39 entries (29 compiled by Omprakash et al. 2026, 10 added from Yurchenko 2016, Gupta 2024, Liang 2025 and Li 2021). 36 scored: class accuracy 0.75, single-bcc recall 1.00, multiphase recall 0.62; second-phase type right in 10/24. The compiled entries alone give 0.92 and 9/16; without the four doubtful Liang entries, 0.84.
    - Extend it: more annealed data without Cr (Mo-, V-, W-containing), anneal times, and the labels checked against the primary papers ("Sec." entries). Fazakas 2014 is checked: the HfNbTiVZr temperatures were corrected to 1173 K and 973 K (600 s); the scores are unchanged.
 10. **Curation of the as-cast set: done as far as reachable** (`validation/curation/`).
     - All 89 observations carry a DOI. The labels are curated, the MPEA label is kept as `observed_class_mpea`, and `curation_status` is added.

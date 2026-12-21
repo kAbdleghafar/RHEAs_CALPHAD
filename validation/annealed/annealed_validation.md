@@ -1,13 +1,13 @@
 # Annealed-alloy benchmark: RHEA9 at the heat-treatment temperature
 
-38 entries (35 scored, 3 excluded as probably not the equilibrium state).
+39 entries (36 scored, 3 excluded as probably not the equilibrium state).
 
 | | predicted single BCC | predicted multiphase |
 |---|---|---|
 | observed single BCC | 12 | 0 |
-| observed multiphase | 8 | 15 |
+| observed multiphase | 9 | 15 |
 
-class accuracy 0.77; single-BCC recall 1.00; multiphase recall 0.65; second-phase type matched in 10/23 multiphase entries
+class accuracy 0.75; single-BCC recall 1.00; multiphase recall 0.62; second-phase type matched in 10/24 multiphase entries
 
 ## All entries
 
@@ -51,3 +51,4 @@ class accuracy 0.77; single-BCC recall 1.00; multiphase recall 0.65; second-phas
 | V15Ti35Cr5Nb30Mo15   |  1473 | anneal    | BCC+Sec.     | BCC_A2           |       0      |     0      |       1057.2 | BCC_A2#2             | False      | False     | False     | 8 h, water quenched: reported bcc + hcp + C14 Laves; scored as BCC+Sec. (hcp identity doubtful)                                                                                                                                        |
 | V5Ti35Cr5Nb40Mo15    |  1473 | anneal    | BCC+Sec.     | BCC_A2           |       0      |     0      |       1081.4 | C15_LAVES            | False      | False     | False     | 8 h, water quenched: reported bcc + hcp; scored as BCC+Sec. (hcp identity doubtful)                                                                                                                                                    |
 | V5Ti40Cr5Nb35Mo15    |  1473 | anneal    | BCC          | BCC_A2           |       0      |     0      |       1048.4 | C15_LAVES            | True       | True      | False     | 8 h, water quenched: single bcc                                                                                                                                                                                                        |
+| NbVZr                |  1373 | anneal    | BCC+Laves    | BCC_A2           |       0      |     0      |       1307.8 | BCC_A2#2             | False      | False     | False     | 72 h in flowing argon (accepted manuscript read, NSF PAR 10228632): 28% bcc Nb46V12Zr42 + 67% C14 + 5% C15 by area; Laves also as cast                                                                                                 |
