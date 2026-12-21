@@ -21,9 +21,9 @@ training.
   - 5 tier-B labels that contradict the physics and cannot be traced to a paper: Ti0.5Zr0.5
     and four Ti-92 % Nb–Ta–Zr alloys. They are labelled single bcc, but T0(bcc/hcp) is
     870–1020 K, and such alloys are normally hcp (α/α′) at room temperature.
-  - 9 alloys whose own records disagree: 7 in tier B and 2 in tier A. For NbTaTiZr one paper
-    finds two bcc phases and another finds one; for CrNbTaTi one finds a single bcc and another
-    bcc + hcp.
+  - 9 alloys whose own records disagree: 7 in tier B and 2 in tier A. For NbTaTiZr two papers
+    find a single bcc and one finds two; for CrNbTaTi one finds a single bcc and another
+    bcc + bcc + Laves.
   - Ti35Zr27.5Hf27.5Nb5Ta5 is kept. Its T0 is 815 K, but three arc-melting papers report bcc:
     a metastable β (the TRIP alloy).
 - The multiphase alloys of the tiers are of different kinds:
@@ -45,9 +45,8 @@ The spreadsheet has 204 records, 122 of them inside the nine elements.
 | new | 22 | alloy not in tiers A or B; label confirmed in the full text → tier C |
 | agrees | 23 | alloy already in A or B with the same label |
 | ambiguous | 2 | Glowka 2024, Zr0 and Zr5: "two bcc phases" with identical refined lattice parameters, so XRD does not resolve them; not used |
-| conflict | 1 | TiNbCrTa (Gupta 2024): the abstract gives bcc + hcp as cast and names Laves phases with the heat treatments; the as-cast bcc + bcc + C15 of the spreadsheet could not be confirmed. Multiphase either way, against single bcc in tier A. Added to the curation |
-| rejected | 1 | NbTiVZr (Yurchenko 2016): the spreadsheet says as-cast bcc + minor C14. The abstract does not support it: it gives C14 only for the Al-containing alloys and does not describe the as-cast state. Xie 2025 and 11 tier-B records say single bcc |
-| unverified | 1 | NbTaTiZr (Nguyen 2018): the paper could not be read, so it does not vote |
+| conflict | 2 | CrNbTaTi (Gupta 2024): bcc + bcc + C15 as cast, as the spreadsheet says, against single bcc in tier A. NbTaTiZr (Nguyen 2018): single bcc, as the spreadsheet says; the alloy now has two papers for single bcc and one for two bcc. Both were added to the curation, and both alloys stay out of the ML set because their papers disagree |
+| rejected | 1 | NbTiVZr (Yurchenko 2016): the spreadsheet says as-cast bcc + minor C14, but the paper does not describe the as-cast structure and has single bcc after 24 h at 1473 K. Xie 2025 and 11 tier-B records say single bcc |
 
 - **The five V–Ti–Cr–Nb–Mo alloys are marked doubtful** (Liang et al. 2025). XRD and electron
   diffraction show more than one phase, so the label stays multiphase. The phase identities do not

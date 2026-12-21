@@ -18,7 +18,7 @@ The work had two parts:
 | `apply_curation.py` | Applies the overrides and writes the alloy labels back to `../mpea_ascast_9el*.csv`. |
 | `phase_compositions.py` | Measured dendrite and interdendrite compositions of three bcc + bcc alloys vs. the RHEA9 tie-lines → `out/phase_compositions.csv`. |
 | `out/entries.csv` | 86 observations of the 62 alloys from 36 papers, all with a DOI. |
-| `out/entries_curated.csv` | The same rows plus two observations added from papers (88), with the curated label, its status and the evidence. |
+| `out/entries_curated.csv` | The same rows plus three observations added from papers (89), with the curated label, its status and the evidence. |
 | `out/crosscheck.csv`, `out/flags.csv` | Labels of each alloy in each source; the 34 alloys where another source disagrees. |
 | `out/papers.csv` | Metadata of the 36 papers; 13 are open access. |
 
@@ -67,10 +67,9 @@ python phase_compositions.py
 
 ## Results
 
-42 alloys are unverified, 10 confirmed and 8 corrected; 2 are in conflict between papers. Six
+42 alloys are unverified, 10 confirmed and 8 corrected; 2 are in conflict between papers. Five
 alloys change class:
-- NbTaTiZr: single BCC → BCC + BCC (in conflict: one paper finds two bcc phases, another one);
-- CrNbTaTi: single BCC → BCC + HCP (in conflict: one paper reports single bcc, another bcc + hcp;
+- CrNbTaTi: single BCC → BCC + Laves (in conflict: one paper reports single bcc, another bcc + Laves;
   the tie rule makes it multiphase);
 - HfTiZr: other → single HCP;
 - HfNbTiVZr: BCC + Laves → BCC + other (an unknown metastable phase);
@@ -83,8 +82,9 @@ alloys change class:
 | Hf–Ta–Ti–Zr, 12–17% Ta (3 alloys) | BCC+HCP | BCC+HCP (martensite) | confirmed | Huang et al. 2017 (OSTI 1364323): the hcp forms by a diffusionless bcc → hcp transformation, without partitioning. |
 | TaTiZr, Nb0.375Ta0.25Ti0.25Zr0.125, Nb0.125Ta0.25Ti0.25Zr0.375 | BCC+Sec. | BCC+BCC (segregation)+Sec. | corrected | Entropy 21 (2019) 114 (open access): as cast, no heat treatment. Two or three bcc phases with slightly different lattice parameters from microsegregation, plus Ta-rich grain-boundary precipitates. |
 | NbTaTiZr | BCC | BCC+BCC (segregation) | corrected | Same paper. MPEA labels this alloy single BCC, which is inconsistent with its TaTiZr entry from the same paper. |
-| NbTaTiZr | (not in MPEA) | BCC | added | Todai et al. 2017 (Scripta Mater. 129, 65): arc-melted, as cast; XRD shows one bcc (a = 0.332 nm). The alloy is therefore in conflict; the tie rule keeps it multiphase. The two bcc phases of the Entropy paper have close lattice parameters, so the XRD resolution may explain the difference. |
-| CrNbTaTi | (not in MPEA) | BCC+HCP | added | Gupta et al. 2024 (J. Appl. Phys. 136, 054901), abstract only: EBSD shows bcc dendrites and an hcp interdendritic phase as cast. Cr₂Nb and Cr₂Ti Laves are reported with the heat treatments; the abstract leaves open whether the as-cast alloy has them too. Coury et al. 2018 (MPEA) report single bcc, so the alloy is in conflict. |
+| NbTaTiZr | (not in MPEA) | BCC | added | Todai et al. 2017 (Scripta Mater. 129, 65): arc-melted, as cast; XRD shows one bcc (a = 0.332 nm). The two bcc phases of the Entropy paper have close lattice parameters, so the XRD resolution may explain the difference. |
+| CrNbTaTi | (not in MPEA) | BCC+BCC+Laves | added | Gupta et al. 2024 (J. Appl. Phys. 136, 054901, full text): arc-melted, as cast; XRD shows bcc1, bcc2 (Nb–Ti) and cubic Cr₂Nb Laves (C15), the phase RHEA9 predicts from the solidus. Coury et al. 2018 (MPEA) report single bcc, so the alloy is in conflict. |
+| NbTaTiZr | (not in MPEA) | BCC | added | Nguyen et al. 2018 (Intermetallics 101, 39, full text): copper-mould cast; single bcc (a = 0.3368 nm) by XRD and EBSD, and no second phase at the grain boundaries in TEM. |
 | HfNbTaTiZr, NbTiZr, NbTaTi | BCC | BCC | confirmed | Entropy 21 (2019) 114: single bcc. |
 | MoNbTaTiZr | BCC+BCC (2 papers) | BCC+BCC (segregation) | confirmed | Todai et al. 2017 and Wang & Xu 2017 (Mater. Sci. Eng. C 73, 80): Ta–Mo–Nb-rich dendrites and a Ti–Zr-rich interdendritic bcc (about 30%); no ω, B2 or intermetallics. The same two bcc phases persist after 168 h at 1273 K (Todai). |
 | CrHfNbTiZr | BCC+Laves | BCC+Laves | confirmed | Fazakas et al. 2014 (full text): bcc + Cr2Nb + Cr2Hf (C15) as cast, unchanged after 600 s at 573–1173 K. |
@@ -93,34 +93,34 @@ alloys change class:
 | HfNbTaTiWZr, HfMoNbTaTiWZr | BCC+Laves | BCC+BCC (segregation) | corrected | Wang et al. 2019 (J. Alloys Compd. 803, 778): as cast, two disordered bcc phases (W–Ta–Nb-rich dendrites, Hf–Zr–Ti-rich interdendrites; XRD, TEM). No Laves phase as cast. |
 | HfTiZr | Other | HCP | corrected | The paper's title is "…HCP-structured high-entropy alloys". |
 
-The DOIs of all 88 observations are in `out/entries_curated.csv`.
+The DOIs of all 89 observations are in `out/entries_curated.csv`.
 
 ## What this means for the benchmark
 
 With the curated labels (`../ascast_validation.md`):
-- accuracy is 0.84, single-BCC recall 1.00 and multiphase recall 0.29;
-- the ROC AUC of T_solvus/T_solidus is 0.74 (0.71 with the MPEA labels);
-- the confusion matrix is 48|0 / 10|4.
+- accuracy is 0.85, single-BCC recall 1.00 and multiphase recall 0.31;
+- the ROC AUC of T_solvus/T_solidus is 0.75 (0.71 with the MPEA labels);
+- the confusion matrix is 49|0 / 9|4.
 
-**CrNbTaTi alone makes the difference from the previous 0.82, 0.70 and 48|1 / 10|3.** Its new class
-rests on an abstract and on the tie rule, and RHEA9 predicts C15 where the abstract names hcp, so it
-is weak evidence for the database. The earlier numbers are the conservative ones.
+Two disputed alloys carry the difference from the earlier 0.82, 0.70 and 48|1 / 10|3:
+- **NbTaTiZr** is now single bcc, by two papers to one.
+- **CrNbTaTi** is multiphase by the tie rule. With Coury's single bcc instead, the scores are 0.84,
+  0.71 and 49|1 / 9|3.
 
 The single-vs-multiphase scores did not move with the second round of checks, but what the
 errors mean did:
-- Three of the 4 multiphase alloys RHEA9 detects have the right second phase (not CrNbTaTi, above). CrHfNbTiZr has
+- All 4 multiphase alloys RHEA9 detects have the right second phase. CrHfNbTiZr and CrNbTaTi have
   Laves; the two W alloys have bcc + bcc, which RHEA9 predicts from the solidus. Before, the W
   alloys counted as Laves that RHEA9 missed.
-- Each of the 10 misses has a documented non-equilibrium origin:
+- Each of the 9 misses has a documented non-equilibrium origin:
   - martensitic hcp: the 3 Hf–Ta–Ti–Zr alloys and HfTiZr;
-  - solidification segregation, bcc + bcc: NbTaTiZr, TaTiZr and its two variants, and
-    MoNbTaTiZr;
+  - solidification segregation, bcc + bcc: TaTiZr and its two variants, and MoNbTaTiZr;
   - a metastable phase: HfNbTiVZr.
 - In each of these alloys RHEA9 predicts a second phase (hcp, a second bcc, or for HfNbTiVZr a
   second bcc below 1011 K) only below the single-bcc window.
 - No as-cast observation is left that shows a V- or W-Laves phase RHEA9 misses. The V-Laves
-  gap (TASKS item 3) rests on the annealed data alone: NbTiV2Zr at 1473 K, HfNbTiVZr at
-  1173 K and NbTiVZr at 1073 and 1273 K.
+  gap (TASKS item 3) rests on the annealed data alone: NbTiV2Zr at 1473 K and HfNbTiVZr at
+  1173 K.
 
 As-cast labels therefore measure the solidification path, not only equilibrium. For the ML
 model, the mechanism tags (`martensite`, `segregation`, `metastable`) separate these cases from
@@ -166,10 +166,9 @@ compositions closely. In the W alloys, without back-diffusion, it overstates the
 
 - 42 alloys rest on the MPEA label alone. Most of their papers are Elsevier papers whose text
   could not be reached here.
-- NbTaTiZr and CrNbTaTi are each in conflict between two papers. For NbTaTiZr, Nguyen et al. 2018
-  (10.1016/j.intermet.2018.07.008) is listed as single bcc in the user spreadsheet, but the paper
-  could not be read, so it does not vote. The full text of that paper and of Gupta et al. 2024 would
-  settle both.
+- NbTaTiZr (two papers single bcc, one two bcc) and CrNbTaTi (one paper each way) stay in conflict.
+  Casting conditions can explain both: the copper-mould casting of Nguyen et al. was chosen to limit
+  segregation.
 - The five user-supplied papers settled the earlier worklist: the HfNbTiVZr and HfMoNb2Ti2Zr2
   disputes, the MoNbTaTiZr mechanism, and the W alloys' phases.
 

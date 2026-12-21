@@ -26,8 +26,8 @@ G − Σ μᵢxᵢ, with μ from the equilibrium without C15.
 
 | alloy, T | C15 driving force | most favourable C15 |
 |---|---|---|
-| NbTiVZr, 1073 K (C15 + hcp observed) | −3.9 kJ/mol | V 0.65, Zr 0.33, Nb 0.02 |
-| NbTiVZr, 1273 K (C15 + hcp observed) | −5.8 kJ/mol | V 0.66, Zr 0.32, Nb 0.02 |
+| NbTiVZr, 1073 K (no V-rich Laves, see below) | −3.9 kJ/mol | V 0.65, Zr 0.33, Nb 0.02 |
+| NbTiVZr, 1273 K (no V-rich Laves, see below) | −5.8 kJ/mol | V 0.66, Zr 0.32, Nb 0.02 |
 | NbTiVZr, 1473 K (single bcc after 24 h) | −7.4 kJ/mol | V 0.58, Zr 0.29, Nb 0.07, Ti 0.05 |
 | NbTiV2Zr, 1473 K | −5.0 kJ/mol | V 0.65, Zr 0.32, Nb 0.03 |
 | HfNbTiVZr, 1073 K | −1.8 kJ/mol | V 0.67, Hf 0.21, Zr 0.13 |
@@ -36,11 +36,28 @@ G − Σ μᵢxᵢ, with μ from the equilibrium without C15.
 | CrTaVW, 1273 / 1473 / 1773 K | −0.5 / −1.4 / −3.3 kJ/mol | (Cr,V)₂Ta |
 | Cr24Ta24Ti4V24W24, 1773 K | −4.1 kJ/mol | (Cr,V)₂Ta |
 
-**NbTiVZr bounds the missing stability from both sides.** Yurchenko et al. (Metals 6 (2016) 298,
-abstract) find bcc + Zr-rich hcp + C15 after annealing at 1073 and 1273 K, but single bcc after 24 h
-at 1473 K. At this composition the C15 (or the bcc) is therefore off by at least 5.8 kJ/mol at
-1273 K and by less than 7.4 kJ/mol at 1473 K. A ternary description has to satisfy both. The
-abstract does not give the times at 1073 and 1273 K, and the observed hcp is also missing in RHEA9.
+**NbTiVZr is not evidence for the V-Laves gap.** Yurchenko et al. (Metals 6 (2016) 298) find three
+phases after 100 h at 1073 and 1273 K: a Nb–V-rich bcc (46 vol.%), a Zr-rich hcp (35–37 %) and a phase
+they call C15 Laves (17–19 %). The measured composition of that phase is Ti77Nb9V9Zr5 at 1273 K and
+Ti56Zr36Nb5V3 at 1073 K. A ZrV₂-type Laves phase needs about 67 % V, so it is not one. It may be a
+Ti-rich fcc phase stabilised by O, N or C, but the paper does not report these elements. An earlier
+version of this page took the abstract's "C15" at face value and derived a limit of 5.8–7.4 kJ/mol
+from it. That limit is withdrawn.
+
+**What NbTiVZr does show is a bcc-side error** (`nbtivzr_phases.py`). RHEA9 keeps it single bcc down to
+723 K, while the alloy separates into Nb–V-rich and Zr-rich phases. The distance of each measured
+composition above the RHEA9 equilibrium, taken as bcc:
+
+| T | Nb–V-rich matrix | Zr-rich phase | Ti-rich phase | C15 (most favourable composition) |
+|---|---|---|---|---|
+| 1273 K | 1.7 kJ/mol | 2.9 | 6.3 | 5.8 |
+| 1073 K | 1.0 kJ/mol | 2.0 | 2.2 | 3.9 |
+
+- The bcc demixing is short by only 1–3 kJ/mol, less than the Laves phase.
+- As hcp the Zr-rich phase is 4.3–4.9 kJ/mol short. At 1273 K it is above the transus of pure Zr
+  (1136 K), so it was either bcc at temperature and transformed on air cooling, or is stabilised by
+  oxygen or nitrogen.
+- Possible contamination makes this an indication, not a fitting target.
 
 The favourable C15 is essentially ZrV₂/HfV₂ or (Cr,V)₂Ta. In RHEA9 it can barely dissolve Nb, Ti
 or W, because those endmembers are the estimated +60 kJ/mol-formula values.
@@ -61,7 +78,7 @@ Laves appears in the alloys only once V₂Nb and V₂Ti become stable in their o
 binary has a Laves phase, so that is not allowed. The missing stability is therefore ternary,
 not an endmember problem. Two descriptions could supply it, and the data cannot yet tell them apart:
 - **Laves-side:** mixing interactions on the large-atom site, such as L(C15,V:NB,ZR) or L(C15,V:HF,NB).
-- **bcc-side:** positive bcc ternaries in Nb–V–Zr, Ti–V–Zr or Hf–Nb–V.
+- **bcc-side:** positive bcc ternaries in Nb–V–Zr, Ti–V–Zr or Hf–Nb–V. The NbTiVZr data above point this way.
 
 Either needs ternary phase data, such as the Laves composition and phase fractions in annealed
 Nb–V–Zr / Ti–V–Zr alloys, or new DFT. The ML_RHEAs SQS set has no V.
@@ -81,14 +98,14 @@ V:W endmembers are also +60 kJ/mol estimates, which is TASKS.md item 4.
 
 - RHEA9 is not changed. A fix would mean adding ternary parameters fitted to compiled, partly ambiguous labels: "Sec.", unknown anneal times, possible cooling products.
 - Next steps (TASKS.md items 3 and 4):
-  - measured Laves compositions in NbTiV2Zr / HfNbTiVZr / NbTiVZr (Senkov 2013; Fazakas 2014;
-    Yurchenko 2016, open access but not reachable from this environment);
+  - measured Laves compositions in NbTiV2Zr / HfNbTiVZr (Senkov 2013; Fazakas 2014);
   - Nb–V–Zr and Ti–V–Zr ternary isothermal sections.
 - The C15 DFT has been done (section 4). It cannot decide the question.
 
 ## Files
 
 - `v_laves_df.py`: C15 driving forces in the V alloys; ZrV₂ / HfV₂ stability limits.
+- `nbtivzr_phases.py`: the measured phases of NbTiVZr (Yurchenko 2016) against RHEA9.
 - `crtavw_df.py`: C15 driving force in the CrTaVW alloys and in Cr₂Ta / V₂Ta.
 - `sensitivity.py sensitivity.csv`: the V:Nb / V:Ti endmember scan.
 - `dft/`: C15 and reference DFT (see `dft/README.md`); `apply_dft.py` → `apply_W/checks.csv`, `apply_W/parameters.csv`.
