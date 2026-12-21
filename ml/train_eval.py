@@ -2,17 +2,20 @@
 As-cast phase classifier (single BCC vs multiphase): grouped cross-validation of feature sets
 and models, against CALPHAD alone.
 
-- Training data: tiers A + B of data/features.csv (A: curated MPEA as-cast alloys; B: Peivaste
-  compilation, weaker labels). Regime "A only" trains on tier A alone.
+- Training data: tiers A + B + C of data/features.csv (A: curated MPEA as-cast alloys; B: Peivaste
+  compilation, weaker labels; C: 2024-2025 papers from the user spreadsheet, labels checked in the
+  full text). Regime "A+C only" trains on the checked labels alone.
 - Cross-validation: StratifiedGroupKFold (5 folds) with the element system as the group, so that
   no system is in both the training and the test fold; repeated with REPEATS random splits.
 - Scores: out-of-fold ROC AUC, balanced accuracy and MCC (threshold 0.5, class-balanced models),
-  on the curated tier A (headline) and on all alloys. Mean and the 5-95 % range over repeats.
+  on the checked labels A + C (headline), on A + C without the doubtful alloys of tier C, on tier A
+  and on all alloys. Mean and the 5-95 % range over repeats.
 - CALPHAD alone needs no training: the score T_solvus/T_solidus (AUC) and the rule
   'multiphase if the single-bcc window < 100 K' (balanced accuracy, MCC); and that rule extended by
   'or T0(bcc/hcp) > T0_K' (martensite possible well above room temperature).
-- Paired bootstrap on tier A: AUC of each model's repeat-averaged out-of-fold probability minus
-  the AUC of T_solvus/T_solidus, resampling tier-A alloys (BOOT times); 95 % interval.
+- External test: models fitted on A + B without the element systems of tier C, applied to tier C.
+- Paired bootstrap on A + C and on tier A: AUC of each model's repeat-averaged out-of-fold probability minus
+  the AUC of T_solvus/T_solidus, resampling the alloys (BOOT times); 95 % interval.
 
     python train_eval.py       -> results/cv_scores.csv, results/oof_predictions.csv,
                                   results/coefficients.csv, results/RESULTS.md
@@ -90,7 +93,9 @@ def main():
     d = d[d.status == "ok"].reset_index(drop=True)
     os.makedirs(os.path.join(HERE, "results"), exist_ok=True)
     A = (d.tier == "A").values
-    evals = {"tier A (curated)": A, "all": np.ones(len(d), bool)}
+    C = (d.tier == "C").values
+    evals = {"tiers A + C (checked labels)": A | C, "tiers A + C without the doubtful alloys": (A | C) & ~d.doubtful.values,
+             "tier A (curated)": A, "all": np.ones(len(d), bool)}
 
     rows, oof = [], {}
     # CALPHAD alone: no training, the same for every repeat
@@ -107,18 +112,18 @@ def main():
         for col, label in (("T0_bcc_hcp_K", "T0(bcc/hcp)"), ("scheil_da_rel", "Scheil lattice-parameter spread")):
             rows.append(dict(regime="none", features=f"CALPHAD score: {label}", model="score only", evaluated_on=ev,
                              repeat=0, auc=roc_auc_score(y, d[col].values[m]), bal_acc=np.nan, mcc=np.nan))
-    regimes = {"A+B": np.ones(len(d), bool), "A only": A}
+    regimes = {"A+B+C": np.ones(len(d), bool), "A+C only": A | C}
     for regime, train_mask in regimes.items():
         for fs, cols in SETS.items():
             for model in MODELS:
-                if regime != "A+B" and fs not in SMALL:
+                if regime != "A+B+C" and fs not in SMALL:
                     continue
                 ps = []
                 for rep in range(REPEATS):
                     p = cv_oof(d, cols, model, train_mask, seed=rep)
                     ps.append(p)
                     for ev, m in evals.items():
-                        if regime == "A only" and ev == "all":
+                        if regime == "A+C only" and ev == "all":
                             continue
                         rows.append(dict(regime=regime, features=fs, model=model, evaluated_on=ev, repeat=rep,
                                          **scores(d.multiphase.values[m], p[m])))
@@ -130,23 +135,44 @@ def main():
         o[k] = np.round(v, 3)
     o.to_csv(os.path.join(HERE, "results", "oof_predictions.csv"), index=False)
 
-    # paired bootstrap on tier A: model AUC - CALPHAD-alone AUC
-    rng = np.random.default_rng(0)
-    yA, cA = d.multiphase.values[A], d.solvus_over_solidus.values[A]
-    idx = [i for i in (rng.integers(0, A.sum(), A.sum()) for _ in range(BOOT)) if 0 < yA[i].sum() < len(i)]
+    # paired bootstrap: model AUC - CALPHAD-alone AUC
     boot = []
-    for k, v in oof.items():
-        pA = v[A]
-        diff = [roc_auc_score(yA[i], pA[i]) - roc_auc_score(yA[i], cA[i]) for i in idx]
-        regime, fs, model = k.split("|")
-        boot.append(dict(regime=regime, features=fs, model=model,
-                         auc_model=roc_auc_score(yA, pA), auc_calphad_alone=roc_auc_score(yA, cA),
-                         diff=np.mean(diff), diff_lo=np.percentile(diff, 2.5), diff_hi=np.percentile(diff, 97.5),
-                         p_better=np.mean(np.array(diff) > 0)))
+    for ev in ("tiers A + C (checked labels)", "tier A (curated)"):
+        E = evals[ev]
+        rng = np.random.default_rng(0)
+        yE, cE = d.multiphase.values[E], d.solvus_over_solidus.values[E]
+        idx = [i for i in (rng.integers(0, E.sum(), E.sum()) for _ in range(BOOT)) if 0 < yE[i].sum() < len(i)]
+        for k, v in oof.items():
+            pE = v[E]
+            diff = [roc_auc_score(yE[i], pE[i]) - roc_auc_score(yE[i], cE[i]) for i in idx]
+            regime, fs, model = k.split("|")
+            boot.append(dict(evaluated_on=ev, regime=regime, features=fs, model=model,
+                             auc_model=roc_auc_score(yE, pE), auc_calphad_alone=roc_auc_score(yE, cE),
+                             diff=np.mean(diff), diff_lo=np.percentile(diff, 2.5), diff_hi=np.percentile(diff, 97.5),
+                             p_better=np.mean(np.array(diff) > 0)))
     boot = pd.DataFrame(boot)
     boot.round(3).to_csv(os.path.join(HERE, "results", "bootstrap_vs_calphad.csv"), index=False)
 
-    # standardised logistic coefficients, fitted on all of A + B
+    # external test: tier C is newer than, and independent of, everything the rules and models were built on
+    tr = ~C & ~d.system.isin(set(d.system[C])).values
+    ext = []
+    for mn, m in (("tier C", C), ("tier C without the doubtful alloys", C & ~d.doubtful.values)):
+        y = d.multiphase.values[m]
+        def add(name, score, pred):
+            ext.append(dict(evaluated_on=mn, n=int(m.sum()), n_multi=int(y.sum()), predictor=name,
+                            auc=np.nan if score is None else roc_auc_score(y, score[m]),
+                            found=int((pred[m] & (y == 1)).sum()), false_alarms=int((pred[m] & (y == 0)).sum()),
+                            bal_acc=balanced_accuracy_score(y, pred[m]), mcc=matthews_corrcoef(y, pred[m])))
+        add("window rule (AUC: T_solvus/T_solidus)", d.solvus_over_solidus.values, rule > 0)
+        add(f"window rule or T0 > {T0_K:.0f} K", None, rule_t0 > 0)
+        for fs, cols in SETS.items():
+            for model in MODELS:
+                p = MODELS[model]().fit(d.loc[tr, cols].values, d.multiphase.values[tr]).predict_proba(d[cols].values)[:, 1]
+                add(f"{fs}, {model}", p, p >= 0.5)
+    ext = pd.DataFrame(ext)
+    ext.round(3).to_csv(os.path.join(HERE, "results", "external_tierC.csv"), index=False)
+
+    # standardised logistic coefficients, fitted on all alloys
     coef = {}
     for fs in ("empirical", "calphad", "empirical+calphad"):
         m = MODELS["logistic"]().fit(d[SETS[fs]].values, d.multiphase.values)
@@ -156,8 +182,8 @@ def main():
 
     fmt = lambda r, m: ("–" if pd.isna(r[m]) else f"{r[m]:.2f}") if r.regime == "none" else f"{r[m]:.2f} ({r[m + '_p5']:.2f}–{r[m + '_p95']:.2f})"
     L = ["# As-cast phase classifier: grouped cross-validation\n",
-         f"{len(d)} alloys ({int(A.sum())} tier A, {int((~A).sum())} tier B), "
-         f"{int(d.multiphase.sum())} multiphase ({int(d.multiphase[A].sum())} in tier A), "
+         f"{len(d)} alloys ({int(A.sum())} tier A, {int((d.tier == 'B').sum())} tier B, {int(C.sum())} tier C), "
+         f"{int(d.multiphase.sum())} multiphase ({int(d.multiphase[A].sum())} in tier A, {int(d.multiphase[C].sum())} in tier C), "
          f"{d.system.nunique()} element systems. {REPEATS} repeats of 5-fold StratifiedGroupKFold by element system; "
          "mean (5–95 % over repeats).\n"]
     for ev in evals:
@@ -166,15 +192,24 @@ def main():
         for _, r in s[s.evaluated_on == ev].iterrows():
             L.append(f"| {r.regime} | {r.features} | {r.model} | {fmt(r, 'auc')} | {fmt(r, 'bal_acc')} | {fmt(r, 'mcc')} |")
         L.append("")
-    L += ["## Tier A: AUC difference to CALPHAD alone (paired bootstrap)\n",
-          "AUC of the repeat-averaged out-of-fold probability, minus the AUC of T_solvus/T_solidus "
-          f"({boot.auc_calphad_alone.iloc[0]:.2f}); {len(idx)} bootstrap resamples of the tier-A alloys.\n",
-          "| training | features | model | AUC | difference (95 % interval) | share of resamples better |",
-          "|---|---|---|---|---|---|"]
-    for _, r in boot.iterrows():
-        L.append(f"| {r.regime} | {r.features} | {r.model} | {r.auc_model:.2f} | "
-                 f"{r['diff']:+.2f} ({r.diff_lo:+.2f} to {r.diff_hi:+.2f}) | {r.p_better:.2f} |")
-    L.append("")
+    for ev, be in boot.groupby("evaluated_on", sort=False):
+        L += [f"## AUC difference to CALPHAD alone on {ev} (paired bootstrap)\n",
+              "AUC of the repeat-averaged out-of-fold probability, minus the AUC of T_solvus/T_solidus "
+              f"({be.auc_calphad_alone.iloc[0]:.2f}); {BOOT} bootstrap resamples of the alloys.\n",
+              "| training | features | model | AUC | difference (95 % interval) | share of resamples better |",
+              "|---|---|---|---|---|---|"]
+        for _, r in be.iterrows():
+            L.append(f"| {r.regime} | {r.features} | {r.model} | {r.auc_model:.2f} | "
+                     f"{r['diff']:+.2f} ({r.diff_lo:+.2f} to {r.diff_hi:+.2f}) | {r.p_better:.2f} |")
+        L.append("")
+    for mn, e in ext.groupby("evaluated_on", sort=False):
+        L += [f"## External test on {mn} ({e.n.iloc[0]} alloys, {e.n_multi.iloc[0]} multiphase)\n",
+              f"Models fitted on the {int(tr.sum())} alloys of tiers A + B whose element system is not in tier C.\n",
+              "| predictor | ROC AUC | multiphase found | false alarms | balanced accuracy | MCC |", "|---|---|---|---|---|---|"]
+        for _, r in e.iterrows():
+            L.append(f"| {r.predictor} | {'–' if pd.isna(r.auc) else format(r.auc, '.2f')} | {r.found}/{r.n_multi} | "
+                     f"{r.false_alarms}/{r.n - r.n_multi} | {r.bal_acc:.2f} | {r.mcc:.2f} |")
+        L.append("")
     L += ["## Standardised logistic coefficients (fit on all alloys; positive = more likely multiphase)\n",
           c.fillna("").to_markdown(), ""]
     open(os.path.join(HERE, "results", "RESULTS.md"), "w").write("\n".join(L))

@@ -7,10 +7,10 @@ Prediction: single-BCC window >= 100 K below the solidus.
 
 | | predicted single BCC | predicted not |
 |---|---|---|
-| observed single BCC | 48 | 1 |
-| observed multiphase | 10 | 3 |
+| observed single BCC | 48 | 0 |
+| observed multiphase | 10 | 4 |
 
-accuracy 0.82; single-BCC recall 0.98; multiphase recall 0.23; ROC AUC of T_solvus/T_solidus 0.70
+accuracy 0.84; single-BCC recall 1.00; multiphase recall 0.29; ROC AUC of T_solvus/T_solidus 0.74
 
 ## Within Ti-Zr-Hf-Nb-Ta-Mo (29 alloys)
 
@@ -25,10 +25,10 @@ accuracy 0.69; single-BCC recall 1.00; multiphase recall 0.00; ROC AUC of T_solv
 
 | | predicted single BCC | predicted not |
 |---|---|---|
-| observed single BCC | 28 | 1 |
-| observed multiphase | 1 | 3 |
+| observed single BCC | 28 | 0 |
+| observed multiphase | 1 | 4 |
 
-accuracy 0.94; single-BCC recall 0.97; multiphase recall 0.75; ROC AUC of T_solvus/T_solidus 0.90
+accuracy 0.97; single-BCC recall 1.00; multiphase recall 0.80; ROC AUC of T_solvus/T_solidus 0.94
 
 ## Observed multiphase alloys
 
@@ -47,15 +47,15 @@ accuracy 0.94; single-BCC recall 0.97; multiphase recall 0.75; ROC AUC of T_solv
 | Hf0.200 Nb0.200 Ti0.200 V0.200 Zr0.200                 | BCC+Sec.(metastable)       |        1760.9 |       1010.9 |          750   | BCC_A2#2             | BCC_A2           |
 | Hf0.167 Nb0.167 Ta0.167 Ti0.167 W0.167 Zr0.167         | BCC+BCC(segregation)       |        2051.6 |       2051.6 |            0   | BCC_A2#2             | BCC_A2#2         |
 | Hf0.143 Mo0.143 Nb0.143 Ta0.143 Ti0.143 W0.143 Zr0.143 | BCC+BCC(segregation)       |        2042.2 |       2042.2 |            0   | BCC_A2#2             | BCC_A2#2         |
+| Cr0.250 Nb0.250 Ta0.250 Ti0.250                        | BCC | BCC+HCP              |        1807.8 |       1807.8 |            0   | C15_LAVES            | BCC_A2+C15_LAVES |
 
 ## Observed single BCC but predicted window < 100 K
 
-| composition                     | observed_microstructure   |   T_solidus_K |   T_solvus_K |   bcc_window_K | first_second_phase   | phases_1273K     |
-|:--------------------------------|:--------------------------|--------------:|-------------:|---------------:|:---------------------|:-----------------|
-| Cr0.250 Nb0.250 Ta0.250 Ti0.250 | BCC                       |        1807.8 |       1807.8 |              0 | C15_LAVES            | BCC_A2+C15_LAVES |
+| composition   | observed_microstructure   | T_solidus_K   | T_solvus_K   | bcc_window_K   | first_second_phase   | phases_1273K   |
+|---------------|---------------------------|---------------|--------------|----------------|----------------------|----------------|
 
 ## Window distribution of observed single-BCC alloys
 
 |   count |   mean |   std |   min |   25% |   50% |   75% |   max |
 |--------:|-------:|------:|------:|------:|------:|------:|------:|
-|      49 |    989 |   501 |     0 |   672 |   910 |  1281 |  2367 |
+|      48 |   1010 |   485 |   169 |   674 |   912 |  1310 |  2367 |

@@ -15,7 +15,7 @@ or labels that contradict the physics with no traceable source) and every alloy 
 disagree (tier-B mixed records, the tier-A curation conflict).
 Scheil features (scheil.py -> data/scheil.csv) are added when that file exists.
 
-    python features.py      -> data/features.csv (tiers A and B)
+    python features.py      -> data/features.csv (tiers A, B and C)
 """
 import os
 
@@ -86,11 +86,17 @@ def main():
     assert len(bc) == len(b) and (bc.composition.values == b.composition.values).all()
     bc["multiphase"], bc["tier"], bc["mixed"], bc["key"] = b.multiphase.values, "B", b.mixed.values, b.key.values
     a["mixed"] = a.conflict.astype(bool)
+    c = pd.read_csv(os.path.join(HERE, "data", "tierC_labels.csv"))
+    cc = pd.read_csv(os.path.join(HERE, "data", "tierC_calphad.csv"))
+    assert len(cc) == len(c) and (cc.composition.values == c.composition.values).all()
+    for col in ("multiphase", "tier", "mixed", "key", "doubtful"):
+        cc[col] = c[col].values
+    a["doubtful"] = bc["doubtful"] = False
     rows = []
-    for _, r in pd.concat([a, bc], ignore_index=True).iterrows():
+    for _, r in pd.concat([a, bc, cc], ignore_index=True).iterrows():
         x = {e: float(r[e]) for e in ELEMENTS}
         s = sum(x.values()); x = {e: v / s for e, v in x.items()}
-        rows.append(dict(key=r.key, tier=r.tier, multiphase=int(r.multiphase), mixed=bool(r.mixed),
+        rows.append(dict(key=r.key, tier=r.tier, multiphase=int(r.multiphase), mixed=bool(r.mixed), doubtful=bool(r.doubtful),
                          system="-".join(e for e in ELEMENTS if x[e] > 0), status=r.status,
                          **x, **empirical(x), **calphad(r)))
     d = pd.DataFrame(rows).merge(pd.read_csv(os.path.join(HERE, "data", "t0.csv"))[["key", "T0_bcc_hcp_K"]],

@@ -122,17 +122,24 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--only", nargs="*")
+    ap.add_argument("--missing", action="store_true", help="only alloys not yet in data/scheil.csv; keep the rest")
     a = ap.parse_args()
     a_ = pd.read_csv(os.path.join(HERE, "data", "tierA.csv"))
     b_ = pd.read_csv(os.path.join(HERE, "data", "tierB_calphad.csv"))
     b_["key"] = pd.read_csv(os.path.join(HERE, "data", "tierB_labels.csv")).key.values
-    d = pd.concat([a_[["key", "T_liquidus_K"] + ELEMENTS], b_[["key", "T_liquidus_K"] + ELEMENTS]], ignore_index=True)
+    c_ = pd.read_csv(os.path.join(HERE, "data", "tierC_calphad.csv"))
+    c_["key"] = c_.composition
+    d = pd.concat([t[["key", "T_liquidus_K"] + ELEMENTS] for t in (a_, b_, c_)], ignore_index=True)
     d[ELEMENTS] = d[ELEMENTS].div(d[ELEMENTS].sum(axis=1), axis=0)
     if a.only:
         d = d[d.key.isin(a.only)]
     jobs = [(r.key, {e: float(r[e]) for e in ELEMENTS if r[e] > 1e-6}, float(r.T_liquidus_K)) for _, r in d.iterrows()]
     out = os.path.join(HERE, "data", "scheil.csv" if not a.only else "scheil_only.csv")
     recs, t0 = [], time.time()
+    if a.missing and not a.only and os.path.exists(out):
+        recs = pd.read_csv(out).to_dict("records")
+        have = {r["key"] for r in recs}
+        jobs = [j for j in jobs if j[0] not in have]
     with Pool(a.workers, initializer=cs._init, initargs=(TDB,)) as pool:
         for k, r in enumerate(pool.imap_unordered(run, jobs, chunksize=1), 1):
             recs.append(r)

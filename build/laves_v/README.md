@@ -26,13 +26,21 @@ G − Σ μᵢxᵢ, with μ from the equilibrium without C15.
 
 | alloy, T | C15 driving force | most favourable C15 |
 |---|---|---|
-| NbTiVZr, 1473 K | −7.4 kJ/mol | V 0.58, Zr 0.29, Nb 0.07, Ti 0.05 |
+| NbTiVZr, 1073 K (C15 + hcp observed) | −3.9 kJ/mol | V 0.65, Zr 0.33, Nb 0.02 |
+| NbTiVZr, 1273 K (C15 + hcp observed) | −5.8 kJ/mol | V 0.66, Zr 0.32, Nb 0.02 |
+| NbTiVZr, 1473 K (single bcc after 24 h) | −7.4 kJ/mol | V 0.58, Zr 0.29, Nb 0.07, Ti 0.05 |
 | NbTiV2Zr, 1473 K | −5.0 kJ/mol | V 0.65, Zr 0.32, Nb 0.03 |
 | HfNbTiVZr, 1073 K | −1.8 kJ/mol | V 0.67, Hf 0.21, Zr 0.13 |
 | HfNbTiVZr, 1173 K (the paper's temperature) | −2.8 kJ/mol | V 0.67, Hf 0.20, Zr 0.13 |
-| CrNbTiVZr, 1473 K (Laves observed and predicted) | +3.0 kJ/mol | Cr 0.60, Zr 0.30, V 0.07 |
+| CrNbTiVZr, 1473 K (Laves observed and predicted) | +1.9 kJ/mol | Cr 0.59, Zr 0.29, V 0.08, Nb 0.04 |
 | CrTaVW, 1273 / 1473 / 1773 K | −0.5 / −1.4 / −3.3 kJ/mol | (Cr,V)₂Ta |
 | Cr24Ta24Ti4V24W24, 1773 K | −4.1 kJ/mol | (Cr,V)₂Ta |
+
+**NbTiVZr bounds the missing stability from both sides.** Yurchenko et al. (Metals 6 (2016) 298,
+abstract) find bcc + Zr-rich hcp + C15 after annealing at 1073 and 1273 K, but single bcc after 24 h
+at 1473 K. At this composition the C15 (or the bcc) is therefore off by at least 5.8 kJ/mol at
+1273 K and by less than 7.4 kJ/mol at 1473 K. A ternary description has to satisfy both. The
+abstract does not give the times at 1073 and 1273 K, and the observed hcp is also missing in RHEA9.
 
 The favourable C15 is essentially ZrV₂/HfV₂ or (Cr,V)₂Ta. In RHEA9 it can barely dissolve Nb, Ti
 or W, because those endmembers are the estimated +60 kJ/mol-formula values.
@@ -73,7 +81,8 @@ V:W endmembers are also +60 kJ/mol estimates, which is TASKS.md item 4.
 
 - RHEA9 is not changed. A fix would mean adding ternary parameters fitted to compiled, partly ambiguous labels: "Sec.", unknown anneal times, possible cooling products.
 - Next steps (TASKS.md items 3 and 4):
-  - measured Laves compositions in NbTiV2Zr / HfNbTiVZr (Senkov 2013; Fazakas 2014);
+  - measured Laves compositions in NbTiV2Zr / HfNbTiVZr / NbTiVZr (Senkov 2013; Fazakas 2014;
+    Yurchenko 2016, open access but not reachable from this environment);
   - Nb–V–Zr and Ti–V–Zr ternary isothermal sections.
 - The C15 DFT has been done (section 4). It cannot decide the question.
 

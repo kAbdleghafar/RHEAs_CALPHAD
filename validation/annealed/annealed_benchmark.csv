@@ -32,3 +32,12 @@ CrTaVW,1773,sintered,BCC+Laves,"Waseem et al., Mater. Chem. Phys. 210 (2018) 87"
 Cr24Ta24Ti4V24W24,1773,sintered,BCC+Laves,"Waseem et al., Mater. Chem. Phys. 210 (2018) 87",,False
 Cr23Ta23Ti7V23W23,1773,sintered,BCC+Laves,"Waseem et al., Mater. Chem. Phys. 210 (2018) 87",,False
 CrMoNbTiW,1273,sintered,BCC+Laves,"Yan et al., JOM 71 (2019) 2489",,False
+NbTiVZr,1073,anneal,BCC+HCP+Laves,"Yurchenko et al., Metals 6 (2016) 298","from the abstract (full text not seen): bcc + Zr-rich hcp + C15 Laves after annealing at 800 C; time not given in the abstract",False
+NbTiVZr,1273,anneal,BCC+HCP+Laves,"Yurchenko et al., Metals 6 (2016) 298","from the abstract: bcc + Zr-rich hcp + C15 Laves after annealing at 1000 C; time not given in the abstract",False
+NbTiVZr,1473,anneal,BCC,"Yurchenko et al., Metals 6 (2016) 298","24 h; from the abstract: single bcc",False
+CrNbTaTi,1473,anneal,BCC+Laves,"Gupta et al., J. Appl. Phys. 136 (2024) 054901","96 h; from the abstract: Cr2Ta Laves throughout (Cr2Nb/Cr2Ti Laves after 1 h at 1073-1473 K)",False
+V10Ti35Cr5Nb35Mo15,1473,anneal,BCC+Sec.,"Liang et al., Materials 18 (2025) 2479","8 h, water quenched (full text): reported bcc + hcp + C14 Laves; scored as BCC+Sec. because an hcp phase at 1473 K in this alloy (Mo-equivalent above 40 wt.%) is doubtful",False
+V15Ti30Cr5Nb35Mo15,1473,anneal,BCC+Sec.,"Liang et al., Materials 18 (2025) 2479","8 h, water quenched: reported bcc + hcp + C14 Laves; scored as BCC+Sec. (hcp identity doubtful)",False
+V15Ti35Cr5Nb30Mo15,1473,anneal,BCC+Sec.,"Liang et al., Materials 18 (2025) 2479","8 h, water quenched: reported bcc + hcp + C14 Laves; scored as BCC+Sec. (hcp identity doubtful)",False
+V5Ti35Cr5Nb40Mo15,1473,anneal,BCC+Sec.,"Liang et al., Materials 18 (2025) 2479","8 h, water quenched: reported bcc + hcp; scored as BCC+Sec. (hcp identity doubtful)",False
+V5Ti40Cr5Nb35Mo15,1473,anneal,BCC,"Liang et al., Materials 18 (2025) 2479","8 h, water quenched: single bcc",False

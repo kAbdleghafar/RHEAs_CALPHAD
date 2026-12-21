@@ -59,5 +59,5 @@ Hf0.100 Nb0.100 Ti0.400 V0.200 Zr0.200,0.0,0.1,0.0,0.1,0.0,0.4,0.2,0.0,0.2,singl
 Hf0.095 Nb0.143 Ti0.381 V0.190 Zr0.190,0.0,0.095,0.0,0.143,0.0,0.381,0.19,0.0,0.19,single BCC,single BCC,BCC,False,10.1007/s40195-019-00921-3,unverified
 Hf0.091 Nb0.182 Ti0.364 V0.182 Zr0.182,0.0,0.091,0.0,0.182,0.0,0.364,0.182,0.0,0.182,single BCC,single BCC,BCC,False,10.1007/s40195-019-00921-3,unverified
 Cr0.250 Mo0.250 Ta0.250 Ti0.250,0.25,0.0,0.25,0.0,0.25,0.25,0.0,0.0,0.0,single BCC,single BCC,BCC,False,10.1016/j.matdes.2018.06.003,unverified
-Cr0.250 Nb0.250 Ta0.250 Ti0.250,0.25,0.0,0.0,0.25,0.25,0.25,0.0,0.0,0.0,single BCC,single BCC,BCC,False,10.1016/j.matdes.2018.06.003,unverified
+Cr0.250 Nb0.250 Ta0.250 Ti0.250,0.25,0.0,0.0,0.25,0.25,0.25,0.0,0.0,0.0,BCC + HCP,single BCC,BCC | BCC+HCP,True,10.1016/j.matdes.2018.06.003,conflict
 Cr0.250 Nb0.250 Ti0.250 W0.250,0.25,0.0,0.0,0.25,0.0,0.25,0.0,0.25,0.0,single BCC,single BCC,BCC,False,10.1016/j.matdes.2018.06.003,unverified

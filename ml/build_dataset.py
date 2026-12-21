@@ -8,12 +8,16 @@ Two tiers, both inside Cr-Hf-Mo-Nb-Ta-Ti-V-W-Zr:
      that are not in tier A. No processing route and no DOI per record: weaker labels.
      Label = majority over the compilation's records (ties -> multiphase); amorphous-only alloys
      are dropped and AM records do not vote.
+  C  new alloys from the user-supplied spreadsheet "Verified As-Cast RHEA Phase Dataset (2010-2025)":
+     rows of sheet_review.csv with verdict 'new', i.e. label checked against the full text of the
+     paper. 'doubtful' marks alloys whose second phase is reported but doubtfully identified.
 The LLM-extracted set is not used for labels (see ../feasibility/README.md).
 
 Target: multiphase = 1, single BCC = 0.
 
-    python build_dataset.py      -> data/tierA.csv, data/tierB_labels.csv, data/tierB_screen_input.csv
-Then screen tier B with RHEA9 (data/tierB_calphad.csv) and run features.py.
+    python build_dataset.py      -> data/tierA.csv, data/tierB_labels.csv, data/tierB_screen_input.csv,
+                                     data/tierC_labels.csv, data/tierC_screen_input.csv
+Then screen tiers B and C with RHEA9 (data/tierB_calphad.csv, data/tierC_calphad.csv) and run features.py.
 """
 import os
 import re
@@ -59,8 +63,17 @@ def main():
     b = pd.DataFrame(rows)
     b.to_csv(os.path.join(HERE, "data", "tierB_labels.csv"), index=False)
     b[["composition"] + ELEMENTS].to_csv(os.path.join(HERE, "data", "tierB_screen_input.csv"), index=False)
+    c = pd.read_csv(os.path.join(HERE, "sheet_review.csv"), keep_default_na=False)
+    c = c[c.verdict == "new"]
+    assert not c.key.duplicated().any() and not (set(c.key) & (set(a.key) | set(b.key)))
+    c = pd.DataFrame([dict(key=r.key, composition=r.key, formula=r.formula, doi=r.doi,
+                           multiphase=int(r.multiphase), mixed=False, doubtful="doubtful" in r.note, tier="C",
+                           **fractions(r.key)) for r in c.itertuples()])
+    c.to_csv(os.path.join(HERE, "data", "tierC_labels.csv"), index=False)
+    c[["composition"] + ELEMENTS].to_csv(os.path.join(HERE, "data", "tierC_screen_input.csv"), index=False)
     print(f"tier A: {len(a)} alloys, {a.multiphase.sum()} multiphase")
     print(f"tier B: {len(b)} alloys, {b.multiphase.sum()} multiphase, {b.mixed.sum()} with mixed records")
+    print(f"tier C: {len(c)} alloys, {c.multiphase.sum()} multiphase, {c.doubtful.sum()} doubtful")
 
 
 if __name__ == "__main__":

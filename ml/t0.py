@@ -4,7 +4,7 @@ bcc at the same composition (no partitioning). Below T0 a diffusionless bcc -> h
 transformation is thermodynamically possible; above it, it is not. Both phases are single-sublattice
 substitutional solutions with interstitial VA, so G is evaluated at the alloy composition directly.
 
-    python t0.py      (after the tier-B screen; before features.py) -> data/t0.csv (key, T0_bcc_hcp_K; 300 K if hcp is never lower above 300 K)
+    python t0.py      (after the tier-B and tier-C screens; before features.py) -> data/t0.csv (key, T0_bcc_hcp_K; 300 K if hcp is never lower above 300 K)
 """
 import os
 
@@ -34,7 +34,9 @@ def main():
     bl = pd.read_csv(os.path.join(HERE, "data", "tierB_labels.csv"))
     bc = pd.read_csv(os.path.join(HERE, "data", "tierB_calphad.csv"))
     bc["key"] = bl.key.values
-    d = pd.concat([a, bc], ignore_index=True)
+    cc = pd.read_csv(os.path.join(HERE, "data", "tierC_calphad.csv"))
+    cc["key"] = cc.composition
+    d = pd.concat([a, bc, cc], ignore_index=True)
     out = []
     for _, r in d.iterrows():
         x = {e: float(r[e]) for e in ELEMENTS}

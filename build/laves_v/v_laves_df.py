@@ -20,7 +20,9 @@ def df(x, T):
     return -d[k], dict(zip(els, np.round(X[k], 3)))
 
 
-for name, x, T in (("NbTiVZr", dict(NB=.25, TI=.25, V=.25, ZR=.25), 1473),
+for name, x, T in (("NbTiVZr", dict(NB=.25, TI=.25, V=.25, ZR=.25), 1073),  # Yurchenko 2016: bcc + hcp + C15
+                   ("NbTiVZr", dict(NB=.25, TI=.25, V=.25, ZR=.25), 1273),  # Yurchenko 2016: bcc + hcp + C15
+                   ("NbTiVZr", dict(NB=.25, TI=.25, V=.25, ZR=.25), 1473),  # Yurchenko 2016: single bcc after 24 h
                    ("NbTiV2Zr", dict(NB=.2, TI=.2, V=.4, ZR=.2), 1473),
                    ("HfNbTiVZr", dict(HF=.2, NB=.2, TI=.2, V=.2, ZR=.2), 1073),   # compilation's temperature
                    ("HfNbTiVZr", dict(HF=.2, NB=.2, TI=.2, V=.2, ZR=.2), 1173),   # Fazakas 2014: 600 s at 1173 K

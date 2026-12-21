@@ -9,6 +9,7 @@ Nb0.023 Ta0.023 Ti0.931 Zr0.023,drop,as above; T0 1005 K
 Nb0.026 Ta0.026 Ti0.922 Zr0.026,drop,as above; T0 985 K
 Nb0.030 Ta0.030 Ti0.910 Zr0.030,drop,as above; T0 960 K
 Nb0.250 Ta0.250 Ti0.250 Zr0.250,drop,records disagree
+Cr0.250 Nb0.250 Ta0.250 Ti0.250,drop,records disagree
 Cr0.167 Mo0.167 Nb0.167 Ta0.167 V0.167 W0.167,drop,records disagree
 Cr0.225 Nb0.225 Ti0.425 V0.126,drop,records disagree
 Cr0.250 Nb0.250 Ti0.250 Zr0.250,drop,records disagree

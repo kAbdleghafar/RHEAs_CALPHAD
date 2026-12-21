@@ -38,7 +38,7 @@ solvus of alloys that contain them (see
 | `build/tnt_fit/` | Ti–Nb–Ta bcc ternary checked on the RHEA9 binaries: DFT, Na & Warnes 823 K data (digitized), HfNbTaTiZr. No ternary adopted; Marker's rejected (it opens a bcc gap at 1073–1273 K). |
 | `build/tmt_fit/`, `validation/tmt_fit/` | Ti–Mo–Ta bcc ternary fitted on the RHEA9 binaries: DFT ternary excess, Nikitin 873 K data (digitized), scan of L0, figure, and its effect on RHEA9. Adopted L0 = +20000. |
 | `build/hcp_check/` | Ti-corner hcp (α-Ti) solvus: Mo and Ta α solubility vs binary data and assessments, Ti–Mo–Ta corner at 873 K vs Nikitin. RHEA9 unchanged; no hcp ternary. |
-| `validation/annealed/` | Annealed-alloy benchmark: 29 heat-treated alloys (compiled list, primary references), RHEA9 phases at the anneal temperature; class accuracy 0.92. |
+| `validation/annealed/` | Annealed-alloy benchmark: 38 entries for heat-treated alloys (primary references), RHEA9 phases at the anneal temperature; class accuracy 0.77 (0.92 on the 29 compiled entries). |
 | `build/crti_check/` | Cr–Ti: the eight open assessments compared (polytypes, invariants, Cr₂Ti enthalpy vs PBE), two RHEA9 variants benchmarked. Result: Flores 2024 (harmonised) replaces Saunders 1998. |
 | `build/laves_v/` | Why RHEA9 misses the V- and W-Laves: driving forces, binary checks, endmember sensitivity, and C15 DFT (`dft/`, PBE, 22 cells). Result: a ternary description is needed; DFT is too inaccurate for it; RHEA9 unchanged. |
 | `validation/binary_reproduction.csv` | The result: 15 binaries, 0 mismatches. |
@@ -50,7 +50,7 @@ solvus of alloys that contain them (see
 | `data/pareto_updated.xlsx` | The 1000 screened compositions with E, G/B, σy and Pareto flags, copied from ML_RHEAs (CC BY 4.0). |
 | `results/` | Screening output for the 1000 compositions, `SUMMARY.md` and figures. |
 | `feasibility/` | How many experimentally characterised as-cast alloys open datasets provide for an ML phase classifier, by element set (6, 9, 9 + Al). See `feasibility/README.md`. |
-| `ml/` | As-cast phase classifier (single BCC vs multiphase) on 179 reliable alloys vs. CALPHAD alone, with grouped cross-validation; the T0(bcc/hcp) martensite criterion and a Scheil solidification model. See `ml/README.md`. |
+| `ml/` | As-cast phase classifier (single BCC vs multiphase) on 200 reliable alloys vs. CALPHAD alone, with grouped cross-validation; the T0(bcc/hcp) martensite criterion and a Scheil solidification model. See `ml/README.md`. |
 | `LICENSE`, `database/LICENSE`, `data/LICENSE` | MIT for code; CC BY 4.0 for the database and data. |
 
 ## Sources
@@ -307,22 +307,24 @@ temperature limits only keep the widest range.
    Prediction: single BCC is possible if there is a single-BCC window of at least 100 K below
    the solidus, as in the 1000-alloy screen. The labels were curated against the papers where
    these could be reached (`validation/curation/`):
-   - 19 alloys checked;
-   - five changed class: NbTaTiZr becomes bcc + bcc, HfTiZr single hcp, HfNbTiVZr bcc + an
-     unknown metastable phase, and the two W alloys bcc + bcc instead of bcc + Laves;
-   - one is in conflict between papers (NbTaTiZr).
+   - 20 alloys checked;
+   - six changed class: NbTaTiZr becomes bcc + bcc, HfTiZr single hcp, HfNbTiVZr bcc + an
+     unknown metastable phase, the two W alloys bcc + bcc instead of bcc + Laves, and CrNbTaTi bcc + hcp;
+   - two are in conflict between papers (NbTaTiZr and CrNbTaTi) and count as multiphase by the
+     tie rule.
 
    | | predicted single BCC | predicted not |
    |---|---|---|
-   | observed single BCC (49) | 48 | 1 |
-   | observed multiphase (13) | 10 | 3 |
+   | observed single BCC (48) | 48 | 0 |
+   | observed multiphase (14) | 10 | 4 |
 
-   - The criterion is reliable for single-BCC alloys (48 of 49). The one miss is CrNbTaTi: the
-     database puts C15 at the solidus, but the alloy was reported single BCC as cast. After
-     annealing at 1673 K it does show Laves (item 4), so this miss is kinetic.
-     HfMoTaTiZr and CrMoTaTi were misses with Turchi Mo–Ta (windows 41 and 53 K); with the
+   - The criterion is reliable for single-BCC alloys (48 of 48).
+   - CrNbTaTi is disputed. The database puts C15 at the solidus. Coury et al. (2018) report
+     single bcc as cast; Gupta et al. (2024, abstract) report bcc + interdendritic hcp. Both report
+     Laves after annealing (item 4). With Coury's label alone the table is 48|1 / 10|3.
+   - HfMoTaTiZr and CrMoTaTi were misses with Turchi Mo–Ta (windows 41 and 53 K); with the
      Mo–Ta refit they have 531 and 238 K.
-   - The three multiphase alloys it detects all get the right second phase:
+   - The other three multiphase alloys it detects get the right second phase:
      - CrHfNbTiZr: C15 Laves from the solidus.
      - HfNbTaTiWZr and HfMoNbTaTiWZr: a second bcc from the solidus. The paper (Wang et al.
        2019) finds two disordered bcc phases, not Laves as the MPEA dataset says.
@@ -358,48 +360,56 @@ temperature limits only keep the widest range.
        below the solidus). That paper's own TCHEA1 calculation opens the bcc gap at 2013 K;
        RHEA9 opens it at the solidus, 2052 K.
    - The solvus/solidus ratio separates single-BCC and multiphase as-cast alloys only weakly:
-     ROC AUC 0.70 across all 62 alloys and 0.51 within the six original elements (0.71 / 0.52
-     with the uncurated labels). For the
+     ROC AUC 0.74 across all 62 alloys (0.70 with CrNbTaTi as single bcc) and 0.51 within the six
+     original elements (0.71 / 0.52 with the uncurated labels). For the
      intermediate versions: 0.66 / 0.45 with Turchi Mo–Ta and Saunders Mo–Ti, 0.69 / 0.48 with
      Turchi Mo–Ta and the Mo–Ti refit, 0.70 / 0.53 with Kaufman Mo–Ta and Saunders Mo–Ti
-     (`validation/timo_refit/`, `validation/mota_refit/`). Accuracy is 0.82 (0.84 with the
-     uncurated labels).
+     (`validation/timo_refit/`, `validation/mota_refit/`). Accuracy is 0.84 (0.82 with
+     CrNbTaTi as single bcc).
    - **A martensite criterion from the same database** (`ml/`): T0(bcc/hcp) is the temperature
      below which hcp has a lower Gibbs energy than bcc at the alloy composition.
-     - It is 675–1165 K for the four hcp-containing alloys and at most 445 K for all 49
+     - It is 675–1165 K for the four martensitic alloys and at most 445 K for all 48
        single-bcc alloys.
-     - Adding "or T0 > 600 K" to the window rule finds 7 of the 13 multiphase alloys instead
-       of 3, with the same single false alarm. Balanced accuracy becomes 0.76 and MCC 0.63
-       (from 0.61 and 0.35).
+     - Adding "or T0 > 600 K" to the window rule finds 8 of the 14 multiphase alloys instead
+       of 4, with no false alarm. Balanced accuracy becomes 0.79 and MCC 0.71
+       (from 0.64 and 0.49).
      - What remains missed is the segregation bcc + bcc and the metastable phase in HfNbTiVZr.
    - **Machine learning does not improve on this yet** (`ml/`).
-     - The models were trained on 179 alloys (23 multiphase), after dropping 17 unreliable
+     - The models were trained on 200 alloys (37 multiphase), after dropping 18 unreliable
        ones: sintered, untraceable or with self-contradictory labels. They used composition,
        empirical descriptors, and RHEA9 features including T0 and a Scheil simulation, with
        grouped cross-validation.
-     - No model beats CALPHAD alone on the curated alloys. The best gain in AUC is +0.07
-       (95 % interval −0.07 to +0.22), and the rule with T0 stays better in MCC (0.66 vs 0.31).
+     - No model beats CALPHAD alone on the 82 alloys with checked labels. The best AUC
+       difference is 0.00 (95 % interval −0.09 to +0.08), and the rule with T0 stays better in
+       MCC (0.61, against 0.44 for the best model).
+     - 22 of these alloys (four papers, 2024–2025) were new to the project. RHEA9 finds the C15
+       Laves in all five HfMoTaTiZrCr_x alloys and gives no false alarm on eight single-bcc
+       Nb–Ti–V–Zr alloys. It misses four bcc + bcc alloys and five with doubtful phases.
      - Scheil reproduces the measured MoNbTaTiZr dendrite / interdendrite compositions. Its
        segregation spread does not predict which alloys are reported as bcc + bcc.
 
-4. **Annealed alloys** (`validation/annealed/`). 29 heat-treated alloys (25 annealed, 4
-   sintered) from the compilation of Omprakash et al. (arXiv:2611.26866, 2026), with the
-   primary reference for each. RHEA9 phases were taken at the heat-treatment temperature;
+4. **Annealed alloys** (`validation/annealed/`). 38 entries (34 annealed, 4 sintered): 29 from
+   the compilation of Omprakash et al. (arXiv:2611.26866, 2026) and 9 from three papers, with
+   the primary reference for each. RHEA9 phases were taken at the heat-treatment temperature;
    3 entries whose observation is probably not the equilibrium state are excluded.
 
    | | predicted single BCC | predicted multiphase |
    |---|---|---|
-   | observed single BCC (10) | 10 | 0 |
-   | observed multiphase (16) | 2 | 14 |
+   | observed single BCC (12) | 12 | 0 |
+   | observed multiphase (23) | 8 | 15 |
 
-   - Accuracy is 0.92, and the second-phase type is right in 9 of 16 multiphase entries.
-   - All eight Cr alloys with a second phase are right. Seven get C15; CrNbTiW gets a second bcc, with its solvus only 5 K above the anneal. They include CrNbTaTi, which is bcc as cast but bcc + Laves at 1673 K, so its as-cast "miss" is kinetic.
-   - The misses are Laves phases with V or W: NbTiV2Zr, HfNbTiVZr, and the sintered CrTaVW family. Plus hcp instead of a second bcc in nanocrystalline HfNbTaTiZr at 1073 K.
-   - The ZrV₂ and HfV₂ binaries are right. The multicomponent Laves is 2–5 kJ/mol short, and the estimated V:Nb / V:Ti endmembers cannot close the gap without creating Laves in binary V–Nb / V–Ti (`build/laves_v/`). A ternary description is needed.
+   - Accuracy is 0.77, and the second-phase type is right in 10 of 23 multiphase entries. On the 29
+     compiled entries alone it is 0.92 and 9 of 16.
+   - Of the six misses among the added entries, two are the V-Laves gap (NbTiVZr at 1073 and
+     1273 K) and four are V–Ti–Cr–Nb–Mo alloys with a doubtful hcp phase at 1473 K (Liang et
+     al. 2025). Without those four, accuracy is 0.87.
+   - All eight Cr-rich alloys with a second phase are right. Seven get C15; CrNbTiW gets a second bcc, with its solvus only 5 K above the anneal. They include CrNbTaTi, which has Laves at 1473 and 1673 K.
+   - The other misses are Laves phases with V or W: NbTiV2Zr, HfNbTiVZr, and the sintered CrTaVW family. Plus hcp instead of a second bcc in nanocrystalline HfNbTaTiZr at 1073 K.
+   - The ZrV₂ and HfV₂ binaries are right. The multicomponent Laves is 3–6 kJ/mol short, and the estimated V:Nb / V:Ti endmembers cannot close the gap without creating Laves in binary V–Nb / V–Ti (`build/laves_v/`). A ternary description is needed.
 
    Equilibrium CALPHAD can therefore tell whether an alloy can solidify as a single BCC phase.
    Whether it stays single phase as cast depends on transformations during cooling, which
-   equilibrium does not describe. The as-cast data are too few (13 multiphase alloys) for firm
+   equilibrium does not describe. The as-cast data are too few (14 multiphase alloys) for firm
    statistics.
 
 ### Ternary parameters
@@ -549,7 +559,7 @@ C36 between about 1073–1493 K and 1543 K. All eight open Cr–Ti assessments w
 
 Flores 2024 is adopted after harmonising its Laves endmembers (above).
 - All 36 binaries are reproduced.
-- The annealed benchmark keeps accuracy 0.92 and 9/16 phase types. Ghosh 2002, which needs no
+- The annealed benchmark (the 29 compiled entries) keeps accuracy 0.92 and 9/16 phase types. Ghosh 2002, which needs no
   harmonisation, gives 0.88: it loses the borderline CrNbTiW.
 - The as-cast Cr+Ti alloys keep their class. Their solidus falls by 19–50 K.
 - The solvus of the annealed Cr+Ti alloys moves by −65 to +30 K.
