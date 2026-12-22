@@ -22,6 +22,8 @@ One assessment per binary (SELECTION, 36 binaries). Rules:
     the bcc and liquid interactions refitted (see mov_check/README.md).
   * V-W likewise: vw_check/VW-26fit.tdb is Bratberg 2005 (VW-05Bra-LB) with all
     interactions refitted (see vw_check/README.md).
+  * Ti-W is tiw_check/TiW-25Spi.tdb: Spitaler & Romaner 2025 transcribed onto the
+    SGTE unaries (not in the SGTE collection; see tiw_check/README.md).
   * Symbols must be identical wherever repeated. Phases must have the same
     site ratios and model hints; constituents are merged (union).
   * A parameter given by several sources must have the same expression. If
@@ -110,7 +112,8 @@ SELECTION = {
     "Mo-W": ("sgte", "MoW-88Gus-LB"),
     "Nb-W": ("sgte", "NbW-97Hua-LB"),
     "Ta-W": ("sgte", "TaW-01Kau-LB"),
-    "Ti-W": ("sgte", "TiW-96Jon-LB"),
+    "Ti-W": ("tiw", "TiW-25Spi"),           # Spitaler & Romaner 2025 (build/tiw_check/): agrees with DFT and with the
+                                            # measured bcc gap and eutectoid; replaces TiW-96Jon-LB
     "W-Zr": ("harm", "WZr-05Che-LB-C15"),   # harmonised
 }
 # Excess (J/mol of formula units, over 2*GHSER_i + GHSER_j) of an estimated
@@ -130,7 +133,8 @@ REFIT_DIRS = {"refit": REFIT_DIR,
               "refit_mota": os.path.join(os.path.dirname(os.path.abspath(__file__)), "mota_refit"),
               "refit_mov": os.path.join(os.path.dirname(os.path.abspath(__file__)), "mov_check"),
               "refit_vw": os.path.join(os.path.dirname(os.path.abspath(__file__)), "vw_check"),
-              "vzr": os.path.join(os.path.dirname(os.path.abspath(__file__)), "vzr_ternary")}
+              "vzr": os.path.join(os.path.dirname(os.path.abspath(__file__)), "vzr_ternary"),
+              "tiw": os.path.join(os.path.dirname(os.path.abspath(__file__)), "tiw_check")}
 REFIT_NOTE = {"MoTi-26fit": ("build/timo_refit/", "bcc, liquid and hcp interactions", "DFT and the consensus phase diagram"),
               "MoTa-26fit": ("build/mota_refit/", "bcc and liquid interactions",
                              "DFT, the bcc excess Gibbs energy at 1200 K and the consensus liquidus/solidus"),
@@ -228,7 +232,7 @@ def main(sgte_dir, harm_dir, out_path):
         path = os.path.join(dirs[dkey], name + ".tdb")
         db = Database(path)
         drop = DROP_PHASES.get(name, set())
-        refpath = path if dkey == "vzr" else os.path.join(sgte_dir, ORIGINAL.get(name, name) + ".tdb")
+        refpath = path if dkey in ("vzr", "tiw") else os.path.join(sgte_dir, ORIGINAL.get(name, name) + ".tdb")
         refs[system] = (name, header_reference(refpath))
         if dkey.startswith("refit"):
             where, what, to = REFIT_NOTE[name]

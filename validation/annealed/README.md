@@ -41,19 +41,19 @@ Output: `annealed_rhea9.csv` and `annealed_validation.md`.
 | | predicted single BCC | predicted multiphase |
 |---|---|---|
 | observed single BCC | 49 | 2 |
-| observed multiphase | 8 | 33 |
+| observed multiphase | 9 | 32 |
 
 | entries | scored | class accuracy | single-BCC recall | multiphase recall | second-phase type right |
 |---|---|---|---|---|---|
-| **all** | 92 | **0.89** | 49/51 | 33/41 | 18/41 |
-| first 45 entries | 42 | 0.81 | 14/15 | 20/27 | 11/27 |
+| **all** | 92 | **0.88** | 49/51 | 32/41 | 17/41 |
+| first 45 entries | 42 | 0.79 | 14/15 | 19/27 | 10/27 |
 | **later entries (labels fixed first)** | 50 | **0.96** | 35/36 | 13/14 | 7/14 |
 | – Ta–Ti–Zr and Nb–Ti–Zr series | 36 | 0.97 | 26/27 | 9/9 | 6/9 |
 | – other alloys | 14 | 0.93 | 9/9 | 4/5 | 1/5 |
 
 How to read it:
-- **Strictly blind entries:** 40 of 43 right (0.93; 47 of all 50 later entries) in the first run. The table above is after the Mo–V change (`../../build/mov_check/`), which one of these misses prompted. It corrects CrMoNbV at 1673 K, and that entry no longer counts as blind.
-- **The later entries are partly easy.** 36 of the 50 are single bcc, so "always bcc" would score 0.72. Most come from two ternaries by one group. Counting each of the 30 alloy systems once gives 0.93.
+- **Strictly blind entries:** 40 of 43 right (0.93; 47 of all 50 later entries) in the first run. The table above is after the Mo–V change (`../../build/mov_check/`), which one of these misses prompted. It corrects CrMoNbV at 1673 K, and that entry no longer counts as blind. The table also includes the Ti–W change (`../../build/tiw_check/`), which turns CrNbTiW into a miss.
+- **The later entries are partly easy.** 36 of the 50 are single bcc, so "always bcc" would score 0.72. Most come from two ternaries by one group. Counting each of the 30 alloy systems once gives 0.89.
 - **The phase type is the weak point:** the class is often right with the wrong second phase. In three Nb–Ti–Zr entries the missing phase is an oxygen-rich hcp near grain boundaries, which RHEA9 cannot describe.
 - For comparison, the as-cast test has a multiphase recall of 0.31, as expected for an equilibrium model.
 
@@ -84,7 +84,7 @@ Both ternary gaps are slightly too wide in RHEA9 (by 2–7 at.%), and none of th
 Details for the first 45 entries:
 
 **Correct, including the phase:**
-- **Cr-rich alloys (20 at.% or more) with a second phase:** all seven compositions annealed (CrMoTaTi, CrNbTaTi at 1673 and 1473 K, CrNbTiW, Cr3NbTiZr, CrNbTiZr, CrNbTiVZr, CrHfNbTiZr) and the sintered CrMoNbTiW. All get C15 except CrNbTiW, which gets a second bcc (observed: an unidentified second phase). Its solvus, 1678 K, is only 5 K above the anneal.
+- **Cr-rich alloys (20 at.% or more) with a second phase:** CrMoTaTi, CrNbTaTi at 1673 and 1473 K, Cr3NbTiZr, CrNbTiZr, CrNbTiVZr, CrHfNbTiZr and the sintered CrMoNbTiW. All get C15.
 - **MoNbTaTiZr (BCC+BCC at 1273 K).**
 - **The single-bcc alloys:** HfNbTaTi, HfNbTiZr, HfMoNbTiZr, HfNbTaTiZr at 1473 K, NbTiVZr at 1473 K, V5Ti40Cr5Nb35Mo15, MoNbTaTi, NbTaTiW, MoNbTaTiW and CrMoNbTi. The CrMoNbTi solvus is 1580 K, 93 K below its 1673 K anneal (1636 K before the Cr–Ti swap to Flores 2024, `build/crti_check/`).
 
@@ -92,6 +92,7 @@ Details for the first 45 entries:
 
 | entry | observed | RHEA9 | diagnosis (`../../build/laves_v/`) |
 |---|---|---|---|
+| CrNbTiW, 1673 K | BCC + unidentified second phase | BCC (solvus 1651 K, C15) | borderline: 22 K below the anneal. It was 5 K above it, with a second bcc, before the Ti–W change (`../../build/tiw_check/`) |
 | NbTiV2Zr, 1473 K | 2BCC + Sec. | BCC (solvus 1298 K, second bcc) | C15 (≈ZrV₂) short by 1.9 kJ/mol (5.0 before the V–Zr change) |
 | NbTiVZr, 1273 K | BCC (Nb–V-rich) + HCP (Zr-rich) + Ti-rich fcc | BCC (solvus 1163 K, second bcc) | the separation is short by 1.6–1.9 kJ/mol; not a V-Laves case |
 | NbTiVZr at 1073 and 973 K, NbTiVZr₀.₅ and NbTiVZr₂ at 973 K | BCC + HCP (+ C15 at 973 K, except NbTiVZr₀.₅) | BCC + BCC (+ C15 in NbTiVZr₂) | class right. The reported hcp lies above its transus, so it is probably due to oxygen or cooling (`../../build/hcp_nbtivzr/`). C15 is missed in NbTiVZr |

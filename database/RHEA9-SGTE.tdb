@@ -70,11 +70,11 @@ $   Hf-W   HfW-02Sha-LB       G. Shao, Intermetallics, 10, 429-34(2002). Dataset
 $   Mo-W   MoW-88Gus-LB       P. Gustafson, Z. Metallkd., 79, 388-96(1988). Dataset created 2010.02.14 by Bengt Hallstedt. 2021.01.31: Modified for use with GES6. ------------------------------------------------------------------------------
 $   Nb-W   NbW-97Hua-LB       W. Huang, M. Selleby, Z. Metallkd., 88, 55-62(1997). Dataset created 2014.04.06 by Bengt Hallstedt. 2021.01.31: Modified for use with GES6. ------------------------------------------------------------------------------
 $   Ta-W   TaW-01Kau-LB       L. Kaufman, P.E.A. Turchi, W. Huang, Z.-K. Liu, Calphad, 25, 419-33(2001). Dataset created 2013.04.21 by Bengt Hallstedt. 2021.02.05: Modified for use with GES6.
-$   Ti-W   TiW-96Jon-LB       S. Jonsson, Z. Metallkd., 87, 784-87(1996). Dataset created 2014.04.06 by Bengt Hallstedt. 2021.02.05: Modified for use with GES6. ------------------------------------------------------------------------------
+$   Ti-W   TiW-25Spi          T. Spitaler, L. Romaner, Calphad, 91, 102872(2025). Made for RHEA9 from TiW-96Jon-LB. Dataset created 2014.04.06 by Bengt Hallstedt. 2021.02.05: Modified for use with GES6.
 $   W-Zr   WZr-05Che-LB-C15   P.-Y. Chevalier, unpublished, 2005. Dataset created 2013.04.21 by Bengt Hallstedt. 2021.02.05: Modified for use with GES6. ------------------------------------------------------------------------------
 $ ======================================================================
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
-$ Date: 2026-12-22 20:11
+$ Date: 2026-12-22 22:11
 $ Components: CR, HF, MO, NB, TA, TI, V, VA, W, ZR
 $ Phases: BCC_A2, C14_LAVES, C15_LAVES, C36_LAVES, FCC_A1, HCP_A3, LIQUID,
 $  OMEGA_C32
@@ -941,13 +941,14 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 $                                    TI-W                                    $
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-PARAMETER L(BCC_A2,TI,W:VA;0) 0.01 4313.0+12.761*T; , N !
-PARAMETER L(BCC_A2,TI,W:VA;1) 0.01 9768.0-3.785*T; , N !
+PARAMETER L(BCC_A2,TI,W:VA;0) 0.01 -14352.0+20.507*T; , N !
+PARAMETER L(BCC_A2,TI,W:VA;1) 0.01 47880.0+0.0061159*T**(2)-34.027*T; , N !
+PARAMETER L(BCC_A2,TI,W:VA;2) 0.01 -39433.0-0.0064954*T**(2)+33.438*T; , N !
 PARAMETER G(C15_LAVES,TI:W;0) 298.15 60000+GHSERWW+2*GHSERTI; 6000 N !
 PARAMETER G(C15_LAVES,W:TI;0) 298.15 60000+GHSERTI+2*GHSERWW; 6000 N !
-PARAMETER L(FCC_A1,TI,W:VA;0) 0.01 34949.0; , N !
-PARAMETER L(HCP_A3,TI,W:VA;0) 0.01 34949.0; , N !
-PARAMETER L(LIQUID,TI,W;0) 0.01 25481.0; , N !
+PARAMETER L(FCC_A1,TI,W:VA;0) 0.01 38433.0; , N !
+PARAMETER L(HCP_A3,TI,W:VA;0) 0.01 38433.0; , N !
+PARAMETER L(LIQUID,TI,W;0) 0.01 27988.0; , N !
 
 
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$

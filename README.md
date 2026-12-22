@@ -38,12 +38,12 @@ solvus of alloys that contain them (see
 | `build/tnt_fit/` | Ti–Nb–Ta bcc ternary checked on the RHEA9 binaries: DFT, Na & Warnes 823 K data (digitized), HfNbTaTiZr. No ternary adopted; Marker's rejected (it opens a bcc gap at 1073–1273 K). |
 | `build/tmt_fit/`, `validation/tmt_fit/` | Ti–Mo–Ta bcc ternary fitted on the RHEA9 binaries: DFT ternary excess, Nikitin 873 K data (digitized), scan of L0, figure, and its effect on RHEA9. Adopted L0 = +20000. |
 | `build/hcp_check/` | Ti-corner hcp (α-Ti) solvus: Mo and Ta α solubility vs binary data and assessments, Ti–Mo–Ta corner at 873 K vs Nikitin. RHEA9 unchanged; no hcp ternary. |
-| `validation/annealed/` | Annealed-alloy benchmark: 103 entries for heat-treated alloys (primary references), RHEA9 phases at the anneal temperature. Class accuracy 0.89 on 92 scored entries. |
+| `validation/annealed/` | Annealed-alloy benchmark: 103 entries for heat-treated alloys (primary references), RHEA9 phases at the anneal temperature. Class accuracy 0.88 on 92 scored entries. |
 | `build/crti_check/` | Cr–Ti: the eight open assessments compared (polytypes, invariants, Cr₂Ti enthalpy vs PBE), two RHEA9 variants benchmarked. Result: Flores 2024 (harmonised) replaces Saunders 1998. |
 | `build/laves_v/` | Why RHEA9 misses the V- and W-Laves: driving forces, binary checks, endmember sensitivity, and C15 DFT (`dft/`, PBE, 22 cells). Result: a ternary description is needed; DFT is too inaccurate for it; RHEA9 unchanged. |
 | `build/hfnbtatizr_split/` | Why RHEA9 split HfNbTaTiZr at 1173 K: solvus sensitivity to every binary and ternary, tested on Hf–Nb, Hf–Ta, Ta–Ti–Zr and Nb–Ti–Zr data. Hf–Nb replaced (Ghosh 2002); solvus 1288 → 1208 K. |
 | `build/vw_check/` | V–W refit: DFT enthalpy, liquid fitted to the solidus of Rudy (1969); replaces Bratberg 2005, whose bcc enthalpy has the wrong sign. |
-| `build/tiw_check/` | Ti–W: five assessments against the gap and melting data of Rudy (1969) and DFT with a corrected bcc-Ti reference. RHEA9 unchanged; Spitaler & Romaner (2025) is recommended. |
+| `build/tiw_check/` | Ti–W: five assessments against the gap and melting data of Rudy (1969) and DFT with a corrected bcc-Ti reference. Spitaler & Romaner (2025) replaces Jonsson (1996) in RHEA9. |
 | `build/mov_check/` | Mo–V: three assessments compared, and the refit to DFT and the measured melting range used in RHEA9. Includes all 36 binaries against DFT. |
 | `build/hcp_nbtivzr/` | The hcp phase reported in annealed NbTiVZr alloys: not an equilibrium phase of the metals. No hcp parameter; RHEA9 unchanged. |
 | `build/vzr_ternary/` | V–Zr, Nb–V–Zr and Ti–V–Zr fitted to or taken from published ternary data (Sun 2024, Cui 2016). Adopted in RHEA9. |
@@ -240,7 +240,7 @@ collection (Hallstedt 2025, CC BY 4.0).
 | Mo–W | MoW-88Gus-LB | P. Gustafson, Z. Metallkd. 79 (1988) 388 |
 | Nb–W | NbW-97Hua-LB | W. Huang, M. Selleby, Z. Metallkd. 88 (1997) 55 |
 | Ta–W | TaW-01Kau-LB | L. Kaufman, P.E.A. Turchi, W. Huang, Z.-K. Liu, Calphad 25 (2001) 419 |
-| Ti–W | TiW-96Jon-LB | S. Jonsson, Z. Metallkd. 87 (1996) 784 |
+| Ti–W | TiW-25Spi (`build/tiw_check/`) | T. Spitaler, L. Romaner, Calphad 91 (2025) 102872; transcribed here |
 | W–Zr | WZr-05Che-LB, **harmonised** | P.-Y. Chevalier, unpublished (2005) |
 | Hf–Nb (replaces RHEA6's) | HfNb-02Gho | G. Ghosh, A. van de Walle, M. Asta, G.B. Olson, Calphad 26 (2002) 491 (`build/hfnbtatizr_split/`) |
 | Mo–Ta (replaces RHEA6's) | MoTa-26fit, **refitted** | this work (`build/mota_refit/`), starting from L. Kaufman, Calphad 15 (1991) 243 |
@@ -392,7 +392,7 @@ temperature limits only keep the widest range.
        empirical descriptors, and RHEA9 features including T0 and a Scheil simulation, with
        grouped cross-validation.
      - No model is reliably better than CALPHAD alone on the 82 alloys with checked labels. The rule with T0
-       has the best MCC (0.61, against 0.47 for the best model). The best AUC difference is +0.16 (95 % interval +0.05 to +0.29)
+       has the best MCC (0.61, against 0.44 for the best model). The best AUC difference is +0.15 (95 % interval +0.03 to +0.27)
        since the Mo–V changes, but the gain comes from fragile yes/no features that flipped in 12 alloys (`ml/README.md`).
      - 22 of these alloys (four papers, 2024–2025) were new to the project. RHEA9 finds the C15
        Laves in all five HfMoTaTiZrCr_x alloys and gives no false alarm on eight single-bcc
@@ -407,22 +407,22 @@ temperature limits only keep the widest range.
    | | predicted single BCC | predicted multiphase |
    |---|---|---|
    | observed single BCC (51) | 49 | 2 |
-   | observed multiphase (41) | 8 | 33 |
+   | observed multiphase (41) | 9 | 32 |
 
-   - Accuracy is 0.89, and the second-phase type is right in 18 of 41 multiphase entries.
+   - Accuracy is 0.88, and the second-phase type is right in 17 of 41 multiphase entries.
    - **Labels fixed first:** the labels of 50 scored entries were committed before the benchmark was run on them. Accuracy in that first run was 0.94
      (always predicting bcc: 0.72). For 43 of them no RHEA9 result of any kind existed: 40 were right. Most are Ta–Ti–Zr and Nb–Ti–Zr alloys annealed for 1000 h, where the
      measured phase compositions agree within 7 at.%.
    - **New weakness:** CrMoNbV. RHEA9 gives bcc + bcc instead of bcc + C15 at 1373–1473 K, because C15 is
      4–4.5 kJ/mol short of stable. At 1673 K it is right (single bcc) since the Mo–V change (`build/mov_check/`).
 
-   Of the first 45 entries (accuracy 0.81; 0.69 before the V–Zr change, `build/vzr_ternary/`):
-   - Four of the seven missed second phases are V–Ti–Cr–Nb–Mo alloys with a doubtful hcp phase at 1473 K (Liang et
-     al. 2025). The others are NbTiV2Zr, HfNbTiVZr and NbTiVZr at 1273 K.
+   Of the first 45 entries (accuracy 0.79; 0.69 before the V–Zr change, `build/vzr_ternary/`):
+   - Four of the eight missed second phases are V–Ti–Cr–Nb–Mo alloys with a doubtful hcp phase at 1473 K (Liang et
+     al. 2025). The others are NbTiV2Zr, HfNbTiVZr, NbTiVZr at 1273 K, and CrNbTiW.
    - In NbTiVZr-type alloys RHEA9 now separates the bcc at 973 and 1073 K, and the Zr-rich phase is a second bcc. The papers call
      it hcp, but it was annealed above its transus, so the hcp probably comes from oxygen or cooling (`build/hcp_nbtivzr/`).
    - The one false second phase is HfNbTaTiZr at 1173 K: single bcc after 1000 h without oxygen pick-up (Poulain et al. 2024), bcc + bcc in RHEA9 (solvus 1208 K, 1288 K before the Hf–Nb change).
-   - All eight Cr-rich alloys with a second phase are right. Seven get C15; CrNbTiW gets a second bcc, with its solvus only 5 K above the anneal. They include CrNbTaTi, which has Laves at 1473 and 1673 K.
+   - Seven of the eight Cr-rich alloys with a second phase are right, all with C15. CrNbTiW is single bcc in RHEA9: its solvus is 22 K below the 1673 K anneal (5 K above it before the Ti–W change, `build/tiw_check/`). The seven include CrNbTaTi, which has Laves at 1473 and 1673 K.
    - The wrong phases elsewhere are Laves phases with V or W (NbTiV2Zr, HfNbTiVZr, and the sintered CrTaVW family), plus hcp instead of a second bcc in nanocrystalline HfNbTaTiZr at 1073 K.
    - The ZrV₂ and HfV₂ binaries are right. The multicomponent Laves is 1.5–4.1 kJ/mol short, and the estimated V:Nb / V:Ti endmembers cannot close the gap without creating Laves in binary V–Nb / V–Ti (`build/laves_v/`). A ternary description is needed.
 
@@ -590,6 +590,21 @@ from the published melting range, and fits the liquid to the solidus of Rudy (19
 | solidus rms against Rudy (K) | 57 | 15 |
 | bcc gap closes at | 1070 K | no gap |
 
+### Ti–W: Spitaler & Romaner 2025 replaces Jonsson 1996
+
+Both reproduce the measured bcc gap, solidus and liquidus about equally well. The new assessment also agrees with DFT and with the measured eutectoid (`build/tiw_check/`). It was made with third-generation unaries;
+on the SGTE unaries used here it gives the same gap top and eutectoid as in the paper.
+
+| | Jonsson 1996 | Spitaler & Romaner 2025 | reference |
+|---|---|---|---|
+| ΔH_mix bcc, x = 0.5 (kJ/mol, 1500 K) | +1.1 | −3.6 | DFT −4.1 (relative to real bcc Ti) |
+| bcc gap closes at (°C) | 1218 | 1245 | about 1250 |
+| eutectoid (K) | 1015–1020 | 985–990 | 973–998 |
+| solidus rms against Rudy (K) | 23 | 29 | |
+| mixing entropy at x = 0.5 / 0.75 W (J/mol/K, 1500 K) | 2.6 / 1.9 | 0.6 / −1.3 | not measured |
+
+The 26 as-cast and ML alloys with Ti and W keep their class; their bcc solvus moves by −186 to +9 K. In the annealed benchmark the borderline CrNbTiW becomes a miss (0.89 → 0.88).
+
 ### Cr–Ti: Flores 2024 replaces Saunders 1998
 
 The first RHEA9 took Cr–Ti from Saunders 1998 (LB), which has no C36 phase, although TiCr₂ is
@@ -626,7 +641,7 @@ The RHEA6 limitations apply. In addition:
 - **The Mo–V entropy term is large and weakly supported.** It leaves only 0.5 of the 5.8 J/mol/K ideal mixing entropy at x = 0.5 and rests on the measured
   width of the freezing range (`build/mov_check/`). A smaller term would make the bcc 1–3 kJ/mol more stable at 1473 K.
 - **The V–W bcc is uncertain by about ±2.5 kJ/mol** at x = 0.5 and 1473 K: the sign of its enthalpy comes from DFT, and the measured melting range does not fix the entropy term (`build/vw_check/`).
-- **The Ti–W bcc is about 5 kJ/mol more repulsive than DFT** at x = 0.5, although it reproduces the measured bcc gap, solidus and liquidus. The assessment of Spitaler & Romaner (2025) matches both, but with a very low mixing entropy (`build/tiw_check/`).
+- **The Ti–W mixing entropy is very low, and negative in W-rich alloys** (−1.3 J/mol/K at 75 % W and 1500 K). This is doubtful. It follows from combining the DFT enthalpy with a bcc gap measured in one laboratory (`build/tiw_check/`).
 - **Mo–Ti is a refit** (`build/timo_refit/`) to DFT and to calculated phase boundaries; the
   disputed bcc miscibility gap (Terauchi 1977) is not reproduced.
 - **The 83 estimated Laves endmembers** decide how much of the elements without their own

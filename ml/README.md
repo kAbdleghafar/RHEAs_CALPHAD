@@ -104,15 +104,15 @@ The spreadsheet has 204 records, 122 of them inside the nine elements.
 
 ## Results (`results/RESULTS.md`)
 
-All numbers are for the current RHEA9. Five database changes since the first version left the rules' hits on the checked alloys as they
+All numbers are for the current RHEA9. Six database changes since the first version left the rules' hits on the checked alloys as they
 were, but moved the ranking score T_solvus/T_solidus:
 
-| AUC of T_solvus/T_solidus | first version | after V–Zr (`../build/vzr_ternary/`) | after Hf–Nb (`../build/hfnbtatizr_split/`) | after Mo–V Yang 2021 (`../build/mov_check/`) | after the Mo–V refit | after the V–W refit (`../build/vw_check/`), now |
-|---|---|---|---|---|---|---|
-| tiers A + C (82) | 0.74 | 0.67 | 0.68 | 0.68 | 0.67 | 0.68 |
-| tier A (60) | 0.73 | 0.69 | 0.70 | 0.71 | 0.70 | 0.70 |
-| tier C (22) | 0.96 | 0.59 | 0.56 | 0.55 | 0.55 | 0.55 |
-| tier C without the five doubtful alloys (17) | 0.94 | 0.90 | 0.86 | 0.86 | 0.86 | 0.86 |
+| AUC of T_solvus/T_solidus | first version | after V–Zr (`../build/vzr_ternary/`) | after Hf–Nb (`../build/hfnbtatizr_split/`) | after Mo–V Yang 2021 (`../build/mov_check/`) | after the Mo–V refit | after the V–W refit (`../build/vw_check/`) | after Ti–W (`../build/tiw_check/`), now |
+|---|---|---|---|---|---|---|---|
+| tiers A + C (82) | 0.74 | 0.67 | 0.68 | 0.68 | 0.67 | 0.68 | 0.68 |
+| tier A (60) | 0.73 | 0.69 | 0.70 | 0.71 | 0.70 | 0.70 | 0.70 |
+| tier C (22) | 0.96 | 0.59 | 0.56 | 0.55 | 0.55 | 0.55 | 0.55 |
+| tier C without the five doubtful alloys (17) | 0.94 | 0.90 | 0.86 | 0.86 | 0.86 | 0.86 | 0.86 |
 
 The large drop came with V–Zr: the bcc separation that now appears in Nb–Ti–V–Zr is measured after anneals, but as-cast alloys do not have time to
 form it. The eight single-bcc Nb–Ti–V–Zr alloys of tier C moved from 0.40–0.41 to 0.51–0.68, above the five doubtful V–Ti–Cr–Nb–Mo alloys
@@ -125,10 +125,10 @@ Checked labels, tiers A + C (82 alloys, 26 multiphase), and tier A alone (60, 12
 | CALPHAD alone: window rule (T_solvus/T_solidus for AUC) | 0.68 | 0.65 | 0.48 | 0.70 | 0.62 | 0.46 |
 | **CALPHAD alone + T0: window rule or T0 > 600 K** | – | **0.73** | **0.61** | – | **0.79** | **0.73** |
 | Scheil lattice-parameter spread (score only) | 0.54 | – | – | 0.44 | – | – |
-| logistic, CALPHAD features incl. T0 and Scheil | 0.81 | 0.69 | 0.41 | 0.74 | 0.68 | 0.34 |
-| logistic, all feature groups but Scheil | 0.77 | 0.67 | 0.38 | 0.73 | 0.67 | 0.33 |
-| logistic, CALPHAD features incl. T0 | 0.81 | 0.72 | 0.47 | 0.74 | 0.68 | 0.36 |
-| random forest, CALPHAD features incl. T0 | 0.72 | 0.65 | 0.45 | 0.70 | 0.63 | 0.40 |
+| logistic, CALPHAD features incl. T0 and Scheil | 0.80 | 0.67 | 0.37 | 0.74 | 0.68 | 0.33 |
+| logistic, all feature groups but Scheil | 0.76 | 0.66 | 0.35 | 0.72 | 0.66 | 0.31 |
+| logistic, CALPHAD features incl. T0 | 0.79 | 0.68 | 0.40 | 0.74 | 0.66 | 0.31 |
+| random forest, CALPHAD features incl. T0 | 0.72 | 0.65 | 0.44 | 0.70 | 0.63 | 0.40 |
 | logistic, composition only | 0.59 | 0.61 | 0.23 | 0.70 | 0.65 | 0.27 |
 | logistic, empirical descriptors | 0.42 | 0.44 | −0.11 | 0.45 | 0.46 | −0.07 |
 
@@ -148,7 +148,7 @@ element systems of tier C):
 | predictor | ROC AUC | multiphase found | false alarms | MCC |
 |---|---|---|---|---|
 | window rule, no training (T_solvus/T_solidus for AUC) | 0.86 | 5/9 | 0/8 | 0.61 |
-| logistic, CALPHAD features | 0.74 | 5/9 | 0/8 | 0.61 |
+| logistic, CALPHAD features | 0.79 | 5/9 | 0/8 | 0.61 |
 | logistic, CALPHAD features without T0 | 0.62 | 5/9 | 5/8 | −0.07 |
 | logistic, composition only | 0.87 | 5/9 | 0/8 | 0.61 |
 | logistic, empirical descriptors | 0.60 | 6/9 | 8/8 | −0.44 |
@@ -156,13 +156,14 @@ element systems of tier C):
 With the five doubtful alloys included, the window rule finds 5/14 and the AUC is 0.55.
 
 1. **No trained model beats CALPHAD used directly.**
-   - **Ranking (AUC): an apparent gain that does not hold up.** On A + C the best models score up to +0.16 (95 % interval +0.05 to +0.29); with the first
-     Mo–V binary it was +0.04 (−0.04 to +0.13). On tier A the best is +0.09 (−0.09 to +0.27), not significant.
+   - **Ranking (AUC): an apparent gain that does not hold up.** On A + C the best models score up to +0.15 (95 % interval +0.03 to +0.27); with the first
+     Mo–V binary it was +0.04 (−0.04 to +0.13). On tier A the best is +0.07 (−0.10 to +0.25), not significant.
    - The gain comes from the yes/no features "first second phase is Laves / hcp / bcc" (`ablation_mov.py`, `results/ablation_mov.txt`).
      They flipped in 12 checked alloys over the two Mo–V changes, for example from Laves to bcc in five Mo–Nb–Ti–V–Zr alloys; three of the 12 have doubtful labels.
-     Without these features the logistic model has AUC 0.70, 0.70 and 0.65 with the three Mo–V versions, and 0.66 now. Without the doubtful alloys the full model has 0.81, 0.84 and 0.80, and 0.81 now: no gain.
+     Without these features the logistic model has AUC 0.70, 0.70 and 0.65 with the three Mo–V versions, 0.66 after V–W and 0.67 now. Without the doubtful alloys the full model has 0.81, 0.84 and 0.80, and 0.81 now: no gain.
+     The Ti–W change flipped the flags of three more checked alloys and took the full model from 0.84 to 0.81.
    - Such flags describe which phase comes first far below the solidus, and small energy changes flip them. A result that depends on them should not be relied on.
-   - **The trained models are fragile in general:** the Mo–V refit took the logistic CALPHAD model from AUC 0.93 to 0.74 on the external test, while the rules did not change. The V–W refit left it at 0.74, but only 12 of the 200 alloys contain V and W.
+   - **The trained models are fragile in general:** the Mo–V refit took the logistic CALPHAD model from AUC 0.93 to 0.74 on the external test, while the rules did not change. The V–W refit left it at 0.74 (12 of the 200 alloys contain V and W), and the Ti–W change moved it to 0.79 (23 alloys with Ti and W).
    - The rule with T0 has the best MCC on every set of alloys; on tier C most models find the same five alloys as the rule. With the previous Mo–V some found two or three more.
 2. **The window rule works on tier C; the ranking does not.**
    - It finds all five HfMoTaTiZrCr_x alloys, with the right phase: C15 is stable from the

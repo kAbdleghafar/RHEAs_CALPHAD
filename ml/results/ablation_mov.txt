@@ -55,7 +55,7 @@ flags changed in 27 alloys, 12 of them with checked labels:
   Cr0.050 Mo0.150 Nb0.350 Ti0.300 V0.150               bcc2   -> laves  multiphase=1 doubtful=True
   Cr0.050 Mo0.150 Nb0.300 Ti0.350 V0.150               bcc2   -> laves  multiphase=1 doubtful=True
 
-##### 4. VW-05Bra (old) -> VW-26fit (new, current), both with MoV-26fit
+##### 4. VW-05Bra (old) -> VW-26fit (new), both with MoV-26fit
 T_solvus/T_solidus, no training: old 0.67 / 0.76, new 0.68 / 0.76
 old features                                                   A+C 0.81   without doubtful 0.80
 new features                                                   A+C 0.84   without doubtful 0.81
@@ -67,3 +67,17 @@ new, flags not used at all                                     A+C 0.66   withou
 flags changed in 4 alloys, 2 of them with checked labels:
   Mo0.200 Nb0.200 Ta0.200 V0.200 W0.200                bcc2   -> none   multiphase=0 doubtful=False
   Nb0.250 Ta0.250 V0.250 W0.250                        bcc2   -> none   multiphase=0 doubtful=False
+
+##### 5. TiW-96Jon-LB (old) -> TiW-25Spi (new, current), both with MoV-26fit and VW-26fit
+T_solvus/T_solidus, no training: old 0.68 / 0.76, new 0.68 / 0.76
+old features                                                   A+C 0.84   without doubtful 0.81
+new features                                                   A+C 0.81   without doubtful 0.81
+old, with the new first-second-phase flags                     A+C 0.81   without doubtful 0.81
+old, with everything new except the flags                      A+C 0.84   without doubtful 0.82
+old, flags not used at all                                     A+C 0.66   without doubtful 0.77
+new, flags not used at all                                     A+C 0.67   without doubtful 0.78
+
+flags changed in 5 alloys, 3 of them with checked labels:
+  Mo0.235 Nb0.235 Ta0.235 Ti0.059 W0.235               bcc2   -> none   multiphase=0 doubtful=False
+  Mo0.222 Nb0.222 Ta0.222 Ti0.111 W0.222               bcc2   -> none   multiphase=0 doubtful=False
+  Cr0.250 Nb0.250 Ti0.250 W0.250                       bcc2   -> laves  multiphase=0 doubtful=False

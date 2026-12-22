@@ -75,7 +75,7 @@ if __name__ == "__main__":
         db = Database(path(n))
         i = [250, 499, 749]
         hm, gx, sx = gm(db, 1500, "HM_MIX"), gm(db, 1500, "GM_MIX"), gm(db, 1500, "SM_MIX")
-        print(f"\n{n}{' (RHEA9)' if 'LB' in n else ''}: dH at x(W) = .25/.5/.75: " + " ".join(f"{hm[k] / 1e3:.1f}" for k in i) + f" kJ/mol; mixing entropy at x = .5: {sx[499]:.1f} J/mol/K")
+        print(f"\n{n}{' (RHEA9 before)' if 'LB' in n else ''}: dH at x(W) = .25/.5/.75: " + " ".join(f"{hm[k] / 1e3:.1f}" for k in i) + f" kJ/mol; mixing entropy at x = .5: {sx[499]:.1f} J/mol/K")
         gi = R * 1473 * (X * np.log(X) + (1 - X) * np.log(1 - X))
         print("  Gex at x = .25/.5/.75, 1473 K: " + " ".join(f"{q / 1e3:.1f}" for q in (gm(db, 1473, "GM_MIX") - gi)[i]) + " kJ/mol")
         print("  mixing entropy at x = .25/.5/.75 (ideal 4.7 5.8 4.7): " + "; ".join(f"{T} K " + " ".join(f"{q:.1f}" for q in gm(db, T, "SM_MIX")[i]) for T in (300, 1000, 1500, 2000)))

@@ -2,11 +2,11 @@ regime,features,model,evaluated_on,auc,auc_p5,auc_p95,bal_acc,bal_acc_p5,bal_acc
 none,CALPHAD alone,T_solvus/T_solidus; window rule,tiers A + C (checked labels),0.676,0.676,0.676,0.654,0.654,0.654,0.483,0.483,0.483
 none,CALPHAD alone + T0,window rule or T0 > 600 K,tiers A + C (checked labels),,,,0.731,0.731,0.731,0.608,0.608,0.608
 none,CALPHAD score: T0(bcc/hcp),score only,tiers A + C (checked labels),0.569,0.569,0.569,,,,,,
-none,CALPHAD score: Scheil lattice-parameter spread,score only,tiers A + C (checked labels),0.536,0.536,0.536,,,,,,
+none,CALPHAD score: Scheil lattice-parameter spread,score only,tiers A + C (checked labels),0.537,0.537,0.537,,,,,,
 none,CALPHAD alone,T_solvus/T_solidus; window rule,tiers A + C without the doubtful alloys,0.758,0.758,0.758,0.69,0.69,0.69,0.556,0.556,0.556
 none,CALPHAD alone + T0,window rule or T0 > 600 K,tiers A + C without the doubtful alloys,,,,0.786,0.786,0.786,0.702,0.702,0.702
 none,CALPHAD score: T0(bcc/hcp),score only,tiers A + C without the doubtful alloys,0.588,0.588,0.588,,,,,,
-none,CALPHAD score: Scheil lattice-parameter spread,score only,tiers A + C without the doubtful alloys,0.592,0.592,0.592,,,,,,
+none,CALPHAD score: Scheil lattice-parameter spread,score only,tiers A + C without the doubtful alloys,0.593,0.593,0.593,,,,,,
 none,CALPHAD alone,T_solvus/T_solidus; window rule,tier A (curated),0.703,0.703,0.703,0.625,0.625,0.625,0.459,0.459,0.459
 none,CALPHAD alone + T0,window rule or T0 > 600 K,tier A (curated),,,,0.792,0.792,0.792,0.727,0.727,0.727
 none,CALPHAD score: T0(bcc/hcp),score only,tier A (curated),0.66,0.66,0.66,,,,,,
@@ -14,7 +14,7 @@ none,CALPHAD score: Scheil lattice-parameter spread,score only,tier A (curated),
 none,CALPHAD alone,T_solvus/T_solidus; window rule,all,0.71,0.71,0.71,0.665,0.665,0.665,0.409,0.409,0.409
 none,CALPHAD alone + T0,window rule or T0 > 600 K,all,,,,0.716,0.716,0.716,0.49,0.49,0.49
 none,CALPHAD score: T0(bcc/hcp),score only,all,0.546,0.546,0.546,,,,,,
-none,CALPHAD score: Scheil lattice-parameter spread,score only,all,0.575,0.575,0.575,,,,,,
+none,CALPHAD score: Scheil lattice-parameter spread,score only,all,0.574,0.574,0.574,,,,,,
 A+B+C,composition,logistic,tiers A + C (checked labels),0.594,0.56,0.626,0.608,0.552,0.65,0.226,0.099,0.336
 A+B+C,composition,logistic,tiers A + C without the doubtful alloys,0.717,0.682,0.754,0.66,0.606,0.7,0.313,0.192,0.42
 A+B+C,composition,logistic,tier A (curated),0.698,0.628,0.752,0.649,0.594,0.698,0.266,0.157,0.346
@@ -31,81 +31,81 @@ A+B+C,empirical,random_forest,tiers A + C (checked labels),0.531,0.472,0.565,0.5
 A+B+C,empirical,random_forest,tiers A + C without the doubtful alloys,0.65,0.579,0.692,0.558,0.496,0.625,0.176,-0.016,0.367
 A+B+C,empirical,random_forest,tier A (curated),0.646,0.453,0.732,0.53,0.447,0.585,0.096,-0.152,0.368
 A+B+C,empirical,random_forest,all,0.589,0.549,0.617,0.575,0.517,0.618,0.204,0.048,0.346
-A+B+C,calphad,logistic,tiers A + C (checked labels),0.808,0.699,0.856,0.717,0.622,0.8,0.475,0.26,0.65
-A+B+C,calphad,logistic,tiers A + C without the doubtful alloys,0.787,0.643,0.83,0.703,0.624,0.759,0.445,0.299,0.582
-A+B+C,calphad,logistic,tier A (curated),0.743,0.499,0.817,0.679,0.531,0.76,0.364,0.076,0.559
-A+B+C,calphad,logistic,all,0.794,0.722,0.833,0.717,0.655,0.778,0.387,0.274,0.499
-A+B+C,calphad,random_forest,tiers A + C (checked labels),0.722,0.675,0.783,0.653,0.615,0.673,0.446,0.385,0.515
-A+B+C,calphad,random_forest,tiers A + C without the doubtful alloys,0.732,0.648,0.778,0.691,0.642,0.714,0.52,0.455,0.594
-A+B+C,calphad,random_forest,tier A (curated),0.699,0.589,0.771,0.633,0.541,0.667,0.404,0.254,0.535
-A+B+C,calphad,random_forest,all,0.728,0.686,0.778,0.66,0.629,0.687,0.355,0.289,0.401
-A+B+C,calphad without T0,logistic,tiers A + C (checked labels),0.731,0.678,0.784,0.648,0.575,0.743,0.34,0.192,0.53
-A+B+C,calphad without T0,logistic,tiers A + C without the doubtful alloys,0.704,0.635,0.737,0.636,0.588,0.688,0.315,0.172,0.46
-A+B+C,calphad without T0,logistic,tier A (curated),0.606,0.513,0.665,0.564,0.489,0.636,0.148,-0.029,0.337
-A+B+C,calphad without T0,logistic,all,0.732,0.7,0.771,0.667,0.623,0.742,0.304,0.228,0.432
-A+B+C,calphad without T0,random_forest,tiers A + C (checked labels),0.696,0.65,0.761,0.637,0.606,0.654,0.41,0.355,0.483
-A+B+C,calphad without T0,random_forest,tiers A + C without the doubtful alloys,0.71,0.652,0.764,0.672,0.634,0.691,0.48,0.415,0.556
-A+B+C,calphad without T0,random_forest,tier A (curated),0.663,0.562,0.73,0.602,0.531,0.646,0.324,0.139,0.459
-A+B+C,calphad without T0,random_forest,all,0.706,0.677,0.751,0.647,0.619,0.664,0.329,0.275,0.365
-A+B+C,empirical+calphad,logistic,tiers A + C (checked labels),0.791,0.684,0.863,0.673,0.598,0.775,0.378,0.245,0.591
-A+B+C,empirical+calphad,logistic,tiers A + C without the doubtful alloys,0.786,0.639,0.844,0.682,0.613,0.734,0.39,0.266,0.511
-A+B+C,empirical+calphad,logistic,tier A (curated),0.751,0.488,0.851,0.647,0.541,0.732,0.292,0.074,0.452
-A+B+C,empirical+calphad,logistic,all,0.764,0.711,0.809,0.678,0.618,0.752,0.32,0.234,0.442
-A+B+C,empirical+calphad,random_forest,tiers A + C (checked labels),0.684,0.624,0.739,0.639,0.615,0.665,0.437,0.394,0.484
-A+B+C,empirical+calphad,random_forest,tiers A + C without the doubtful alloys,0.738,0.669,0.797,0.673,0.643,0.706,0.507,0.46,0.558
-A+B+C,empirical+calphad,random_forest,tier A (curated),0.742,0.603,0.842,0.605,0.542,0.667,0.376,0.26,0.535
-A+B+C,empirical+calphad,random_forest,all,0.718,0.67,0.754,0.629,0.615,0.653,0.319,0.285,0.37
-A+B+C,composition+empirical+calphad,logistic,tiers A + C (checked labels),0.771,0.65,0.839,0.672,0.607,0.755,0.376,0.256,0.535
-A+B+C,composition+empirical+calphad,logistic,tiers A + C without the doubtful alloys,0.775,0.634,0.832,0.697,0.63,0.733,0.415,0.257,0.51
-A+B+C,composition+empirical+calphad,logistic,tier A (curated),0.725,0.484,0.83,0.67,0.55,0.731,0.33,0.107,0.45
-A+B+C,composition+empirical+calphad,logistic,all,0.748,0.695,0.795,0.683,0.631,0.746,0.337,0.259,0.429
-A+B+C,composition+empirical+calphad,random_forest,tiers A + C (checked labels),0.671,0.625,0.743,0.635,0.615,0.654,0.44,0.392,0.483
-A+B+C,composition+empirical+calphad,random_forest,tiers A + C without the doubtful alloys,0.742,0.676,0.798,0.668,0.642,0.69,0.508,0.458,0.556
-A+B+C,composition+empirical+calphad,random_forest,tier A (curated),0.737,0.614,0.845,0.606,0.542,0.627,0.397,0.26,0.463
-A+B+C,composition+empirical+calphad,random_forest,all,0.708,0.662,0.762,0.629,0.608,0.641,0.338,0.285,0.373
-A+B+C,calphad+scheil,logistic,tiers A + C (checked labels),0.81,0.69,0.861,0.691,0.582,0.775,0.408,0.193,0.571
-A+B+C,calphad+scheil,logistic,tiers A + C without the doubtful alloys,0.801,0.656,0.847,0.699,0.603,0.774,0.417,0.239,0.588
-A+B+C,calphad+scheil,logistic,tier A (curated),0.743,0.498,0.825,0.677,0.509,0.792,0.338,0.02,0.583
-A+B+C,calphad+scheil,logistic,all,0.787,0.703,0.833,0.694,0.607,0.763,0.348,0.198,0.472
-A+B+C,calphad+scheil,random_forest,tiers A + C (checked labels),0.703,0.623,0.751,0.642,0.605,0.665,0.424,0.343,0.484
-A+B+C,calphad+scheil,random_forest,tiers A + C without the doubtful alloys,0.729,0.63,0.79,0.678,0.632,0.706,0.495,0.408,0.558
-A+B+C,calphad+scheil,random_forest,tier A (curated),0.707,0.57,0.797,0.62,0.541,0.667,0.378,0.197,0.535
-A+B+C,calphad+scheil,random_forest,all,0.711,0.65,0.75,0.64,0.614,0.663,0.319,0.263,0.366
-A+B+C,empirical+calphad+scheil,logistic,tiers A + C (checked labels),0.778,0.666,0.854,0.651,0.561,0.748,0.33,0.161,0.512
-A+B+C,empirical+calphad+scheil,logistic,tiers A + C without the doubtful alloys,0.788,0.643,0.842,0.685,0.589,0.756,0.387,0.218,0.53
-A+B+C,empirical+calphad+scheil,logistic,tier A (curated),0.734,0.481,0.828,0.656,0.489,0.771,0.298,-0.023,0.514
-A+B+C,empirical+calphad+scheil,logistic,all,0.751,0.692,0.81,0.661,0.595,0.746,0.291,0.171,0.441
-A+B+C,empirical+calphad+scheil,random_forest,tiers A + C (checked labels),0.654,0.594,0.708,0.634,0.606,0.655,0.431,0.355,0.484
-A+B+C,empirical+calphad+scheil,random_forest,tiers A + C without the doubtful alloys,0.724,0.642,0.781,0.667,0.634,0.692,0.499,0.415,0.558
-A+B+C,empirical+calphad+scheil,random_forest,tier A (curated),0.723,0.61,0.803,0.597,0.542,0.627,0.365,0.26,0.463
-A+B+C,empirical+calphad+scheil,random_forest,all,0.689,0.651,0.734,0.627,0.598,0.655,0.323,0.244,0.4
+A+B+C,calphad,logistic,tiers A + C (checked labels),0.791,0.671,0.847,0.685,0.579,0.783,0.395,0.214,0.594
+A+B+C,calphad,logistic,tiers A + C without the doubtful alloys,0.783,0.644,0.825,0.689,0.616,0.759,0.397,0.278,0.582
+A+B+C,calphad,logistic,tier A (curated),0.737,0.501,0.813,0.663,0.53,0.76,0.314,0.074,0.559
+A+B+C,calphad,logistic,all,0.784,0.707,0.827,0.692,0.631,0.762,0.338,0.245,0.469
+A+B+C,calphad,random_forest,tiers A + C (checked labels),0.72,0.68,0.78,0.65,0.615,0.673,0.439,0.354,0.515
+A+B+C,calphad,random_forest,tiers A + C without the doubtful alloys,0.734,0.654,0.793,0.688,0.642,0.714,0.513,0.417,0.594
+A+B+C,calphad,random_forest,tier A (curated),0.702,0.599,0.782,0.63,0.541,0.667,0.396,0.244,0.535
+A+B+C,calphad,random_forest,all,0.728,0.695,0.772,0.657,0.635,0.68,0.35,0.294,0.39
+A+B+C,calphad without T0,logistic,tiers A + C (checked labels),0.714,0.663,0.771,0.608,0.546,0.717,0.239,0.097,0.463
+A+B+C,calphad without T0,logistic,tiers A + C without the doubtful alloys,0.702,0.641,0.732,0.614,0.55,0.667,0.247,0.102,0.372
+A+B+C,calphad without T0,logistic,tier A (curated),0.6,0.514,0.65,0.535,0.447,0.615,0.077,-0.097,0.243
+A+B+C,calphad without T0,logistic,all,0.722,0.688,0.764,0.64,0.603,0.718,0.249,0.186,0.396
+A+B+C,calphad without T0,random_forest,tiers A + C (checked labels),0.697,0.654,0.75,0.633,0.597,0.656,0.395,0.307,0.468
+A+B+C,calphad without T0,random_forest,tiers A + C without the doubtful alloys,0.714,0.651,0.758,0.668,0.625,0.697,0.465,0.37,0.545
+A+B+C,calphad without T0,random_forest,tier A (curated),0.665,0.585,0.729,0.598,0.531,0.646,0.307,0.136,0.453
+A+B+C,calphad without T0,random_forest,all,0.705,0.672,0.742,0.644,0.616,0.666,0.323,0.272,0.366
+A+B+C,empirical+calphad,logistic,tiers A + C (checked labels),0.773,0.654,0.838,0.65,0.58,0.784,0.326,0.203,0.575
+A+B+C,empirical+calphad,logistic,tiers A + C without the doubtful alloys,0.781,0.642,0.832,0.678,0.601,0.747,0.372,0.212,0.503
+A+B+C,empirical+calphad,logistic,tier A (curated),0.738,0.486,0.839,0.647,0.521,0.761,0.28,0.049,0.483
+A+B+C,empirical+calphad,logistic,all,0.755,0.695,0.798,0.664,0.613,0.767,0.295,0.196,0.455
+A+B+C,empirical+calphad,random_forest,tiers A + C (checked labels),0.677,0.627,0.733,0.64,0.614,0.655,0.44,0.383,0.484
+A+B+C,empirical+calphad,random_forest,tiers A + C without the doubtful alloys,0.737,0.668,0.797,0.674,0.642,0.692,0.51,0.453,0.558
+A+B+C,empirical+calphad,random_forest,tier A (curated),0.741,0.6,0.832,0.607,0.542,0.667,0.385,0.257,0.535
+A+B+C,empirical+calphad,random_forest,all,0.711,0.671,0.749,0.631,0.614,0.653,0.324,0.284,0.383
+A+B+C,composition+empirical+calphad,logistic,tiers A + C (checked labels),0.757,0.634,0.834,0.658,0.602,0.717,0.347,0.213,0.469
+A+B+C,composition+empirical+calphad,logistic,tiers A + C without the doubtful alloys,0.779,0.635,0.83,0.703,0.629,0.757,0.421,0.256,0.531
+A+B+C,composition+empirical+calphad,logistic,tier A (curated),0.722,0.486,0.818,0.664,0.549,0.761,0.315,0.106,0.483
+A+B+C,composition+empirical+calphad,logistic,all,0.742,0.685,0.789,0.673,0.627,0.721,0.318,0.225,0.401
+A+B+C,composition+empirical+calphad,random_forest,tiers A + C (checked labels),0.667,0.606,0.727,0.631,0.606,0.654,0.412,0.355,0.483
+A+B+C,composition+empirical+calphad,random_forest,tiers A + C without the doubtful alloys,0.742,0.665,0.796,0.664,0.634,0.691,0.48,0.415,0.556
+A+B+C,composition+empirical+calphad,random_forest,tier A (curated),0.737,0.607,0.851,0.602,0.531,0.656,0.35,0.139,0.459
+A+B+C,composition+empirical+calphad,random_forest,all,0.703,0.665,0.747,0.627,0.608,0.638,0.33,0.285,0.363
+A+B+C,calphad+scheil,logistic,tiers A + C (checked labels),0.799,0.689,0.849,0.673,0.571,0.758,0.367,0.176,0.522
+A+B+C,calphad+scheil,logistic,tiers A + C without the doubtful alloys,0.8,0.657,0.846,0.697,0.603,0.766,0.401,0.238,0.558
+A+B+C,calphad+scheil,logistic,tier A (curated),0.738,0.507,0.818,0.677,0.508,0.783,0.325,0.018,0.548
+A+B+C,calphad+scheil,logistic,all,0.781,0.7,0.829,0.677,0.601,0.752,0.313,0.179,0.431
+A+B+C,calphad+scheil,random_forest,tiers A + C (checked labels),0.705,0.63,0.753,0.644,0.606,0.673,0.43,0.352,0.515
+A+B+C,calphad+scheil,random_forest,tiers A + C without the doubtful alloys,0.734,0.632,0.787,0.681,0.633,0.714,0.502,0.412,0.594
+A+B+C,calphad+scheil,random_forest,tier A (curated),0.708,0.568,0.8,0.62,0.531,0.667,0.376,0.136,0.535
+A+B+C,calphad+scheil,random_forest,all,0.712,0.657,0.753,0.641,0.612,0.669,0.325,0.272,0.379
+A+B+C,empirical+calphad+scheil,logistic,tiers A + C (checked labels),0.765,0.652,0.825,0.634,0.554,0.7,0.288,0.127,0.437
+A+B+C,empirical+calphad+scheil,logistic,tiers A + C without the doubtful alloys,0.783,0.641,0.835,0.682,0.586,0.757,0.368,0.189,0.529
+A+B+C,empirical+calphad+scheil,logistic,tier A (curated),0.721,0.477,0.816,0.658,0.49,0.772,0.289,-0.022,0.514
+A+B+C,empirical+calphad+scheil,logistic,all,0.745,0.683,0.798,0.65,0.592,0.71,0.267,0.164,0.374
+A+B+C,empirical+calphad+scheil,random_forest,tiers A + C (checked labels),0.654,0.602,0.71,0.63,0.606,0.654,0.415,0.348,0.483
+A+B+C,empirical+calphad+scheil,random_forest,tiers A + C without the doubtful alloys,0.727,0.653,0.787,0.663,0.634,0.69,0.482,0.413,0.556
+A+B+C,empirical+calphad+scheil,random_forest,tier A (curated),0.728,0.62,0.811,0.593,0.531,0.627,0.338,0.139,0.463
+A+B+C,empirical+calphad+scheil,random_forest,all,0.685,0.652,0.732,0.626,0.604,0.649,0.32,0.27,0.391
 A+C only,empirical,logistic,tiers A + C (checked labels),0.321,0.263,0.378,0.365,0.308,0.408,-0.253,-0.359,-0.172
 A+C only,empirical,logistic,tiers A + C without the doubtful alloys,0.394,0.321,0.459,0.409,0.332,0.458,-0.165,-0.3,-0.075
 A+C only,empirical,logistic,tier A (curated),0.498,0.428,0.575,0.459,0.383,0.521,-0.067,-0.191,0.034
 A+C only,empirical,random_forest,tiers A + C (checked labels),0.44,0.389,0.498,0.454,0.418,0.489,-0.111,-0.241,-0.024
 A+C only,empirical,random_forest,tiers A + C without the doubtful alloys,0.523,0.461,0.587,0.47,0.418,0.512,-0.069,-0.225,0.027
 A+C only,empirical,random_forest,tier A (curated),0.584,0.528,0.658,0.509,0.405,0.584,0.013,-0.212,0.149
-A+C only,calphad,logistic,tiers A + C (checked labels),0.761,0.693,0.803,0.707,0.661,0.753,0.397,0.321,0.478
-A+C only,calphad,logistic,tiers A + C without the doubtful alloys,0.76,0.663,0.798,0.691,0.616,0.729,0.356,0.235,0.414
-A+C only,calphad,logistic,tier A (curated),0.697,0.542,0.762,0.641,0.552,0.741,0.237,0.095,0.4
-A+C only,calphad,random_forest,tiers A + C (checked labels),0.631,0.578,0.676,0.536,0.435,0.597,0.073,-0.135,0.194
-A+C only,calphad,random_forest,tiers A + C without the doubtful alloys,0.651,0.587,0.703,0.577,0.458,0.643,0.148,-0.083,0.285
-A+C only,calphad,random_forest,tier A (curated),0.56,0.508,0.595,0.492,0.438,0.524,-0.012,-0.105,0.043
-A+C only,calphad without T0,logistic,tiers A + C (checked labels),0.69,0.661,0.734,0.662,0.616,0.702,0.312,0.222,0.398
-A+C only,calphad without T0,logistic,tiers A + C without the doubtful alloys,0.673,0.63,0.7,0.624,0.582,0.659,0.234,0.167,0.306
-A+C only,calphad without T0,logistic,tier A (curated),0.561,0.514,0.614,0.535,0.478,0.627,0.063,-0.037,0.223
-A+C only,calphad without T0,random_forest,tiers A + C (checked labels),0.617,0.57,0.653,0.525,0.432,0.57,0.049,-0.155,0.146
-A+C only,calphad without T0,random_forest,tiers A + C without the doubtful alloys,0.635,0.571,0.678,0.565,0.446,0.611,0.123,-0.113,0.229
-A+C only,calphad without T0,random_forest,tier A (curated),0.548,0.493,0.597,0.485,0.446,0.523,-0.023,-0.087,0.046
-A+C only,empirical+calphad,logistic,tiers A + C (checked labels),0.7,0.675,0.725,0.591,0.531,0.639,0.177,0.06,0.267
-A+C only,empirical+calphad,logistic,tiers A + C without the doubtful alloys,0.754,0.7,0.787,0.65,0.576,0.712,0.275,0.141,0.381
-A+C only,empirical+calphad,logistic,tier A (curated),0.683,0.648,0.733,0.59,0.5,0.67,0.149,0.0,0.279
-A+C only,empirical+calphad,random_forest,tiers A + C (checked labels),0.567,0.489,0.626,0.509,0.448,0.603,0.016,-0.138,0.224
-A+C only,empirical+calphad,random_forest,tiers A + C without the doubtful alloys,0.645,0.562,0.728,0.535,0.457,0.649,0.071,-0.106,0.303
-A+C only,empirical+calphad,random_forest,tier A (curated),0.633,0.574,0.675,0.531,0.447,0.605,0.057,-0.099,0.194
-A+C only,calphad+scheil,logistic,tiers A + C (checked labels),0.721,0.601,0.778,0.618,0.554,0.656,0.23,0.11,0.304
-A+C only,calphad+scheil,logistic,tiers A + C without the doubtful alloys,0.733,0.578,0.795,0.673,0.571,0.73,0.319,0.142,0.413
-A+C only,calphad+scheil,logistic,tier A (curated),0.683,0.555,0.749,0.636,0.559,0.71,0.226,0.101,0.356
-A+C only,calphad+scheil,random_forest,tiers A + C (checked labels),0.626,0.588,0.68,0.544,0.453,0.587,0.091,-0.101,0.176
-A+C only,calphad+scheil,random_forest,tiers A + C without the doubtful alloys,0.658,0.604,0.72,0.585,0.476,0.637,0.165,-0.049,0.261
-A+C only,calphad+scheil,random_forest,tier A (curated),0.571,0.521,0.626,0.497,0.456,0.552,-0.005,-0.082,0.096
+A+C only,calphad,logistic,tiers A + C (checked labels),0.716,0.656,0.759,0.621,0.557,0.672,0.235,0.112,0.346
+A+C only,calphad,logistic,tiers A + C without the doubtful alloys,0.741,0.667,0.79,0.681,0.604,0.729,0.333,0.197,0.427
+A+C only,calphad,logistic,tier A (curated),0.686,0.561,0.758,0.637,0.54,0.751,0.227,0.072,0.42
+A+C only,calphad,random_forest,tiers A + C (checked labels),0.601,0.551,0.648,0.51,0.423,0.576,0.017,-0.174,0.163
+A+C only,calphad,random_forest,tiers A + C without the doubtful alloys,0.626,0.572,0.691,0.548,0.436,0.626,0.088,-0.134,0.237
+A+C only,calphad,random_forest,tier A (curated),0.552,0.503,0.603,0.479,0.427,0.522,-0.035,-0.121,0.039
+A+C only,calphad without T0,logistic,tiers A + C (checked labels),0.652,0.607,0.682,0.569,0.529,0.602,0.135,0.06,0.2
+A+C only,calphad without T0,logistic,tiers A + C without the doubtful alloys,0.666,0.616,0.704,0.614,0.564,0.664,0.212,0.123,0.295
+A+C only,calphad without T0,logistic,tier A (curated),0.564,0.505,0.616,0.529,0.489,0.565,0.048,-0.019,0.112
+A+C only,calphad without T0,random_forest,tiers A + C (checked labels),0.588,0.542,0.626,0.498,0.396,0.552,-0.009,-0.235,0.1
+A+C only,calphad without T0,random_forest,tiers A + C without the doubtful alloys,0.609,0.559,0.651,0.535,0.405,0.607,0.062,-0.2,0.194
+A+C only,calphad without T0,random_forest,tier A (curated),0.541,0.496,0.585,0.457,0.417,0.501,-0.072,-0.145,0.001
+A+C only,empirical+calphad,logistic,tiers A + C (checked labels),0.635,0.585,0.671,0.577,0.501,0.629,0.145,0.003,0.242
+A+C only,empirical+calphad,logistic,tiers A + C without the doubtful alloys,0.723,0.658,0.766,0.636,0.542,0.702,0.245,0.078,0.361
+A+C only,empirical+calphad,logistic,tier A (curated),0.664,0.638,0.707,0.594,0.489,0.647,0.151,-0.018,0.238
+A+C only,empirical+calphad,random_forest,tiers A + C (checked labels),0.554,0.48,0.609,0.497,0.431,0.594,-0.012,-0.171,0.21
+A+C only,empirical+calphad,random_forest,tiers A + C without the doubtful alloys,0.636,0.55,0.712,0.521,0.44,0.635,0.039,-0.139,0.284
+A+C only,empirical+calphad,random_forest,tier A (curated),0.624,0.566,0.662,0.534,0.457,0.615,0.061,-0.081,0.217
+A+C only,calphad+scheil,logistic,tiers A + C (checked labels),0.643,0.529,0.706,0.625,0.544,0.676,0.24,0.09,0.332
+A+C only,calphad+scheil,logistic,tiers A + C without the doubtful alloys,0.722,0.562,0.79,0.688,0.584,0.753,0.343,0.163,0.455
+A+C only,calphad+scheil,logistic,tier A (curated),0.679,0.557,0.752,0.664,0.559,0.74,0.269,0.101,0.398
+A+C only,calphad+scheil,random_forest,tiers A + C (checked labels),0.605,0.569,0.669,0.535,0.442,0.571,0.068,-0.122,0.136
+A+C only,calphad+scheil,random_forest,tiers A + C without the doubtful alloys,0.648,0.599,0.721,0.576,0.465,0.625,0.143,-0.071,0.229
+A+C only,calphad+scheil,random_forest,tier A (curated),0.572,0.529,0.618,0.482,0.426,0.531,-0.031,-0.131,0.055

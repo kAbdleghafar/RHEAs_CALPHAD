@@ -1,5 +1,5 @@
 
-TiW-96Jon-LB (RHEA9): dH at x(W) = .25/.5/.75: 1.7 1.1 -0.1 kJ/mol; mixing entropy at x = .5: 2.6 J/mol/K
+TiW-96Jon-LB (RHEA9 before): dH at x(W) = .25/.5/.75: 1.7 1.1 -0.1 kJ/mol; mixing entropy at x = .5: 2.6 J/mol/K
   Gex at x = .25/.5/.75, 1473 K: 4.7 5.8 3.9 kJ/mol
   mixing entropy at x = .25/.5/.75 (ideal 4.7 5.8 4.7): 300 K 2.6 2.6 1.9; 1000 K 2.6 2.6 1.9; 1500 K 2.6 2.6 1.9; 2000 K 2.6 2.6 1.9
   bcc gap (at.% W): {1000: (19, 57), 1125: (26, 51), 1200: (33, 44), 1250: 'none', 1300: 'none'} deg C

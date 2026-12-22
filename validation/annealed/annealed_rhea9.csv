@@ -2,7 +2,7 @@ alloy,T_K,process,observed,T_solidus_K,T_solvus_K,first_second_phase,predicted,b
 CrMoNbTi,1673,anneal,BCC,1957.8,1579.7,C15_LAVES,BCC_A2,1.0,0.0,0.0,ok,False,
 CrMoTaTi,1673,anneal,BCC+Laves,1989.1,1694.9,C15_LAVES,BCC_A2+C15_LAVES,0.9652,0.0348,0.0,ok,False,
 CrNbTaTi,1673,anneal,BCC+Sec.,1807.8,1807.8,C15_LAVES,BCC_A2+C15_LAVES,0.8354,0.1646,0.0,ok,False,
-CrNbTiW,1673,anneal,BCC+Sec.,1845.3,1678.1,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,
+CrNbTiW,1673,anneal,BCC+Sec.,1867.2,1651.4,C15_LAVES,BCC_A2,1.0,0.0,0.0,ok,False,
 Cr3NbTiZr,1473,anneal,BCC+Laves,1651.6,1651.6,C15_LAVES,BCC_A2+C15_LAVES,0.1012,0.8988,0.0,ok,False,
 CrNbTiZr,1473,anneal,BCC+Sec.,1648.4,1648.4,C15_LAVES,BCC_A2+C15_LAVES,0.5728,0.4272,0.0,ok,False,
 CrNbTiVZr,1473,anneal,BCC+Sec.,1598.4,1598.4,C15_LAVES,BCC_A2+C15_LAVES,0.6394,0.3606,0.0,ok,False,
@@ -21,13 +21,13 @@ HfNbTaTiZr,773,anneal,2BCC+HCP,2126.6,1207.8,BCC_A2#2,BCC_A2+HCP_A3,0.4484,0.0,0
 Hf15Nb20Ta10Ti30Zr25,1270,anneal,BCC,2039.1,1032.8,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
 Hf28Nb5Ta5Ti35Zr28,1270,anneal,BCC,2004.7,1029.7,HCP_A3,BCC_A2,1.0,0.0,0.0,ok,False,reference attribution uncertain
 MoNbTaTi,1673,anneal,BCC,2520.3,700.0,none above 700 K,BCC_A2,1.0,0.0,0.0,ok,False,
-NbTaTiW,1673,anneal,BCC,2535.9,1392.2,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
-MoNbTaTiW,1673,anneal,BCC,2629.7,1073.4,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
+NbTaTiW,1673,anneal,BCC,2532.8,1226.6,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
+MoNbTaTiW,1673,anneal,BCC,2626.6,917.2,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
 MoNbTaTiZr,1273,anneal,BCC+BCC,2048.4,1517.2,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,
 CrTaVW,1773,sintered,BCC+Laves,2254.7,2007.8,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,
-Cr24Ta24Ti4V24W24,1773,sintered,BCC+Laves,2170.3,1957.8,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,
-Cr23Ta23Ti7V23W23,1773,sintered,BCC+Laves,2120.3,1898.4,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,
-CrMoNbTiW,1273,sintered,BCC+Laves,2142.2,1482.8,C15_LAVES,BCC_A2+C15_LAVES,0.7715,0.2285,0.0,ok,False,
+Cr24Ta24Ti4V24W24,1773,sintered,BCC+Laves,2176.6,1951.6,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,
+Cr23Ta23Ti7V23W23,1773,sintered,BCC+Laves,2129.7,1914.1,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,
+CrMoNbTiW,1273,sintered,BCC+Laves,2154.7,1482.8,C15_LAVES,BCC_A2+C15_LAVES,0.7746,0.2254,0.0,ok,False,
 NbTiVZr,1073,anneal,BCC+HCP+Sec.,1739.1,1164.1,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,"100 h after 24 h at 1473 K, air cooled (full text): Nb-V-rich bcc + Zr-rich hcp + a Ti-rich fcc phase. The paper calls the last one C15 Laves, but its composition Ti56Zr36Nb5V3 is not that of a Laves phase, so it is scored as Sec."
 NbTiVZr,1273,anneal,BCC+HCP+Sec.,1739.1,1164.1,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"100 h after 24 h at 1473 K, air cooled (full text): Nb-V-rich bcc + Zr-rich hcp + a Ti-rich fcc phase. The paper calls the last one C15 Laves, but its composition Ti77Nb9V9Zr5 is not that of a Laves phase, so it is scored as Sec."
 NbTiVZr,1473,anneal,BCC,1739.1,1164.1,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"24 h (full text): single bcc, with a very thin grain-boundary layer and split bcc XRD peaks"

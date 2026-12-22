@@ -1,7 +1,7 @@
 $
-$ Database for Ti-W from S. Jonsson 1996 (Included in LB Vol. 4)
+$ Database for Ti-W from T. Spitaler 2025
 $
-$ S. Jonsson, Z. Metallkd., 87, 784-87(1996).
+$ T. Spitaler, L. Romaner, Calphad, 91, 102872(2025). Made for RHEA9 from TiW-96Jon-LB.
 $
 $ Dataset created 2014.04.06 by Bengt Hallstedt.
 $ 2021.02.05: Modified for use with GES6.
@@ -104,7 +104,7 @@ $
 $ T. Spitaler, L. Romaner, Calphad 91 (2025) 102872 (CC BY 4.0), Table 3, unrounded values.
 $
 $ Assessed there with third-generation unaries (He, W; Hu, Ti), used HERE WITH THE SGTE91 UNARIES of this file.
-$ fcc: same value as hcp, as in 96Jon (not in the paper). Not used in RHEA9: test file, see README.md.
+$ fcc: same value as hcp, as in 96Jon (not in the paper). Used in RHEA9, see README.md.
 $
  PAR  L(LIQUID,TI,W;0),,                +27988;,,                     N 25Spi !
 $

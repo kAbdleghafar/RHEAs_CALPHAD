@@ -1,6 +1,6 @@
 # Ti–W: the five open assessments against measurement and DFT
 
-**Status:** RHEA9 still uses **TiW-96Jon-LB** (Jonsson, Z. Metallkd. 87 (1996) 784). **TiW-25Spi** (Spitaler and Romaner, Calphad 91 (2025) 102872) is recommended as its replacement; nothing has been changed in the database yet.
+**Result:** RHEA9 uses **TiW-25Spi** (Spitaler and Romaner, Calphad 91 (2025) 102872). It replaces TiW-96Jon-LB (Jonsson, Z. Metallkd. 87 (1996) 784).
 
 - Ti–W has a **measured bcc gap**, unlike V–W. Both assessments reproduce it, the solidus and the drawn liquidus about equally well.
 - 25Spi also agrees with the DFT enthalpy and with the measured eutectoid temperature. 96Jon has a bcc enthalpy 5 kJ/mol more positive than DFT at x = 0.5, and 7 kJ/mol at 75 % W.
@@ -18,7 +18,7 @@ Rudy, AFML-TR-65-2 Part V (1969, DTIC AD0689843), Figs. III.A.8.1 and 8.2, read 
 
 ## The assessments (`compare_tiw.py`, `eutectoid.py`)
 
-| | 96Jon (RHEA9) | 93Jon | 93Jin | 98Sau | **25Spi** | reference |
+| | 96Jon (before) | 93Jon | 93Jin | 98Sau | **25Spi (now)** | reference |
 |---|---|---|---|---|---|---|
 | bcc mixing enthalpy at 1500 K, x = 0.25 / 0.5 / 0.75 (kJ/mol) | +1.7 / +1.1 / −0.1 | +0.4 / −2.7 / −5.3 | +2.1 / +0.5 / −1.9 | +1.7 / +1.0 / −0.3 | −0.7 / −3.6 / −7.1 | DFT, corrected: −2.0 / −4.1 / −7.1 |
 | rms against corrected DFT (kJ/mol) | 4.9 | 1.8 | 4.2 | 4.8 | **0.8** | |
@@ -67,9 +67,9 @@ The bcc enthalpy is moved from 96Jon towards DFT; two bcc entropy terms and two 
 - **The full DFT enthalpy fails** on all three with this simple form (25Spi, with T² terms, does not). With three entropy terms the fit improves (solidus 51 K), but the mixing entropy becomes negative at 75 % W (−0.7 J/mol/K), as in 25Spi.
 - **An enthalpy down to about −2.7 kJ/mol is not excluded.** With the shape of 93Jon the melting data fit about as well, but the gap closes 190 K too high and only 0.7 J/mol/K of mixing entropy is left at 75 % W. This is no improvement over 96Jon.
 
-## What a change would do (`alloys_tiw.csv`)
+## Effect on RHEA9 (`alloys_tiw.csv`)
 
-Test copies of RHEA9 with only Ti–W replaced:
+Only Ti–W replaced (93Jon: test copy; 25Spi: now in RHEA9). All 36 binaries are reproduced:
 
 | | 93Jon | **25Spi** |
 |---|---|---|
@@ -78,10 +78,10 @@ Test copies of RHEA9 with only Ti–W replaced:
 | bcc solvus | −256 to +3 K | −186 to +9 K |
 | single-bcc window gained or lost | none | none |
 | 6 annealed entries: class changes | CrNbTiW | CrNbTiW |
-| annealed class accuracy (0.89 now) | 0.88 | 0.88 |
+| annealed class accuracy (0.89 before) | 0.88 | 0.88 |
 
-- **CrNbTiW at 1673 K** (observed bcc + second phase) becomes single bcc: its solvus moves from 1678 to 1651 K with 25Spi. It is right in RHEA9 by only 5 K, so it does not support 96Jon strongly. The choice rests on the binary evidence.
-- The as-cast scores and the ML pipeline have not been rerun.
+- **CrNbTiW at 1673 K** (observed bcc + second phase) becomes single bcc: its solvus moves from 1678 to 1651 K with 25Spi. It was right with 96Jon by only 5 K, so it does not support 96Jon strongly. The choice rests on the binary evidence.
+- **As-cast and ML:** accuracy 0.85 and AUC 0.72 as before. The rule with T0 keeps MCC 0.61; the best trained model has 0.44 (0.47 before).
 
 ## Limits
 
