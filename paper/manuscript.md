@@ -6,14 +6,14 @@ csl: elsevier-with-titles.csl
 link-citations: true
 ---
 
-> **First draft.** Sections 2 and 3 are written. The abstract and Sections 1, 4 and 5 are plans in note form.
+> **First draft.** Sections 1 to 4 are written. The abstract and Section 5 are plans in note form.
 > Numbers come from the result files of the repository; `numbers.txt` recomputes the main scores. Open points are marked **[check]**.
 
 # Abstract
 
 *[Plan, about 200 words. To be written last.]*
 
-- Refractory high-entropy alloys need phase predictions; the databases in common use are commercial, so calculations cannot be repeated or corrected by others.
+- Refractory high-entropy alloys need phase predictions. The usual databases are commercial, and the open ones rest on first-principles energies alone.
 - We present an open database for nine elements: all 36 binaries, 8 phases, 519 parameters, every parameter with its source, rebuilt by a script.
 - Four binaries were refitted and others replaced, because their bcc mixing enthalpy disagreed with DFT or with newer measurements.
 - Tested on 62 as-cast alloys (accuracy 0.85) and 92 heat-treated states (0.88; 47 of 50 right for entries labelled before the calculation).
@@ -22,14 +22,24 @@ link-citations: true
 
 # 1. Introduction
 
-*[Plan]*
+Alloys of several refractory metals in similar amounts, known as refractory high-entropy or complex concentrated alloys, are studied as structural materials for temperatures at which nickel superalloys lose their strength [@Senkov2010; @Miracle2017; @Senkov2018]. Most of them solidify as a disordered bcc phase, but this phase is often not stable at the temperatures of use. HfNbTaTiZr, one of the most studied examples, can decompose during annealing [@Schuh2018; @Poulain2024], and alloys with Cr, V or Zr can form Laves phases [@Senkov2018]. Which phases are stable, and at which temperature the single bcc phase ends, is therefore one of the first questions in the design of such an alloy.
 
-- Refractory high-entropy alloys and why phase stability decides their use [@Senkov2010; @Miracle2017; @Senkov2018].
-- CALPHAD as the standard screening tool [@Lukas2007; @Senkov2015]. Commercial databases such as TCHEA [@Mao2017] cannot be inspected or changed.
-- What is open today: the SGTE collection of binary datasets [@Hallstedt2025] and pycalphad [@Otis2017], but not a merged and tested multicomponent database.
-- Closest work: Liu et al. [@Liu2024npj] combined published assessments for the same nine elements to train a surrogate model. They state that an accurate database was not their goal, and neither the article nor its supplement contains the database file.
-  Marker et al. [@Marker2018] cover Ti–Mo–Nb–Ta–Zr, and Ding et al. [@Ding2025] Ti–Hf–Zr–Nb–Ta. **[check: other open databases, before submission]**
-- Three questions: (i) can the published binaries be merged without changing them; (ii) which binaries are wrong, judged on binary evidence; (iii) how well does the result predict real alloys, as cast and after annealing?
+The usual tool for this question is the CALPHAD method, which describes the Gibbs energy of every phase and extrapolates it from binary and ternary systems to alloys with more elements [@Lukas2007]. It is widely used to screen compositions [@Senkov2015]. The databases made for high-entropy alloys, such as TCHEA [@Mao2017], are commercial. Their users can calculate with them but cannot inspect, correct or redistribute the parameters. This limits more than the access: Liu et al. [@Liu2024npj] report that the data of an earlier study could not be released in full because they were calculated with commercial software, so that its model could not be compared with others.
+
+The parts of an open alternative exist. The SGTE has published its collection of binary datasets under an open licence [@Hallstedt2025], pycalphad provides an open solver [@Otis2017], and assessments of single ternaries and of some multicomponent systems have appeared, such as Ti–Mo–Nb–Ta–Zr [@Marker2018] and Ti–Hf–Zr–Nb–Ta [@Ding2025]. Two groups have covered all nine elements Cr, Hf, Mo, Nb, Ta, Ti, V, W and Zr:
+
+- Liu et al. [@Liu2024npj] combined published assessments of all 36 binaries and a few ternaries to train a surrogate model. They state that a high-accuracy database was not their goal, and neither the article nor its supplement contains the database.
+- Omprakash et al. [@Omprakash2026a; @Omprakash2026b] released RAPTOR, a set of open databases, one for each element system. The solid solutions rest on mixing enthalpies from density functional theory (DFT), and ordered compounds on DFT energies at 0 K. This approach needs no measurements and works for any system. In return it has no liquid phase and no high-temperature hexagonal Laves phases, and by the authors' estimate its miscibility temperatures are typically within 300 K of the measured ones.
+
+What is missing is an open database for these nine elements that keeps the accuracy of the assessed binaries, gives the source of every parameter, and has been tested against measured phases of multicomponent alloys. **[check before submission: search again for new open databases]**
+
+This work presents such a database, RHEA9-SGTE. It answers three questions:
+
+1. Can the published binary assessments be merged into one database without changing any of them?
+2. Which of them are doubtful when they are judged on evidence about the binary itself?
+3. How well does the result predict the phases of real alloys, both as cast and after heat treatment?
+
+We also test whether machine learning on as-cast data adds something to the thermodynamic prediction. The database, the scripts that build it, and the test sets with their references are openly available.
 
 # 2. Methods
 
@@ -80,7 +90,7 @@ Of the 155 endmembers of the merged C15, C14 and C36 phases, 83 have no source. 
 
 ## 2.3 Which binaries were changed, and why
 
-The phase diagram of an isomorphous binary hardly constrains its bcc mixing energy, but this energy decides whether a multicomponent bcc phase separates. We therefore compared the bcc mixing enthalpy of all 36 binaries at *x* = 0.5 with density functional theory (DFT) values for random bcc alloys: the special-quasirandom-structure [@Zunger1990] data of Bokas et al. [@Bokas2021], as distributed with the code of Omprakash et al. [@Omprakash2026a], and, for Hf–Mo–Nb–Ta–Ti–Zr, our own set of 252 cells (PBEsol; ML_RHEAs repository).
+The phase diagram of an isomorphous binary hardly constrains its bcc mixing energy, but this energy decides whether a multicomponent bcc phase separates. We therefore compared the bcc mixing enthalpy of all 36 binaries at *x* = 0.5 with DFT values for random bcc alloys: the special-quasirandom-structure [@Zunger1990] data of Bokas et al. [@Bokas2021], as distributed with the code of Omprakash et al. [@Omprakash2026a], and, for Hf–Mo–Nb–Ta–Ti–Zr, our own set of 252 cells (PBEsol; ML_RHEAs repository).
 
 DFT was used to find doubtful binaries, not to overrule measurements. We followed three rules:
 
@@ -212,6 +222,8 @@ Four more are V–Ti–Cr–Nb–Mo alloys at 1473 K whose reported hcp phase [@
 
 ![**Fig. 3.** Heat-treated alloys: heat-treatment temperature minus the calculated bcc solvus. The vertical spread within each row has no meaning.](figures/fig3_annealed.png){width=14cm}
 
+Twelve alloys were annealed at several temperatures and change from multiphase to single bcc between two of them. Their solvus is thus known within limits, which are 100 to 500 K apart. The calculated solvus lies between the limits for nine alloys. It is too high by at least 12 K for Ti5Nb56Zr39 and by at least 35 K for HfNbTaTiZr, and too low by at least 109 K for NbTiVZr.
+
 Where phase compositions were measured, they can be compared directly (Table 6). In the Ti–Ta–Zr and Ti–Nb–Zr alloys the calculated compositions agree within 7 at.%, and the gaps are slightly too wide. None of these data were used in the database.
 
 **Table 6.** Measured and calculated phase compositions (at.%).
@@ -265,22 +277,77 @@ On the 22 newer alloys, which were added after the rules had been fixed, the win
 
 # 4. Discussion
 
-*[Plan]*
+## 4.1 Equilibrium, casting and what the database can answer
 
-- **What the database can be used for:** whether an alloy can be single bcc below the solidus, solvus temperatures to about ±60–100 K, and bcc phase separation. Not reliable: the type of the second phase in V- and W-containing alloys, and hcp in contaminated alloys.
-- **As cast is not equilibrium:** Table 4 against Table 5. *T*~0~ as a cheap addition.
-- **DFT as a detector of bad binaries:** what worked (the five systems of Table 2) and what did not (Hf and Zr binaries, Laves phases, reference state of Ti).
-- **Independence of the tests:** repeat the points of Section 3.4 openly.
-- **Comparison with other databases.** The authors have no access to a commercial database, so only published calculations can be compared:
-  - HfNbTaTiZr: Ding et al. [@Ding2025] give a bcc solvus of 1303 K, RHEA9 1208 K. The alloy is single bcc at 1173 K [@Poulain2024], so both are too high, RHEA9 by less.
-  - HfNbTaTiWZr: Wang et al. [@Wang2019W] calculate with the commercial TCHEA1 that the bcc phase separates below 2013 K. In RHEA9 it does so from the solidus, 2052 K. Both databases thus agree on two bcc phases, as observed.
-- **Limitations:**
-  - most ternaries are extrapolated;
-  - 83 estimated Laves endmembers;
-  - large negative excess entropies in Mo–V and Ti–W; negative total mixing entropy in W-rich Ti–W;
-  - V–W uncertain by ±2.5 kJ/mol;
-  - no Al, no interstitials, no B2 order;
-  - NbVZr comes out as 100 % Laves at 1373 K, where 72 % is measured [@Li2021].
+The two test sets measure different things. After heat treatment the class is right for 0.88 of the entries, against 0.55 for the guess that every alloy is single bcc. For as-cast alloys the equilibrium rule reaches 0.85, but the same guess already gives 0.79. The database is the same in both cases. The difference is that a cast alloy keeps the bcc phase in which it solidified, unless the second phase is already stable near the solidus, or forms without diffusion.
+
+This explains why all nine as-cast misses have a non-equilibrium origin (Section 3.3). It also means that as-cast alloys, for which most data exist, are a weak test of a thermodynamic database. A high score on them mainly shows that most cast alloys are single bcc. We recommend heat-treated alloys for such tests, although far fewer data exist.
+
+The database can still say more about cast alloys than the equilibrium phases. The condition *T*~0~ > 600 K finds the martensitic alloys at almost no cost, because it needs only the Gibbs energies of bcc and hcp at the alloy composition. It rests on four alloys, however, which all contain Hf, Ti and Zr and come from two studies, and its threshold was chosen on them. It needs a test on new alloys. The trained classifiers did not improve on these two rules (Section 3.6). With 82 curated alloys, of which 26 are multiphase, a small gain could not be detected, so this result does not show that machine learning cannot help.
+
+Table 9 summarises which questions the database can answer, judged by the tests of Section 3.
+
+**Table 9.** Reliability of RHEA9-SGTE for different questions.
+
+| question | reliability | evidence |
+|----------------------------|-------------|--------------------------------|
+| Is the alloy single bcc at a given temperature? | good | 81 of 92 heat-treated entries; 63 of 70 if more than 100 K from the calculated solvus |
+| At which temperature does the single bcc phase end? | fair | inside the measured limits for 9 of 12 alloys; the others are off by at least 12, 35 and 109 K |
+| Which compositions do two bcc phases have? | good for Ti–Ta–Zr and Ti–Nb–Zr | within 7 at.% (Table 6) |
+| Which second phase forms? | poor | 17 of 41; Laves phases with V or W are not stable enough, and hcp stabilised by oxygen is outside the model |
+| Which phases does a cast alloy have? | fair | 57 of 62 with the *T*~0~ rule; solidification segregation is missed |
+
+## 4.2 Comparison with other databases
+
+RAPTOR [@Omprakash2026a; @Omprakash2026b] is open and covers the same elements, so it can be compared on equal terms. We calculated all 92 heat-treated entries with its files and the solver and scoring of this work (Table 10). As a check, this procedure reproduces the result its authors report for 29 heat-treated and sintered alloys: 24 right.
+
+**Table 10.** RHEA9 and RAPTOR on the same heat-treated alloys (class only).
+
+| entries | database | class accuracy | single bcc kept | multiphase found | MCC |
+|--------------|----------|--------------|---------|---------|------|
+| all (92) | RHEA9 | 0.88 (81/92) | 49/51 | 32/41 | 0.76 |
+| | RAPTOR | 0.79 (73/92) | 35/51 | 38/41 | 0.62 |
+| first 45 (42 scored) | RHEA9 | 0.79 (33/42) | 14/15 | 19/27 | 0.61 |
+| | RAPTOR | 0.83 (35/42) | 10/15 | 25/27 | 0.63 |
+| later 58 (50 scored) | RHEA9 | 0.96 (48/50) | 35/36 | 13/14 | 0.90 |
+| | RAPTOR | 0.76 (38/50) | 25/36 | 13/14 | 0.56 |
+
+RHEA9 is right more often, but the two are wrong in different places. RAPTOR finds more of the multiphase alloys and predicts a second phase in 16 of the 51 single-bcc entries; RHEA9 does so in 2. Of the 30 entries on which they differ, RHEA9 is right in 19 and RAPTOR in 11 (*p* = 0.20, exact McNemar test). The overall difference is therefore not statistically significant, and it depends on the choice of alloys: 8 of the 19 are Ti–Nb–Zr alloys. No entry is wrong with both.
+
+The Ti–Nb–Zr alloys show where the assessed binaries help. RAPTOR separates them into two bcc phases up to 1473 K, where single bcc is measured. In Section 2.3 we found the same tendency when the bcc enthalpy of Nb–Zr was shifted to the DFT value: the top of its miscibility gap rose from 1240 to 1710 K. RAPTOR is better where RHEA9 lacks stability, as in NbTiV2Zr, HfNbTiVZr and NbTiVZr. Because the errors differ, the two can be used together: in all 33 entries for which both predict single bcc, single bcc was observed.
+
+A comparison with commercial databases was not possible, because we have no access to one. Published calculations exist for two alloys:
+
+- *HfNbTaTiZr.* Ding et al. [@Ding2025] calculate a bcc solvus of 1303 K, and RHEA9 gives 1208 K. The alloy is single bcc at 1173 K [@Poulain2024], so both values are too high, that of RHEA9 by less. RAPTOR correctly predicts single bcc at 1173 K, but also at 1073 K, where a second phase is reported.
+- *HfNbTaTiWZr.* With the commercial TCHEA1, Wang et al. [@Wang2019W] find that the bcc phase separates below 2013 K. In RHEA9 it does so from the solidus, at 2052 K. Both agree with the two bcc phases observed as cast.
+
+## 4.3 DFT as a test of assessed binaries
+
+Four binaries were refitted and one was replaced because their bcc mixing enthalpy disagreed with DFT. In an isomorphous system the phase diagram fixes the difference between the solid and the liquid, but hardly the energy of either. An assessment can therefore reproduce the diagram and still have the wrong sign of the mixing enthalpy, as we found for Mo–V, V–W and Ti–W. In the binary this has no visible consequence, or only a miscibility gap at temperatures where nobody has measured. In a multicomponent alloy the energies of all pairs add up and decide whether the bcc phase separates. A comparison with DFT is a quick way to find such cases, and we recommend it before binaries are combined into a multicomponent database.
+
+DFT did not replace the assessment, for three reasons:
+
+- Where measured miscibility gaps exist, as in Nb–Zr, the DFT enthalpy contradicts them.
+- For Ti, Zr and Hf the reference state is a problem. Ideal bcc is unstable at 0 K, and for Ti the correction is 5.4 kJ/mol, as large as many of the mixing enthalpies.
+- For the Laves phases the deviations between DFT and the assessed energies reach 9–11 kJ/mol of atoms, several times the 1–4 kJ/mol that separate right from wrong predictions (Section 3.5).
+
+The adopted enthalpies also shift the difficulty to the entropy. With the DFT enthalpy fixed, the melting data require a large negative excess entropy in Mo–V, which leaves only 0.5 J/mol/K of mixing entropy at *x* = 0.5. In W-rich Ti–W the mixing entropy even becomes negative. Such values are unlikely for a random alloy. They may point to short-range order, to errors in the old melting data, or to an enthalpy that changes with temperature. Vibrational calculations or new calorimetry on these two systems could decide between these explanations.
+
+## 4.4 How independent are the tests?
+
+No parameter was fitted to a multicomponent alloy, but the test sets were not without influence. Misses among the first 45 heat-treated entries prompted the checks of V–Zr and Hf–Nb, and one later entry prompted that of Mo–V. The decisions rest on binary and ternary data, yet a reader may fairly ask which score to trust. We suggest two values: 40 of 43 for the entries that were calculated for the first time after their labels had been fixed, and 0.79 for the first 45, which contain more multiphase alloys and more difficult systems. The first is flattered by the many alloys from two well-behaved ternaries, and the second by the changes it prompted. For a new alloy we would expect an accuracy between the two, and a lower one for alloys that contain V together with Cr, Hf or Zr.
+
+The labels limit the test as well. Reported phases depend on annealing time, cooling rate and oxygen content, which are often not given. Several of the remaining misses may be errors of the observation rather than of the calculation, for example the hcp phase reported at 1473 K in V–Ti–Cr–Nb–Mo alloys. We kept such entries in the score, because removing them after the calculation would bias it.
+
+## 4.5 Limitations and further work
+
+- **Ternary systems.** Only three of the 84 ternaries have parameters of their own; the others are extrapolated. The most useful additions are measured Laves compositions and phase fractions in Cr–V–Nb, Cr–V–Ta, Cr–W–Ta and Hf–V–Nb alloys (Section 3.5).
+- **Estimated Laves endmembers.** Of the 155 endmembers, 83 are estimates. Their effect is small for the as-cast alloys (Section 2.2). **[check: the repeat with the final database is running]**
+- **Laves phase amounts.** For NbVZr at 1373 K, RHEA9 gives Laves phase only, where 28 % bcc is measured [@Li2021].
+- **Uncertain binaries.** Besides the entropies of Mo–V and Ti–W, the bcc Gibbs energy of V–W is uncertain by about ±2.5 kJ/mol.
+- **Missing elements and phases.** Al, oxygen, nitrogen and B2 order are not included. Oxygen matters most for the comparison with experiments, because it can stabilise hcp and a second bcc phase in alloys with Hf, Ti and Zr [@Poulain2024].
+
+Because every parameter has a documented source and the database is rebuilt by a script, such changes can be made one at a time, and their effect on all tests can be seen at once. We regard this as the main practical advantage of an open database.
 
 # 5. Conclusions
 

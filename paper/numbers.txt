@@ -23,6 +23,20 @@ later, labels fixed first: accuracy 48/50 = 0.96 (95 % interval 0.87-0.99); alwa
 each alloy system counted once: 0.89
 wrong class: CrNbTiW 1673 K (solvus 1651); NbTiV2Zr 1473 K (solvus 1298); HfNbTiVZr 1173 K (solvus 1042); NbTiVZr 1273 K (solvus 1164); V10Ti35Cr5Nb35Mo15 1473 K (solvus 1027); V15Ti30Cr5Nb35Mo15 1473 K (solvus 992); V15Ti35Cr5Nb30Mo15 1473 K (solvus 961); V5Ti35Cr5Nb40Mo15 1473 K (solvus 1092); HfNbTaTiZr 1173 K (solvus 1208); Ti5.0Nb55.6Zr39.2 1173 K (solvus 1185); Ti20.2V19.0Cr20.2Nb19.9Ta20.8 1473 K (solvus 1451)
 within 100 K of the calculated solvus: 22 entries, 18 right; further away: 70, 63 right
+alloys whose solvus is bracketed by anneals at several temperatures:
+  HfNbTaTiZr: measured 1073-1173 K, calculated 1208 K, outside by +35 K
+  NbTiVZr: measured 1273-1473 K, calculated 1164 K, outside by -109 K
+  Nb2Ti2V2Zr: measured 973-1473 K, calculated 992 K, outside by +0 K
+  NbTiVZr2: measured 973-1473 K, calculated 1264 K, outside by +0 K
+  Ti45.2Ta14.8Zr40.0: measured 973-1173 K, calculated 1120 K, outside by +0 K
+  Ti45.2Ta24.5Zr30.3: measured 1173-1273 K, calculated 1217 K, outside by +0 K
+  Ti43.8Ta36.1Zr20.1: measured 1173-1273 K, calculated 1233 K, outside by +0 K
+  Ti42.3Ta48.2Zr9.5: measured 973-1173 K, calculated 1102 K, outside by +0 K
+  Ti5.0Nb40.2Zr54.5: measured 973-1173 K, calculated 1142 K, outside by +0 K
+  Ti5.0Nb55.6Zr39.2: measured 973-1173 K, calculated 1185 K, outside by +12 K
+  Ti4.9Nb70.1Zr24.7: measured 973-1173 K, calculated 1145 K, outside by +0 K
+  CrMoNbV: measured 1473-1673 K, calculated 1508 K, outside by +0 K
+RAPTOR: accuracy 73/92 = 0.79 (95 % interval 0.70-0.86); false second phase 16/51; right only with RHEA9 19 (Nb-Ti-Zr 8), only with RAPTOR 11
 
 ## As-cast classifier, tiers A + C (82 alloys): ml/results/RESULTS.md
 window rule MCC 0.48, with T0 0.61, AUC of T_solvus/T_solidus 0.68

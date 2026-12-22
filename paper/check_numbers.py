@@ -82,6 +82,18 @@ print("wrong class:", "; ".join(f"{r.alloy} {r.T_K:.0f} K (solvus {r.T_solvus_K:
 near = u[(u.T_K - u.T_solvus_K).abs() <= 100]
 print(f"within 100 K of the calculated solvus: {len(near)} entries, {int(near.ok.sum())} right; further away: {len(u) - len(near)}, {int(u.ok.sum() - near.ok.sum())} right")
 
+print("alloys whose solvus is bracketed by anneals at several temperatures:")
+for al, g in u.groupby("alloy", sort=False):
+    lo, hi, c = g[~g.single].T_K.max(), g[g.single].T_K.min(), g.T_solvus_K.iloc[0]
+    if lo < hi:
+        print(f"  {al}: measured {lo:.0f}-{hi:.0f} K, calculated {c:.0f} K, outside by {max(c - hi, 0) + min(c - lo, 0):+.0f} K")
+r = pd.read_csv(path("validation", "raptor_comparison", "annealed_raptor.csv"))
+assert (r.alloy == d.alloy).all() and (r.T_K == d.T_K).all()
+u["raptor_ok"] = (r.predicted[u.index] == "BCC_A2") == u.single
+only = u[u.ok & ~u.raptor_ok]
+print(f"RAPTOR: accuracy {wilson(int(u.raptor_ok.sum()), len(u))}; false second phase {int((u.single & ~u.raptor_ok).sum())}/{int(u.single.sum())}; "
+      f"right only with RHEA9 {len(only)} (Nb-Ti-Zr {int((only.alloy.map(system) == 'Nb-Ti-Zr').sum())}), only with RAPTOR {int((~u.ok & u.raptor_ok).sum())}")
+
 print("\n## As-cast classifier, tiers A + C (82 alloys): ml/results/RESULTS.md")
 f = pd.read_csv(path("ml", "data", "features.csv"))
 f = f[f.tier.isin(["A", "C"])]
