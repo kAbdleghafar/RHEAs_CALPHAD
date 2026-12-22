@@ -42,7 +42,7 @@ solvus of alloys that contain them (see
 | `build/crti_check/` | Cr–Ti: the eight open assessments compared (polytypes, invariants, Cr₂Ti enthalpy vs PBE), two RHEA9 variants benchmarked. Result: Flores 2024 (harmonised) replaces Saunders 1998. |
 | `build/laves_v/` | Why RHEA9 misses the V- and W-Laves: driving forces, binary checks, endmember sensitivity, and C15 DFT (`dft/`, PBE, 22 cells). Result: a ternary description is needed; DFT is too inaccurate for it; RHEA9 unchanged. |
 | `build/hfnbtatizr_split/` | Why RHEA9 split HfNbTaTiZr at 1173 K: solvus sensitivity to every binary and ternary, tested on Hf–Nb, Hf–Ta, Ta–Ti–Zr and Nb–Ti–Zr data. Hf–Nb replaced (Ghosh 2002); solvus 1288 → 1208 K. |
-| `build/mov_check/` | Mo–V: three assessments compared. RHEA9 now uses Yang et al. 2021, which reproduces the measured bcc gap (closes at 1124 K). Includes all 36 binaries against DFT. |
+| `build/mov_check/` | Mo–V: three assessments compared. RHEA9 now uses Yang et al. 2021: closest to DFT and to the melting data. Its low-temperature bcc gap is doubtful. Includes all 36 binaries against DFT. |
 | `build/hcp_nbtivzr/` | The hcp phase reported in annealed NbTiVZr alloys: not an equilibrium phase of the metals. No hcp parameter; RHEA9 unchanged. |
 | `build/vzr_ternary/` | V–Zr, Nb–V–Zr and Ti–V–Zr fitted to or taken from published ternary data (Sun 2024, Cui 2016). Adopted in RHEA9. |
 | `validation/binary_reproduction.csv` | The result: 15 binaries, 0 mismatches. |

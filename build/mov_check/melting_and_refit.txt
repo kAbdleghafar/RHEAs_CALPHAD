@@ -1,0 +1,17 @@
+MoV-02Bra              solidus rms   20 K (mean -4), liquidus rms   21 K (mean -15)
+MoV-99Zhe              solidus rms   16 K (mean +11), liquidus rms   37 K (mean -36)
+MoV-21Yan              solidus rms   17 K (mean +3), liquidus rms   14 K (mean -0)
+
+trial A, DFT enthalpy, no excess entropy: L0(liquid) = -38.7, L1(liquid) = -1.5 kJ/mol
+trial A                solidus rms   36 K (mean +33), liquidus rms   35 K (mean -34)
+
+trial B, DFT enthalpy + entropy term: L0(bcc) = -37600 + 21.02 T; L0(liquid) = 15.2, L1(liquid) = 4.7 kJ/mol
+trial B                solidus rms   12 K (mean +3), liquidus rms   12 K (mean -3)
+
+bcc excess Gibbs energy at x = 0.5 (kJ/mol):
+  873 K: 21Yan  -0.8   trial B  -4.8   02Bra   4.8
+  1123 K: 21Yan  -0.0   trial B  -3.5   02Bra   4.8
+  1273 K: 21Yan   0.5   trial B  -2.7   02Bra   4.8
+  1473 K: 21Yan   1.1   trial B  -1.7   02Bra   4.8
+  1673 K: 21Yan   1.8   trial B  -0.6   02Bra   4.8
+  2500 K: 21Yan   4.5   trial B   3.7   02Bra   4.8
