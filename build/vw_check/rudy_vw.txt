@@ -1,0 +1,45 @@
+x(W) points  [0.05, 0.1, 0.2, 0.3, 0.5, 0.6, 0.8] 
+solidus (K)  [2248.0, 2286.0, 2379.0, 2462.0, 2639.0, 2729.0, 3007.0] 
+collapse (K) [2282.0, 2443.0, 2499.0, 2566.0, 2780.0, 2878.0, 3222.0]
+x(W) drawn   [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9] 
+solidus (K)  [2343.0, 2421.0, 2507.0, 2604.0, 2711.0, 2840.0, 3021.0, 3290.0] 
+liquidus (K) [2546.0, 2699.0, 2847.0, 2986.0, 3124.0, 3264.0, 3403.0, 3551.0] 
+
+VW-05Bra (RHEA9)
+  against points: solidus rms  57 K (mean  -25) [-33, -38, -60, -66, -54, -15, 93], liquidus rms 158 K (mean  +73) [-46, -141, -37, 75, 200, 257, 202]
+  against drawn : solidus rms  46 K (mean  +14) [-24, -25, -25, -20, 3, 42, 79, 84], liquidus rms  39 K (mean  -15) [-84, -58, -32, -6, 11, 18, 20, 10]
+VW-05Hua
+  against points: solidus rms  39 K (mean   -2) [-27, -25, -35, -29, -6, 24, 81], liquidus rms 160 K (mean  +82) [-33, -123, -26, 75, 206, 267, 206]
+  against drawn : solidus rms  43 K (mean  +36) [1, 12, 21, 29, 42, 58, 66, 61], liquidus rms  38 K (mean  -10) [-73, -58, -32, 0, 21, 26, 24, 10]
+trial (fit_vw.py)
+  against points: solidus rms  45 K (mean  -13) [-32, -35, -50, -47, -19, 15, 79], liquidus rms 162 K (mean  +75) [-45, -140, -38, 69, 206, 268, 207]
+  against drawn : solidus rms  39 K (mean  +26) [-15, -5, 5, 15, 33, 55, 65, 56], liquidus rms  43 K (mean  -12) [-86, -63, -34, 0, 22, 28, 26, 10]
+trial, liquid refitted to Rudy's solidus
+  against points: solidus rms  15 K (mean   +8) [-7, 10, 18, 25, 13, 13, -14], liquidus rms  66 K (mean  +40) [23, -57, 8, 44, 58, 102, 103]
+  against drawn : solidus rms  51 K (mean  +21) [54, 66, 63, 48, 31, 10, -28, -76], liquidus rms 107 K (mean  -98) [-40, -89, -131, -148, -144, -120, -78, -37] 
+
+fits, L0(bcc) = H + B T
+points H  -24.9          B =  6.62; liquid -24987, 12522; rms solidus  22 K, liquidus  34 K; mixing entropy left  4.1 J/mol/K; Gex(0.5) at 1473 K -3.8 kJ/mol
+points H  -20.0          B =  5.35; liquid -23543, 13123; rms solidus  22 K, liquidus  34 K; mixing entropy left  4.4 J/mol/K; Gex(0.5) at 1473 K -3.0 kJ/mol
+points H  -30.0          B =  8.01; liquid -26306, 11869; rms solidus  23 K, liquidus  34 K; mixing entropy left  3.8 J/mol/K; Gex(0.5) at 1473 K -4.5 kJ/mol
+drawn  H  -24.9          B = 15.74; liquid 5604, -4539; rms solidus  13 K, liquidus  14 K; mixing entropy left  1.8 J/mol/K; Gex(0.5) at 1473 K -0.4 kJ/mol
+drawn  H  -20.0          B = 14.33; liquid 6577, -3580; rms solidus  12 K, liquidus  13 K; mixing entropy left  2.2 J/mol/K; Gex(0.5) at 1473 K 0.3 kJ/mol
+drawn  H  -30.0          B = 17.19; liquid 4553, -5542; rms solidus  15 K, liquidus  16 K; mixing entropy left  1.5 J/mol/K; Gex(0.5) at 1473 K -1.2 kJ/mol
+limit  H  -24.9          B = 18.82; liquid 18925, -5240; rms solidus   8 K, liquidus   3 K; mixing entropy left  1.1 J/mol/K; Gex(0.5) at 1473 K 0.7 kJ/mol
+limit  H  -20.0          B = 17.08; liquid 18081, -3037; rms solidus   8 K, liquidus   2 K; mixing entropy left  1.5 J/mol/K; Gex(0.5) at 1473 K 1.3 kJ/mol
+limit  H  -30.0          B = 20.71; liquid 20375, -7896; rms solidus   8 K, liquidus   2 K; mixing entropy left  0.6 J/mol/K; Gex(0.5) at 1473 K 0.1 kJ/mol
+points H  -24.9 V offset B =  5.97; liquid -27260, 12015; rms solidus  23 K, liquidus  35 K; mixing entropy left  4.3 J/mol/K; Gex(0.5) at 1473 K -4.0 kJ/mol
+drawn  H  -24.9 V offset B = 15.47; liquid 4295, -4917; rms solidus  15 K, liquidus  16 K; mixing entropy left  1.9 J/mol/K; Gex(0.5) at 1473 K -0.5 kJ/mol
+limit  H  -24.9 V offset B = 18.81; liquid 19250, -7495; rms solidus  11 K, liquidus   3 K; mixing entropy left  1.1 J/mol/K; Gex(0.5) at 1473 K 0.7 kJ/mol
+points H  -24.9          B =  0.00 fixed; liquid -43058, 15561; rms solidus  27 K, liquidus  37 K; mixing entropy left  5.8 J/mol/K; Gex(0.5) at 1473 K -6.2 kJ/mol
+points H  -24.9          B =  6.00 fixed; liquid -26673, 12748; rms solidus  22 K, liquidus  34 K; mixing entropy left  4.3 J/mol/K; Gex(0.5) at 1473 K -4.0 kJ/mol
+points H  -24.9          B = 12.00 fixed; liquid -10430, 11160; rms solidus  32 K, liquidus  35 K; mixing entropy left  2.8 J/mol/K; Gex(0.5) at 1473 K -1.8 kJ/mol
+points H  -24.9          B = 18.00 fixed; liquid 5313, 12021; rms solidus  63 K, liquidus  47 K; mixing entropy left  1.3 J/mol/K; Gex(0.5) at 1473 K 0.4 kJ/mol
+drawn  H  -24.9          B =  0.00 fixed; liquid -39131, 3121; rms solidus 101 K, liquidus 103 K; mixing entropy left  5.8 J/mol/K; Gex(0.5) at 1473 K -6.2 kJ/mol
+drawn  H  -24.9          B =  6.00 fixed; liquid -22214, -2193; rms solidus  75 K, liquidus  76 K; mixing entropy left  4.3 J/mol/K; Gex(0.5) at 1473 K -4.0 kJ/mol
+drawn  H  -24.9          B = 12.00 fixed; liquid -5127, -5252; rms solidus  34 K, liquidus  40 K; mixing entropy left  2.8 J/mol/K; Gex(0.5) at 1473 K -1.8 kJ/mol
+drawn  H  -24.9          B = 18.00 fixed; liquid 12065, -2680; rms solidus  36 K, liquidus  17 K; mixing entropy left  1.3 J/mol/K; Gex(0.5) at 1473 K 0.4 kJ/mol
+limit  H  -24.9          B =  0.00 fixed; liquid -42878, 15138; rms solidus  28 K, liquidus  33 K; mixing entropy left  5.8 J/mol/K; Gex(0.5) at 1473 K -6.2 kJ/mol
+limit  H  -24.9          B =  6.00 fixed; liquid -26176, 11505; rms solidus  20 K, liquidus  27 K; mixing entropy left  4.3 J/mol/K; Gex(0.5) at 1473 K -4.0 kJ/mol
+limit  H  -24.9          B = 12.00 fixed; liquid -8021, 6462; rms solidus  15 K, liquidus  21 K; mixing entropy left  2.8 J/mol/K; Gex(0.5) at 1473 K -1.8 kJ/mol
+limit  H  -24.9          B = 18.00 fixed; liquid 14782, -2881; rms solidus   8 K, liquidus   7 K; mixing entropy left  1.3 J/mol/K; Gex(0.5) at 1473 K 0.4 kJ/mol

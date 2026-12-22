@@ -56,12 +56,15 @@ This is our reading of the paper, not a disproof. TEM satellites after 1 h at 87
 
 - **Neutron data do not settle it.** Delaire & Fultz, Phys. Rev. Lett. 97 (2006) 245701, measured the vibrational entropy of V with 6 % of other metals, but not Mo. Their electronegativity trend would give Mo an entropy term of about 23 J/mol/K, close to the fit;
   their trend with the number of d electrons gives about zero (measured for Cr: small).
+- **Rudy's original figure does not remove the doubt** (`rudy_curves.py`; AFML-TR-65-2 Part V, DTIC AD0689843, Fig. III.A.25.2). It confirms the points read from Yang et al. (within 10 K). But the "liquidus" points are temperatures at which the specimen collapsed,
+  a lower limit of the liquidus. Rudy's own curves run outside the points: freezing range 154 K on average instead of 84 K. Fitted to them, B is 24.8 and the mixing entropy left is **−0.4 J/mol/K**, which is not physical; with collapse as a lower limit only, B is 22.2 (0.2 left).
+  So the melting data ask for a large entropy term in every reading, and they cannot show whether it is real or comes from the way the freezing range was measured.
 - Segregation makes a measured solidus come out too low, and so the freezing range too wide. The real entropy term may therefore be smaller, and the bcc more stable, than used here.
 - With B = 14, CrMoNbV would be single bcc at 1473 K and C15 still 3.8 kJ/mol short (`crmonbv.txt`). The error of this choice is about 2–3 kJ/mol at x = 0.5 in the binary.
 
 ## Limits
 
-- The experimental papers of Rudy (1969) and Brewer & Lamoreaux (1980, excess Gibbs energies) were not reachable (Rudy: AFML-TR-65-2 Part V, DTIC AD0689843); Rudy's points come from a figure.
+- Brewer & Lamoreaux (1980, excess Gibbs energies) was not reachable. Rudy (1969) is a figure without text on Mo–V: no alloy preparation or error of the freezing range is given.
 - No measured mixing enthalpy, heat capacity or activity is known here. An activity measurement, or phonon calculations of the bcc alloy, would test the entropy term.
 - fcc and hcp Mo–V interactions are zero, as in the published sets.
 
