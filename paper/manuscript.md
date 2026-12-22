@@ -2,6 +2,7 @@
 title: "RHEA9-SGTE: an open CALPHAD database for refractory high-entropy alloys of Cr, Hf, Mo, Nb, Ta, Ti, V, W and Zr, tested against as-cast and annealed alloys"
 author: "[authors and affiliations: to be completed]"
 bibliography: references.bib
+csl: elsevier-with-titles.csl
 link-citations: true
 ---
 
@@ -43,28 +44,28 @@ RHEA9-SGTE describes the liquid and seven solid phases (bcc, hcp, fcc, the C14, 
 
 Solution phases are described with Redlich–Kister polynomials, and the binaries are extrapolated to higher-order systems by the Muggianu method [@Muggianu1975]. Bcc is modelled as disordered; B2 order is not included.
 
-**Table 1.** Binary descriptions in RHEA9-SGTE. H: Laves phases harmonised; T: transcribed here; R: refitted here. *[To be converted to numbered references.]*
+**Table 1.** Binary descriptions in RHEA9-SGTE. H: Laves phases harmonised; T: transcribed here; R: refitted here.
 
 | System | Source | System | Source |
-|------|----------------|------|----------------|
-| Cr–Hf (H) | Pavlů 2010 [@Pavlu2010] | Mo–Ta (R) | this work, from Kaufman 1991 [@Kaufman1991] |
-| Cr–Mo | Frisk, Gustafson 1988 | Mo–Ti (R) | this work, from Saunders 1998 [@Saunders1998] |
-| Cr–Nb | Costa Neto 1993 | Mo–V (R) | this work, from Yang 2021 [@Yang2021] |
-| Cr–Ta | Dupin, Ansara 1993 | Mo–W | Gustafson 1988 |
-| Cr–Ti (H) | Flores 2024 [@Flores2024] | Mo–Zr | Jerlerud Pérez, Sundman 2003 |
-| Cr–V | Lee 1992 | Nb–Ta | Xiong 2004 [@Xiong2004] |
-| Cr–W | Gustafson 1988 | Nb–Ti | Zhang 2001 |
-| Cr–Zr | Zeng 1998 | Nb–V | Hari Kumar 1994 |
-| Hf–Mo | Shao 2002 | Nb–W | Huang, Selleby 1997 |
-| Hf–Nb | Ghosh 2002 [@Ghosh2002] | Nb–Zr | Fernández Guillermet 1991 |
-| Hf–Ta | Fernández Guillermet 1995 | Ta–Ti | Saunders 1998 [@Saunders1998] |
-| Hf–Ti | Bittermann, Rogl 1997 | Ta–V | Danon, Servant 2004 |
-| Hf–V | Servant 2005 [@Servant2005] | Ta–W | Kaufman 2001 |
-| Hf–W | Shao 2002 | Ta–Zr | Fernández Guillermet 1995 |
-| Hf–Zr | Bittermann, Rogl 2002 | Ti–V | Ghosh 2002 (J. Phase Equilib.) |
-| Mo–Nb | Chevalier 1980 | Ti–W (T) | Spitaler, Romaner 2025 [@Spitaler2025] |
-| V–W (R) | this work, from Bratberg 2005 [@Bratberg2005] | Ti–Zr | Hari Kumar 1994 |
-| V–Zr (T) | Cui 2016 [@Cui2016] | W–Zr (H) | Chevalier 2005 |
+|--------|---------------|--------|---------------|
+| Cr–Hf (H) | Pavlů et al. [@Pavlu2010] | Mo–V (R) | this work, from Yang et al. [@Yang2021] |
+| Cr–Mo | Frisk, Gustafson [@Frisk1988] | Mo–W | Gustafson [@Gustafson1988b] |
+| Cr–Nb | Costa Neto et al. [@CostaNeto1993] | Mo–Zr | Jerlerud Pérez, Sundman [@Jerlerud2003] |
+| Cr–Ta | Dupin, Ansara [@Dupin1993] | Nb–Ta | Xiong et al. [@Xiong2004] |
+| Cr–Ti (H) | Flores et al. [@Flores2024] | Nb–Ti | Zhang et al. [@Zhang2001] |
+| Cr–V | Lee [@Lee1992] | Nb–V | Hari Kumar et al. [@HariKumar1994a] |
+| Cr–W | Gustafson [@Gustafson1988a] | Nb–W | Huang, Selleby [@HuangSelleby1997] |
+| Cr–Zr | Zeng et al. [@Zeng1998] | Nb–Zr | Fernández Guillermet [@Guillermet1991] |
+| Hf–Mo | Shao [@Shao2002] | Ta–Ti | Saunders [@Saunders1998] |
+| Hf–Nb | Ghosh et al. [@Ghosh2002] | Ta–V | Danon, Servant [@Danon2004] |
+| Hf–Ta | Fernández Guillermet [@Guillermet1995a] | Ta–W | Kaufman et al. [@Kaufman2001] |
+| Hf–Ti | Bittermann, Rogl [@Bittermann1997] | Ta–Zr | Fernández Guillermet [@Guillermet1995b] |
+| Hf–V | Servant [@Servant2005] | Ti–V | Ghosh [@Ghosh2002b] |
+| Hf–W | Shao [@Shao2002] | Ti–W (T) | Spitaler, Romaner [@Spitaler2025] |
+| Hf–Zr | Bittermann, Rogl [@Bittermann2002] | Ti–Zr | Hari Kumar et al. [@HariKumar1994b] |
+| Mo–Nb | Chevalier [@Chevalier1980] | V–W (R) | this work, from Bratberg [@Bratberg2005] |
+| Mo–Ta (R) | this work, from Kaufman [@Kaufman1991] | V–Zr (T) | Cui et al. [@Cui2016] |
+| Mo–Ti (R) | this work, from Saunders [@Saunders1998] | W–Zr (H) | Chevalier [@Chevalier2005] |
 
 ## 2.2 Merging and the Laves phases
 
@@ -92,12 +93,12 @@ Several checks were started because a multicomponent alloy was predicted wrongly
 **Table 2.** Binaries changed because of their bcc mixing energy. ΔH and S are the bcc mixing enthalpy and mixing entropy at *x* = 0.5 (the ideal S is 5.8 J/mol/K). Temperature-dependent interactions in J/mol, T in K.
 
 | System | bcc interaction | ΔH before → now (kJ/mol) | DFT (kJ/mol) | S left (J/mol/K) | fitted to |
-|------|----------------|-----------|---------|-------|----------------------|
+|--------|----------------|-----------|---------|---------|----------------------|
 | Mo–Ti | L0 = −32421 + 6.99 T; L1 = −12930 | +0.5 → −8.1 | −7 to −9 ^a^ | 4.0 | DFT; median phase boundaries of eight assessments (rms 9 K) |
 | Mo–Ta | L0 = −44707 + 3.01 T; L1 = +3886 | −4.8 → −11.2 | −10.9 to −15.6 | 5.0 | DFT; excess Gibbs energy at 1200 K; median liquidus and solidus (rms 13 K) |
-| Mo–V | L0 = −37600 + 21.02 T | +4.8 → −9.4 | −9.1 to −9.8 | 0.5 | DFT; solidus and liquidus of Rudy (rms 12 and 12 K) |
-| V–W | L0 = −24900 + 11.94 T | +4.5 → −6.2 | −6.2 | 2.8 | DFT; solidus of Rudy (rms 15 K) |
-| Ti–W | Spitaler and Romaner 2025 | +1.1 → −3.6 | −4.1 ^b^ | 0.6 | published assessment |
+| Mo–V | L0 = −37600 + 21.02 T | +4.8 → −9.4 | −9.1 to −9.8 | 0.5 | DFT; solidus and liquidus of Rudy [@Rudy1969] (rms 12 and 12 K) |
+| V–W | L0 = −24900 + 11.94 T | +4.5 → −6.2 | −6.2 | 2.8 | DFT; solidus of Rudy [@Rudy1969] (rms 15 K) |
+| Ti–W | Spitaler, Romaner [@Spitaler2025] | +1.1 → −3.6 | −4.1 ^b^ | 0.6 | published assessment |
 
 ^a^ Relative to a fitted bcc Ti reference. The data of Bokas et al. give −14.1 kJ/mol relative to ideal bcc Ti (see text).
 ^b^ Ångqvist et al. [@Angqvist2019], corrected to real bcc Ti.
@@ -270,7 +271,9 @@ On the 22 newer alloys, which were added after the rules had been fixed, the win
 - **As cast is not equilibrium:** Table 4 against Table 5. *T*~0~ as a cheap addition.
 - **DFT as a detector of bad binaries:** what worked (the five systems of Table 2) and what did not (Hf and Zr binaries, Laves phases, reference state of Ti).
 - **Independence of the tests:** repeat the points of Section 3.4 openly.
-- **Comparison with other databases** on the same alloys: Ding et al. [@Ding2025] give an HfNbTaTiZr solvus of 1303 K, against 1208 K here. A comparison with a commercial database would strengthen the paper. **[check: is one available?]**
+- **Comparison with other databases.** The authors have no access to a commercial database, so only published calculations can be compared:
+  - HfNbTaTiZr: Ding et al. [@Ding2025] give a bcc solvus of 1303 K, RHEA9 1208 K. The alloy is single bcc at 1173 K [@Poulain2024], so both are too high, RHEA9 by less.
+  - HfNbTaTiWZr: Wang et al. [@Wang2019W] calculate with the commercial TCHEA1 that the bcc phase separates below 2013 K. In RHEA9 it does so from the solidus, 2052 K. Both databases thus agree on two bcc phases, as observed.
 - **Limitations:**
   - most ternaries are extrapolated;
   - 83 estimated Laves endmembers;
