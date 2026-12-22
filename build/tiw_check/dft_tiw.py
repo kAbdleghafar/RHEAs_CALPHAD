@@ -8,6 +8,7 @@ DFT: Angqvist et al., Phys. Rev. Materials 3 (2019) 073605 (arXiv:1904.04814), c
 x(W) = 0.5 (their Eq. 6, an assumption). "Corrected" = with this term, relative to real bcc Ti, comparable with the SGTE bcc Ti of an assessment.
 Fits: bcc enthalpy fixed, entropy terms L0, L1 (and L2) of the bcc and two liquid terms fitted to Rudy's gap (top 1250 C near 33 % W; 20-50 % at 1125 C, read from the dashed curve)
 and solidus; the liquidus must not be below the collapse points.
+The fits here use entropy terms constant in T. TiW-25Spi (Spitaler & Romaner 2025) fits DFT and experiment together with additional T^2 terms.
 """
 import os
 import sys
@@ -18,7 +19,7 @@ import numpy as np
 from pycalphad import Database, calculate
 from scipy.optimize import brentq, fsolve, least_squares
 
-from compare_tiw import COL, DRAWN, ONE, SOL, TWO, X, gm, melting
+from compare_tiw import COL, DRAWN, ONE, SETS, SOL, TWO, X, gm, path
 
 warnings.filterwarnings("ignore")
 R, F = 8.314462, 96.485
@@ -123,8 +124,8 @@ if __name__ == "__main__":
     print("bcc mixing enthalpy at x(W) = .25 / .5 / .75, kJ/mol")
     for n, h in (("DFT, relative to static bcc Ti (1600 K)", E), ("DFT, corrected to real bcc Ti", HC)):
         print(f"  {n:42s}" + " ".join(f"{np.interp(c, C, h) / 1e3:6.1f}" for c in (.25, .5, .75)))
-    for n in ("TiW-96Jon-LB", "TiW-93Jon", "TiW-93Jin", "TiW-98Sau"):
-        d = Database(os.path.join(sys.argv[1], n + ".tdb"))
+    for n in SETS:
+        d = Database(path(n))
         h = gm(d, 1500, "HM_MIX")
         print(f"  {n:42s}" + " ".join(f"{h[k] / 1e3:6.1f}" for k in i) + f"   rms against corrected DFT {np.sqrt(((np.interp(C, X, h) - HC) ** 2).mean()) / 1e3:.1f}")
     print("  corrected DFT as Redlich-Kister L0..L3:", HL.round().tolist(), " rms", round(float(np.sqrt(((P(C, 4) @ HL - HC) ** 2).mean()))), "J/mol")

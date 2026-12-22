@@ -1,12 +1,11 @@
-"""Ti-rich side of the four Ti-W assessments: bcc -> hcp + (W) and W in hcp Ti.   python eutectoid.py SGTE_DATASET_DIR"""
-import os
-import sys
-
+"""Ti-rich side of the five Ti-W assessments: bcc -> hcp + (W) and W in hcp Ti.   python eutectoid.py SGTE_DATASET_DIR"""
 import numpy as np
 from pycalphad import Database, equilibrium, variables as v
 
-for n in ("TiW-96Jon-LB", "TiW-93Jon", "TiW-93Jin", "TiW-98Sau"):
-    db = Database(os.path.join(sys.argv[1], n + ".tdb"))
+from compare_tiw import SETS, path
+
+for n in SETS:
+    db = Database(path(n))
     out = []
     for T in np.arange(1155, 900, -5.):
         e = equilibrium(db, ["TI", "W", "VA"], ["BCC_A2", "HCP_A3"], {v.X("W"): .3, v.T: T, v.P: 101325, v.N: 1})

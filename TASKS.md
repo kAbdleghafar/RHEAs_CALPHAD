@@ -79,8 +79,8 @@ compensate for binary errors.
      Open: the entropy term is large (0.5 J/mol/K of mixing entropy left at x = 0.5). Rudy (1969) was read and does not settle it (Rudy's own curves would need an even larger term). Activity data or phonon calculations would test it.
    - **V–W: done** (`build/vw_check/`). RHEA9 uses a refit (DFT enthalpy, liquid from the solidus of Rudy 1969, no bcc gap). No scored prediction changes.
      Open: the bcc excess Gibbs energy is uncertain by about ±2.5 kJ/mol, because the liquidus is.
-   - **Ti–W: checked, unchanged** (`build/tiw_check/`). RHEA9 keeps Jonsson 1996: it matches the bcc gap and melting data of Rudy (1969); the DFT enthalpy does not fit them.
-     Open: read Spitaler and Romaner, Calphad (2025), doi 10.1016/j.calphad.2025.102872, a new assessment that combines measurements and DFT.
+   - **Ti–W: checked, decision open** (`build/tiw_check/`). RHEA9 has Jonsson 1996, which matches the bcc gap and melting data of Rudy (1969) but not DFT. Spitaler and Romaner (2025) matches both and is recommended.
+     If adopted: rebuild, rerun all checks (26 as-cast/ML alloys, 6 annealed entries). CrNbTiW at 1673 K would become a miss.
    - **CrMoNbV C15** (measured at 1373–1473 K) is 4–4.5 kJ/mol short of stable: see item 4.
    - More data still useful: Mo + V, W, Hf + V. Leads: Metals 13 (2023) 343 (HfₓTi₁₋ₓNbVZr, one month at 873 K), Cao et al. (HfNbTiZr, 100 h).
 10. **Curation of the as-cast set: done as far as reachable** (`validation/curation/`).

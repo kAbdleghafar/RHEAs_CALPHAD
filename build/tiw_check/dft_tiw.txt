@@ -5,6 +5,7 @@ bcc mixing enthalpy at x(W) = .25 / .5 / .75, kJ/mol
   TiW-93Jon                                    0.4   -2.7   -5.3   rms against corrected DFT 1.8
   TiW-93Jin                                    2.1    0.5   -1.9   rms against corrected DFT 4.2
   TiW-98Sau                                    1.7    1.0   -0.3   rms against corrected DFT 4.8
+  TiW-25Spi                                   -0.7   -3.6   -7.1   rms against corrected DFT 0.8
   corrected DFT as Redlich-Kister L0..L3: [-16134.0, 26647.0, -32725.0, 101.0]  rms 44 J/mol
   with ideal entropy only this gives a bcc gap up to 1420 K at 41 at.% W (paper: 1360 K, 39 %; Rudy: about 1523 K, 33 %)
 

@@ -89,7 +89,7 @@ This is our reading of the paper, not a disproof. TEM satellites after 1 h at 87
 | **V–W** | +4.5 | −6.2 | same pattern as the first Mo–V: VW-05Bra also has a calculated bcc gap (below about 1070 K). The other open assessment, VW-05Hua, gives −9.7 and no gap. Checked in `../vw_check/`. |
 | Cr–Zr | +4.1 | +26 | little mutual solubility, so the value is weakly constrained by experiment; bcc Zr is unstable at 0 K, so the DFT reference is uncertain too |
 | V–Zr | +4.5 | +15 | fitted to the measured eutectoid and Laves equilibria (`../vzr_ternary/`); same caveat for bcc Zr |
-| Ti–W | +1.1 | −7.7 | checked in `../tiw_check/`: about −5 with a corrected bcc-Ti reference; kept, because the measured bcc gap and melting range do not allow the DFT value |
+| Ti–W | +1.1 | −7.7 | checked in `../tiw_check/`: about −5 with a corrected bcc-Ti reference; a 2025 assessment fits both DFT and the measured gap |
 
 ## Files
 

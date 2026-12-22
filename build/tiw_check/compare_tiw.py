@@ -1,5 +1,5 @@
 """
-Ti-W: the four open assessments against the measured bcc gap, solidus and collapse temperatures, and against DFT.
+Ti-W: the five open assessments against the measured bcc gap, solidus and collapse temperatures, and against DFT.
 
     python compare_tiw.py SGTE_DATASET_DIR > compare_tiw.txt
 
@@ -21,6 +21,14 @@ DRAWN = [(20, 2230), (40, 2600), (60, 2920), (80, 3190)]   # dashed liquidus of 
 TWO = [(25, 1206), (25, 1128), (35, 1204), (35, 1122), (45, 1131)]
 ONE = [(25, 1291), (35, 1287), (15, 1124), (55, 1125), (65, 1130)]
 X = np.linspace(.001, .999, 999)
+
+
+SETS = ("TiW-96Jon-LB", "TiW-93Jon", "TiW-93Jin", "TiW-98Sau", "TiW-25Spi")
+
+
+def path(n):
+    """TiW-25Spi (Table 3 of the paper, on SGTE unaries) is in this folder, the others in the SGTE collection"""
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)) if n == "TiW-25Spi" else sys.argv[1], n + ".tdb")
 
 
 def gm(db, T, out="GM"):
@@ -63,12 +71,14 @@ def melting(db):
 
 
 if __name__ == "__main__":
-    for n in ("TiW-96Jon-LB", "TiW-93Jon", "TiW-93Jin", "TiW-98Sau"):
-        db = Database(os.path.join(sys.argv[1], n + ".tdb"))
+    for n in SETS:
+        db = Database(path(n))
         i = [250, 499, 749]
         hm, gx, sx = gm(db, 1500, "HM_MIX"), gm(db, 1500, "GM_MIX"), gm(db, 1500, "SM_MIX")
         print(f"\n{n}{' (RHEA9)' if 'LB' in n else ''}: dH at x(W) = .25/.5/.75: " + " ".join(f"{hm[k] / 1e3:.1f}" for k in i) + f" kJ/mol; mixing entropy at x = .5: {sx[499]:.1f} J/mol/K")
-        print("  Gex(0.5) at 1473 K: %.1f kJ/mol" % ((gm(db, 1473, "GM_MIX")[499] + R * 1473 * np.log(2)) / 1e3))
+        gi = R * 1473 * (X * np.log(X) + (1 - X) * np.log(1 - X))
+        print("  Gex at x = .25/.5/.75, 1473 K: " + " ".join(f"{q / 1e3:.1f}" for q in (gm(db, 1473, "GM_MIX") - gi)[i]) + " kJ/mol")
+        print("  mixing entropy at x = .25/.5/.75 (ideal 4.7 5.8 4.7): " + "; ".join(f"{T} K " + " ".join(f"{q:.1f}" for q in gm(db, T, "SM_MIX")[i]) for T in (300, 1000, 1500, 2000)))
         print("  bcc gap (at.% W):", {T: (tuple(round(q) for q in gap(db, T + 273.)) if gap(db, T + 273.) else "none") for T in (1000, 1125, 1200, 1250, 1300)}, "deg C")
         lo, hi = 1000., 2200.
         while hi - lo > 2:
