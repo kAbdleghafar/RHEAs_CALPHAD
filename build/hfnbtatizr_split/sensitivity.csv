@@ -1,0 +1,21 @@
+term,"L0 at 1173 K, kJ/mol","solvus without it, K",K per -1 kJ/mol,"L0 change for 1173 K, kJ/mol"
+NB-TA,1.3,1309,14.9,9
+TA-ZR,32.6,969,-14.0,-10
+HF-TA,22.9,1055,-13.0,-10
+NB-ZR,19.8,1123,-10.5,-13
+HF-NB,22.7,1124,-9.8,-15
+HF-ZR,-0.8,1282,9.4,13
+TA-TI,12.0,1215,-7.1,none up to 40
+NB-TI,13.0,1234,-5.4,none up to 40
+TI-ZR,2.1,1305,5.4,none up to 40
+HF-TI,-5.7,1261,4.9,none up to 40
+HF-TI-ZR,0.0,,3.5,35
+NB-TA-ZR,0.0,,-3.0,none up to 200
+HF-NB-TA,0.0,,-2.6,none up to 200
+TA-TI-ZR,0.0,,-2.6,-55
+HF-TA-TI,0.0,,-2.5,-55
+HF-TA-ZR,0.0,,-2.5,-65
+HF-NB-TI,0.0,,-1.7,none up to 200
+NB-TI-ZR,0.0,,-1.7,none up to 200
+HF-NB-ZR,0.0,,-1.4,none up to 200
+NB-TA-TI,0.0,,-0.1,none up to 200

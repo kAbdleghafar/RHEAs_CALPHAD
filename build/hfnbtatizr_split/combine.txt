@@ -1,0 +1,28 @@
+HfNbTaTiZr solvus, K (single bcc observed at 1173 K)
+  RHEA9: 1290
+  Hf-Ta isomorphous, L0 -3 kJ/mol: 1252
+  Nb-Ti-Zr L0 -20: 1258
+  Ta-Ti-Zr L0 -5: 1277
+  all three: 1205
+
+same constant L0 (kJ/mol) in all six Hf ternaries (no phase data for any): solvus on RHEA9 | on top of 'all three'
+  0: 1290 | 1205
+  -5: 1254 | 1171
+  -10: 1219 | 1139
+  -15: 1185 | 1107
+  -20: 1152 | 1077
+  -30: 1090 | 1019
+
+other alloys, RHEA9 solvus K
+  NbTaTiZr: 1248
+  HfNbTaZr: 1512
+  HfTaTiZr: 1332
+  HfNbTaTi: 1173
+  HfNbTiZr: 1048
+  NbTaTiZr at 1473 K: tangent-plane distance 0 J/mol, second bcc Nb Ta Ti Zr [25. 25. 25. 25.]
+
+random +-1 kJ/mol (1 sigma) on each binary bcc L0: solvus 1292 +- 31 K; share at or below 1173 K 0.00
+
+random +-2 kJ/mol (1 sigma) on each binary bcc L0: solvus 1297 +- 61 K; share at or below 1173 K 0.01
+
+random +-3 kJ/mol (1 sigma) on each binary bcc L0: solvus 1300 +- 91 K; share at or below 1173 K 0.04

@@ -41,6 +41,7 @@ solvus of alloys that contain them (see
 | `validation/annealed/` | Annealed-alloy benchmark: 45 entries for heat-treated alloys (primary references), RHEA9 phases at the anneal temperature; class accuracy 0.81 (0.92 on the 29 compiled entries). |
 | `build/crti_check/` | Cr–Ti: the eight open assessments compared (polytypes, invariants, Cr₂Ti enthalpy vs PBE), two RHEA9 variants benchmarked. Result: Flores 2024 (harmonised) replaces Saunders 1998. |
 | `build/laves_v/` | Why RHEA9 misses the V- and W-Laves: driving forces, binary checks, endmember sensitivity, and C15 DFT (`dft/`, PBE, 22 cells). Result: a ternary description is needed; DFT is too inaccurate for it; RHEA9 unchanged. |
+| `build/hfnbtatizr_split/` | Why RHEA9 splits HfNbTaTiZr at 1173 K: sensitivity of the bcc solvus to every binary and ternary, tested on Ta–Ti–Zr, Nb–Ti–Zr and Hf–Ta data. No single cause; RHEA9 unchanged. |
 | `build/hcp_nbtivzr/` | The hcp phase reported in annealed NbTiVZr alloys: not an equilibrium phase of the metals. No hcp parameter; RHEA9 unchanged. |
 | `build/vzr_ternary/` | V–Zr, Nb–V–Zr and Ti–V–Zr fitted to or taken from published ternary data (Sun 2024, Cui 2016). Adopted in RHEA9. |
 | `validation/binary_reproduction.csv` | The result: 15 binaries, 0 mismatches. |
@@ -603,7 +604,8 @@ The RHEA6 limitations apply. In addition:
   Ternary phase data are needed.
 - **Oxygen is not included.** It stabilises hcp in Ti-, Zr- and Hf-rich alloys, so contaminated samples can show hcp that RHEA9 does not predict
   (`build/hcp_nbtivzr/`).
-- **HfNbTaTiZr:** the bcc + bcc split is predicted below 1288 K, but the alloy is single bcc at 1173 K.
+- **HfNbTaTiZr:** the bcc + bcc split is predicted below 1288 K, but the alloy is single bcc at 1173 K. The error is small in energy (about 0.2 kJ/mol) and comes from
+  several pairs together; Hf-containing ternaries have no phase data. Take solvus temperatures in this system as ±100 K (`build/hfnbtatizr_split/`).
 - **Nb–V–Zr:** NbVZr comes out as 100%
   C14 Laves at 1373 K, where 72% Laves is measured (`build/vzr_ternary/`).
 - **Al is not included.** Al-containing RHEAs (often B2-ordered) need Al binaries and an

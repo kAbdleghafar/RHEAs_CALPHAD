@@ -25,9 +25,10 @@ compensate for binary errors.
 
 ## Database: thermodynamics
 
-1. **bcc split in HfNbTaTiZr (now the first priority), and Ti–Nb–Ta.**
+1. **bcc split in HfNbTaTiZr (checked; waiting for data), and Ti–Nb–Ta.**
    - **New data:** protected from oxygen, HfNbTaTiZr is single bcc after 1000 h at 1173 K (Poulain et al. 2024). RHEA9 splits it below 1288 K, so the solvus is at least 115 K too high.
-   - Next: find which binary or ternary drives the split (Hf–Ta, Ta–Zr, Hf–Nb, Nb–Zr; ternaries of these with Ti), and fit only to ternary phase data. HfNbTaTiZr itself stays a test.
+   - **Checked** (`build/hfnbtatizr_split/`): Ta–Zr, Hf–Ta, Nb–Zr and Hf–Nb drive it together. RHEA9 matches the Ta–Ti–Zr data; all the room left by the data gives 1205 K at best. No parameter added; HfNbTaTiZr stays a test.
+   - Needed: full texts on Hf–Ta (Carpenter 1971, Krug 1975), and tie-lines in the Hf ternaries.
    - The Ti–Nb–Ta DFT difference is low priority:
    - Mostly resolved (`build/tnt_fit/dft_relax/`): Marker's Ti0.5Nb0.5 SQS energy is 4.0–4.5 kJ/mol too high (PBE recalculation, all three of their relaxation schemes). Corrected, their ternary is −20 ± 7 kJ/mol, against ML_RHEAs +11 ± 11 (−19 vs −9 with L2), and the decision (no ternary) stands.
    - Optional: recompute Marker's Ti0.75Nb0.25 and the Ti-rich ternary cell the same way; they look high too.

@@ -1,0 +1,22 @@
+HfNbTaTiZr: spinodal 1257 K, solvus 1290 K
+
+Hf-Ta: bcc L0 shift | bcc gap top, K (bcc only) | stable phases on cooling at Hf = 35.6 at.% (monotectoid bcc) | hcp solvus at 30/50/62 Hf | HfNbTaTiZr solvus
+   +0 | 1443 | stable bcc+bcc 1360-1440 K | hcp up to [1340, 1340, 1360] K | 1290
+   -1 | 1389 | stable bcc+bcc 1340-1380 K | hcp up to [1320, 1320, 1340] K | 1277
+   -2 | 1334 | stable bcc+bcc 1300-1320 K | hcp up to [1280, 1280, 1320] K | 1265
+   -3 | 1280 | stable bcc+bcc --- K | hcp up to [1260, 1260, 1300] K | 1252
+   -4 | 1226 | stable bcc+bcc --- K | hcp up to [1220, 1240, 1300] K | 1239
+   -6 | 1118 | stable bcc+bcc --- K | hcp up to [1160, 1200, 1260] K | 1215
+   -8 | 1012 | stable bcc+bcc --- K | hcp up to [1100, 1140, 1220] K | 1193
+  -10 | 912 | stable bcc+bcc --- K | hcp up to [1040, 1100, 1180] K | 1170
+
+Nb-Ti-Zr at 973 K: Ti content at which the bcc gap closes, for each Nb:Zr ratio (patent Fig. 7b: nose at Ti 21 if the axes are at.%, Ti 34 if wt.%)
+Nb/(Nb+Zr) 0.1: Ti 0 at.% -> Nb 10 Zr 90
+Nb/(Nb+Zr) 0.2: Ti 0 at.% -> Nb 20 Zr 80
+Nb/(Nb+Zr) 0.3: Ti 13 at.% -> Nb 26 Zr 61
+Nb/(Nb+Zr) 0.4: Ti 24 at.% -> Nb 30 Zr 46
+Nb/(Nb+Zr) 0.5: Ti 30 at.% -> Nb 35 Zr 35
+Nb/(Nb+Zr) 0.6: Ti 32 at.% -> Nb 41 Zr 27
+Nb/(Nb+Zr) 0.7: Ti 32 at.% -> Nb 48 Zr 20
+Nb/(Nb+Zr) 0.8: Ti 25 at.% -> Nb 60 Zr 15
+Nb/(Nb+Zr) 0.9: Ti 0 at.% -> Nb 90 Zr 10

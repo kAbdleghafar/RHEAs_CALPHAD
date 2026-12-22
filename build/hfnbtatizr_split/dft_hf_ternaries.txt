@@ -1,0 +1,7 @@
+cells by number of elements: {2: 13, 3: 39, 4: 38, 5: 2}
+binary cells: {'Hf-Nb': 0, 'Hf-Ta': 2, 'Hf-Ti': 0, 'Hf-Zr': 0, 'Nb-Ta': 0, 'Nb-Ti': 6, 'Nb-Zr': 0, 'Ta-Ti': 3, 'Ta-Zr': 0, 'Ti-Zr': 2}
+ternary cells: {'Hf-Nb-Ta': 0, 'Hf-Nb-Ti': 8, 'Hf-Nb-Zr': 0, 'Hf-Ta-Ti': 10, 'Hf-Ta-Zr': 0, 'Hf-Ti-Zr': 3, 'Nb-Ta-Ti': 6, 'Nb-Ta-Zr': 0, 'Nb-Ti-Zr': 6, 'Ta-Ti-Zr': 6}
+L1 no, no ternary: rank 15/15, dof 77, residual sd 0.33 kJ/mol
+L1 no, T_Hf, T_0: rank 17/17, dof 75, residual sd 0.32 kJ/mol; T_Hf +19 +- 10, T_0 +22 +- 14 kJ/mol
+L1 yes, no ternary: rank 25/25, dof 67, residual sd 0.32 kJ/mol
+L1 yes, T_Hf, T_0: rank 27/27, dof 65, residual sd 0.30 kJ/mol; T_Hf +103 +- 35, T_0 -6 +- 19 kJ/mol

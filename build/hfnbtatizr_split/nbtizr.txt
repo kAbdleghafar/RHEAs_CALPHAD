@@ -1,0 +1,24 @@
+alpha + beta ends on the binary edges at 973 K, at.% (RHEA9 against the drawing)
+  beta in Ti-Nb, Nb: RHEA9 bcc from 14; drawing 18 (read as at.%), 10 (read as wt.%)
+  Ti-rich Ti-Zr boundary, Zr: RHEA9 bcc from 26; drawing 19 (read as at.%), 11 (read as wt.%)
+  Zr-rich Ti-Zr boundary, Ti: RHEA9 bcc from 24; drawing 19 (read as at.%), 31 (read as wt.%)
+
+bcc gap boundary read as at.%: at.% Nb Ti Zr | RHEA9 solvus there, K (973 = agreement) with Nb-Ti-Zr L0 = 0, -20, -40, -80, +20 kJ/mol
+   [86.  0. 14.] [1038 1038 1038 1038 1038]
+   [77.8 10.9 11.3] [ 961  931  946 1044 1029]
+   [65.5 20.7 13.8] [ 972  912  911  961 1094]
+   [55.7 23.2 21.1] [1016  928  891  881 1173]
+   [45.  22.2 32.8] [1043  923  848  758 1221]
+   [36.9 15.2 47.9] [1058  941  853  721 1204]
+   [27.1  0.2 72.7] [1030 1027 1026 1020 1033]
+   mean / rms deviation from 973 K: ['+44 / 56', '-16 / 51', '-42 / 83', '-56 / 136', '+140 / 161']
+
+bcc gap boundary read as wt.%: at.% Nb Ti Zr | RHEA9 solvus there, K (973 = agreement) with Nb-Ti-Zr L0 = 0, -20, -40, -80, +20 kJ/mol
+   [85.8  0.  14.2] [1042 1042 1042 1042 1042]
+   [70.5 19.1 10.4] [ 934  894  901  975 1035]
+   [54.7 33.5 11.8] [ 919  848  817  804 1056]
+   [45.5 36.9 17.6] [ 935  830  767  690 1111]
+   [37.1 35.4 27.5] [ 946  803  703  551 1156]
+   [32.1 25.6 42.3] [ 975  821  703  511 1177]
+   [26.7  0.4 72.9] [1024 1019 1014 1005 1028]
+   mean / rms deviation from 973 K: ['-5 / 45', '-79 / 120', '-123 / 179', '-176 / 269', '+113 / 127']
