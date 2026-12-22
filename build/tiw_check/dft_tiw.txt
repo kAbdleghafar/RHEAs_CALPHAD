@@ -1,0 +1,34 @@
+bcc mixing enthalpy at x(W) = .25 / .5 / .75, kJ/mol
+  DFT, relative to static bcc Ti (1600 K)     -5.4   -6.8   -8.4
+  DFT, corrected to real bcc Ti               -2.0   -4.1   -7.1
+  TiW-96Jon-LB                                 1.7    1.1   -0.1   rms against corrected DFT 4.9
+  TiW-93Jon                                    0.4   -2.7   -5.3   rms against corrected DFT 1.8
+  TiW-93Jin                                    2.1    0.5   -1.9   rms against corrected DFT 4.2
+  TiW-98Sau                                    1.7    1.0   -0.3   rms against corrected DFT 4.8
+  corrected DFT as Redlich-Kister L0..L3: [-16134.0, 26647.0, -32725.0, 101.0]  rms 44 J/mol
+  with ideal entropy only this gives a bcc gap up to 1420 K at 41 at.% W (paper: 1360 K, 39 %; Rudy: about 1523 K, 33 %)
+
+A. corrected DFT, one entropy term: bcc L = -16134+7.39 T, 26647+0.00 T, -32725+0.00 T, 101+0.00 T; liquid -27.9, 30.2 kJ/mol
+  solidus rms 102 K; worst liquidus below collapse -261 K; gap points right 7/10
+  gap (at.% W): {500: (16, 65), 742: (19, 63), 1000: (21, 61), 1125: (22, 60), 1200: (23, 60), 1250: (24, 59), 1300: (24, 59), 1500: (26, 57)} deg C
+  mixing entropy left at x(W) = .25/.5/.75: 3.3 3.9 3.3 (ideal 4.7 5.8 4.7) J/mol/K;  Gex at 1473 K: -0.0 -1.3 -5.0 kJ/mol
+
+B. corrected DFT, two entropy terms: bcc L = -16134+7.54 T, 26647-0.13 T, -32725+0.00 T, 101+0.00 T; liquid -27.2, 30.6 kJ/mol
+  solidus rms 102 K; worst liquidus below collapse -256 K; gap points right 7/10
+  gap (at.% W): {500: (16, 65), 742: (19, 63), 1000: (21, 61), 1125: (22, 60), 1200: (23, 60), 1250: (24, 59), 1300: (24, 59), 1500: (26, 57)} deg C
+  mixing entropy left at x(W) = .25/.5/.75: 3.3 3.9 3.2 (ideal 4.7 5.8 4.7) J/mol/K;  Gex at 1473 K: 0.0 -1.3 -5.0 kJ/mol
+
+C. corrected DFT, three entropy terms: bcc L = -16134+20.18 T, 26647-9.84 T, -32725+14.28 T, 101+0.00 T; liquid 40.5, -23.4 kJ/mol
+  solidus rms 51 K; worst liquidus below collapse 0 K; gap points right 8/10
+  gap (at.% W): {500: (14, 67), 742: (16, 65), 1000: (20, 62), 1125: (22, 60), 1200: (24, 59), 1250: (25, 57), 1300: (26, 56), 1500: (39, 43)} deg C
+  mixing entropy left at x(W) = .25/.5/.75: 1.1 0.7 -0.7 (ideal 4.7 5.8 4.7) J/mol/K;  Gex at 1473 K: 3.1 3.4 0.9 kJ/mol
+
+D. check: enthalpy of 96Jon, two entropy terms: bcc L = 4313+13.06 T, 9768-3.62 T; liquid 26.9, 1.5 kJ/mol
+  solidus rms 26 K; worst liquidus below collapse 0 K; gap points right 8/10
+  gap (at.% W): {500: (4, 72), 742: (9, 66), 1000: (17, 59), 1125: (22, 55), 1200: (26, 52), 1250: (30, 48), 1300: (36, 43), 1500: 'none'} deg C
+  mixing entropy left at x(W) = .25/.5/.75: 2.6 2.5 1.9 (ideal 4.7 5.8 4.7) J/mol/K;  Gex at 1473 K: 4.8 5.9 4.0 kJ/mol
+
+E. check: enthalpy of 93Jon, two entropy terms: bcc L = -10853+14.35 T, 30186-9.62 T, -9019+0.00 T; liquid 4.2, 7.8 kJ/mol
+  solidus rms 37 K; worst liquidus below collapse -11 K; gap points right 9/10
+  gap (at.% W): {500: (4, 61), 742: (9, 58), 1000: (16, 53), 1125: (20, 50), 1200: (24, 48), 1250: (26, 47), 1300: (29, 45), 1500: 'none'} deg C
+  mixing entropy left at x(W) = .25/.5/.75: 2.9 2.2 1.1 (ideal 4.7 5.8 4.7) J/mol/K;  Gex at 1473 K: 3.0 2.6 0.0 kJ/mol

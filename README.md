@@ -43,6 +43,7 @@ solvus of alloys that contain them (see
 | `build/laves_v/` | Why RHEA9 misses the V- and W-Laves: driving forces, binary checks, endmember sensitivity, and C15 DFT (`dft/`, PBE, 22 cells). Result: a ternary description is needed; DFT is too inaccurate for it; RHEA9 unchanged. |
 | `build/hfnbtatizr_split/` | Why RHEA9 split HfNbTaTiZr at 1173 K: solvus sensitivity to every binary and ternary, tested on Hf–Nb, Hf–Ta, Ta–Ti–Zr and Nb–Ti–Zr data. Hf–Nb replaced (Ghosh 2002); solvus 1288 → 1208 K. |
 | `build/vw_check/` | V–W refit: DFT enthalpy, liquid fitted to the solidus of Rudy (1969); replaces Bratberg 2005, whose bcc enthalpy has the wrong sign. |
+| `build/tiw_check/` | Ti–W: four assessments against the gap and melting data of Rudy (1969) and DFT with a corrected bcc-Ti reference. RHEA9 unchanged. |
 | `build/mov_check/` | Mo–V: three assessments compared, and the refit to DFT and the measured melting range used in RHEA9. Includes all 36 binaries against DFT. |
 | `build/hcp_nbtivzr/` | The hcp phase reported in annealed NbTiVZr alloys: not an equilibrium phase of the metals. No hcp parameter; RHEA9 unchanged. |
 | `build/vzr_ternary/` | V–Zr, Nb–V–Zr and Ti–V–Zr fitted to or taken from published ternary data (Sun 2024, Cui 2016). Adopted in RHEA9. |
@@ -625,6 +626,7 @@ The RHEA6 limitations apply. In addition:
 - **The Mo–V entropy term is large and weakly supported.** It leaves only 0.5 of the 5.8 J/mol/K ideal mixing entropy at x = 0.5 and rests on the measured
   width of the freezing range (`build/mov_check/`). A smaller term would make the bcc 1–3 kJ/mol more stable at 1473 K.
 - **The V–W bcc is uncertain by about ±2.5 kJ/mol** at x = 0.5 and 1473 K: the sign of its enthalpy comes from DFT, and the measured melting range does not fix the entropy term (`build/vw_check/`).
+- **The Ti–W bcc is about 5 kJ/mol more repulsive than DFT** at x = 0.5. It is kept because it reproduces the measured bcc gap (one laboratory), solidus and liquidus, and the DFT enthalpy does not (`build/tiw_check/`).
 - **Mo–Ti is a refit** (`build/timo_refit/`) to DFT and to calculated phase boundaries; the
   disputed bcc miscibility gap (Terauchi 1977) is not reproduced.
 - **The 83 estimated Laves endmembers** decide how much of the elements without their own

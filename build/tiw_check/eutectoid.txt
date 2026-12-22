@@ -1,0 +1,4 @@
+TiW-96Jon-LB eutectoid between 1015.0 and 1020.0 K; bcc at ['9.7', '64.7'] ->  [('HCP_A3', '0.21'), ('BCC_A2', '65.02')] at.% W
+TiW-93Jon eutectoid between 990.0 and 995.0 K; bcc at ['10.1', '57.0'] ->  [('HCP_A3', '0.23'), ('BCC_A2', '57.26')] at.% W
+TiW-93Jin eutectoid between 1010.0 and 1015.0 K; bcc at ['8.8', '64.0'] ->  [('HCP_A3', '0.20'), ('BCC_A2', '64.20')] at.% W
+TiW-98Sau eutectoid between 1015.0 and 1020.0 K; bcc at ['9.5', '64.5'] ->  [('HCP_A3', '0.18'), ('BCC_A2', '64.97')] at.% W
