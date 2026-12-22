@@ -94,7 +94,7 @@ The change is kept because the annealed alloys and the tie-lines test equilibriu
 
 ## Limits
 
-- **hcp in Nb–Ti–V–Zr:** the Zr-rich phase is hcp in the experiments and a second bcc in RHEA9.
+- **hcp in Nb–Ti–V–Zr:** the Zr-rich phase is reported as hcp and is a second bcc in RHEA9. This is not an error of RHEA9 (`../hcp_nbtivzr/`).
 - **NbVZr** comes out as all Laves; about 28% bcc is measured.
 - **Laves driving force:** C15 is still 1.9 kJ/mol short in NbTiV2Zr (was 5.0) and 1.4 in HfNbTiVZr (was 2.8).
 - **V in C14 with other elements:** every C14 V cross endmember except those with Nb and Zr is the +60 kJ/mol estimate.

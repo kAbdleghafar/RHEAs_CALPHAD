@@ -43,3 +43,4 @@ NbTiVZr2,1473,anneal,BCC,1694.9,1262.5,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"100
 Nb2Ti2V2Zr,973,anneal,BCC+HCP,1807.8,991.6,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,"NbTiVZr0.5: 100 h after 100 h at 1473 K (XRD and TEM-EDS, full text)"
 NbTiVZr,973,anneal,BCC+HCP+Laves,1739.1,1162.9,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,"100 h after 100 h at 1473 K (full text): V-rich bcc + (Ti,Zr)-rich hcp + C15 V2Zr"
 NbTiVZr2,973,anneal,BCC+BCC+HCP+Laves,1694.9,1262.5,BCC_A2#2,BCC_A2#2+C15_LAVES,0.8821,0.1179,0.0,ok,False,100 h after 100 h at 1473 K (full text): two bcc + hcp + C15 V2Zr
+HfNbTaTiZr,1173,anneal,BCC,2120.3,1288.2,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,"1000 h in Ar with a Ti getter, water quenched, 0.3 at.% O; repeated twice with the same result (accepted manuscript, full text). Aged in vacuum the same alloy takes up oxygen and forms hcp + a second bcc"

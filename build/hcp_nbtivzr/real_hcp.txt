@@ -1,0 +1,20 @@
+King NbTiVZr0.5                anneal 973 K: Ti56Zr44 becomes hcp on cooling at 883 K
+King NbTiVZr                   anneal 973 K: Ti59Zr41 becomes hcp on cooling at 891 K
+King NbTiVZr2                  anneal 973 K: Ti57Zr43 becomes hcp on cooling at 883 K
+Yurchenko                      anneal 1073 K: Ti10Zr90 becomes hcp on cooling at 1070 K
+Yurchenko                      anneal 1273 K: Ti12Zr88 becomes hcp on cooling at 1056 K
+nearly pure Zr                 anneal 0 K: Ti0Zr100 becomes hcp on cooling at 1138 K
+nearly pure Ti                 anneal 0 K: Ti100Zr0 becomes hcp on cooling at 1154 K
+50-50 (measured about 878 K)   anneal 0 K: Ti50Zr50 becomes hcp on cooling at 874 K
+Ti-V-Zr #13 (Ti3 V49.8 Zr47.2) 1023 K: [('BCC_A2', [8.4, 4.1, 87.5], 0.24), ('C15_LAVES', [1.3, 64.0, 34.7], 0.76)]
+Ti-V-Zr #13 (Ti3 V49.8 Zr47.2) 1073 K: [('C15_LAVES', [1.4, 63.8, 34.8], 0.76), ('BCC_A2', [8.2, 5.0, 86.8], 0.24)]
+870 K three-phase fields met: ['BCC + BCC + C15', 'BCC + C15 + HCP']
+860 K three-phase fields met: ['BCC + BCC + C15', 'BCC + C15 + HCP']
+850 K three-phase fields met: ['BCC + BCC + C15', 'BCC + C15 + HCP']
+840 K three-phase fields met: ['BCC + BCC + C15']
+830 K three-phase fields met: ['BCC + BCC + C15', 'BCC + C15 + HCP']
+820 K three-phase fields met: ['BCC + C15 + HCP']
+810 K three-phase fields met: ['BCC + C15 + HCP']
+800 K three-phase fields met: ['BCC + C15 + HCP']
+790 K three-phase fields met: ['BCC + C15 + HCP']
+780 K three-phase fields met: ['BCC + C15 + HCP']

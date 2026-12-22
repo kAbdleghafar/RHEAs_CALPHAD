@@ -47,3 +47,4 @@ NbTiVZr2,1473,anneal,BCC,"King et al., Acta Mater. 166 (2019) 435","100 h, singl
 Nb2Ti2V2Zr,973,anneal,BCC+HCP,"King et al., Acta Mater. 166 (2019) 435","NbTiVZr0.5: 100 h after 100 h at 1473 K (XRD and TEM-EDS, full text)",False
 NbTiVZr,973,anneal,BCC+HCP+Laves,"King et al., Acta Mater. 166 (2019) 435","100 h after 100 h at 1473 K (full text): V-rich bcc + (Ti,Zr)-rich hcp + C15 V2Zr",False
 NbTiVZr2,973,anneal,BCC+BCC+HCP+Laves,"King et al., Acta Mater. 166 (2019) 435",100 h after 100 h at 1473 K (full text): two bcc + hcp + C15 V2Zr,False
+HfNbTaTiZr,1173,anneal,BCC,"Poulain et al., Acta Mater. 280 (2024) 120295","1000 h in Ar with a Ti getter, water quenched, 0.3 at.% O; repeated twice with the same result (accepted manuscript, full text). Aged in vacuum the same alloy takes up oxygen and forms hcp + a second bcc",False

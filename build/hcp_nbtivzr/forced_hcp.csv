@@ -1,0 +1,12 @@
+hcp term,none (RHEA9),Nb-Ti-Zr,Ti-V-Zr,"both, equal"
+value kJ/mol,0,-120,-240,-120
+NbTiVZr0.5 973 K,100% BCC,82% BCC + 18% HCP,84% BCC + 16% HCP,80% BCC + 20% HCP
+NbTiVZr 973 K,62% BCC + 38% BCC,61% BCC + 39% HCP,66% BCC + 34% HCP,60% BCC + 40% HCP
+NbTiVZr2 973 K,61% BCC + 27% BCC + 12% C15,54% HCP + 35% C14 + 10% BCC + 2% C15,36% BCC + 26% BCC + 21% HCP + 16% C14,54% HCP + 36% C14 + 9% BCC
+NbTiVZr 1473 K (bcc),100% BCC,100% BCC,100% BCC,100% BCC
+NbTiVZr2 1473 K (bcc),100% BCC,100% BCC,100% BCC,100% BCC
+NbTiVZr0.5 1473 K (bcc),100% BCC,100% BCC,100% BCC,100% BCC
+HfNbTiZr 1073 K (bcc),100% BCC,98% BCC + 2% HCP,100% BCC,98% BCC + 2% HCP
+Hf28Nb5Ta5Ti35Zr28 1270 K (bcc),100% BCC,100% BCC,100% BCC,100% BCC
+tie-lines," 1473 K: 9/11 phase sets, rms 2.3 at.%; Ti-V-Zr 1073 K: 5/6 phase sets, rms 4.6 at.%; Ti-V-Zr 1273 K: 6/8 phase sets, rms 6.4 at.%"," 1473 K: 9/11 phase sets, rms 2.3 at.%; Ti-V-Zr 1073 K: 5/6 phase sets, rms 4.6 at.%; Ti-V-Zr 1273 K: 6/8 phase sets, rms 6.4 at.%"," 1473 K: 9/11 phase sets, rms 2.3 at.%; Ti-V-Zr 1073 K: 0/6 phase sets, rms 4.0 at.%; Ti-V-Zr 1273 K: 3/8 phase sets, rms 5.9 at.%"," 1473 K: 9/11 phase sets, rms 2.3 at.%; Ti-V-Zr 1073 K: 5/6 phase sets, rms 4.6 at.%; Ti-V-Zr 1273 K: 6/8 phase sets, rms 6.4 at.%"
+"Ti-V-Zr 1073 K, grid points with hcp",0/36,0/36,35/36,0/36

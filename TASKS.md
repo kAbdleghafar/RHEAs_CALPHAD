@@ -25,7 +25,10 @@ compensate for binary errors.
 
 ## Database: thermodynamics
 
-1. **Ti–Nb–Ta: remaining DFT difference (low priority).**
+1. **bcc split in HfNbTaTiZr (now the first priority), and Ti–Nb–Ta.**
+   - **New data:** protected from oxygen, HfNbTaTiZr is single bcc after 1000 h at 1173 K (Poulain et al. 2024). RHEA9 splits it below 1288 K, so the solvus is at least 115 K too high.
+   - Next: find which binary or ternary drives the split (Hf–Ta, Ta–Zr, Hf–Nb, Nb–Zr; ternaries of these with Ti), and fit only to ternary phase data. HfNbTaTiZr itself stays a test.
+   - The Ti–Nb–Ta DFT difference is low priority:
    - Mostly resolved (`build/tnt_fit/dft_relax/`): Marker's Ti0.5Nb0.5 SQS energy is 4.0–4.5 kJ/mol too high (PBE recalculation, all three of their relaxation schemes). Corrected, their ternary is −20 ± 7 kJ/mol, against ML_RHEAs +11 ± 11 (−19 vs −9 with L2), and the decision (no ternary) stands.
    - Optional: recompute Marker's Ti0.75Nb0.25 and the Ti-rich ternary cell the same way; they look high too.
    - Ternary phase data near 1000–1200 K would constrain a ternary better than the 823 K points do.
@@ -41,8 +44,9 @@ compensate for binary errors.
      - V–Zr replaced by Cui 2016; Sun's C15/C14 parameters added (V is now in C14); a Ti–V–Zr bcc term of +26 kJ/mol fitted.
      - Annealed benchmark accuracy 0.71 → 0.83 on the same 41 entries. As-cast accuracy is unchanged (0.85), but its AUC falls from 0.75 to 0.71.
      - Cost: single-bcc as-cast Nb–Ti–V–Zr alloys rank less stable, and the T_solvus/T_solidus AUC on the 82 checked ML alloys falls from 0.74 to 0.67. The window rule finds the same alloys.
+     - **hcp in NbTiVZr checked** (`build/hcp_nbtivzr/`): the reported hcp phases were annealed above their transus, so no hcp parameter is added. Forcing one in contradicts the Nb–Ti–Zr section at 973 K.
      - Correction: the V–Zr binary was partly to blame (eutectoid 1046 K against about 1070 K measured).
-   - **Still open:** C15 is 1.9 kJ/mol short in NbTiV2Zr and 1.4 in HfNbTiVZr; the Zr-rich hcp in NbTiVZr appears as a second bcc. Next candidates: Hf–Nb–V and Hf–V–Zr data, and hcp in Ti–V–Zr.
+   - **Still open:** C15 is 1.9 kJ/mol short in NbTiV2Zr and 1.4 in HfNbTiVZr. Next candidates: Hf–Nb–V and Hf–V–Zr data.
    - To add when the as-cast and ML sets are next extended: NbVZr (bcc + C14 + C15 as cast, Li 2021), and NbTiVZr₀.₅ and NbTiVZr₂ (single bcc by XRD, King 2019).
    - The V:Nb / V:Ti endmembers cannot close the gap without making Laves stable in binary V–Nb / V–Ti. It needs a ternary (Laves large-site mixing, or bcc Nb–V–Zr / Ti–V–Zr / Hf–Nb–V).
    - C15 DFT done (`build/laves_v/dft/`): it cannot decide this. PBE is off by ±9–11 kJ/mol-atom on the assessed Laves phases, and it predicts false V₂Nb / V₂W Laves phases. It found Zr–Nb / Zr–Ti large-site mixing repulsive, but the measured Laves phases in Nb–V–Zr dissolve much Nb, so this does not rule out a Laves-side fix.
@@ -68,7 +72,7 @@ compensate for binary errors.
 ## Validation
 
 9. **Annealed-alloy benchmark (started).**
-   - `validation/annealed/`: 44 entries (29 compiled by Omprakash et al. 2026, 15 added from Yurchenko 2016, Gupta 2024, Liang 2025, Li 2021 and King 2019). 41 scored: class accuracy 0.83, single-bcc recall 1.00, multiphase recall 0.74; second-phase type right in 11/27. The compiled entries alone give 0.92 and 9/16; without the four doubtful Liang entries, 0.92.
+   - `validation/annealed/`: 45 entries (29 compiled by Omprakash et al. 2026, 16 added from Yurchenko 2016, Gupta 2024, Liang 2025, Li 2021, King 2019 and Poulain 2024). 42 scored: class accuracy 0.81, single-bcc recall 0.93, multiphase recall 0.74; second-phase type right in 11/27. The compiled entries alone give 0.92 and 9/16; without the four doubtful Liang entries, 0.89.
    - Extend it: more annealed data without Cr (Mo-, V-, W-containing), anneal times, and the labels checked against the primary papers ("Sec." entries). Fazakas 2014 is checked: the HfNbTiVZr temperatures were corrected to 1173 K and 973 K (600 s); the scores are unchanged.
 10. **Curation of the as-cast set: done as far as reachable** (`validation/curation/`).
     - All 89 observations carry a DOI. The labels are curated, the MPEA label is kept as `observed_class_mpea`, and `curation_status` is added.

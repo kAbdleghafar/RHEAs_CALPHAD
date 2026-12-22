@@ -1,0 +1,40 @@
+L(hcp,Nb,Ti,Zr) = 0 kJ/mol, 973 K   (# = hcp present, . = none; columns Ti/(Ti+Zr) = 5, 15, 25, 35, 45, 55, 65, 75, 85, 95 %)
+   Nb  1%  # # . . . . . . # #
+   Nb  5%  # . . . . . . . . #
+   Nb 10%  . . . . . . . . . .
+   Nb 15%  . . . . . . . . . .
+   Nb 20%  . . . . . . . . . .
+   Nb 30%  . . . . . . . . . .
+   Nb 40%  . . . . . . . . . .
+   Ti-13Nb-13Zr (wt.%): hcp below 977 K
+   NbTiZr: hcp below 731 K
+   Nb10Ti45Zr45: hcp below 753 K
+   Nb20Ti40Zr40: hcp below 726 K
+L(hcp,Nb,Ti,Zr) = -120 kJ/mol, 973 K   (# = hcp present, . = none; columns Ti/(Ti+Zr) = 5, 15, 25, 35, 45, 55, 65, 75, 85, 95 %)
+   Nb  1%  # # . . # # # # # #
+   Nb  5%  # # # # # # # # # #
+   Nb 10%  . . # # # # # # # #
+   Nb 15%  . . # # # # # # # .
+   Nb 20%  . . # # # # # # # .
+   Nb 30%  . . # # # # # # # .
+   Nb 40%  . . # # # # # # # .
+   Ti-13Nb-13Zr (wt.%): hcp below 1029 K
+   NbTiZr: hcp below 1289 K
+   Nb10Ti45Zr45: hcp below 1300 K
+   Nb20Ti40Zr40: hcp below 1300 K
+L(hcp,Nb,Ti,Zr) = 0 kJ/mol, 1073 K   (# = hcp present, . = none; columns Ti/(Ti+Zr) = 5, 15, 25, 35, 45, 55, 65, 75, 85, 95 %)
+   Nb  1%  # . . . . . . . . #
+   Nb  5%  . . . . . . . . . .
+   Nb 10%  . . . . . . . . . .
+   Nb 15%  . . . . . . . . . .
+   Nb 20%  . . . . . . . . . .
+   Nb 30%  . . . . . . . . . .
+   Nb 40%  . . . . . . . . . .
+L(hcp,Nb,Ti,Zr) = -120 kJ/mol, 1073 K   (# = hcp present, . = none; columns Ti/(Ti+Zr) = 5, 15, 25, 35, 45, 55, 65, 75, 85, 95 %)
+   Nb  1%  # . . . . . . . . #
+   Nb  5%  . . . # # # # # . .
+   Nb 10%  . . # # # # # # # .
+   Nb 15%  . . # # # # # # # .
+   Nb 20%  . . # # # # # # # .
+   Nb 30%  . . . # # # # # . .
+   Nb 40%  . . . # # # # # . .

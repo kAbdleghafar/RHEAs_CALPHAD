@@ -1,13 +1,13 @@
 # Annealed-alloy benchmark: RHEA9 at the heat-treatment temperature
 
-44 entries (41 scored, 3 excluded as probably not the equilibrium state).
+45 entries (42 scored, 3 excluded as probably not the equilibrium state).
 
 | | predicted single BCC | predicted multiphase |
 |---|---|---|
-| observed single BCC | 14 | 0 |
+| observed single BCC | 14 | 1 |
 | observed multiphase | 7 | 20 |
 
-class accuracy 0.83; single-BCC recall 1.00; multiphase recall 0.74; second-phase type matched in 11/27 multiphase entries
+class accuracy 0.81; single-BCC recall 0.93; multiphase recall 0.74; second-phase type matched in 11/27 multiphase entries
 
 ## All entries
 
@@ -57,3 +57,4 @@ class accuracy 0.83; single-BCC recall 1.00; multiphase recall 0.74; second-phas
 | Nb2Ti2V2Zr           |   973 | anneal    | BCC+HCP           | BCC_A2#2           |       0      |     0      |        991.6 | BCC_A2#2             | True       | False     | False     | NbTiVZr0.5: 100 h after 100 h at 1473 K (XRD and TEM-EDS, full text)                                                                                                                                                                   |
 | NbTiVZr              |   973 | anneal    | BCC+HCP+Laves     | BCC_A2#2           |       0      |     0      |       1162.9 | BCC_A2#2             | True       | False     | False     | 100 h after 100 h at 1473 K (full text): V-rich bcc + (Ti,Zr)-rich hcp + C15 V2Zr                                                                                                                                                      |
 | NbTiVZr2             |   973 | anneal    | BCC+BCC+HCP+Laves | BCC_A2#2+C15_LAVES |       0.1179 |     0      |       1262.5 | BCC_A2#2             | True       | False     | False     | 100 h after 100 h at 1473 K (full text): two bcc + hcp + C15 V2Zr                                                                                                                                                                      |
+| HfNbTaTiZr           |  1173 | anneal    | BCC               | BCC_A2#2           |       0      |     0      |       1288.2 | BCC_A2#2             | False      | False     | False     | 1000 h in Ar with a Ti getter, water quenched, 0.3 at.% O; repeated twice with the same result (accepted manuscript, full text). Aged in vacuum the same alloy takes up oxygen and forms hcp + a second bcc                            |

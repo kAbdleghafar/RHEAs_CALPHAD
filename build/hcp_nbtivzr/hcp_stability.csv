@@ -1,0 +1,6 @@
+phase,T_K,hcp_Nb_Ti_V_Zr,G_hcp_minus_bcc_kJ,T0_K,hcp_first_K,L_NbTiZr_needed_kJ,L_TiVZr_needed_kJ
+"NbTiVZr0.5, King",973,12.8/40.2/15.7/31.3,6.49,,740,-403,-329
+"NbTiVZr, King",973,13.2/43.4/13.7/29.8,5.75,,740,-338,-325
+"NbTiVZr2, King",973,13.3/42.5/11.5/32.7,5.23,,730,-283,-327
+"NbTiVZr, Yurchenko",1073,9.3/7.5/12.3/70.9,5.61,,910,-1134,-857
+"NbTiVZr, Yurchenko",1273,7.5/10.4/2.2/79.9,2.39,615.0,910,-383,-1305
