@@ -86,6 +86,8 @@ None of these three is adopted: each is only allowed by its data, not required. 
 
 - **Ta–Ti–Zr** (`tatizr.py`): RHEA9 gets 3/3 alloys at 1773 K, and the 1273 K boundary within −1.3 at.% Zr on average (3.6 rms), without a ternary parameter.
 - **Nb–Ti–Zr** (`nbtizr.py`): against the 973 K section in US patent 6,238,491, Fig. 7b, the gap edge is 44 K too high if the axes are at.%, and 5 K too low if wt.%.
+- **Later test, labels fixed first** (`../../validation/annealed/`): 1000 h anneals of four Ta–Ti–Zr and five Nb–Ti–Zr alloys (Whitfield et al. 2020, 2021). RHEA9 gets all 16 Ta–Ti–Zr entries and 19 of 20 Nb–Ti–Zr entries.
+  The one miss (gap closes at 1185 K, single bcc measured at 1173 K) again says that the Nb–Ti–Zr gap is slightly too wide, as in the −20 kJ/mol option above.
 - **Hf ternaries:** no phase data were found. The ML_RHEAs DFT cells give no reliable value (+19 ± 10 to +103 ± 35 kJ/mol, `dft_hf_ternaries.py`).
 
 ## Limits

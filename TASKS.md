@@ -73,9 +73,10 @@ compensate for binary errors.
 
 ## Validation
 
-9. **Annealed-alloy benchmark (started).**
-   - `validation/annealed/`: 45 entries (29 compiled by Omprakash et al. 2026, 16 added from Yurchenko 2016, Gupta 2024, Liang 2025, Li 2021, King 2019 and Poulain 2024). 42 scored: class accuracy 0.81, single-bcc recall 0.93, multiphase recall 0.74; second-phase type right in 11/27. The compiled entries alone give 0.92 and 9/16; without the four doubtful Liang entries, 0.89.
-   - Extend it: more annealed data without Cr (Mo-, V-, W-containing), anneal times, and the labels checked against the primary papers ("Sec." entries). Fazakas 2014 is checked: the HfNbTiVZr temperatures were corrected to 1173 K and 973 K (600 s); the scores are unchanged.
+9. **Annealed-alloy benchmark (extended).**
+   - `validation/annealed/`: 103 entries, 92 scored. Class accuracy 0.88; 0.94 on the 50 later entries, whose labels were fixed first (40/43 on the strictly blind ones). Second-phase type right in 18/41.
+   - **Next lead: CrMoNbV** (bcc + C15 measured, bcc + bcc predicted). Check Mo–V: RHEA9's MoV-02Bra is +19 kJ/mol, MoV-99Zhe and MoV-21Yan are near zero at 1473 K and give the measured single bcc at 1673 K. Separately, C15 is not stable enough (Cr–Nb–V, Cr–Mo–Nb).
+   - More data still useful: Mo + V, W, Hf + V. Leads: Metals 13 (2023) 343 (HfₓTi₁₋ₓNbVZr, one month at 873 K), Cao et al. (HfNbTiZr, 100 h).
 10. **Curation of the as-cast set: done as far as reachable** (`validation/curation/`).
     - All 89 observations carry a DOI. The labels are curated, the MPEA label is kept as `observed_class_mpea`, and `curation_status` is added.
     - The five user-supplied papers resolved the disputes (HfNbTiVZr, HfMoNb2Ti2Zr2), the MoNbTaTiZr mechanism and the W alloys.

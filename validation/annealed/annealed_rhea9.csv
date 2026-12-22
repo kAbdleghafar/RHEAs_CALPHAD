@@ -3,44 +3,102 @@ CrMoNbTi,1673,anneal,BCC,1957.8,1579.7,C15_LAVES,BCC_A2,1.0,0.0,0.0,ok,False,
 CrMoTaTi,1673,anneal,BCC+Laves,1989.1,1694.9,C15_LAVES,BCC_A2+C15_LAVES,0.9652,0.0348,0.0,ok,False,
 CrNbTaTi,1673,anneal,BCC+Sec.,1807.8,1807.8,C15_LAVES,BCC_A2+C15_LAVES,0.8354,0.1646,0.0,ok,False,
 CrNbTiW,1673,anneal,BCC+Sec.,1845.3,1678.1,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,
-Cr3NbTiZr,1473,anneal,BCC+Laves,1651.4,1651.4,C15_LAVES,BCC_A2+C15_LAVES,0.1012,0.8988,0.0,ok,False,
+Cr3NbTiZr,1473,anneal,BCC+Laves,1651.6,1651.6,C15_LAVES,BCC_A2+C15_LAVES,0.1012,0.8988,0.0,ok,False,
 CrNbTiZr,1473,anneal,BCC+Sec.,1648.4,1648.4,C15_LAVES,BCC_A2+C15_LAVES,0.5728,0.4272,0.0,ok,False,
 CrNbTiVZr,1473,anneal,BCC+Sec.,1598.4,1598.4,C15_LAVES,BCC_A2+C15_LAVES,0.6394,0.3606,0.0,ok,False,
-NbTiVZr,1473,anneal,BCC+Sec.,1739.1,1162.9,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,True,fine intragranular precipitates in an essentially single bcc; likely formed on cooling (King et al. Data Brief 24 (2019) 103921: bcc + hcp after 2 K/min cooling)
-NbTiV2Zr,1473,anneal,2BCC+Sec.,1665.8,1298.3,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
-CrHfNbTiZr,1173,anneal,BCC+Laves,1678.1,1678.1,C15_LAVES,BCC_A2+C15_LAVES,0.6653,0.3347,0.0,ok,False,600 s; Laves already present as cast
-HfNbTiVZr,1173,anneal,BCC+Laves,1788.2,1042.2,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,600 s; C15 HfV2 precipitates (the compilation gives 1073 K; the paper anneals at 573/773/973/1173 K)
-HfNbTiVZr,973,anneal,BCC,1788.2,1042.2,BCC_A2#2,BCC_A2+C15_LAVES,0.9309,0.0691,0.0,ok,True,600 s only: probably kinetically limited (the compilation gives 873 K)
-HfNbTaTi,1673,anneal,BCC,2264.1,974.7,HCP_A3,BCC_A2,1.0,0.0,0.0,ok,False,
-HfNbTaZr,2073,anneal,BCC+HCP,2245.3,1451.4,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,True,hcp cannot be stable at 2073 K: formed on cooling
-HfNbTiZr,1073,anneal,BCC,2065.8,926.6,HCP_A3,BCC_A2,1.0,0.0,0.0,ok,False,
-HfMoNbTiZr,1373,anneal,BCC,2054.3,1198.3,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
+NbTiVZr,1473,anneal,BCC+Sec.,1739.1,1164.1,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,True,fine intragranular precipitates in an essentially single bcc; likely formed on cooling (King et al. Data Brief 24 (2019) 103921: bcc + hcp after 2 K/min cooling)
+NbTiV2Zr,1473,anneal,2BCC+Sec.,1667.2,1298.4,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
+CrHfNbTiZr,1173,anneal,BCC+Laves,1676.6,1676.6,C15_LAVES,BCC_A2+C15_LAVES,0.6653,0.3347,0.0,ok,False,600 s; Laves already present as cast
+HfNbTiVZr,1173,anneal,BCC+Laves,1789.1,1042.2,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,600 s; C15 HfV2 precipitates (the compilation gives 1073 K; the paper anneals at 573/773/973/1173 K)
+HfNbTiVZr,973,anneal,BCC,1789.1,1042.2,BCC_A2#2,BCC_A2+C15_LAVES,0.9309,0.0691,0.0,ok,True,600 s only: probably kinetically limited (the compilation gives 873 K)
+HfNbTaTi,1673,anneal,BCC,2264.1,973.4,HCP_A3,BCC_A2,1.0,0.0,0.0,ok,False,
+HfNbTaZr,2073,anneal,BCC+HCP,2245.3,1451.6,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,True,hcp cannot be stable at 2073 K: formed on cooling
+HfNbTiZr,1073,anneal,BCC,2067.2,926.6,HCP_A3,BCC_A2,1.0,0.0,0.0,ok,False,
+HfMoNbTiZr,1373,anneal,BCC,2054.7,1176.6,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
 HfNbTaTiZr,1473,anneal,BCC,2126.6,1207.8,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
 HfNbTaTiZr,1073,anneal,BCC+HCP,2126.6,1207.8,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,nanocrystalline: fast kinetics
 HfNbTaTiZr,773,anneal,2BCC+HCP,2126.6,1207.8,BCC_A2#2,BCC_A2+HCP_A3,0.4484,0.0,0.5516,ok,False,nanocrystalline: fast kinetics
 Hf15Nb20Ta10Ti30Zr25,1270,anneal,BCC,2039.1,1032.8,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
 Hf28Nb5Ta5Ti35Zr28,1270,anneal,BCC,2004.7,1029.7,HCP_A3,BCC_A2,1.0,0.0,0.0,ok,False,reference attribution uncertain
 MoNbTaTi,1673,anneal,BCC,2520.3,700.0,none above 700 K,BCC_A2,1.0,0.0,0.0,ok,False,
-NbTaTiW,1673,anneal,BCC,2535.9,1391.6,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
-MoNbTaTiW,1673,anneal,BCC,2629.7,1078.1,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
+NbTaTiW,1673,anneal,BCC,2535.9,1392.2,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
+MoNbTaTiW,1673,anneal,BCC,2629.7,1073.4,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
 MoNbTaTiZr,1273,anneal,BCC+BCC,2048.4,1517.2,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,
 CrTaVW,1773,sintered,BCC+Laves,2198.4,2198.4,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,
 Cr24Ta24Ti4V24W24,1773,sintered,BCC+Laves,2123.4,2123.4,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,
-Cr23Ta23Ti7V23W23,1773,sintered,BCC+Laves,2081.4,2081.4,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,
-CrMoNbTiW,1273,sintered,BCC+Laves,2142.2,1481.4,C15_LAVES,BCC_A2+C15_LAVES,0.7715,0.2285,0.0,ok,False,
-NbTiVZr,1073,anneal,BCC+HCP+Sec.,1739.1,1162.9,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,"100 h after 24 h at 1473 K, air cooled (full text): Nb-V-rich bcc + Zr-rich hcp + a Ti-rich fcc phase. The paper calls the last one C15 Laves, but its composition Ti56Zr36Nb5V3 is not that of a Laves phase, so it is scored as Sec."
-NbTiVZr,1273,anneal,BCC+HCP+Sec.,1739.1,1162.9,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"100 h after 24 h at 1473 K, air cooled (full text): Nb-V-rich bcc + Zr-rich hcp + a Ti-rich fcc phase. The paper calls the last one C15 Laves, but its composition Ti77Nb9V9Zr5 is not that of a Laves phase, so it is scored as Sec."
-NbTiVZr,1473,anneal,BCC,1739.1,1162.9,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"24 h (full text): single bcc, with a very thin grain-boundary layer and split bcc XRD peaks"
+Cr23Ta23Ti7V23W23,1773,sintered,BCC+Laves,2079.7,2079.7,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,
+CrMoNbTiW,1273,sintered,BCC+Laves,2142.2,1482.8,C15_LAVES,BCC_A2+C15_LAVES,0.7715,0.2285,0.0,ok,False,
+NbTiVZr,1073,anneal,BCC+HCP+Sec.,1739.1,1164.1,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,"100 h after 24 h at 1473 K, air cooled (full text): Nb-V-rich bcc + Zr-rich hcp + a Ti-rich fcc phase. The paper calls the last one C15 Laves, but its composition Ti56Zr36Nb5V3 is not that of a Laves phase, so it is scored as Sec."
+NbTiVZr,1273,anneal,BCC+HCP+Sec.,1739.1,1164.1,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"100 h after 24 h at 1473 K, air cooled (full text): Nb-V-rich bcc + Zr-rich hcp + a Ti-rich fcc phase. The paper calls the last one C15 Laves, but its composition Ti77Nb9V9Zr5 is not that of a Laves phase, so it is scored as Sec."
+NbTiVZr,1473,anneal,BCC,1739.1,1164.1,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"24 h (full text): single bcc, with a very thin grain-boundary layer and split bcc XRD peaks"
 CrNbTaTi,1473,anneal,BCC+Laves,1807.8,1807.8,C15_LAVES,BCC_A2+C15_LAVES,0.7305,0.2695,0.0,ok,False,"96 h, water quenched (full text): bcc1 + bcc2 + Cr2Ta Laves; still dendritic, so the second bcc is probably remaining segregation"
 V10Ti35Cr5Nb35Mo15,1473,anneal,BCC+Sec.,2129.7,1032.8,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"8 h, water quenched (full text): reported bcc + hcp + C14 Laves; scored as BCC+Sec. because an hcp phase at 1473 K in this alloy (Mo-equivalent above 40 wt.%) is doubtful"
-V15Ti30Cr5Nb35Mo15,1473,anneal,BCC+Sec.,2132.8,1094.9,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"8 h, water quenched: reported bcc + hcp + C14 Laves; scored as BCC+Sec. (hcp identity doubtful)"
-V15Ti35Cr5Nb30Mo15,1473,anneal,BCC+Sec.,2104.7,1057.2,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"8 h, water quenched: reported bcc + hcp + C14 Laves; scored as BCC+Sec. (hcp identity doubtful)"
-V5Ti35Cr5Nb40Mo15,1473,anneal,BCC+Sec.,2164.1,1081.4,C15_LAVES,BCC_A2,1.0,0.0,0.0,ok,False,"8 h, water quenched: reported bcc + hcp; scored as BCC+Sec. (hcp identity doubtful)"
+V15Ti30Cr5Nb35Mo15,1473,anneal,BCC+Sec.,2132.8,1095.3,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"8 h, water quenched: reported bcc + hcp + C14 Laves; scored as BCC+Sec. (hcp identity doubtful)"
+V15Ti35Cr5Nb30Mo15,1473,anneal,BCC+Sec.,2104.7,1057.8,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"8 h, water quenched: reported bcc + hcp + C14 Laves; scored as BCC+Sec. (hcp identity doubtful)"
+V5Ti35Cr5Nb40Mo15,1473,anneal,BCC+Sec.,2164.1,1082.8,C15_LAVES,BCC_A2,1.0,0.0,0.0,ok,False,"8 h, water quenched: reported bcc + hcp; scored as BCC+Sec. (hcp identity doubtful)"
 V5Ti40Cr5Nb35Mo15,1473,anneal,BCC,2132.8,1048.4,C15_LAVES,BCC_A2,1.0,0.0,0.0,ok,False,"8 h, water quenched: single bcc"
-NbVZr,1373,anneal,BCC+Laves,1754.3,1754.3,C14_LAVES,C14_LAVES,0.0,1.0,0.0,ok,False,"72 h in flowing argon (accepted manuscript read, NSF PAR 10228632): 28% bcc Nb46V12Zr42 + 67% C14 + 5% C15 by area; Laves also as cast"
+NbVZr,1373,anneal,BCC+Laves,1754.7,1754.7,C14_LAVES,C14_LAVES,0.0,1.0,0.0,ok,False,"72 h in flowing argon (accepted manuscript read, NSF PAR 10228632): 28% bcc Nb46V12Zr42 + 67% C14 + 5% C15 by area; Laves also as cast"
 Nb2Ti2V2Zr,1473,anneal,BCC,1807.8,991.6,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"NbTiVZr0.5: 100 h, single bcc (full text; user-supplied PDF)"
-NbTiVZr2,1473,anneal,BCC,1694.9,1262.5,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"100 h, single bcc (full text)"
+NbTiVZr2,1473,anneal,BCC,1695.3,1264.1,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"100 h, single bcc (full text)"
 Nb2Ti2V2Zr,973,anneal,BCC+HCP,1807.8,991.6,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,"NbTiVZr0.5: 100 h after 100 h at 1473 K (XRD and TEM-EDS, full text)"
-NbTiVZr,973,anneal,BCC+HCP+Laves,1739.1,1162.9,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,"100 h after 100 h at 1473 K (full text): V-rich bcc + (Ti,Zr)-rich hcp + C15 V2Zr"
-NbTiVZr2,973,anneal,BCC+BCC+HCP+Laves,1694.9,1262.5,BCC_A2#2,BCC_A2#2+C15_LAVES,0.8821,0.1179,0.0,ok,False,100 h after 100 h at 1473 K (full text): two bcc + hcp + C15 V2Zr
+NbTiVZr,973,anneal,BCC+HCP+Laves,1739.1,1164.1,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,"100 h after 100 h at 1473 K (full text): V-rich bcc + (Ti,Zr)-rich hcp + C15 V2Zr"
+NbTiVZr2,973,anneal,BCC+BCC+HCP+Laves,1695.3,1264.1,BCC_A2#2,BCC_A2#2+C15_LAVES,0.8821,0.1179,0.0,ok,False,100 h after 100 h at 1473 K (full text): two bcc + hcp + C15 V2Zr
 HfNbTaTiZr,1173,anneal,BCC,2126.6,1207.8,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,"1000 h in Ar with a Ti getter, water quenched, 0.3 at.% O; repeated twice with the same result (accepted manuscript, full text). Aged in vacuum the same alloy takes up oxygen and forms hcp + a second bcc"
+Ti45.2Ta14.8Zr40.0,1473,anneal,BCC,1901.6,1120.3,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"100 h, ice water; measured composition; 732 wt ppm O; accepted manuscript; the 10-25 nm basketweave formed on cooling according to the paper"
+Ti45.2Ta14.8Zr40.0,1273,anneal,BCC,1901.6,1120.3,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"1000 h, ice water; measured composition; 732 wt ppm O; accepted manuscript; the 10-25 nm basketweave formed on cooling according to the paper"
+Ti45.2Ta14.8Zr40.0,1173,anneal,BCC,1901.6,1120.3,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"1000 h, ice water; measured composition; 732 wt ppm O; accepted manuscript"
+Ti45.2Ta14.8Zr40.0,973,anneal,BCC+BCC,1901.6,1120.3,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,"1000 h, ice water; measured composition; 732 wt ppm O; accepted manuscript; coarse Ta-rich and Zr-rich bcc; omega/orthorhombic traces attributed to cooling"
+Ti45.2Ta24.5Zr30.3,1473,anneal,BCC,1942.2,1217.2,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"100 h, ice water; measured composition; 401 wt ppm O; accepted manuscript; the 10-25 nm basketweave formed on cooling according to the paper"
+Ti45.2Ta24.5Zr30.3,1273,anneal,BCC,1942.2,1217.2,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"1000 h, ice water; measured composition; 401 wt ppm O; accepted manuscript; the 10-25 nm basketweave formed on cooling according to the paper"
+Ti45.2Ta24.5Zr30.3,1173,anneal,BCC+BCC,1942.2,1217.2,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,"1000 h, ice water; measured composition; 401 wt ppm O; accepted manuscript; coarse Ta-rich bcc particles; Ti-21Ta-33Zr + Ti-52Ta-11Zr by EDX"
+Ti45.2Ta24.5Zr30.3,973,anneal,BCC+BCC,1942.2,1217.2,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,"1000 h, ice water; measured composition; 401 wt ppm O; accepted manuscript; coarse Ta-rich and Zr-rich bcc; omega/orthorhombic traces attributed to cooling"
+Ti43.8Ta36.1Zr20.1,1473,anneal,BCC,2004.7,1232.8,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"100 h, ice water; measured composition; 309 wt ppm O; accepted manuscript; the 10-25 nm basketweave formed on cooling according to the paper"
+Ti43.8Ta36.1Zr20.1,1273,anneal,BCC,2004.7,1232.8,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"1000 h, ice water; measured composition; 309 wt ppm O; accepted manuscript; the 10-25 nm basketweave formed on cooling according to the paper"
+Ti43.8Ta36.1Zr20.1,1173,anneal,BCC+BCC,2004.7,1232.8,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,"1000 h, ice water; measured composition; 309 wt ppm O; accepted manuscript; coarse Ta-rich bcc particles"
+Ti43.8Ta36.1Zr20.1,973,anneal,BCC+BCC,2004.7,1232.8,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,"1000 h, ice water; measured composition; 309 wt ppm O; accepted manuscript; coarse Ta-rich and Zr-rich bcc; omega/orthorhombic traces attributed to cooling"
+Ti42.3Ta48.2Zr9.5,1473,anneal,BCC,2126.6,1101.6,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"100 h, ice water; measured composition; 484 wt ppm O; accepted manuscript"
+Ti42.3Ta48.2Zr9.5,1273,anneal,BCC,2126.6,1101.6,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"1000 h, ice water; measured composition; 484 wt ppm O; accepted manuscript"
+Ti42.3Ta48.2Zr9.5,1173,anneal,BCC,2126.6,1101.6,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"1000 h, ice water; measured composition; 484 wt ppm O; accepted manuscript"
+Ti42.3Ta48.2Zr9.5,973,anneal,BCC+BCC,2126.6,1101.6,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,"1000 h, ice water; measured composition; 484 wt ppm O; accepted manuscript; coarse Ta-rich and Zr-rich bcc; omega/orthorhombic traces attributed to cooling"
+Ti5.0Nb22.9Zr71.7,1473,anneal,BCC,1992.2,951.4,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,100 h; measured composition; 0.4 at.% O
+Ti5.0Nb22.9Zr71.7,1273,anneal,BCC,1992.2,951.4,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"1000 h, ice water; measured composition; 0.4 at.% O"
+Ti5.0Nb22.9Zr71.7,1173,anneal,BCC,1992.2,951.4,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"1000 h, ice water; measured composition; 0.4 at.% O; O-rich Zr particles near the surface not counted"
+Ti5.0Nb22.9Zr71.7,973,anneal,BCC,1992.2,951.4,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"1000 h, ice water; measured composition; 0.4 at.% O"
+Ti5.0Nb40.2Zr54.5,1473,anneal,BCC,2026.6,1142.2,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,100 h; measured composition; 0.3 at.% O
+Ti5.0Nb40.2Zr54.5,1273,anneal,BCC,2026.6,1142.2,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"1000 h, ice water; measured composition; 0.3 at.% O"
+Ti5.0Nb40.2Zr54.5,1173,anneal,BCC,2026.6,1142.2,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"1000 h, ice water; measured composition; 0.3 at.% O; O-rich Zr particles near the surface not counted"
+Ti5.0Nb40.2Zr54.5,973,anneal,BCC+BCC+HCP,2026.6,1142.2,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,"1000 h, ice water; measured composition; 0.3 at.% O; lamellar bcc + bcc; the hcp (Zr-rich, near grain boundaries) has raised oxygen"
+Ti5.0Nb55.6Zr39.2,1473,anneal,BCC,2089.1,1184.8,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,100 h; measured composition; 0.2 at.% O
+Ti5.0Nb55.6Zr39.2,1273,anneal,BCC,2089.1,1184.8,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"1000 h, ice water; measured composition; 0.2 at.% O"
+Ti5.0Nb55.6Zr39.2,1173,anneal,BCC,2089.1,1184.8,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,"1000 h, ice water; measured composition; 0.2 at.% O; O-rich Zr particles near the surface not counted"
+Ti5.0Nb55.6Zr39.2,973,anneal,BCC+BCC+HCP,2089.1,1184.8,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,"1000 h, ice water; measured composition; 0.2 at.% O; lamellar bcc + bcc; the hcp (Zr-rich, near grain boundaries) has raised oxygen"
+Ti4.9Nb70.1Zr24.7,1473,anneal,BCC,2201.6,1145.3,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,100 h; measured composition; 0.3 at.% O
+Ti4.9Nb70.1Zr24.7,1273,anneal,BCC,2201.6,1145.3,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"1000 h, ice water; measured composition; 0.3 at.% O"
+Ti4.9Nb70.1Zr24.7,1173,anneal,BCC,2201.6,1145.3,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"1000 h, ice water; measured composition; 0.3 at.% O; O-rich Zr particles near the surface not counted"
+Ti4.9Nb70.1Zr24.7,973,anneal,BCC+BCC+HCP,2201.6,1145.3,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,"1000 h, ice water; measured composition; 0.3 at.% O; lamellar bcc + bcc; the hcp (Zr-rich, near grain boundaries) has raised oxygen"
+Ti4.5Nb86.4Zr8.9,1473,anneal,BCC,2485.9,917.2,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,100 h; measured composition; 0.2 at.% O
+Ti4.5Nb86.4Zr8.9,1273,anneal,BCC,2485.9,917.2,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"1000 h, ice water; measured composition; 0.2 at.% O"
+Ti4.5Nb86.4Zr8.9,1173,anneal,BCC,2485.9,917.2,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"1000 h, ice water; measured composition; 0.2 at.% O; O-rich Zr particles near the surface not counted"
+Ti4.5Nb86.4Zr8.9,973,anneal,BCC,2485.9,917.2,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"1000 h, ice water; measured composition; 0.2 at.% O"
+Mo11.5Nb23.2Ta12.7Ti24.6Zr27.9,1773,anneal,BCC,1998.4,1445.3,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"24 h, slow cooling; measured composition; Zr-Ti-rich precipitates formed on cooling according to the paper; published letter, repository copy"
+NbTaTiV,1473,anneal,BCC,2210.9,700.0,none above 700 K,BCC_A2,1.0,0.0,0.0,ok,False,"72 h, water; homogeneous by EDS"
+NbTaTiV,1273,anneal,BCC,2210.9,700.0,none above 700 K,BCC_A2,1.0,0.0,0.0,ok,True,"24 h, water; dendritic segregation remains, so not equilibrated"
+NbTaTiV,973,anneal,BCC+HCP,2210.9,700.0,none above 700 K,BCC_A2,1.0,0.0,0.0,ok,True,"40 days; 3 % alpha-Ti with 18 at.% O and 6 at.% N by APT: driven by interstitials, which RHEA9 does not describe"
+HfNbTaTiZr,1273,anneal,BCC,2126.6,1207.8,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,96 h after homogenisation; synchrotron XRD
+HfNbTaTiZr,1173,anneal,BCC+BCC,2126.6,1207.8,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,True,96 h; only peak splitting seen; contradicts the 1000 h anneal with oxygen protection (Poulain et al. 2024)
+HfNbTaTiZr,973,anneal,2BCC+HCP,2126.6,1207.8,BCC_A2#2,BCC_A2#2+HCP_A3,0.8379,0.0,0.1621,ok,False,"96 h and 192 h; synchrotron XRD, TEM, APT; oxygen content not given"
+HfNbTaTiZr,823,anneal,2BCC+HCP,2126.6,1207.8,BCC_A2#2,BCC_A2+HCP_A3,0.4623,0.0,0.5377,ok,False,96 h; synchrotron XRD; oxygen content not given
+W52.3Ta42.7V5.0,2073,anneal,BCC,3326.6,860.9,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,24 h; measured composition; XRD; V segregation removed
+Ti23.6V24.0Cr4.7Nb20.6Ta27.0,1473,anneal,BCC,2135.9,942.2,C15_LAVES,BCC_A2,1.0,0.0,0.0,ok,False,"48 h, water; measured composition; homogeneous by EDX, EBSD"
+Ti20.2V19.0Cr20.2Nb19.9Ta20.8,1473,anneal,BCC+Laves,1926.6,1451.4,C15_LAVES,BCC_A2,1.0,0.0,0.0,ok,False,"48 h, water; measured composition; about 34 % C15 (EBSD), dendrites removed"
+CrMoNbV,1373,anneal,BCC+Laves,2176.6,1684.8,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,"7 days, water; C15 (Cr43.8Mo5.6Nb33.2V17.4)"
+CrMoNbV,1473,anneal,BCC+Laves,2176.6,1684.8,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,"7 days, water; C15 (Cr45.5Mo6.8Nb31.0V16.7)"
+CrMoNbV,1673,anneal,BCC,2176.6,1684.8,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,"12 h after 7 days at 1473 K, water; the C15 dissolved and the grains recrystallised"
+CrMoNbV,1000,anneal,BCC,2176.6,1684.8,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,True,"7 days; dendritic segregation remains: the paper calls it a supersaturated solid solution, not equilibrium"
+CrMoNbV,1100,anneal,BCC,2176.6,1684.8,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,True,"7 days; dendritic segregation remains: the paper calls it a supersaturated solid solution, not equilibrium"
+CrMoNbV,1273,anneal,BCC,2176.6,1684.8,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,True,"21 days; dendritic segregation remains: the paper calls it a supersaturated solid solution, not equilibrium"
+CrNbTaTi,1473,anneal,BCC+Laves,1807.8,1807.8,C15_LAVES,BCC_A2+C15_LAVES,0.7305,0.2695,0.0,ok,True,96 h; dendritic segregation remains (same alloy and temperature already scored from Gupta et al.)
+HfMoNbTaTiZr,1473,anneal,BCC,2107.8,1451.4,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"24 h, water; boron-free alloy; XRD, uniform EDS maps"
+Zr20.8Nb19.8Ti19.8V20.2Hf19.3,1773,anneal,BCC,1781.4,1064.1,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,6 h; measured composition; uniform EDX maps and TEM
+NbTaTiZr,1373,anneal,BCC,2064.1,1239.1,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"24 h, water; single phase in SEM/EDS; the 20 nm spinodal formed on quenching according to the paper"
+Ti30Zr30Hf16Nb24,873,anneal,BCC,2010.9,832.8,HCP_A3,BCC_A2,1.0,0.0,0.0,ok,True,"200 h; XRD single bcc, but TEM shows nanometre spinodal precipitates: undecided"

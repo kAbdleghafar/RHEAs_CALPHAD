@@ -5,17 +5,23 @@ directly: the phases present at the anneal temperature should be the equilibrium
 
 ## Data (`annealed_benchmark.csv`)
 
-- **45 entries:** 41 annealed and 4 sintered, 34 compositions. 29 come from a compilation and 16 were added from six papers.
+- **103 entries** (92 scored): the first 45 (41 annealed, 4 sintered) and 58 added later by fixed rules (`inclusion_rules.md`), from 14 papers read in full.
 - **Elements:** all within Cr–Hf–Mo–Nb–Ta–Ti–V–W–Zr.
 - **Compiled entries (29):** the compilation of Omprakash et al., arXiv:2611.26866 (2026), Table 1. Entries with processing "Anneal" or "Powder" were taken; each row names the primary reference.
 - **Observed labels:** as compiled. "Sec." is an unspecified second phase. The Fazakas et al. (2014) rows were checked against the paper: it anneals for 600 s at 573, 773, 973 and 1173 K, so the compilation's 1073 K and 873 K for HfNbTiVZr are corrected to 1173 K and 973 K.
-- **Added entries (16)**, nine of them found through the user-supplied as-cast spreadsheet (`../../ml/sheet_review.csv`):
+- **Added to the first version (16)**, nine of them found through the user-supplied as-cast spreadsheet (`../../ml/sheet_review.csv`):
   - **NbTiVZr** at 1073, 1273 and 1473 K, and **CrNbTaTi** at 1473 K (96 h), from Yurchenko et al. (2016) and Gupta et al. (2024), checked in the full text. The NbTiVZr phase that Yurchenko et al. call C15 is Ti-rich (Ti77Nb9V9Zr5 at 1273 K), so it cannot be a ZrV₂-type Laves phase and is scored as "Sec.".
   - **Five V–Ti–Cr–Nb–Mo alloys** at 1473 K (8 h, water quenched), from the full text of Liang et al. (2025). Four are reported as bcc + hcp (+ C14). An hcp phase at 1473 K in alloys with a Mo-equivalent above 40 wt.% is doubtful, so they are scored as "Sec.": any second phase counts.
   - **NbVZr** at 1373 K (72 h, argon), from the accepted manuscript of Li et al. (2021): 28% bcc, 67% C14 and 5% C15 Laves (`../../build/vzr_ternary/`).
   - **NbTiVZr₀.₅ and NbTiVZr₂** at 1473 K, and **NbTiVZr₀.₅, NbTiVZr and NbTiVZr₂** at 973 K (100 h each), from the full text of King et al., Acta Mater. 166 (2019) 435. Their NbTiVZr at 1473 K is single bcc too, like the Yurchenko entry already listed.
   - **HfNbTaTiZr** at 1173 K (1000 h, Ti getter, water quenched), from the accepted manuscript of Poulain et al., Acta Mater. 280 (2024) 120295: single bcc.
-- **Three entries are excluded** from the scores (`exclude = True`), because the observation is probably not the equilibrium state at T:
+- **The 58 later entries** had their labels committed (565386d) before this benchmark was run on them. Every qualifying alloy and temperature of a paper is included.
+  Seven of the 50 scored ones are not strictly blind, because RHEA9 had been calculated earlier for the same or nearly the same alloy (HfNbTaTiZr ×3, NbTaTiV, HfMoNbTaTiZr, NbTaTiZr, HfNbTiVZr). The other 43 are blind.
+  - **Ta–Ti–Zr** (4 alloys) and **Nb–Ti–Zr** (5 alloys), each at 1473 K (100 h) and at 1273, 1173 and 973 K (1000 h, ice water), with measured compositions and oxygen: Whitfield et al. 2020 and 2021.
+  - **Single alloys:** Mo₀.₅NbTa₀.₅TiZr, NbTaTiV, HfNbTaTiZr at 823–1273 K, WTaV, two Ti–V–Cr–Nb–Ta alloys, CrMoNbV at 1373–1673 K, HfMoNbTaTiZr, HfNbTiVZr at 1773 K and NbTaTiZr.
+  - Eight of them are excluded, with the reason in the note: mostly leftover dendritic segregation, once a phase driven by oxygen and nitrogen.
+  - Read but not entered: NbTaTiV at 1473 K for 168 h (single bcc, Liu et al. 2023), which repeats the Lee et al. entry; and MoNbTaTiZr at 1273 K for 168 h (arXiv:2512.09534), still dendritic, with a compiled entry already scored.
+- **Three of the first 45 entries are excluded** from the scores (`exclude = True`), because the observation is probably not the equilibrium state at T:
   - **HfNbTaZr at 2073 K, BCC+HCP:** hcp cannot be stable at 2073 K, so it formed on cooling.
   - **HfNbTiVZr at 973 K, BCC:** 600 s only, and the same paper finds Laves at 1173 K, so 973 K is likely kinetically limited.
   - **NbTiVZr at 1473 K, BCC+Sec.:** Senkov et al. (2013) call it essentially single-phase bcc, with fine intragranular precipitates. King et al. (Data in Brief 24 (2019) 103921) find bcc + hcp after cooling at 2 K/min from the same anneal. The precipitates are therefore likely cooling products. Yurchenko et al. (2016) also report single bcc after 24 h at this temperature.
@@ -30,27 +36,53 @@ phases, so bcc miscibility gaps are found. `score_annealed.py` then makes two ch
 
 Output: `annealed_rhea9.csv` and `annealed_validation.md`.
 
-## Result (42 scored entries)
+## Result (92 scored entries)
 
 | | predicted single BCC | predicted multiphase |
 |---|---|---|
-| observed single BCC | 14 | 1 |
-| observed multiphase | 7 | 20 |
+| observed single BCC | 48 | 3 |
+| observed multiphase | 8 | 33 |
 
-| entries | scored | class accuracy | multiphase recall | second-phase type right |
-|---|---|---|---|---|
-| all | 42 | 0.81 | 0.74 | 11/27 |
-| all, with RHEA9 before the V–Zr change (`../../build/vzr_ternary/`) | 42 | 0.69 | 0.56 | 10/27 |
-| without the four doubtful Liang entries | 38 | 0.89 | 0.87 | 11/23 |
-| the 29 compiled entries only (the earlier benchmark) | 26 | 0.92 | 0.88 | 9/16 |
+| entries | scored | class accuracy | single-BCC recall | multiphase recall | second-phase type right |
+|---|---|---|---|---|---|
+| **all** | 92 | **0.88** | 48/51 | 33/41 | 18/41 |
+| first 45 entries | 42 | 0.81 | 14/15 | 20/27 | 11/27 |
+| **later entries (labels fixed first)** | 50 | **0.94** | 34/36 | 13/14 | 7/14 |
+| – Ta–Ti–Zr and Nb–Ti–Zr series | 36 | 0.97 | 26/27 | 9/9 | 6/9 |
+| – other alloys | 14 | 0.86 | 8/9 | 4/5 | 1/5 |
 
-- Single-BCC recall is 0.93 (14/15). The one false second phase is in HfNbTaTiZr at 1173 K: RHEA9 gives 19 % of a (Nb,Ta)-rich second bcc (solvus 1208 K; 1288 K before the Hf–Nb change, `../../build/hfnbtatizr_split/`),
-  while the alloy stays single bcc when it is protected from oxygen.
-- The V–Zr change fixes the class of five entries (NbVZr; NbTiVZr at 1073 and 973 K; NbTiVZr₀.₅ and NbTiVZr₂ at 973 K). None of the
-  five was used in the fit. The type is right in only one of them (NbVZr), because the Zr-rich phase is reported as hcp and
-  RHEA9 gives a second bcc. That hcp cannot be a metal-only equilibrium phase (`../../build/hcp_nbtivzr/`). Read as bcc at temperature, the type score is 14/27.
-- Seven misses remain: four are the doubtful Liang entries, and the others are NbTiV2Zr, HfNbTiVZr and NbTiVZr at 1273 K.
-- This is much better than the as-cast test (multiphase recall 0.31), as expected for an equilibrium model.
+How to read it:
+- **Strictly blind entries:** 40 of 43 right (0.93).
+- **The later entries are partly easy.** 36 of the 50 are single bcc, so "always bcc" would score 0.72. Most come from two ternaries by one group. Counting each of the 30 alloy systems once gives 0.92.
+- **The phase type is the weak point:** the class is often right with the wrong second phase. In three Nb–Ti–Zr entries the missing phase is an oxygen-rich hcp near grain boundaries, which RHEA9 cannot describe.
+- For comparison, the as-cast test has a multiphase recall of 0.31, as expected for an equilibrium model.
+
+### Phase compositions (`phase_compositions.py` → `phase_compositions.txt`)
+
+| alloy, T | phase | measured (at.%) | RHEA9 |
+|---|---|---|---|
+| Ti45Ta25Zr30, 1173 K | Zr-rich bcc | Ta 21, Ti 46, Zr 33 | Ta 20.5, Ti 46.7, Zr 32.7 |
+| | Ta-rich bcc | Ta 52, Ti 37, Zr 11 | Ta 58.9, Ti 31.9, Zr 9.2 |
+| Ti5Nb40Zr55, 973 K | Zr-rich bcc | Nb 28.6, Ti 4.3, Zr 67.1 | Nb 24.5, Ti 6.0, Zr 69.5 |
+| | Nb-rich bcc | Nb 82.7, Ti 4.8, Zr 12.5 | Nb 86.7, Ti 2.2, Zr 11.1 |
+| CrMoNbV, 1473 K | | bcc + C15 (Cr 46, Nb 31) | **wrong:** bcc (Cr, V) + bcc (Mo, Nb) |
+
+Both ternary gaps are slightly too wide in RHEA9 (by 2–7 at.%), and none of these data were used in the database.
+
+### Misses
+
+- **First 45 entries** (unchanged): HfNbTaTiZr at 1173 K gets a false second phase, 19 % of a (Nb,Ta)-rich bcc (solvus 1208 K; 1288 K before the Hf–Nb change, `../../build/hfnbtatizr_split/`).
+  The seven missed second phases are four doubtful Liang entries, NbTiV2Zr, HfNbTiVZr, and NbTiVZr at 1273 K.
+- **Later entries, three misses (all blind):**
+  - **Ti5Nb56Zr39, 1173 K:** the bcc gap is predicted to close at 1185 K, 12 K too high.
+  - **TiVCrNbTa, 1473 K:** about 34 % C15 is measured; RHEA9 forms C15 only below 1451 K. The same weakness as before: Laves phases with V are not stable enough.
+  - **CrMoNbV, 1673 K:** measured single bcc. RHEA9 splits it into two bcc phases below 1685 K, so it misses by 12 K. At 1373 and 1473 K it also gives bcc + bcc instead of bcc + C15 (class right, phase wrong).
+    **Mo–V is part of it:** RHEA9 uses the SGTE assessment MoV-02Bra (+19 kJ/mol, strongly repulsive). At 1473 K the regular term is −2 kJ/mol in MoV-99Zhe and +4 kJ/mol in MoV-21Yan.
+    In a trial, either one makes the alloy single bcc at 1673 K. At 1373 and 1473 K the false bcc split stays and C15 still does not form, so the missing C15 stability (Cr–Nb–V, Cr–Mo–Nb) is a separate problem.
+- **V–Zr:** the change of `../../build/vzr_ternary/` fixed the class of five of the first 45 entries (accuracy 0.69 → 0.81). The type is right in only one of them (NbVZr), because the Zr-rich phase is reported as hcp;
+  that hcp cannot be a metal-only equilibrium phase (`../../build/hcp_nbtivzr/`).
+
+Details for the first 45 entries:
 
 **Correct, including the phase:**
 - **Cr-rich alloys (20 at.% or more) with a second phase:** all seven compositions annealed (CrMoTaTi, CrNbTaTi at 1673 and 1473 K, CrNbTiW, Cr3NbTiZr, CrNbTiZr, CrNbTiVZr, CrHfNbTiZr) and the sintered CrMoNbTiW. All get C15 except CrNbTiW, which gets a second bcc (observed: an unidentified second phase). Its solvus, 1678 K, is only 5 K above the anneal.
@@ -82,5 +114,6 @@ Output: `annealed_rhea9.csv` and `annealed_validation.md`.
 - "Sec." hides the phase identity in 4 compiled entries, and is used on purpose for the 4 doubtful Liang entries.
 - CrNbTaTi was still dendritic after 96 h at 1473 K (Gupta), and the NbTiVZr anneals may be contaminated by oxygen or nitrogen (Yurchenko).
 - Oxygen can create hcp and a second bcc in these alloys (Poulain et al. 2024). The oxygen content is unknown for most entries, including HfNbTaTiZr at 1073 and 773 K.
-- The labels were not rechecked against every primary paper.
-- 45 entries are a start. More annealed data (TASKS.md item 9) would firm up the statistics, especially for multiphase alloys without Cr.
+- The labels of the compiled entries were not rechecked against every primary paper.
+- The solvus values are read out to a few K, and to about 20 K where the alloy is close to the top of a bcc gap (HfMoNbTiZr: 1177 or 1198 K). The predicted phases do not change.
+- There is still little annealed data with Mo + V, with W, or with Hf + V. Not reachable here: HfₓTi₁₋ₓNbVZr after a month at 873 K (Metals 13 (2023) 343) and HfNbTiZr after 100 h at 673–1173 K (Cao et al.).

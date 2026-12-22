@@ -12,6 +12,8 @@ import sys
 
 import pandas as pd
 
+N_FIRST = 45   # entries of the first version of the benchmark; the later ones follow inclusion_rules.md
+
 
 def obs_types(o):
     t = set()
@@ -33,6 +35,26 @@ def pred_types(p):
     if "BCC_A2#2" in p:
         t.add("BCC#2")
     return t
+
+
+def system(alloy):
+    return "-".join(sorted(set(re.findall(r"[A-Z][a-z]?", alloy))))
+
+
+def breakdown(u):
+    """Scores by origin of the entries, and with every alloy system weighted equally."""
+    ternary = u.alloy.map(system).isin(["Ta-Ti-Zr", "Nb-Ti-Zr"])
+    new = u.index >= N_FIRST
+    parts = [("all", u), (f"first {N_FIRST} entries", u[~new]), ("entries added later (labels fixed first)", u[new]),
+             ("- Ta-Ti-Zr and Nb-Ti-Zr series", u[new & ternary]), ("- other alloys", u[new & ~ternary])]
+    L = ["\n## By origin\n", "| entries | scored | class accuracy | single-BCC recall | multiphase recall | type matched |", "|---|---|---|---|---|---|"]
+    for name, g in parts:
+        s, m = g[g.obs_single], g[~g.obs_single]
+        L.append(f"| {name} | {len(g)} | {g.class_ok.mean():.2f} | {int(s.pred_single.sum())}/{len(s)} | "
+                 f"{int((~m.pred_single).sum())}/{len(m)} | {int(m.type_ok.sum())}/{len(m)} |")
+    by = u.groupby(u.alloy.map(system)).class_ok.agg(["mean", "size"])
+    L.append(f"\nMean of the class accuracies of the {len(by)} alloy systems (each counts once): {by['mean'].mean():.2f}\n")
+    return L
 
 
 def main(path, out):
@@ -57,8 +79,7 @@ def main(path, out):
          f"| observed multiphase | {int(m.pred_single.sum())} | {int((~m.pred_single).sum())} |",
          f"\nclass accuracy {u.class_ok.mean():.2f}; single-BCC recall {s.pred_single.mean():.2f}; "
          f"multiphase recall {(~m.pred_single).mean():.2f}; "
-         f"second-phase type matched in {int(m.type_ok.sum())}/{len(m)} multiphase entries\n",
-         "## All entries\n"]
+         f"second-phase type matched in {int(m.type_ok.sum())}/{len(m)} multiphase entries\n"] + breakdown(u) + ["## All entries\n"]
     cols = ["alloy", "T_K", "process", "observed", "predicted", "laves_frac", "hcp_frac", "T_solvus_K",
             "first_second_phase", "class_ok", "type_ok", "exclude", "note"]
     L.append(d[cols].to_markdown(index=False))

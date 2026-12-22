@@ -1,0 +1,30 @@
+
+Ti45.2Ta24.5Zr30.3, 1173 K   (Ta, Ti, Zr)
+  measured  Zr-rich bcc   21.0   46.0   33.0
+  measured  Ta-rich bcc   52.0   37.0   11.0
+  RHEA9     BCC_A2        58.9   31.9    9.2   fraction 0.10
+  RHEA9     BCC_A2        20.5   46.7   32.7   fraction 0.90
+
+Ti5.0Nb40.2Zr54.5, 973 K   (Nb, Ti, Zr)
+  measured  Zr-rich bcc   28.6    4.3   67.1
+  measured  Nb-rich bcc   82.7    4.8   12.5
+  RHEA9     BCC_A2        86.7    2.2   11.1   fraction 0.25
+  RHEA9     BCC_A2        24.5    6.0   69.5   fraction 0.75
+
+Ti5.0Nb55.6Zr39.2, 973 K   (Nb, Ti, Zr)
+  measured  Zr-rich bcc   26.9    4.1   69.0
+  measured  Nb-rich bcc   83.0    4.5   12.5
+  RHEA9     BCC_A2        86.1    2.7   11.2   fraction 0.50
+  RHEA9     BCC_A2        24.8    7.3   67.9   fraction 0.50
+
+CrMoNbV, 1373 K   (Cr, Mo, Nb, V)
+  measured  bcc           22.5   25.1   23.7   28.7
+  measured  C15           43.8    5.6   33.2   17.4
+  RHEA9     BCC_A2        46.2    5.7    5.0   43.0   fraction 0.48
+  RHEA9     BCC_A2         5.5   42.7   43.4    8.4   fraction 0.52
+
+CrMoNbV, 1473 K   (Cr, Mo, Nb, V)
+  measured  bcc           24.4   23.9   25.0   26.7
+  measured  C15           45.5    6.8   31.0   16.7
+  RHEA9     BCC_A2        43.8    8.1    7.5   40.7   fraction 0.47
+  RHEA9     BCC_A2         8.1   40.2   40.8   10.9   fraction 0.53
