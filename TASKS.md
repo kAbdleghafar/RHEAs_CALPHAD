@@ -87,10 +87,10 @@ compensate for binary errors.
 
 11. **ML as-cast phase model (done for the available data, `ml/`).**
     - 200 reliable alloys (60 curated, 118 from the Peivaste compilation, 22 from the user spreadsheet with labels checked in the papers), 37 multiphase. 18 were dropped as unreliable (`ml/data/dropped.csv`): sintered CrTaVW, untraceable Ti-rich / TiZr "single bcc" labels, and self-contradictory records.
-    - With grouped CV by element system, no trained model beats CALPHAD alone on the checked labels (best AUC difference +0.04, interval −0.08 to +0.16). The empirical descriptors do not transfer between the tiers.
-    - On the 22 new alloys, unseen when the rules were set, T_solvus/T_solidus had AUC 0.96, but only 0.59 after the V–Zr change (0.90 without the five doubtful alloys). They are only four composition series.
+    - With grouped CV by element system, no trained model beats CALPHAD alone on the checked labels (best AUC difference +0.04, interval −0.04 to +0.13). The empirical descriptors do not transfer between the tiers.
+    - On the 22 new alloys, unseen when the rules were set, T_solvus/T_solidus had AUC 0.96, but only 0.56 with the current database (0.86 without the five doubtful alloys). They are only four composition series.
     - T0(bcc/hcp) adds real information: "window < 100 K or T0 > 600 K" gives balanced accuracy 0.79 and MCC 0.73 on the curated tier (0.73 and 0.61 with the new alloys).
-    - Scheil (`ml/scheil.py`) reproduces the measured MoNbTaTiZr segregation, but its spread does not predict the reported bcc + bcc (AUC 0.46).
+    - Scheil (`ml/scheil.py`) reproduces the measured MoNbTaTiZr segregation, but its spread does not predict the reported bcc + bcc (AUC 0.44).
     - Revisit only with more curated data (the LLM-set leads, post-2020 papers; arc-melted CrTaVW is a lead) or uniform characterisation.
 12. **Paper: an open CALPHAD database for RHEAs.**
     - Methods: sources, merging, Laves harmonisation, the DFT checks, the refits (Mo–Ti, Mo–Ta), the Cr–Ti choice, the Hf/Zr check and the Ti–Mo–Ta ternary.

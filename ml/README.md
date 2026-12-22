@@ -104,17 +104,17 @@ The spreadsheet has 204 records, 122 of them inside the nine elements.
 
 ## Results (`results/RESULTS.md`)
 
-All numbers are for RHEA9 after the V–Zr change (`../build/vzr_ternary/`). That change left the rules' hits on the checked alloys as they
-were, but lowered the ranking score T_solvus/T_solidus:
+All numbers are for the current RHEA9. Two database changes since the first version left the rules' hits on the checked alloys as they
+were, but moved the ranking score T_solvus/T_solidus:
 
-| AUC of T_solvus/T_solidus | before | now |
-|---|---|---|
-| tiers A + C (82) | 0.74 | 0.67 |
-| tier A (60) | 0.73 | 0.69 |
-| tier C (22) | 0.96 | 0.59 |
-| tier C without the five doubtful alloys (17) | 0.94 | 0.90 |
+| AUC of T_solvus/T_solidus | first version | after V–Zr (`../build/vzr_ternary/`) | after Hf–Nb (`../build/hfnbtatizr_split/`), now |
+|---|---|---|---|
+| tiers A + C (82) | 0.74 | 0.67 | 0.68 |
+| tier A (60) | 0.73 | 0.69 | 0.70 |
+| tier C (22) | 0.96 | 0.59 | 0.56 |
+| tier C without the five doubtful alloys (17) | 0.94 | 0.90 | 0.86 |
 
-The reason is the bcc separation that now appears in Nb–Ti–V–Zr. It is measured after anneals, but as-cast alloys do not have time to
+The large drop came with V–Zr: the bcc separation that now appears in Nb–Ti–V–Zr is measured after anneals, but as-cast alloys do not have time to
 form it. The eight single-bcc Nb–Ti–V–Zr alloys of tier C moved from 0.40–0.41 to 0.51–0.68, above the five doubtful V–Ti–Cr–Nb–Mo alloys
 (0.48–0.51), whose values did not change. The high tier-C AUC of the old database was therefore partly luck.
 
@@ -122,13 +122,13 @@ Checked labels, tiers A + C (82 alloys, 26 multiphase), and tier A alone (60, 12
 
 | method | A + C: ROC AUC | balanced accuracy | MCC | tier A: ROC AUC | balanced accuracy | MCC |
 |---|---|---|---|---|---|---|
-| CALPHAD alone: window rule (T_solvus/T_solidus for AUC) | 0.67 | 0.65 | 0.48 | 0.69 | 0.62 | 0.46 |
+| CALPHAD alone: window rule (T_solvus/T_solidus for AUC) | 0.68 | 0.65 | 0.48 | 0.70 | 0.62 | 0.46 |
 | **CALPHAD alone + T0: window rule or T0 > 600 K** | – | **0.73** | **0.61** | – | **0.79** | **0.73** |
-| Scheil lattice-parameter spread (score only) | 0.56 | – | – | 0.46 | – | – |
-| logistic, CALPHAD features incl. T0 and Scheil | 0.68 | 0.66 | 0.33 | 0.72 | 0.71 | 0.37 |
-| logistic, all feature groups but Scheil | 0.65 | 0.61 | 0.24 | 0.65 | 0.63 | 0.23 |
-| logistic, CALPHAD features incl. T0 | 0.64 | 0.62 | 0.24 | 0.70 | 0.64 | 0.24 |
-| random forest, CALPHAD features incl. T0 | 0.69 | 0.65 | 0.44 | 0.67 | 0.62 | 0.38 |
+| Scheil lattice-parameter spread (score only) | 0.55 | – | – | 0.44 | – | – |
+| logistic, CALPHAD features incl. T0 and Scheil | 0.70 | 0.68 | 0.37 | 0.74 | 0.74 | 0.41 |
+| logistic, all feature groups but Scheil | 0.69 | 0.65 | 0.31 | 0.70 | 0.65 | 0.27 |
+| logistic, CALPHAD features incl. T0 | 0.66 | 0.65 | 0.30 | 0.72 | 0.70 | 0.33 |
+| random forest, CALPHAD features incl. T0 | 0.71 | 0.65 | 0.45 | 0.68 | 0.63 | 0.39 |
 | logistic, composition only | 0.59 | 0.61 | 0.23 | 0.70 | 0.65 | 0.27 |
 | logistic, empirical descriptors | 0.42 | 0.44 | −0.11 | 0.45 | 0.46 | −0.07 |
 
@@ -147,27 +147,27 @@ element systems of tier C):
 
 | predictor | ROC AUC | multiphase found | false alarms | MCC |
 |---|---|---|---|---|
-| window rule, no training (T_solvus/T_solidus for AUC) | 0.90 | 5/9 | 0/8 | 0.61 |
-| logistic, CALPHAD features | 0.93 | 6/9 | 0/8 | 0.70 |
-| logistic, CALPHAD features without T0 | 0.82 | 6/9 | 2/8 | 0.42 |
+| window rule, no training (T_solvus/T_solidus for AUC) | 0.86 | 5/9 | 0/8 | 0.61 |
+| logistic, CALPHAD features | 0.94 | 7/9 | 0/8 | 0.79 |
+| logistic, CALPHAD features without T0 | 0.89 | 7/9 | 4/8 | 0.29 |
 | logistic, composition only | 0.87 | 5/9 | 0/8 | 0.61 |
 | logistic, empirical descriptors | 0.60 | 6/9 | 8/8 | −0.44 |
 
-With the five doubtful alloys included, the window rule finds 5/14 and the AUC is 0.59.
+With the five doubtful alloys included, the window rule finds 5/14 and the AUC is 0.56.
 
 1. **No trained model beats CALPHAD used directly.**
    - In cross-validation the best AUC difference to T_solvus/T_solidus is +0.04 on A + C (95 %
-     interval −0.08 to +0.16) and +0.07 on tier A (−0.13 to +0.26). Neither is significant.
+     interval −0.04 to +0.13) and +0.08 on tier A (−0.10 to +0.26). Neither is significant.
    - Before the V–Zr change the best difference was 0.00. It rose because the CALPHAD score fell, not because the
-     models improved: the best model AUC on A + C was 0.72 and is now 0.69.
+     models improved: the best model AUC on A + C was 0.72, fell to 0.69, and is 0.72 again after the Hf–Nb change.
    - The rule with T0 has the best MCC on every set of alloys except tier C.
-   - On tier C some models trained on RHEA9 features find one or two more alloys than the rule.
+   - On tier C some models trained on RHEA9 features find two or three more alloys than the rule (7–8 of 9).
      That is too few to tell them apart, and those models also use RHEA9.
 2. **The window rule works on tier C; the ranking does not.**
    - It finds all five HfMoTaTiZrCr_x alloys, with the right phase: C15 is stable from the
      solidus, and the paper identifies C15 by electron diffraction.
    - It gives no false alarm on the eight single-bcc Nb–Ti–V–Zr alloys.
-   - It misses the bcc + bcc alloys: the three Hf–Mo–Nb–Ta–Ti–Zr alloys (window 600–800 K) and
+   - It misses the bcc + bcc alloys: the three Hf–Mo–Nb–Ta–Ti–Zr alloys (window 630–860 K) and
      Nb(TiV)5Zr. It also misses the five doubtful V–Ti–Cr–Nb–Mo alloys.
 3. **The empirical descriptors do not transfer.** Tier B teaches "negative H_mix, high δ →
    multiphase" (Laves in Cr/V/W alloys). On the checked labels the logistic model is no better than
@@ -193,7 +193,7 @@ With the five doubtful alloys included, the window rule finds 5/14 and the AUC i
      Mo–Nb–Ti–V–Zr and Nb–Ti–V–Zr alloys. All eight alloys above 5 % are reported single bcc. An earlier version of this file said
      that none forms in any alloy; that was wrong.
    - The lattice-parameter spread does not separate the reported bcc + bcc alloys from the
-     single-bcc ones (AUC 0.46 on tier A, 0.56 on A + C). MoNbTaTiZr has 4.3 %, but alloys
+     single-bcc ones (AUC 0.44 on tier A, 0.55 on A + C). MoNbTaTiZr has 4.3 %, but alloys
      reported single bcc (the Mo–Nb–Ti–Zr(–V) series, HfMoNbTaZr) reach 3.5–6.2 %. Whether a
      paper reports two bcc phases depends on how the alloy was characterised (XRD resolution,
      EPMA) as much as on the alloy.
@@ -201,7 +201,7 @@ With the five doubtful alloys included, the window rule finds 5/14 and the AUC i
    data cannot settle these without the same characterisation for all alloys.
 
 **Limits.** Tier C is 22 alloys but only four composition series from four papers, so its alloys are
-not independent. Its AUC went from 0.96 to 0.59 with one change of the database, which shows how little it can be relied on.
+not independent. Its AUC went from 0.96 to 0.59 with one change of the database (0.56 now), which shows how little it can be relied on.
 
 ## Reproduce
 

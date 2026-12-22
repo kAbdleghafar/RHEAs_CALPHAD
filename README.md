@@ -368,7 +368,7 @@ temperature limits only keep the widest range.
        below the solidus). That paper's own TCHEA1 calculation opens the bcc gap at 2013 K;
        RHEA9 opens it at the solidus, 2052 K.
    - The solvus/solidus ratio separates single-BCC and multiphase as-cast alloys only weakly:
-     ROC AUC 0.71 across all 62 alloys (0.67 with CrNbTaTi as single bcc) and 0.52 within the six
+     ROC AUC 0.72 across all 62 alloys (0.69 with CrNbTaTi as single bcc) and 0.58 within the six
      original elements. It was 0.75 before the V–Zr change (`build/vzr_ternary/`), which raises the
      solvus of single-bcc alloys with V and Zr. For the
      intermediate versions: 0.66 / 0.45 with Turchi Mo–Ta and Saunders Mo–Ti, 0.69 / 0.48 with
@@ -389,8 +389,8 @@ temperature limits only keep the widest range.
        empirical descriptors, and RHEA9 features including T0 and a Scheil simulation, with
        grouped cross-validation.
      - No model beats CALPHAD alone on the 82 alloys with checked labels. The best AUC
-       difference is +0.04 (95 % interval −0.08 to +0.16), and the rule with T0 stays better in
-       MCC (0.61, against 0.44 for the best model).
+       difference is +0.04 (95 % interval −0.04 to +0.13), and the rule with T0 stays better in
+       MCC (0.61, against 0.45 for the best model).
      - 22 of these alloys (four papers, 2024–2025) were new to the project. RHEA9 finds the C15
        Laves in all five HfMoTaTiZrCr_x alloys and gives no false alarm on eight single-bcc
        Nb–Ti–V–Zr alloys. It misses four bcc + bcc alloys and five with doubtful phases.
