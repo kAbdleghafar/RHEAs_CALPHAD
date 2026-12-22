@@ -76,8 +76,8 @@ Both ternary gaps are slightly too wide in RHEA9 (by 2–7 at.%), and none of th
 - **Later entries, two misses left of three (all blind):**
   - **Ti5Nb56Zr39, 1173 K:** the bcc gap is predicted to close at 1185 K, 12 K too high.
   - **TiVCrNbTa, 1473 K:** about 34 % C15 is measured; RHEA9 forms C15 only below 1451 K. The same weakness as before: Laves phases with V are not stable enough.
-  - **CrMoNbV, 1673 K (corrected):** measured single bcc. RHEA9 split it into two bcc phases below 1685 K with the old Mo–V binary; now below 1602 K.
-    At 1373 and 1473 K it still gives bcc + bcc instead of bcc + C15 (class right, phase wrong): C15 is 5 kJ/mol short of stable.
+  - **CrMoNbV, 1673 K (corrected):** measured single bcc. RHEA9 split it into two bcc phases below 1685 K with the old Mo–V binary; now below 1508 K.
+    At 1373 and 1473 K it still gives bcc + bcc instead of bcc + C15 (class right, phase wrong): C15 is 4–4.5 kJ/mol short of stable.
 - **V–Zr:** the change of `../../build/vzr_ternary/` fixed the class of five of the first 45 entries (accuracy 0.69 → 0.81). The type is right in only one of them (NbVZr), because the Zr-rich phase is reported as hcp;
   that hcp cannot be a metal-only equilibrium phase (`../../build/hcp_nbtivzr/`).
 

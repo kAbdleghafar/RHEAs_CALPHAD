@@ -3,7 +3,7 @@
 Two open thermodynamic databases (TDB), for Hf–Mo–Nb–Ta–Ti–Zr (**RHEA6-SGTE**) and for
 Cr–Hf–Mo–Nb–Ta–Ti–V–W–Zr (**RHEA9-SGTE**), and scripts that add phase stability to the
 [ML_RHEAs](https://github.com/kAbdleghafar/ML_RHEAs) screening. RHEA9 contains RHEA6 except for
-Mo–Ta and Mo–Ti, which this work refits to DFT, to the available thermochemistry and to the
+Mo–Ta, Mo–Ti and Mo–V, which this work refits to DFT, to the available thermochemistry and to the
 consensus of the published phase diagrams. Both change the BCC
 solvus of alloys that contain them (see
 [RHEA9-SGTE](#rhea9-sgte-cr-hf-mo-nb-ta-ti-v-w-zr)). It runs with
@@ -42,7 +42,7 @@ solvus of alloys that contain them (see
 | `build/crti_check/` | Cr–Ti: the eight open assessments compared (polytypes, invariants, Cr₂Ti enthalpy vs PBE), two RHEA9 variants benchmarked. Result: Flores 2024 (harmonised) replaces Saunders 1998. |
 | `build/laves_v/` | Why RHEA9 misses the V- and W-Laves: driving forces, binary checks, endmember sensitivity, and C15 DFT (`dft/`, PBE, 22 cells). Result: a ternary description is needed; DFT is too inaccurate for it; RHEA9 unchanged. |
 | `build/hfnbtatizr_split/` | Why RHEA9 split HfNbTaTiZr at 1173 K: solvus sensitivity to every binary and ternary, tested on Hf–Nb, Hf–Ta, Ta–Ti–Zr and Nb–Ti–Zr data. Hf–Nb replaced (Ghosh 2002); solvus 1288 → 1208 K. |
-| `build/mov_check/` | Mo–V: three assessments compared. RHEA9 now uses Yang et al. 2021: closest to DFT and to the melting data. Its low-temperature bcc gap is doubtful. Includes all 36 binaries against DFT. |
+| `build/mov_check/` | Mo–V: three assessments compared, and the refit to DFT and the measured melting range used in RHEA9. Includes all 36 binaries against DFT. |
 | `build/hcp_nbtivzr/` | The hcp phase reported in annealed NbTiVZr alloys: not an equilibrium phase of the metals. No hcp parameter; RHEA9 unchanged. |
 | `build/vzr_ternary/` | V–Zr, Nb–V–Zr and Ti–V–Zr fitted to or taken from published ternary data (Sun 2024, Cui 2016). Adopted in RHEA9. |
 | `validation/binary_reproduction.csv` | The result: 15 binaries, 0 mismatches. |
@@ -214,7 +214,7 @@ records which setting each alloy used. After the re-run:
 ## RHEA9-SGTE (Cr–Hf–Mo–Nb–Ta–Ti–V–W–Zr)
 
 RHEA9 adds Cr, V and W. It contains all 36 binaries of the nine elements: 13 of the 15 of
-RHEA6, unchanged except Hf–Nb (another assessment), plus Mo–Ta and Mo–Ti refitted in this work and the 21 below, all from the same SGTE
+RHEA6, unchanged except Hf–Nb (another assessment), plus Mo–Ta and Mo–Ti refitted in this work and the 21 below (Mo–V also refitted), all from the same SGTE
 collection (Hallstedt 2025, CC BY 4.0).
 
 | Binary | Dataset | Assessment |
@@ -228,7 +228,7 @@ collection (Hallstedt 2025, CC BY 4.0).
 | Cr–W | CrW-88Gus-LB | P. Gustafson, Calphad 12 (1988) 277 |
 | Cr–Zr | CrZr-98Zen-LB | K. Zeng, M. Hämäläinen, I. Ansara, COST 507 final report (1998) |
 | Hf–V | HfV-05Ser | C. Servant, J. Phase Equilib. Diffus. 26 (2005) 39 |
-| Mo–V | MoV-21Yan | W. Yang et al., J. Alloys Compd. 857 (2021) 157509 (replaces Bratberg & Frisk 2002, `build/mov_check/`) |
+| Mo–V | MoV-26fit, **refitted** | this work (`build/mov_check/`), starting from W. Yang et al., J. Alloys Compd. 857 (2021) 157509 |
 | Nb–V | NbV-94Har-LB | K.C. Hari Kumar, P. Wollants, L. Delaey, Calphad 18 (1994) 71 |
 | Ta–V | TaV-04Dan-LB | C.A. Danon, C. Servant, J. Alloys Compd. 366 (2004) 191 |
 | Ti–V | TiV-02Gho-LB | G. Ghosh, J. Phase Equilib. 23 (2002) 310 |
@@ -369,7 +369,7 @@ temperature limits only keep the widest range.
        below the solidus). That paper's own TCHEA1 calculation opens the bcc gap at 2013 K;
        RHEA9 opens it at the solidus, 2052 K.
    - The solvus/solidus ratio separates single-BCC and multiphase as-cast alloys only weakly:
-     ROC AUC 0.73 across all 62 alloys (0.69 with CrNbTaTi as single bcc) and 0.58 within the six
+     ROC AUC 0.72 across all 62 alloys (0.69 with CrNbTaTi as single bcc) and 0.58 within the six
      original elements. It was 0.75 before the V–Zr change (`build/vzr_ternary/`), which raises the
      solvus of single-bcc alloys with V and Zr. For the
      intermediate versions: 0.66 / 0.45 with Turchi Mo–Ta and Saunders Mo–Ti, 0.69 / 0.48 with
@@ -390,8 +390,8 @@ temperature limits only keep the widest range.
        empirical descriptors, and RHEA9 features including T0 and a Scheil simulation, with
        grouped cross-validation.
      - No model is reliably better than CALPHAD alone on the 82 alloys with checked labels. The rule with T0
-       has the best MCC (0.61, against 0.44 for the best model). The best AUC difference is +0.14 (95 % interval +0.03 to +0.26)
-       since the Mo–V change, but all of the gain comes from fragile yes/no features that flipped in 10 alloys (`ml/README.md`).
+       has the best MCC (0.61, against 0.45 for the best model). The best AUC difference is +0.15 (95 % interval +0.02 to +0.28)
+       since the Mo–V changes, but the gain comes from fragile yes/no features that flipped in 12 alloys (`ml/README.md`).
      - 22 of these alloys (four papers, 2024–2025) were new to the project. RHEA9 finds the C15
        Laves in all five HfMoTaTiZrCr_x alloys and gives no false alarm on eight single-bcc
        Nb–Ti–V–Zr alloys. It misses four bcc + bcc alloys and five with doubtful phases.
@@ -412,7 +412,7 @@ temperature limits only keep the widest range.
      (always predicting bcc: 0.72). For 43 of them no RHEA9 result of any kind existed: 40 were right. Most are Ta–Ti–Zr and Nb–Ti–Zr alloys annealed for 1000 h, where the
      measured phase compositions agree within 7 at.%.
    - **New weakness:** CrMoNbV. RHEA9 gives bcc + bcc instead of bcc + C15 at 1373–1473 K, because C15 is
-     5 kJ/mol short of stable. At 1673 K it is right (single bcc) since the Mo–V change (`build/mov_check/`).
+     4–4.5 kJ/mol short of stable. At 1673 K it is right (single bcc) since the Mo–V change (`build/mov_check/`).
 
    Of the first 45 entries (accuracy 0.81; 0.69 before the V–Zr change, `build/vzr_ternary/`):
    - Four of the seven missed second phases are V–Ti–Cr–Nb–Mo alloys with a doubtful hcp phase at 1473 K (Liang et
@@ -563,6 +563,19 @@ boundaries, not raw experimental data.
 
 ![Mo–Ti refit](build/timo_refit/fig_timo_refit.png)
 
+### Mo–V refit
+
+The published assessments give the bcc a mixing enthalpy of +4.8 to −3.7 kJ/mol at x = 0.5; DFT gives −9 to −10. The bcc gap below 1124 K reported by Yang et al. (2021)
+is probably casting segregation: their own diffusion couple shows only 1–2 µm of mixing in 70 days, while the two regions are 50–100 µm wide. The refit (`build/mov_check/`) takes
+the enthalpy from DFT and fits one bcc entropy term and two liquid terms to the solidus and liquidus of Rudy (1969).
+
+| | Bratberg 2002 | Yang 2021 | refit |
+|---|---|---|---|
+| bcc L0 (J/mol) | +19245 | −14800 + 13.07 T (plus L1, L2) | −37600 + 21.02 T |
+| ΔH_mix bcc, x = 0.5 (kJ/mol) | +4.8 | −3.7 | −9.4 |
+| solidus / liquidus rms (K) | 20 / 21 | 17 / 14 | 12 / 12 |
+| bcc gap closes at | 1157 K | 1124 K | no gap |
+
 ### Cr–Ti: Flores 2024 replaces Saunders 1998
 
 The first RHEA9 took Cr–Ti from Saunders 1998 (LB), which has no C36 phase, although TiCr₂ is
@@ -596,6 +609,8 @@ The RHEA6 limitations apply. In addition:
   constrain the bcc between 1300 K and the solidus; the small excess entropy assumed there
   is backed by DFT, not by measurement. Annealing data on Mo–Ta-containing RHEAs would test
   it.
+- **The Mo–V entropy term is large and weakly supported.** It leaves only 0.5 of the 5.8 J/mol/K ideal mixing entropy at x = 0.5 and rests on the measured
+  width of the freezing range (`build/mov_check/`). A smaller term would make the bcc 1–3 kJ/mol more stable at 1473 K.
 - **Mo–Ti is a refit** (`build/timo_refit/`) to DFT and to calculated phase boundaries; the
   disputed bcc miscibility gap (Terauchi 1977) is not reproduced.
 - **The 83 estimated Laves endmembers** decide how much of the elements without their own

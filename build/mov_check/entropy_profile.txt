@@ -1,0 +1,6 @@
+B =  5.0: S_mix  4.5 J/mol/K; solidus rms  32 K (mean  +29), liquidus rms  31 K (mean  -30); freezing range  37 K (Rudy 97); Gex(0.5) at 1473 K  -7.6 kJ/mol
+B = 10.0: S_mix  3.3 J/mol/K; solidus rms  28 K (mean  +24), liquidus rms  26 K (mean  -25); freezing range  47 K (Rudy 97); Gex(0.5) at 1473 K  -5.7 kJ/mol
+B = 14.0: S_mix  2.3 J/mol/K; solidus rms  22 K (mean  +18), liquidus rms  21 K (mean  -19); freezing range  59 K (Rudy 97); Gex(0.5) at 1473 K  -4.2 kJ/mol
+B = 18.0: S_mix  1.3 J/mol/K; solidus rms  15 K (mean  +10), liquidus rms  15 K (mean  -11); freezing range  75 K (Rudy 97); Gex(0.5) at 1473 K  -2.8 kJ/mol
+B = 21.0: S_mix  0.5 J/mol/K; solidus rms  12 K (mean   +3), liquidus rms  12 K (mean   -3); freezing range  91 K (Rudy 97); Gex(0.5) at 1473 K  -1.7 kJ/mol
+B = 24.0: S_mix -0.2 J/mol/K; solidus rms  18 K (mean   -7), liquidus rms  18 K (mean   +6); freezing range 109 K (Rudy 97); Gex(0.5) at 1473 K  -0.6 kJ/mol

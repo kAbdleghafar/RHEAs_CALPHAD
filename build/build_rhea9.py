@@ -18,6 +18,8 @@ One assessment per binary (SELECTION, 36 binaries). Rules:
     DFT and the consensus of eight assessments (see timo_refit/README.md).
   * Mo-Ta likewise: mota_refit/MoTa-26fit.tdb is Kaufman 1991 (MoTa-91Kau-LB)
     with the bcc and liquid interactions refitted (see mota_refit/README.md).
+  * Mo-V likewise: mov_check/MoV-26fit.tdb is Yang et al. 2021 (MoV-21Yan) with
+    the bcc and liquid interactions refitted (see mov_check/README.md).
   * Symbols must be identical wherever repeated. Phases must have the same
     site ratios and model hints; constituents are merged (union).
   * A parameter given by several sources must have the same expression. If
@@ -90,9 +92,9 @@ SELECTION = {
     "Cr-Zr": ("sgte", "CrZr-98Zen-LB"),
     # V
     "Hf-V": ("sgte", "HfV-05Ser"),          # only dataset; LB convention
-    "Mo-V": ("sgte", "MoV-21Yan"),          # Yang et al. 2021: closest to DFT and the melting data (its
-                                            # bcc gap below 1124 K is doubtful); replaces Bratberg 2002, whose bcc mixing enthalpy
-                                            # has the wrong sign against DFT (build/mov_check/)
+    "Mo-V": ("refit_mov", "MoV-26fit"),     # Yang et al. 2021 with bcc and liquid refitted to DFT and the
+                                            # measured solidus/liquidus, without its doubtful bcc gap
+                                            # (build/mov_check/)
     "Nb-V": ("sgte", "NbV-94Har-LB"),
     "Ta-V": ("sgte", "TaV-04Dan-LB"),
     "Ti-V": ("sgte", "TiV-02Gho-LB"),
@@ -123,13 +125,15 @@ DROP_PHASES = {"TaW-01Kau-LB": {"A2_BCC", "B2_BCC"}, "MoTa-05Tur": {"A2_BCC", "B
 REFIT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "timo_refit")
 REFIT_DIRS = {"refit": REFIT_DIR,
               "refit_mota": os.path.join(os.path.dirname(os.path.abspath(__file__)), "mota_refit"),
+              "refit_mov": os.path.join(os.path.dirname(os.path.abspath(__file__)), "mov_check"),
               "vzr": os.path.join(os.path.dirname(os.path.abspath(__file__)), "vzr_ternary")}
 REFIT_NOTE = {"MoTi-26fit": ("build/timo_refit/", "bcc, liquid and hcp interactions", "DFT and the consensus phase diagram"),
               "MoTa-26fit": ("build/mota_refit/", "bcc and liquid interactions",
-                             "DFT, the bcc excess Gibbs energy at 1200 K and the consensus liquidus/solidus")}
+                             "DFT, the bcc excess Gibbs energy at 1200 K and the consensus liquidus/solidus"),
+              "MoV-26fit": ("build/mov_check/", "bcc and liquid interactions", "DFT and the measured solidus and liquidus (Rudy 1969)")}
 TERNARY_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ternary", "ternary_parameters.csv")
 ORIGINAL = {"CrHf-10Pav-LBconv": "CrHf-10Pav", "CrTi-24Flo-LBconv": "CrTi-24Flo", "WZr-05Che-LB-C15": "WZr-05Che-LB", "MoTi-26fit": "MoTi-98Sau-LB",
-            "MoTa-26fit": "MoTa-91Kau-LB"}
+            "MoTa-26fit": "MoTa-91Kau-LB", "MoV-26fit": "MoV-21Yan"}
 # Laves parameters from ternary systems: extra constituents, endmembers (value = excess over 2*GHSER_i + GHSER_j,
 # replacing the estimate) and interactions
 LAVES_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ternary", "laves_parameters.csv")

@@ -75,10 +75,10 @@ compensate for binary errors.
 
 9. **Annealed-alloy benchmark (extended).**
    - `validation/annealed/`: 103 entries, 92 scored. Class accuracy 0.89. First run on the 43 strictly blind entries: 40 right. Second-phase type right in 18/41.
-   - **Mo–V: switched, refit open** (`build/mov_check/`). RHEA9 uses Yang et al. 2021 instead of Bratberg & Frisk 2002; CrMoNbV at 1673 K is now right.
-     The full paper shows that its bcc gap (below 1124 K) is probably casting segregation. Option: adopt trial B (DFT enthalpy + entropy fitted to the melting data, no gap) and rerun the checks.
+   - **Mo–V: done** (`build/mov_check/`). RHEA9 uses a refit (DFT enthalpy, entropy and liquid from the melting data, no bcc gap). CrMoNbV at 1673 K is right.
+     Open: the entropy term is large (0.5 J/mol/K of mixing entropy left at x = 0.5). Rudy (1969), activity data or phonon calculations would test it.
    - **Next: V–W.** Same pattern: VW-05Bra gives +4.5 kJ/mol at x = 0.5, DFT −6.2, the other open assessment (VW-05Hua) −9.7. It matters for all W + V alloys, including the CrTaVW Laves misses.
-   - **CrMoNbV C15** (measured at 1373–1473 K) is 5 kJ/mol short of stable: see item 4.
+   - **CrMoNbV C15** (measured at 1373–1473 K) is 4–4.5 kJ/mol short of stable: see item 4.
    - More data still useful: Mo + V, W, Hf + V. Leads: Metals 13 (2023) 343 (HfₓTi₁₋ₓNbVZr, one month at 873 K), Cao et al. (HfNbTiZr, 100 h).
 10. **Curation of the as-cast set: done as far as reachable** (`validation/curation/`).
     - All 89 observations carry a DOI. The labels are curated, the MPEA label is kept as `observed_class_mpea`, and `curation_status` is added.
@@ -91,7 +91,7 @@ compensate for binary errors.
 
 11. **ML as-cast phase model (done for the available data, `ml/`).**
     - 200 reliable alloys (60 curated, 118 from the Peivaste compilation, 22 from the user spreadsheet with labels checked in the papers), 37 multiphase. 18 were dropped as unreliable (`ml/data/dropped.csv`): sintered CrTaVW, untraceable Ti-rich / TiZr "single bcc" labels, and self-contradictory records.
-    - With grouped CV by element system, no trained model beats CALPHAD alone on the checked labels reliably (best AUC difference +0.14 since the Mo–V change, but only through fragile first-phase flags; `ml/README.md`). The empirical descriptors do not transfer between the tiers.
+    - With grouped CV by element system, no trained model beats CALPHAD alone on the checked labels reliably (best AUC difference +0.15 since the Mo–V changes, but only through fragile first-phase flags; `ml/README.md`). The empirical descriptors do not transfer between the tiers.
     - On the 22 new alloys, unseen when the rules were set, T_solvus/T_solidus had AUC 0.96, but only 0.55 with the current database (0.86 without the five doubtful alloys). They are only four composition series.
     - T0(bcc/hcp) adds real information: "window < 100 K or T0 > 600 K" gives balanced accuracy 0.79 and MCC 0.73 on the curated tier (0.73 and 0.61 with the new alloys).
     - Scheil (`ml/scheil.py`) reproduces the measured MoNbTaTiZr segregation, but its spread does not predict the reported bcc + bcc (AUC 0.44).

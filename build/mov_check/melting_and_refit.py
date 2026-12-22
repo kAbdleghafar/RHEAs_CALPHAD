@@ -4,7 +4,7 @@ Mo-V: the three assessments and two trial DFT-based descriptions against the mel
     python melting_and_refit.py > melting_and_refit.txt
 
 Rudy's points were read from Fig. 12 of Yang et al. 2021 (squares; reading error about 5 K). The x(V) = 0.1 pair overlaps there and is left out.
-Trials: bcc regular with the enthalpy fixed at the DFT enthalpy (mean of two SQS sets, L0 = -37.6 kJ/mol); A has no
+(Written before the refit; the database now contains trial B as MoV-26fit.) Trials: bcc regular with the enthalpy fixed at the DFT enthalpy (mean of two SQS sets, L0 = -37.6 kJ/mol); A has no
 excess entropy, B a fitted one. The liquid terms are fitted.
 """
 import os

@@ -1,0 +1,13 @@
+# MoV-26fit
+dH_mix (kJ/mol) at x(V) = 0.25, 0.5, 0.75: -7.0, -9.4, -7.0
+bcc gap at 873 K, at.% V: none
+bcc gap at 1023 K, at.% V: none
+bcc gap at 1100 K, at.% V: none
+bcc gap at 1124 K, at.% V: none
+bcc gap at 1160 K, at.% V: none
+bcc gap at 1300 K, at.% V: none
+x(V) = 0.2: solidus 2713 K, liquidus 2783 K
+x(V) = 0.4: solidus 2570 K, liquidus 2681 K
+x(V) = 0.5: solidus 2509 K, liquidus 2625 K
+x(V) = 0.6: solidus 2452 K, liquidus 2562 K
+x(V) = 0.8: solidus 2333 K, liquidus 2410 K
