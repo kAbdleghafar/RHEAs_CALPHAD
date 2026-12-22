@@ -54,12 +54,14 @@ This is our reading of the paper, not a disproof. TEM satellites after 1 h at 87
 | **21.02 (used)** | **0.5** | **12 / 12** | **91** | **−1.7** |
 | 24 | −0.2 | 18 / 18 | 109 | −0.6 |
 
+- **Neutron data do not settle it.** Delaire & Fultz, Phys. Rev. Lett. 97 (2006) 245701, measured the vibrational entropy of V with 6 % of other metals, but not Mo. Their electronegativity trend would give Mo an entropy term of about 23 J/mol/K, close to the fit;
+  their trend with the number of d electrons gives about zero (measured for Cr: small).
 - Segregation makes a measured solidus come out too low, and so the freezing range too wide. The real entropy term may therefore be smaller, and the bcc more stable, than used here.
 - With B = 14, CrMoNbV would be single bcc at 1473 K and C15 still 3.8 kJ/mol short (`crmonbv.txt`). The error of this choice is about 2–3 kJ/mol at x = 0.5 in the binary.
 
 ## Limits
 
-- The experimental papers of Rudy (1969) and Brewer & Lamoreaux (1980, excess Gibbs energies) were not reachable; Rudy's points come from a figure.
+- The experimental papers of Rudy (1969) and Brewer & Lamoreaux (1980, excess Gibbs energies) were not reachable (Rudy: AFML-TR-65-2 Part V, DTIC AD0689843); Rudy's points come from a figure.
 - No measured mixing enthalpy, heat capacity or activity is known here. An activity measurement, or phonon calculations of the bcc alloy, would test the entropy term.
 - fcc and hcp Mo–V interactions are zero, as in the published sets.
 
@@ -81,7 +83,7 @@ This is our reading of the paper, not a disproof. TEM satellites after 1 h at 87
 
 | pair | RHEA9 | DFT | comment |
 |---|---|---|---|
-| **V–W** | +4.5 | −6.2 | same pattern as the first Mo–V: VW-05Bra also has a calculated bcc gap (below about 1070 K). The other open assessment, VW-05Hua, gives −9.7 and no gap. **Next check.** |
+| **V–W** | +4.5 | −6.2 | same pattern as the first Mo–V: VW-05Bra also has a calculated bcc gap (below about 1070 K). The other open assessment, VW-05Hua, gives −9.7 and no gap. Checked in `../vw_check/`. |
 | Cr–Zr | +4.1 | +26 | little mutual solubility, so the value is weakly constrained by experiment; bcc Zr is unstable at 0 K, so the DFT reference is uncertain too |
 | V–Zr | +4.5 | +15 | fitted to the measured eutectoid and Laves equilibria (`../vzr_ternary/`); same caveat for bcc Zr |
 | Ti–W | +1.1 | −7.7 | same caveat for bcc Ti |

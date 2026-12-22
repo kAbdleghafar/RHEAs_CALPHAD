@@ -29,6 +29,8 @@ def load():
 
 
 def phases(db, els, x, T, use=PH):
+    """phases of one pycalphad equilibrium. Can miss a second bcc that gains only tens of J/mol (seen in Cr-Ta-Ti-V-W);
+    calphad_screen.py uses seeded repeats and does not."""
     x = np.array(x, float) / sum(x)
     e = equilibrium(db, els + ["VA"], use, {v.T: T, v.P: 101325, v.N: 1, **{v.X(a): b for a, b in zip(els[1:], x[1:])}})
     p = [(str(q), 100 * X, float(n)) for q, n, X in zip(e.Phase.values.squeeze(), e.NP.values.squeeze(), e.X.values.squeeze()) if q and n > 1e-5]

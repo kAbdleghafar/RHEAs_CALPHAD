@@ -1,0 +1,21 @@
+x(W)      0.1   0.2   0.3   0.4   0.5   0.6   0.7   0.8   0.9 
+
+VW-05Bra (RHEA9): dH(0.5) 4.5 kJ/mol, excess entropy 0.0 J/mol/K (mixing entropy left 5.8), bcc gap closes at 1070 K
+  Gex(0.5) at 1273/1473/1773/2500 K: 4.5 4.5 4.5 4.5
+  solidus  2248 2319 2396 2482 2585 2714 2882 3100 3373
+  liquidus 2302 2462 2641 2815 2980 3135 3282 3424 3561
+
+VW-05Hua: dH(0.5) -9.7 kJ/mol, excess entropy -4.8 J/mol/K (mixing entropy left 1.0), bcc gap closes at none
+  Gex(0.5) at 1273/1473/1773/2500 K: -3.6 -2.7 -1.2 2.3
+  solidus  2261 2344 2433 2528 2633 2753 2898 3088 3351
+  liquidus 2320 2473 2641 2816 2986 3145 3291 3428 3561
+
+05Hua minus 05Bra: solidus [13, 25, 37, 46, 48, 39, 16, -13, -23], liquidus [18, 11, 0, 1, 6, 10, 9, 4, 0]
+
+DFT enthalpy, liquid (two terms) fitted to the melting range of 05Bra for fixed B
+B =  0.0: mixing entropy left 5.8 J/mol/K; liquid -39.2, -2.2 kJ/mol; solidus rms 74 K, liquidus rms 73 K; Gex(0.5) at 1473 K -6.2 kJ/mol
+B =  5.0: mixing entropy left 4.5 J/mol/K; liquid -25.0, -6.2 kJ/mol; solidus rms 51 K, liquidus rms 49 K; Gex(0.5) at 1473 K -4.4 kJ/mol
+B = 10.0: mixing entropy left 3.3 J/mol/K; liquid -10.9, -8.7 kJ/mol; solidus rms 21 K, liquidus rms 21 K; Gex(0.5) at 1473 K -2.5 kJ/mol
+B = 15.0: mixing entropy left 2.0 J/mol/K; liquid 3.2, -8.1 kJ/mol; solidus rms 40 K, liquidus rms 23 K; Gex(0.5) at 1473 K -0.7 kJ/mol
+B = 17.5: mixing entropy left 1.4 J/mol/K; liquid 10.2, -6.1 kJ/mol; solidus rms 71 K, liquidus rms 44 K; Gex(0.5) at 1473 K 0.2 kJ/mol
+B = 20.0: mixing entropy left 0.8 J/mol/K; liquid 16.8, -2.7 kJ/mol; solidus rms 108 K, liquidus rms 68 K; Gex(0.5) at 1473 K 1.1 kJ/mol

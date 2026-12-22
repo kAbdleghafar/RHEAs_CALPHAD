@@ -77,7 +77,8 @@ compensate for binary errors.
    - `validation/annealed/`: 103 entries, 92 scored. Class accuracy 0.89. First run on the 43 strictly blind entries: 40 right. Second-phase type right in 18/41.
    - **Mo–V: done** (`build/mov_check/`). RHEA9 uses a refit (DFT enthalpy, entropy and liquid from the melting data, no bcc gap). CrMoNbV at 1673 K is right.
      Open: the entropy term is large (0.5 J/mol/K of mixing entropy left at x = 0.5). Rudy (1969), activity data or phonon calculations would test it.
-   - **Next: V–W.** Same pattern: VW-05Bra gives +4.5 kJ/mol at x = 0.5, DFT −6.2, the other open assessment (VW-05Hua) −9.7. It matters for all W + V alloys, including the CrTaVW Laves misses.
+   - **V–W: checked, decision open** (`build/vw_check/`). The bcc enthalpy of VW-05Bra has the wrong sign (+4.5 kJ/mol, DFT −6.2). A trial description (DFT enthalpy, entropy and liquid from the melting range) is firm, but its melting range is calculated, not measured.
+     No scored prediction changes. Rudy (1969, DTIC AD0689843, needs the user's download) would test both V–W and Mo–V.
    - **CrMoNbV C15** (measured at 1373–1473 K) is 4–4.5 kJ/mol short of stable: see item 4.
    - More data still useful: Mo + V, W, Hf + V. Leads: Metals 13 (2023) 343 (HfₓTi₁₋ₓNbVZr, one month at 873 K), Cao et al. (HfNbTiZr, 100 h).
 10. **Curation of the as-cast set: done as far as reachable** (`validation/curation/`).

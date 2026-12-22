@@ -1,0 +1,10 @@
+mean of both (used)  L0(bcc) = -24900 + 11.94 T, liquid -4932, -7923; rms solidus 8 K, liquidus 5 K; mixing entropy left 2.8 J/mol/K; Gex(0.5) at 1273/1473/1773/2500 K -2.4 -1.8 -0.9 1.2
+Bratberg             L0(bcc) = -24900 + 11.89 T, liquid -5506, -8900; rms solidus 16 K, liquidus 12 K; mixing entropy left 2.8 J/mol/K; Gex(0.5) at 1273/1473/1773/2500 K -2.4 -1.8 -1.0 1.2
+Huang                L0(bcc) = -24900 + 12.02 T, liquid -4271, -6922; rms solidus 4 K, liquidus 3 K; mixing entropy left 2.8 J/mol/K; Gex(0.5) at 1273/1473/1773/2500 K -2.4 -1.8 -0.9 1.3
+mean, H -20          L0(bcc) = -20000 + 10.60 T, liquid -3794, -6936; rms solidus 7 K, liquidus 4 K; mixing entropy left 3.1 J/mol/K; Gex(0.5) at 1273/1473/1773/2500 K -1.6 -1.1 -0.3 1.6
+mean, H -30          L0(bcc) = -30000 + 13.34 T, liquid -6121, -8944; rms solidus 10 K, liquidus 6 K; mixing entropy left 2.4 J/mol/K; Gex(0.5) at 1273/1473/1773/2500 K -3.3 -2.6 -1.6 0.8
+solidus -100 K       L0(bcc) = -24900 + 14.33 T, liquid -827, -11117; rms solidus 28 K, liquidus 27 K; mixing entropy left 2.2 J/mol/K; Gex(0.5) at 1273/1473/1773/2500 K -1.7 -0.9 0.1 2.7
+solidus -50 K        L0(bcc) = -24900 + 13.30 T, liquid -2403, -9555; rms solidus 17 K, liquidus 16 K; mixing entropy left 2.4 J/mol/K; Gex(0.5) at 1273/1473/1773/2500 K -2.0 -1.3 -0.3 2.1
+solidus +50 K        L0(bcc) = -24900 + 10.31 T, liquid -8280, -6140; rms solidus 10 K, liquidus 6 K; mixing entropy left 3.2 J/mol/K; Gex(0.5) at 1273/1473/1773/2500 K -2.9 -2.4 -1.7 0.2
+both -100 K          L0(bcc) = -24900 + 10.94 T, liquid -13260, -6916; rms solidus 27 K, liquidus 26 K; mixing entropy left 3.0 J/mol/K; Gex(0.5) at 1273/1473/1773/2500 K -2.7 -2.2 -1.4 0.6
+both +100 K          L0(bcc) = -24900 + 12.29 T, liquid 1588, -8785; rms solidus 18 K, liquidus 17 K; mixing entropy left 2.7 J/mol/K; Gex(0.5) at 1273/1473/1773/2500 K -2.3 -1.7 -0.8 1.5
