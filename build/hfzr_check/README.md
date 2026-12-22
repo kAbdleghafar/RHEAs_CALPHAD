@@ -6,6 +6,9 @@ repulsive* (regular W) in bcc than RHEA9. This folder checks whether the phase d
 that, for the nine binaries Hf–Mo, Hf–Nb, Hf–Ta, Hf–Ti, Hf–Zr, Mo–Zr, Nb–Zr, Ta–Zr and
 Ti–Zr.
 
+> **Update:** Hf–Nb was later changed to Ghosh 2002 on phase-diagram data (`../hfnbtatizr_split/`), and Krug et al. (1975) settle the Hf–Ta gap in favour of RHEA9.
+> The numbers below are for the Hf–Nb of 1996.
+
 **Result: no change.** Where the phase diagram is known, it rules out the DFT shift, or it
 fixes the high-temperature bcc Gibbs energy so that the shift would not matter. All nine
 RHEA9 binaries stay as they are.

@@ -1,6 +1,6 @@
 """The RHEA9 bcc solution (Hf, Mo, Nb, Ta, Ti, Zr) as a small Redlich-Kister model, for fast demixing temperatures.
 
-Reads every L(BCC_A2,...) of ../../database/RHEA9-SGTE.tdb. The reference energies cancel, so only mixing terms are needed.
+Reads every L(BCC_A2,...) of RHEA9_before.tdb. The reference energies cancel, so only mixing terms are needed.
 solvus(x): highest T at which a second bcc can lower the Gibbs energy of a bcc of composition x (tangent-plane test).
 Checked against pycalphad: HfNbTaTiZr 1288 K."""
 import itertools
@@ -9,7 +9,7 @@ import re
 import numpy as np
 from scipy.optimize import minimize
 HERE = os.path.dirname(os.path.abspath(__file__))
-TDB = os.path.join(HERE, "..", "..", "database", "RHEA9-SGTE.tdb")
+TDB = os.path.join(HERE, "RHEA9_before.tdb")      # RHEA9 before the Hf-Nb change that came out of this study
 R = 8.314462618
 ELS = ["HF", "MO", "NB", "TA", "TI", "ZR"]
 

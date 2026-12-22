@@ -44,7 +44,7 @@ Output: `annealed_rhea9.csv` and `annealed_validation.md`.
 | without the four doubtful Liang entries | 38 | 0.89 | 0.87 | 11/23 |
 | the 29 compiled entries only (the earlier benchmark) | 26 | 0.92 | 0.88 | 9/16 |
 
-- Single-BCC recall is 0.93 (14/15). The one false second phase is in HfNbTaTiZr at 1173 K: RHEA9 gives 31 % of a (Nb,Ta)-rich second bcc (solvus 1288 K),
+- Single-BCC recall is 0.93 (14/15). The one false second phase is in HfNbTaTiZr at 1173 K: RHEA9 gives 19 % of a (Nb,Ta)-rich second bcc (solvus 1208 K; 1288 K before the Hf–Nb change, `../../build/hfnbtatizr_split/`),
   while the alloy stays single bcc when it is protected from oxygen.
 - The V–Zr change fixes the class of five entries (NbVZr; NbTiVZr at 1073 and 973 K; NbTiVZr₀.₅ and NbTiVZr₂ at 973 K). None of the
   five was used in the fit. The type is right in only one of them (NbVZr), because the Zr-rich phase is reported as hcp and
@@ -65,7 +65,7 @@ Output: `annealed_rhea9.csv` and `annealed_validation.md`.
 | NbTiVZr, 1273 K | BCC (Nb–V-rich) + HCP (Zr-rich) + Ti-rich fcc | BCC (solvus 1163 K, second bcc) | the separation is short by 1.6–1.9 kJ/mol; not a V-Laves case |
 | NbTiVZr at 1073 and 973 K, NbTiVZr₀.₅ and NbTiVZr₂ at 973 K | BCC + HCP (+ C15 at 973 K, except NbTiVZr₀.₅) | BCC + BCC (+ C15 in NbTiVZr₂) | class right. The reported hcp lies above its transus, so it is probably due to oxygen or cooling (`../../build/hcp_nbtivzr/`). C15 is missed in NbTiVZr |
 | V10Ti35Cr5Nb35Mo15, V15Ti30Cr5Nb35Mo15, V15Ti35Cr5Nb30Mo15, V5Ti35Cr5Nb40Mo15, 1473 K | BCC + HCP (+ C14 in the first three) | BCC (solvus 1033–1095 K) | doubtful observation: the paper describes the hcp and Laves as partly dissolved after 8 h, and its lattice parameters do not fit the alloy (bcc a = 3.05 Å, against about 3.21 Å by Vegard) |
-| HfNbTiVZr, 1173 K (600 s) | BCC + Laves | BCC (solvus 1172 K, second bcc) | C15 (≈(Hf,Zr)V₂) short by 1.4 kJ/mol (2.8 before the V–Zr change) |
+| HfNbTiVZr, 1173 K (600 s) | BCC + Laves | BCC (solvus 1042 K, second bcc) | C15 (≈(Hf,Zr)V₂) short by 1.5 kJ/mol (2.8 before the V–Zr change) |
 | CrTaVW, Cr24Ta24Ti4V24W24, Cr23Ta23Ti7V23W23 (sintered 1773 K) | BCC + Laves | BCC + BCC | C15 ((Cr,V)₂Ta) short by 3.3–4.1 kJ/mol; class right, phase wrong |
 | HfNbTaTiZr, 1073 K (nanocrystalline) | BCC + HCP | BCC + BCC | hcp appears only lower (773 K: BCC + HCP, matching apart from the second bcc) |
 

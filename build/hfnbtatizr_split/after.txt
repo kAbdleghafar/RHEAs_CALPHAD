@@ -1,0 +1,5 @@
+Hf-Nb 02Gho: 1209 K; driving force for a second bcc at 1173 K 31 J/mol
++ Hf-Ta L0 -1 kJ/mol (Krug's gap within its error): 1195 K; driving force for a second bcc at 1173 K 16 J/mol
++ Nb-Ti-Zr L0 -20: 1183 K; driving force for a second bcc at 1173 K 9 J/mol
++ Ta-Ti-Zr L0 -5: 1192 K; driving force for a second bcc at 1173 K 14 J/mol
++ all three: 1151 K; driving force for a second bcc at 1173 K -0 J/mol

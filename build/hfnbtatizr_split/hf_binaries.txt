@@ -1,0 +1,24 @@
+Hf-Ta L0 +0.0 kJ/mol: 21/26 phase sets right; bcc gap top 1443 K at 65 at.% Ta; HfNbTaTiZr solvus 1290 K
+    wrong: 14.3 Ta 1300C saw B calc A+B1[16]; 44.0 Ta 1100C saw B calc B1+B2[41, 81]; 64.4 Ta 1194C saw B calc B1+B2[58, 68]; 64.4 Ta 1149C saw B calc B1+B2[48, 76]; 74.9 Ta 1130C saw B calc B1+B2[45, 79]
+Hf-Ta L0 -0.5 kJ/mol: 22/26 phase sets right; bcc gap top 1416 K at 65 at.% Ta; HfNbTaTiZr solvus 1284 K
+    wrong: 14.3 Ta 1300C saw B calc A+B1[16]; 64.4 Ta 1149C saw B calc B1+B2[53, 73]; 74.9 Ta 1130C saw B calc B1+B2[49, 76]; 45.0 Ta 1080C saw A+B2 calc B1+B2[40, 81]
+Hf-Ta L0 -1.0 kJ/mol: 22/26 phase sets right; bcc gap top 1389 K at 65 at.% Ta; HfNbTaTiZr solvus 1277 K
+    wrong: 14.3 Ta 1300C saw B calc A+B1[16]; 24.1 Ta 1069C saw A+B2 calc A+B1[40]; 64.4 Ta 1135C saw B1+B2 calc B[64]; 45.0 Ta 1080C saw A+B2 calc B1+B2[44, 79]
+Hf-Ta L0 -1.5 kJ/mol: 21/26 phase sets right; bcc gap top 1361 K at 65 at.% Ta; HfNbTaTiZr solvus 1271 K
+    wrong: 14.3 Ta 1300C saw B calc A+B1[15]; 14.3 Ta 1052C saw A+B2 calc A+B1[43]; 24.1 Ta 1069C saw A+B2 calc A+B1[38]; 64.4 Ta 1135C saw B1+B2 calc B[64]; 45.0 Ta 1080C saw A+B2 calc B[45]
+Hf-Ta L0 -2.0 kJ/mol: 17/26 phase sets right; bcc gap top 1334 K at 65 at.% Ta; HfNbTaTiZr solvus 1265 K
+    wrong: 14.3 Ta 1300C saw B calc A+B1[15]; 14.3 Ta 1052C saw A+B2 calc A+B1[40]; 24.1 Ta 1069C saw A+B2 calc A+B1[36]; 44.0 Ta 1040C saw A+B2 calc B[44]; 54.0 Ta 1090C saw B1+B2 calc B[54]; 64.4 Ta 1135C saw B1+B2 calc B[64]; 64.4 Ta 1090C saw B1+B2 calc B[64]; 74.9 Ta 1043C saw A+B2 calc B1+B2[48, 77]; 45.0 Ta 1080C saw A+B2 calc B[45]
+Hf-Ta L0 -3.0 kJ/mol: 16/26 phase sets right; bcc gap top 1280 K at 65 at.% Ta; HfNbTaTiZr solvus 1252 K
+    wrong: 14.3 Ta 1300C saw B calc A+B1[15]; 14.3 Ta 1052C saw A+B2 calc A+B1[36]; 24.1 Ta 1069C saw A+B2 calc A+B1[34]; 44.0 Ta 1040C saw A+B2 calc B[44]; 54.0 Ta 1090C saw B1+B2 calc B[54]; 54.0 Ta 1021C saw A+B2 calc B[54]; 64.4 Ta 1135C saw B1+B2 calc B[64]; 64.4 Ta 1090C saw B1+B2 calc B[64]; 74.9 Ta 1043C saw A+B2 calc B[75]; 45.0 Ta 1080C saw A+B2 calc B[45]
+Hf-Ta L0 +0.5 kJ/mol: 17/26 phase sets right; bcc gap top 1470 K at 65 at.% Ta; HfNbTaTiZr solvus 1297 K
+    wrong: 14.3 Ta 1300C saw B calc A+B1[16]; 24.1 Ta 1091C saw A+B1 calc A+B2[84]; 39.0 Ta 1100C saw B calc A+B2[83]; 44.0 Ta 1100C saw B calc A+B2[83]; 54.0 Ta 1090C saw B1+B2 calc A+B2[84]; 64.4 Ta 1194C saw B calc B1+B2[51, 74]; 64.4 Ta 1149C saw B calc B1+B2[44, 79]; 64.4 Ta 1090C saw B1+B2 calc A+B2[85]; 74.9 Ta 1130C saw B calc B1+B2[41, 81]
+Hf-Ta L0 +1.0 kJ/mol: 17/26 phase sets right; bcc gap top 1498 K at 65 at.% Ta; HfNbTaTiZr solvus 1303 K
+    wrong: 14.3 Ta 1300C saw B calc A+B1[17]; 24.1 Ta 1091C saw A+B1 calc A+B2[86]; 39.0 Ta 1100C saw B calc A+B2[85]; 44.0 Ta 1100C saw B calc A+B2[85]; 54.0 Ta 1090C saw B1+B2 calc A+B2[86]; 64.4 Ta 1194C saw B calc B1+B2[46, 77]; 64.4 Ta 1149C saw B calc B1+B2[40, 81]; 64.4 Ta 1090C saw B1+B2 calc A+B2[86]; 74.9 Ta 1130C saw B calc B1+B2[38, 83]
+Hf-Nb L0 +0.0 kJ/mol: 14/19 phase sets right; bcc gap top 1367 K at 50 at.% Nb; HfNbTaTiZr solvus 1290 K
+    wrong: 72.8 Nb 1100C saw B calc A+B[73]; 72.8 Nb 1000C saw B calc A+B[83]; 72.8 Nb 950C saw B calc A+B[87]; 72.8 Nb 800C saw B calc A+B[93]; 45.9 Nb 1200C saw A+B calc B[46]
+Hf-Nb L0 -2.0 kJ/mol: 14/19 phase sets right; bcc gap top 1246 K at 50 at.% Nb; HfNbTaTiZr solvus 1271 K
+    wrong: 72.8 Nb 1000C saw B calc A+B[77]; 72.8 Nb 950C saw B calc A+B[82]; 72.8 Nb 800C saw B calc A+B[91]; 61.7 Nb 1100C saw A+B calc B[62]; 45.9 Nb 1200C saw A+B calc B[46]
+Hf-Nb L0 -4.0 kJ/mol: 13/19 phase sets right; bcc gap top 1126 K at 50 at.% Nb; HfNbTaTiZr solvus 1252 K
+    wrong: 72.8 Nb 950C saw B calc A+B[75]; 72.8 Nb 800C saw B calc A+B[88]; 61.7 Nb 1100C saw A+B calc B[62]; 61.7 Nb 1050C saw A+B calc B[62]; 45.9 Nb 1200C saw A+B calc B[46]; 45.9 Nb 1100C saw A+B calc B[46]
+Hf-Nb L0 +2.0 kJ/mol: 14/19 phase sets right; bcc gap top 1486 K at 50 at.% Nb; HfNbTaTiZr solvus 1310 K
+    wrong: 72.8 Nb 1100C saw B calc A+B[81]; 72.8 Nb 1000C saw B calc A+B[88]; 72.8 Nb 950C saw B calc A+B[90]; 72.8 Nb 800C saw B calc A+B[95]; 61.7 Nb 1200C saw B calc A+B[67]

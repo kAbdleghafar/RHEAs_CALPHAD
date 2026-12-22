@@ -54,9 +54,10 @@ ELEMENTS = ["CR", "HF", "MO", "NB", "TA", "TI", "V", "W", "ZR"]
 
 # system: (directory key, dataset name)
 SELECTION = {
-    # the 15 binaries of RHEA6-SGTE (unchanged)
+    # the 15 binaries of RHEA6-SGTE (Hf-Nb, Mo-Ta and Mo-Ti replaced)
     "Hf-Mo": ("sgte", "HfMo-02Sha-LB"),
-    "Hf-Nb": ("sgte", "HfNb-96Fer-LB"),
+    "Hf-Nb": ("sgte", "HfNb-02Gho"),        # Ghosh et al. 2002 (build/hfnbtatizr_split/): HfNb-96Fer-LB puts hcp
+                                            # in Nb-27Hf below 1390 K, where single bcc is measured down to 1073 K
     "Hf-Ta": ("sgte", "HfTa-95Fer-LB"),
     "Hf-Ti": ("sgte", "HfTi-97Bit-LB"),
     "Hf-Zr": ("sgte", "HfZr-02Bit"),

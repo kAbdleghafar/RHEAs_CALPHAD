@@ -1,67 +1,97 @@
-# Why RHEA9 splits HfNbTaTiZr into two bcc phases at 1173 K
+# Why RHEA9 split HfNbTaTiZr into two bcc phases at 1173 K
 
-Protected from oxygen, HfNbTaTiZr is single bcc after 1000 h at 1173 K (Poulain et al., Acta Mater. 280 (2024) 120295). RHEA9 gives bcc + bcc
-below 1288 K. This folder looks for the binary or ternary responsible.
+Protected from oxygen, HfNbTaTiZr is single bcc after 1000 h at 1173 K (Poulain et al., Acta Mater. 280 (2024) 120295). RHEA9 gave bcc + bcc
+below 1288 K. This folder looks for the cause, using binary and ternary phase data only; HfNbTaTiZr itself stays a test.
 
-**Result: no single culprit, and RHEA9 is unchanged.** Five repulsive pairs add up to the split. The measured ternaries that
-contain them agree with RHEA9 within their scatter. Everything the existing data allow lowers the solvus to about 1205 K, not 1173 K. The rest must lie in ternaries that contain Hf,
-for which I found no measured phase equilibria.
+**Result: the Hf–Nb binary was wrong, and is replaced.**
 
-## 1. The error is real, but small in energy
+- RHEA9 used Fernández Guillermet 1996 (HfNb-96Fer-LB). It precipitates hcp in Nb-rich alloys where three studies find single bcc.
+- Ghosh et al. 2002 (HfNb-02Gho, same SGTE collection, CC BY 4.0) fits the Hf–Nb measurements better, and is adopted.
+- **The HfNbTaTiZr solvus falls from 1288 K to 1208 K.** The alloy still splits at 1173 K, but the remaining 35 K is within the uncertainty of the other measured systems.
+- **Hf–Ta is settled:** the bcc gap of RHEA9 is real (Krug et al. 1975).
 
-- The RHEA9 **spinodal is at 1257 K**. At 1173 K the alloy would separate without a nucleation barrier, so slow nucleation cannot explain the single bcc.
-- The driving force at 1173 K is only **185 J/mol**. The solvus is very sensitive: an uncertainty of ±2 kJ/mol on every binary bcc L0 gives ±61 K, and ±3 kJ/mol gives ±91 K
-  (`combine.py` → `combine.txt`).
-- **It is not specific to RHEA9.** The independent database of Gao et al. (CMC 85 (2025), doi 10.32604/cmc.2025.067266) puts the solvus at 1303 K.
+Scripts in sections 1–3 use `RHEA9_before.tdb`, the database before this change.
 
-## 2. Which pair drives it (`sensitivity.py` → `sensitivity.csv`)
+## 1. The error was real, but small in energy
 
-| pair | bcc L0 at 1173 K (kJ/mol) | solvus without the pair (K) | change per −1 kJ/mol (K) | L0 change needed for 1173 K (kJ/mol) |
-|---|---|---|---|---|
-| Ta–Zr | 32.6 | 969 | −14.0 | −10 |
-| Hf–Ta | 22.9 | 1055 | −13.0 | −10 |
-| Nb–Zr | 19.8 | 1123 | −10.5 | −13 |
-| Hf–Nb | 22.7 | 1124 | −9.8 | −15 |
-| Ta–Ti | 12.0 | 1215 | −7.1 | not reached |
+- The spinodal was at 1257 K. At 1173 K the alloy would have separated without a nucleation barrier, so slow nucleation cannot explain the single bcc.
+- The driving force at 1173 K was only 185 J/mol (31 J/mol now). The solvus is very sensitive: ±2 kJ/mol on every binary bcc L0 gives ±61 K (`combine.py` → `combine.txt`).
+- The independent database of Gao et al. (CMC 85 (2025), doi 10.32604/cmc.2025.067266) has the same problem, with a solvus of 1303 K.
 
-Making Nb–Ta more repulsive (+9) or Hf–Zr more repulsive (+13) would also do it, but both pairs mix almost ideally. No pair can move by 10 kJ/mol: see below and `../hfzr_check/`.
+| pair (`sensitivity.py`) | bcc L0 at 1173 K (kJ/mol) | solvus change per −1 kJ/mol (K) | L0 change needed alone (kJ/mol) |
+|---|---|---|---|
+| Ta–Zr | 32.6 | −14.0 | −10 |
+| Hf–Ta | 22.9 | −13.0 | −10 |
+| Nb–Zr | 19.8 | −10.5 | −13 |
+| Hf–Nb | 22.7 (now 13.3) | −9.8 | −15 |
+| Ta–Ti | 12.0 | −7.1 | not reached |
 
-## 3. What the measurements allow
+## 2. Hf–Ta: the gap is real (`hf_binaries.py` → `hf_binaries.txt`)
 
-| system | data | RHEA9 | room left | solvus with it (K) |
-|---|---|---|---|---|
-| **Ta–Zr, Ta–Ti–Zr** | Hoch & Butrymowicz 1964: 5 boundary points at 1273 K, 3 alloys at 1773 K | 3/3 at 1773 K; boundary off by −1.3 at.% Zr on average, 3.6 rms | about −5 to +10 kJ/mol; −10 already fails one 1773 K alloy | 1277 |
-| **Nb–Zr, Nb–Ti–Zr** | 973 K section, US patent 6,238,491, Fig. 7b | gap edge 44 K too high on average if the axes are at.%, 5 K too low if wt.% | −20 (at.%) or 0 (wt.%) | 1258 or 1290 |
-| **Hf–Ta** | disputed: Okamoto 1996 draws a gap (monotectoid 1356 K); Carpenter et al. 1971 say the system is β-isomorphous | gap up to 1443 K, stable above about 1350 K | −3 removes the stable gap, but lowers the hcp boundary by 60–80 K | 1252 |
-| all three at their limits | | | | **1205** |
+- **Krug, Oden & Romans, Metall. Trans. A 6 (1975) 997:** high-temperature XRD in 10⁻⁹ torr (36–38 ppm O) shows two bcc phases directly. DTA gives a monotectoid at 1356 ± 5 K; the gap top is at about 1423 ± 40 K.
+- **Carpenter, Liu & Mardon, Metall. Trans. 2 (1971) 125,** claimed a β-isomorphous diagram. Krug et al. estimate 14–18 at.% O in their hcp phase, which moves the hcp field up by some 300 K. Carpenter's one cleaner alloy
+  (0.04 at.% O, hcp + bcc after 5 h at 1353 K) lies just below Krug's monotectoid, so it does not contradict it.
 
-(`tatizr.py`, `nbtizr.py`, `hfta_test.py`, `combine.py`.)
+| Hf–Ta bcc L0 shift (kJ/mol) | phase sets right (26 points) | bcc gap top (K) |
+|---|---|---|
+| **0 (RHEA9)** | 21 | 1443 |
+| −0.5 | 22 | 1416 |
+| −1.0 | 22 | 1389 |
+| −1.5 | 21 | 1361 |
+| −3 (no stable gap) | 16 | 1280 |
+| +0.5 | 17 | 1470 |
 
-- **Ta–Zr, the strongest pair, is cleared.** RHEA9 reproduces its gap inside Ta–Ti–Zr without a ternary parameter.
-- **Hf–Ta alone cannot be the cause.** Even without a stable gap, the alloy still splits below 1252 K.
+RHEA9 is within one point of the best, so Hf–Ta is kept as published.
 
-## 4. What is left: the six Hf ternaries
+## 3. Hf–Nb: the 1996 assessment fails on the Nb side (`hfnb_choice.py` → `hfnb_choice.txt`)
 
-- A common L0 of about −17 kJ/mol in all six would bring the solvus to 1173 K, or about −5 on top of the three limits above. That is under 0.7 kJ/mol at a ternary's equiatomic point.
-- **DFT does not support this sign** (`dft_hf_ternaries.py`). The ML_RHEAs cells give +19 ± 10 kJ/mol, or +103 ± 35 when the binaries get a second term. The value is not robust, there
-  are no Hf–Nb–Ta, Hf–Nb–Zr or Hf–Ta–Zr cells, and five of the ten binaries have none.
-- **Not modelled:** short-range order, which would stabilise the single phase and is absent from the CALPHAD bcc model. It is a possible cause, not a tested one.
+Judged on Hf–Nb data only: 19 phase sets of Carpenter et al. 1971, and the bcc/(bcc + hcp) boundary of Taylor & Doyle 1964 as redrawn there.
 
-## Decision
+| | Carpenter phase sets | transus minus Taylor & Doyle at 29 / 40 / 50 / 60 / 70 / 80 at.% Hf (K) | solidus minimum (K) |
+|---|---|---|---|
+| 96Fer (before) | 14/19 | **+291** / −29 / −195 / −292 / −325 / −295 | 2340 |
+| **02Gho (adopted)** | **16/19** | −89 / −189 / −185 / −192 / −215 / −205 | 2350 |
 
-- **No parameter is added.** Fitting the Hf ternaries to HfNbTaTiZr would turn the only clean test into fit data, and would hide any error in the binaries.
-- **Hf–Ta stays as published** until the original papers are read. Only the abstract of Carpenter et al. was available.
-- **Use for the paper:** quote bcc + bcc solvus temperatures of Hf–Nb–Ta–Ti–Zr alloys with about ±100 K.
+- **The direction of the errors decides.** Oxygen stabilises hcp, so contaminated samples show hcp at *too high* temperatures.
+  - 02Gho misses only that way: it has less hcp than was seen, in alloys with up to 0.45 at.% O.
+  - 96Fer has four misses the other way: it puts hcp in the 27 at.% (Hf + Zr) alloy at 1073–1373 K, where Carpenter et al. see single bcc. Oxygen cannot cause that.
+- **Weak point of 02Gho:** a large negative excess entropy (about −4 J/mol/K at 50 at.%). `../hfzr_check/` calls entropies of that size implausible for other pairs. It does not drive the result:
+  shifting all 96Fer interactions by −9 kJ/mol, with no entropy, also gives 1211 K for HfNbTaTiZr, but fits the Hf–Nb data worse (13/19).
+- RHEA6-SGTE still uses 96Fer.
 
-## What would settle it
+## 4. After the change
 
-1. Full texts on Hf–Ta: Carpenter, Liu & Mardon, Metall. Trans. 2 (1971) 125 (doi 10.1007/BF02662647); Krug, Oden & Romans, Metall. Trans. A 6 (1975) 997.
-2. Tie-lines in Hf–Nb–Ta, Hf–Ta–Zr or Hf–Ta–Ti at 1173–1473 K, from oxygen-protected anneals. RHEA9 predicts bcc + bcc in HfNbTaZr up to 1512 K and in HfTaTiZr up to 1332 K, so
-   a protected anneal of either at 1273 K is a strong test.
+| | before | now |
+|---|---|---|
+| HfNbTaTiZr bcc solvus | 1288 K | 1208 K |
+| HfNbTaZr | 1511 K | 1451 K |
+| HfNbTaTi | 1166 K | 975 K |
+| HfNbTiZr | 1048 K | 927 K |
+| annealed benchmark (42) | 0.81, type 11/27 | the same |
+| as-cast benchmark (62) | 0.85, AUC 0.71 | 0.85, AUC 0.72 |
+
+What the other data leave open (`after.py` → `after.txt`; bcc-only model):
+
+| | solvus (K) |
+|---|---|
+| RHEA9 now | 1209 |
+| Hf–Ta −1 kJ/mol (Krug's gap within its error) | 1195 |
+| Nb–Ti–Zr −20 kJ/mol (973 K section, if its axes are at.%) | 1183 |
+| Ta–Ti–Zr −5 kJ/mol (Hoch & Butrymowicz 1964) | 1192 |
+| all three | **1151** |
+
+None of these three is adopted: each is only allowed by its data, not required. They show that the single bcc at 1173 K no longer conflicts with the binary and ternary measurements.
+
+**Other checks on the measured ternaries**
+
+- **Ta–Ti–Zr** (`tatizr.py`): RHEA9 gets 3/3 alloys at 1773 K, and the 1273 K boundary within −1.3 at.% Zr on average (3.6 rms), without a ternary parameter.
+- **Nb–Ti–Zr** (`nbtizr.py`): against the 973 K section in US patent 6,238,491, Fig. 7b, the gap edge is 44 K too high if the axes are at.%, and 5 K too low if wt.%.
+- **Hf ternaries:** no phase data were found. The ML_RHEAs DFT cells give no reliable value (+19 ± 10 to +103 ± 35 kJ/mol, `dft_hf_ternaries.py`).
 
 ## Limits
 
-- The Hoch & Butrymowicz points were read off Fig. 6 of Gao et al. (about ±0.5 at.%), not from the original paper.
-- The Nb–Ti–Zr section is a patent drawing. Its axis unit is not stated, and the binary edges do not decide between at.% and wt.%.
-- `bcc.py` is a fast bcc-only model (solvus 1290 K, pycalphad 1288 K). It leaves out hcp.
+- The Krug, Carpenter, Taylor & Doyle and Hoch & Butrymowicz points are read off figures (about ±0.5 at.%, ±10 K). Taylor & Doyle and Hoch & Butrymowicz come from later papers' figures.
+- The case against 96Fer rests mainly on one Carpenter alloy (four temperatures), supported by the Nb-rich end of Taylor & Doyle's boundary and by the diagram of Siemens et al. 1964 as redrawn by Carpenter.
+- `bcc.py` is a bcc-only model. Full pycalphad values differ by a few K, and by more where hcp forms first (HfNbTiZr, HfNbTaTi).
 - NbTaTiZr after 2 h at 1473 K (Metals 12 (2022) 394) is still dendritic, so it is not used as equilibrium data.
+- A useful experiment: an oxygen-protected anneal of HfNbTaZr at 1273 K. RHEA9 predicts bcc + bcc up to 1451 K.

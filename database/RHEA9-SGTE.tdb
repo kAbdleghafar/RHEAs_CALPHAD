@@ -1,6 +1,6 @@
 $ ======================================================================
 $  RHEA9-SGTE: open CALPHAD database for Cr-Hf-Mo-Nb-Ta-Ti-V-W-Zr
-$  Built 2026-12-21 by build_rhea9.py from
+$  Built 2026-12-22 by build_rhea9.py from
 $    B. Hallstedt, The SGTE collection of binary datasets,
 $    Calphad 89 (2025) 102833, doi:10.1016/j.calphad.2025.102833
 $  Licence: CC BY 4.0 (as the source). Cite Hallstedt (2025) and
@@ -37,7 +37,7 @@ $     all other ternaries: Muggianu extrapolation of the binaries
 $
 $  Binary assessments used:
 $   Hf-Mo  HfMo-02Sha-LB      G. Shao, Intermetallics, 10, 429-34(2002). Dataset created 2014.04.06 by Bengt Hallstedt. 2021.01.17: Modified for use with GES6. There is an inverse miscibility gap with a minimum at 4961 K and x(Mo)=0.81.
-$   Hf-Nb  HfNb-96Fer-LB      A. Fernandez Guillermet, J. Alloys Compd., 234, 111-18(1996). Dataset created 2014.04.06 by Bengt Hallstedt. 2021.01.17: Modified for use with GES6. ------------------------------------------------------------------------------
+$   Hf-Nb  HfNb-02Gho         G. Ghosh, A. van de Walle, M. Asta, G.B. Olson, Calphad, 26, 491-511(2002). Dataset created 2022.11.01 by Bengt Hallstedt. This is assessment 1 in the paper. ------------------------------------------------------------------------------
 $   Hf-Ta  HfTa-95Fer-LB      A. Fernandez Guillermet, Z. Metallkd., 86, 382-87(1995). Dataset created 2014.04.06 by Bengt Hallstedt. 2021.01.17: Modified for use with GES6. ------------------------------------------------------------------------------
 $   Hf-Ti  HfTi-97Bit-LB      H. Bittermann, P. Rogl, J. Phase Equilib., 18, 24-47(1997). Dataset created 2014.04.06 by Bengt Hallstedt. 2021.01.17: Modified for use with GES6. ------------------------------------------------------------------------------
 $   Hf-Zr  HfZr-02Bit         H. Bittermann, P. Rogl, J. Phase Equilib., 23, 218-35(2002). Dataset created 2014.11.02 by Bengt Hallstedt. 2021.01.17: Modified for use with GES6. ------------------------------------------------------------------------------
@@ -74,7 +74,7 @@ $   Ti-W   TiW-96Jon-LB       S. Jonsson, Z. Metallkd., 87, 784-87(1996). Datase
 $   W-Zr   WZr-05Che-LB-C15   P.-Y. Chevalier, unpublished, 2005. Dataset created 2013.04.21 by Bengt Hallstedt. 2021.02.05: Modified for use with GES6. ------------------------------------------------------------------------------
 $ ======================================================================
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
-$ Date: 2026-12-21 22:53
+$ Date: 2026-12-22 10:57
 $ Components: CR, HF, MO, NB, TA, TI, V, VA, W, ZR
 $ Phases: BCC_A2, C14_LAVES, C15_LAVES, C36_LAVES, FCC_A1, HCP_A3, LIQUID,
 $  OMEGA_C32
@@ -578,16 +578,16 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 $                                   HF-NB                                    $
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-PARAMETER L(BCC_A2,HF,NB:VA;0) 0.01 22713.5; , N !
-PARAMETER L(BCC_A2,HF,NB:VA;1) 0.01 184.1; , N !
+PARAMETER L(BCC_A2,HF,NB:VA;0) 0.01 -5835.23+16.32278*T; , N !
+PARAMETER L(BCC_A2,HF,NB:VA;1) 0.01 -3660.25+6.44118*T; , N !
 PARAMETER G(C14_LAVES,HF:NB;0) 298.15 60000+GHSERNB+2*GHSERHF; 6000 N !
 PARAMETER G(C14_LAVES,NB:HF;0) 298.15 60000+GHSERHF+2*GHSERNB; 6000 N !
 PARAMETER G(C15_LAVES,HF:NB;0) 298.15 60000+GHSERNB+2*GHSERHF; 6000 N !
 PARAMETER G(C15_LAVES,NB:HF;0) 298.15 60000+GHSERHF+2*GHSERNB; 6000 N !
-PARAMETER L(FCC_A1,HF,NB:VA;0) 0.01 21866.6; , N !
-PARAMETER L(HCP_A3,HF,NB:VA;0) 0.01 21866.6; , N !
-PARAMETER L(LIQUID,HF,NB;0) 0.01 11082.8; , N !
-PARAMETER L(LIQUID,HF,NB;1) 0.01 -966.8; , N !
+PARAMETER L(FCC_A1,HF,NB:VA;0) 0.01 3887.36+0.02358*T; , N !
+PARAMETER L(HCP_A3,HF,NB:VA;0) 0.01 16841.99+4.94863*T; , N !
+PARAMETER L(LIQUID,HF,NB;0) 0.01 20430.77; , N !
+PARAMETER L(LIQUID,HF,NB;1) 0.01 12945.54; , N !
 
 
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$

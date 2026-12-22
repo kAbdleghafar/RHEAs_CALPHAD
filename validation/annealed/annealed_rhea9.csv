@@ -8,18 +8,18 @@ CrNbTiZr,1473,anneal,BCC+Sec.,1648.4,1648.4,C15_LAVES,BCC_A2+C15_LAVES,0.5728,0.
 CrNbTiVZr,1473,anneal,BCC+Sec.,1598.4,1598.4,C15_LAVES,BCC_A2+C15_LAVES,0.6394,0.3606,0.0,ok,False,
 NbTiVZr,1473,anneal,BCC+Sec.,1739.1,1162.9,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,True,fine intragranular precipitates in an essentially single bcc; likely formed on cooling (King et al. Data Brief 24 (2019) 103921: bcc + hcp after 2 K/min cooling)
 NbTiV2Zr,1473,anneal,2BCC+Sec.,1665.8,1298.3,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
-CrHfNbTiZr,1173,anneal,BCC+Laves,1657.2,1657.2,C15_LAVES,BCC_A2+C15_LAVES,0.6563,0.3437,0.0,ok,False,600 s; Laves already present as cast
-HfNbTiVZr,1173,anneal,BCC+Laves,1765.8,1171.6,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,600 s; C15 HfV2 precipitates (the compilation gives 1073 K; the paper anneals at 573/773/973/1173 K)
-HfNbTiVZr,973,anneal,BCC,1765.8,1171.6,BCC_A2#2,BCC_A2#2+HCP_A3,0.6962,0.0,0.3038,ok,True,600 s only: probably kinetically limited (the compilation gives 873 K)
-HfNbTaTi,1673,anneal,BCC,2264.1,1165.8,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
-HfNbTaZr,2073,anneal,BCC+HCP,2242.2,1510.9,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,True,hcp cannot be stable at 2073 K: formed on cooling
-HfNbTiZr,1073,anneal,BCC,2048.4,1048.4,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
-HfMoNbTiZr,1373,anneal,BCC,2045.3,1252.5,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
-HfNbTaTiZr,1473,anneal,BCC,2120.3,1288.2,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
-HfNbTaTiZr,1073,anneal,BCC+HCP,2120.3,1288.2,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,nanocrystalline: fast kinetics
-HfNbTaTiZr,773,anneal,2BCC+HCP,2120.3,1288.2,BCC_A2#2,BCC_A2+HCP_A3,0.4364,0.0,0.5636,ok,False,nanocrystalline: fast kinetics
-Hf15Nb20Ta10Ti30Zr25,1270,anneal,BCC,2029.7,1120.3,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
-Hf28Nb5Ta5Ti35Zr28,1270,anneal,BCC,1998.4,1045.3,HCP_A3,BCC_A2,1.0,0.0,0.0,ok,False,reference attribution uncertain
+CrHfNbTiZr,1173,anneal,BCC+Laves,1678.1,1678.1,C15_LAVES,BCC_A2+C15_LAVES,0.6653,0.3347,0.0,ok,False,600 s; Laves already present as cast
+HfNbTiVZr,1173,anneal,BCC+Laves,1788.2,1042.2,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,600 s; C15 HfV2 precipitates (the compilation gives 1073 K; the paper anneals at 573/773/973/1173 K)
+HfNbTiVZr,973,anneal,BCC,1788.2,1042.2,BCC_A2#2,BCC_A2+C15_LAVES,0.9309,0.0691,0.0,ok,True,600 s only: probably kinetically limited (the compilation gives 873 K)
+HfNbTaTi,1673,anneal,BCC,2264.1,974.7,HCP_A3,BCC_A2,1.0,0.0,0.0,ok,False,
+HfNbTaZr,2073,anneal,BCC+HCP,2245.3,1451.4,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,True,hcp cannot be stable at 2073 K: formed on cooling
+HfNbTiZr,1073,anneal,BCC,2065.8,926.6,HCP_A3,BCC_A2,1.0,0.0,0.0,ok,False,
+HfMoNbTiZr,1373,anneal,BCC,2054.3,1198.3,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
+HfNbTaTiZr,1473,anneal,BCC,2126.6,1207.8,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
+HfNbTaTiZr,1073,anneal,BCC+HCP,2126.6,1207.8,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,nanocrystalline: fast kinetics
+HfNbTaTiZr,773,anneal,2BCC+HCP,2126.6,1207.8,BCC_A2#2,BCC_A2+HCP_A3,0.4484,0.0,0.5516,ok,False,nanocrystalline: fast kinetics
+Hf15Nb20Ta10Ti30Zr25,1270,anneal,BCC,2039.1,1032.8,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
+Hf28Nb5Ta5Ti35Zr28,1270,anneal,BCC,2004.7,1029.7,HCP_A3,BCC_A2,1.0,0.0,0.0,ok,False,reference attribution uncertain
 MoNbTaTi,1673,anneal,BCC,2520.3,700.0,none above 700 K,BCC_A2,1.0,0.0,0.0,ok,False,
 NbTaTiW,1673,anneal,BCC,2535.9,1391.6,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
 MoNbTaTiW,1673,anneal,BCC,2629.7,1078.1,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
@@ -43,4 +43,4 @@ NbTiVZr2,1473,anneal,BCC,1694.9,1262.5,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"100
 Nb2Ti2V2Zr,973,anneal,BCC+HCP,1807.8,991.6,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,"NbTiVZr0.5: 100 h after 100 h at 1473 K (XRD and TEM-EDS, full text)"
 NbTiVZr,973,anneal,BCC+HCP+Laves,1739.1,1162.9,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,"100 h after 100 h at 1473 K (full text): V-rich bcc + (Ti,Zr)-rich hcp + C15 V2Zr"
 NbTiVZr2,973,anneal,BCC+BCC+HCP+Laves,1694.9,1262.5,BCC_A2#2,BCC_A2#2+C15_LAVES,0.8821,0.1179,0.0,ok,False,100 h after 100 h at 1473 K (full text): two bcc + hcp + C15 V2Zr
-HfNbTaTiZr,1173,anneal,BCC,2120.3,1288.2,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,"1000 h in Ar with a Ti getter, water quenched, 0.3 at.% O; repeated twice with the same result (accepted manuscript, full text). Aged in vacuum the same alloy takes up oxygen and forms hcp + a second bcc"
+HfNbTaTiZr,1173,anneal,BCC,2126.6,1207.8,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,"1000 h in Ar with a Ti getter, water quenched, 0.3 at.% O; repeated twice with the same result (accepted manuscript, full text). Aged in vacuum the same alloy takes up oxygen and forms hcp + a second bcc"

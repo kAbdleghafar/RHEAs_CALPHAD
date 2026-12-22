@@ -25,10 +25,11 @@ compensate for binary errors.
 
 ## Database: thermodynamics
 
-1. **bcc split in HfNbTaTiZr (checked; waiting for data), and Ti–Nb–Ta.**
-   - **New data:** protected from oxygen, HfNbTaTiZr is single bcc after 1000 h at 1173 K (Poulain et al. 2024). RHEA9 splits it below 1288 K, so the solvus is at least 115 K too high.
-   - **Checked** (`build/hfnbtatizr_split/`): Ta–Zr, Hf–Ta, Nb–Zr and Hf–Nb drive it together. RHEA9 matches the Ta–Ti–Zr data; all the room left by the data gives 1205 K at best. No parameter added; HfNbTaTiZr stays a test.
-   - Needed: full texts on Hf–Ta (Carpenter 1971, Krug 1975), and tie-lines in the Hf ternaries.
+1. **bcc split in HfNbTaTiZr (mostly resolved), and Ti–Nb–Ta.**
+   - Protected from oxygen, HfNbTaTiZr is single bcc after 1000 h at 1173 K (Poulain et al. 2024). RHEA9 split it below 1288 K.
+   - **Fixed on Hf–Nb data** (`build/hfnbtatizr_split/`): Hf–Nb changed from Fernández Guillermet 1996 to Ghosh 2002. The solvus is now 1208 K; the remaining 35 K is within the uncertainty of the other data. HfNbTaTiZr stays a test.
+   - **Hf–Ta settled:** RHEA9 matches the gap measured by Krug et al. 1975, who explain the contrary result of Carpenter 1971 by oxygen.
+   - Still useful: tie-lines in the Hf ternaries, or an oxygen-protected anneal of HfNbTaZr at 1273 K (RHEA9: bcc + bcc up to 1451 K).
    - The Ti–Nb–Ta DFT difference is low priority:
    - Mostly resolved (`build/tnt_fit/dft_relax/`): Marker's Ti0.5Nb0.5 SQS energy is 4.0–4.5 kJ/mol too high (PBE recalculation, all three of their relaxation schemes). Corrected, their ternary is −20 ± 7 kJ/mol, against ML_RHEAs +11 ± 11 (−19 vs −9 with L2), and the decision (no ternary) stands.
    - Optional: recompute Marker's Ti0.75Nb0.25 and the Ti-rich ternary cell the same way; they look high too.
@@ -47,7 +48,7 @@ compensate for binary errors.
      - Cost: single-bcc as-cast Nb–Ti–V–Zr alloys rank less stable, and the T_solvus/T_solidus AUC on the 82 checked ML alloys falls from 0.74 to 0.67. The window rule finds the same alloys.
      - **hcp in NbTiVZr checked** (`build/hcp_nbtivzr/`): the reported hcp phases were annealed above their transus, so no hcp parameter is added. Forcing one in contradicts the Nb–Ti–Zr section at 973 K.
      - Correction: the V–Zr binary was partly to blame (eutectoid 1046 K against about 1070 K measured).
-   - **Still open:** C15 is 1.9 kJ/mol short in NbTiV2Zr and 1.4 in HfNbTiVZr. Next candidates: Hf–Nb–V and Hf–V–Zr data.
+   - **Still open:** C15 is 1.9 kJ/mol short in NbTiV2Zr and 1.5 in HfNbTiVZr. Next candidates: Hf–Nb–V and Hf–V–Zr data.
    - To add when the as-cast and ML sets are next extended: NbVZr (bcc + C14 + C15 as cast, Li 2021), and NbTiVZr₀.₅ and NbTiVZr₂ (single bcc by XRD, King 2019).
    - The V:Nb / V:Ti endmembers cannot close the gap without making Laves stable in binary V–Nb / V–Ti. It needs a ternary (Laves large-site mixing, or bcc Nb–V–Zr / Ti–V–Zr / Hf–Nb–V).
    - C15 DFT done (`build/laves_v/dft/`): it cannot decide this. PBE is off by ±9–11 kJ/mol-atom on the assessed Laves phases, and it predicts false V₂Nb / V₂W Laves phases. It found Zr–Nb / Zr–Ti large-site mixing repulsive, but the measured Laves phases in Nb–V–Zr dissolve much Nb, so this does not rule out a Laves-side fix.

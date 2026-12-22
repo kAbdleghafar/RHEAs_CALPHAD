@@ -101,7 +101,7 @@ V:W endmembers are also +60 kJ/mol estimates, which is TASKS.md item 4.
 - Next steps (TASKS.md items 3 and 4):
   - measured Laves compositions in NbTiV2Zr / HfNbTiVZr (Senkov 2013; Fazakas 2014);
   - Nb–V–Zr and Ti–V–Zr ternary isothermal sections: **done since**, and RHEA9 was changed (`../vzr_ternary/`). The numbers in this
-    file are for the database before that change. Now C15 is 1.9 kJ/mol short in NbTiV2Zr and 1.4 in HfNbTiVZr.
+    file are for the database before that change. Now C15 is 1.9 kJ/mol short in NbTiV2Zr and 1.4 in HfNbTiVZr (1.5 after the Hf–Nb change, `../hfnbtatizr_split/`).
 - The C15 DFT has been done (section 4). It cannot decide the question.
 
 ## Files

@@ -1,6 +1,6 @@
 system,dataset,points,phase_set_mismatches,max_abs_dGM_J_per_mol
 Hf-Mo,HfMo-02Sha-LB,525,0,0.0
-Hf-Nb,HfNb-96Fer-LB,525,0,0.0
+Hf-Nb,HfNb-02Gho,525,0,0.0
 Hf-Ta,HfTa-95Fer-LB,525,0,0.0
 Hf-Ti,HfTi-97Bit-LB,525,0,0.0
 Hf-Zr,HfZr-02Bit,525,0,0.0
