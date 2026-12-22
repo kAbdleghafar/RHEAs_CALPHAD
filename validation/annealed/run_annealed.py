@@ -28,6 +28,12 @@ def parse(name):
     return {e: v / s for e, v in x.items()}
 
 
+def _job(job):
+    i, x, temps = job
+    cs.REPORT_T = temps          # only the temperatures at which this alloy was annealed
+    return cs.screen_alloy((i, x))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("tdb")
@@ -40,10 +46,10 @@ def main():
     if a.missing and os.path.exists(a.out):
         old = {(r["alloy"], r["T_K"]): r for r in pd.read_csv(a.out).to_dict("records")}
     comps = b[[k not in old for k in zip(b.alloy, b.T_K)]].alloy.unique()
-    cs.REPORT_T = sorted(set(float(t) for t in b.T_K))
-    jobs = [(i, parse(c)) for i, c in enumerate(comps)]
+    temps = {c: sorted(set(float(t) for t in b.T_K[b.alloy == c])) for c in comps}
+    jobs = [(i, parse(c), temps[c]) for i, c in enumerate(comps)]
     with Pool(a.workers, initializer=cs._init, initargs=(a.tdb,)) as pool:
-        recs = {r["row"]: r for r in pool.imap_unordered(cs.screen_alloy, jobs, chunksize=1)}
+        recs = {r["row"]: r for r in pool.imap_unordered(_job, jobs, chunksize=1)}
     rows = []
     for _, r in b.iterrows():
         if (r.alloy, r.T_K) in old:

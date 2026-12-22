@@ -48,3 +48,61 @@ Nb2Ti2V2Zr,973,anneal,BCC+HCP,"King et al., Acta Mater. 166 (2019) 435","NbTiVZr
 NbTiVZr,973,anneal,BCC+HCP+Laves,"King et al., Acta Mater. 166 (2019) 435","100 h after 100 h at 1473 K (full text): V-rich bcc + (Ti,Zr)-rich hcp + C15 V2Zr",False
 NbTiVZr2,973,anneal,BCC+BCC+HCP+Laves,"King et al., Acta Mater. 166 (2019) 435",100 h after 100 h at 1473 K (full text): two bcc + hcp + C15 V2Zr,False
 HfNbTaTiZr,1173,anneal,BCC,"Poulain et al., Acta Mater. 280 (2024) 120295","1000 h in Ar with a Ti getter, water quenched, 0.3 at.% O; repeated twice with the same result (accepted manuscript, full text). Aged in vacuum the same alloy takes up oxygen and forms hcp + a second bcc",False
+Ti45.2Ta14.8Zr40.0,1473,anneal,BCC,"Whitfield et al., J. Alloys Compd. 818 (2020) 152935","100 h, ice water; measured composition; 732 wt ppm O; accepted manuscript; the 10-25 nm basketweave formed on cooling according to the paper",False
+Ti45.2Ta14.8Zr40.0,1273,anneal,BCC,"Whitfield et al., J. Alloys Compd. 818 (2020) 152935","1000 h, ice water; measured composition; 732 wt ppm O; accepted manuscript; the 10-25 nm basketweave formed on cooling according to the paper",False
+Ti45.2Ta14.8Zr40.0,1173,anneal,BCC,"Whitfield et al., J. Alloys Compd. 818 (2020) 152935","1000 h, ice water; measured composition; 732 wt ppm O; accepted manuscript",False
+Ti45.2Ta14.8Zr40.0,973,anneal,BCC+BCC,"Whitfield et al., J. Alloys Compd. 818 (2020) 152935","1000 h, ice water; measured composition; 732 wt ppm O; accepted manuscript; coarse Ta-rich and Zr-rich bcc; omega/orthorhombic traces attributed to cooling",False
+Ti45.2Ta24.5Zr30.3,1473,anneal,BCC,"Whitfield et al., J. Alloys Compd. 818 (2020) 152935","100 h, ice water; measured composition; 401 wt ppm O; accepted manuscript; the 10-25 nm basketweave formed on cooling according to the paper",False
+Ti45.2Ta24.5Zr30.3,1273,anneal,BCC,"Whitfield et al., J. Alloys Compd. 818 (2020) 152935","1000 h, ice water; measured composition; 401 wt ppm O; accepted manuscript; the 10-25 nm basketweave formed on cooling according to the paper",False
+Ti45.2Ta24.5Zr30.3,1173,anneal,BCC+BCC,"Whitfield et al., J. Alloys Compd. 818 (2020) 152935","1000 h, ice water; measured composition; 401 wt ppm O; accepted manuscript; coarse Ta-rich bcc particles; Ti-21Ta-33Zr + Ti-52Ta-11Zr by EDX",False
+Ti45.2Ta24.5Zr30.3,973,anneal,BCC+BCC,"Whitfield et al., J. Alloys Compd. 818 (2020) 152935","1000 h, ice water; measured composition; 401 wt ppm O; accepted manuscript; coarse Ta-rich and Zr-rich bcc; omega/orthorhombic traces attributed to cooling",False
+Ti43.8Ta36.1Zr20.1,1473,anneal,BCC,"Whitfield et al., J. Alloys Compd. 818 (2020) 152935","100 h, ice water; measured composition; 309 wt ppm O; accepted manuscript; the 10-25 nm basketweave formed on cooling according to the paper",False
+Ti43.8Ta36.1Zr20.1,1273,anneal,BCC,"Whitfield et al., J. Alloys Compd. 818 (2020) 152935","1000 h, ice water; measured composition; 309 wt ppm O; accepted manuscript; the 10-25 nm basketweave formed on cooling according to the paper",False
+Ti43.8Ta36.1Zr20.1,1173,anneal,BCC+BCC,"Whitfield et al., J. Alloys Compd. 818 (2020) 152935","1000 h, ice water; measured composition; 309 wt ppm O; accepted manuscript; coarse Ta-rich bcc particles",False
+Ti43.8Ta36.1Zr20.1,973,anneal,BCC+BCC,"Whitfield et al., J. Alloys Compd. 818 (2020) 152935","1000 h, ice water; measured composition; 309 wt ppm O; accepted manuscript; coarse Ta-rich and Zr-rich bcc; omega/orthorhombic traces attributed to cooling",False
+Ti42.3Ta48.2Zr9.5,1473,anneal,BCC,"Whitfield et al., J. Alloys Compd. 818 (2020) 152935","100 h, ice water; measured composition; 484 wt ppm O; accepted manuscript",False
+Ti42.3Ta48.2Zr9.5,1273,anneal,BCC,"Whitfield et al., J. Alloys Compd. 818 (2020) 152935","1000 h, ice water; measured composition; 484 wt ppm O; accepted manuscript",False
+Ti42.3Ta48.2Zr9.5,1173,anneal,BCC,"Whitfield et al., J. Alloys Compd. 818 (2020) 152935","1000 h, ice water; measured composition; 484 wt ppm O; accepted manuscript",False
+Ti42.3Ta48.2Zr9.5,973,anneal,BCC+BCC,"Whitfield et al., J. Alloys Compd. 818 (2020) 152935","1000 h, ice water; measured composition; 484 wt ppm O; accepted manuscript; coarse Ta-rich and Zr-rich bcc; omega/orthorhombic traces attributed to cooling",False
+Ti5.0Nb22.9Zr71.7,1473,anneal,BCC,"Whitfield et al., Metals 11 (2021) 1244",100 h; measured composition; 0.4 at.% O,False
+Ti5.0Nb22.9Zr71.7,1273,anneal,BCC,"Whitfield et al., Metals 11 (2021) 1244","1000 h, ice water; measured composition; 0.4 at.% O",False
+Ti5.0Nb22.9Zr71.7,1173,anneal,BCC,"Whitfield et al., Metals 11 (2021) 1244","1000 h, ice water; measured composition; 0.4 at.% O; O-rich Zr particles near the surface not counted",False
+Ti5.0Nb22.9Zr71.7,973,anneal,BCC,"Whitfield et al., Metals 11 (2021) 1244","1000 h, ice water; measured composition; 0.4 at.% O",False
+Ti5.0Nb40.2Zr54.5,1473,anneal,BCC,"Whitfield et al., Metals 11 (2021) 1244",100 h; measured composition; 0.3 at.% O,False
+Ti5.0Nb40.2Zr54.5,1273,anneal,BCC,"Whitfield et al., Metals 11 (2021) 1244","1000 h, ice water; measured composition; 0.3 at.% O",False
+Ti5.0Nb40.2Zr54.5,1173,anneal,BCC,"Whitfield et al., Metals 11 (2021) 1244","1000 h, ice water; measured composition; 0.3 at.% O; O-rich Zr particles near the surface not counted",False
+Ti5.0Nb40.2Zr54.5,973,anneal,BCC+BCC+HCP,"Whitfield et al., Metals 11 (2021) 1244","1000 h, ice water; measured composition; 0.3 at.% O; lamellar bcc + bcc; the hcp (Zr-rich, near grain boundaries) has raised oxygen",False
+Ti5.0Nb55.6Zr39.2,1473,anneal,BCC,"Whitfield et al., Metals 11 (2021) 1244",100 h; measured composition; 0.2 at.% O,False
+Ti5.0Nb55.6Zr39.2,1273,anneal,BCC,"Whitfield et al., Metals 11 (2021) 1244","1000 h, ice water; measured composition; 0.2 at.% O",False
+Ti5.0Nb55.6Zr39.2,1173,anneal,BCC,"Whitfield et al., Metals 11 (2021) 1244","1000 h, ice water; measured composition; 0.2 at.% O; O-rich Zr particles near the surface not counted",False
+Ti5.0Nb55.6Zr39.2,973,anneal,BCC+BCC+HCP,"Whitfield et al., Metals 11 (2021) 1244","1000 h, ice water; measured composition; 0.2 at.% O; lamellar bcc + bcc; the hcp (Zr-rich, near grain boundaries) has raised oxygen",False
+Ti4.9Nb70.1Zr24.7,1473,anneal,BCC,"Whitfield et al., Metals 11 (2021) 1244",100 h; measured composition; 0.3 at.% O,False
+Ti4.9Nb70.1Zr24.7,1273,anneal,BCC,"Whitfield et al., Metals 11 (2021) 1244","1000 h, ice water; measured composition; 0.3 at.% O",False
+Ti4.9Nb70.1Zr24.7,1173,anneal,BCC,"Whitfield et al., Metals 11 (2021) 1244","1000 h, ice water; measured composition; 0.3 at.% O; O-rich Zr particles near the surface not counted",False
+Ti4.9Nb70.1Zr24.7,973,anneal,BCC+BCC+HCP,"Whitfield et al., Metals 11 (2021) 1244","1000 h, ice water; measured composition; 0.3 at.% O; lamellar bcc + bcc; the hcp (Zr-rich, near grain boundaries) has raised oxygen",False
+Ti4.5Nb86.4Zr8.9,1473,anneal,BCC,"Whitfield et al., Metals 11 (2021) 1244",100 h; measured composition; 0.2 at.% O,False
+Ti4.5Nb86.4Zr8.9,1273,anneal,BCC,"Whitfield et al., Metals 11 (2021) 1244","1000 h, ice water; measured composition; 0.2 at.% O",False
+Ti4.5Nb86.4Zr8.9,1173,anneal,BCC,"Whitfield et al., Metals 11 (2021) 1244","1000 h, ice water; measured composition; 0.2 at.% O; O-rich Zr particles near the surface not counted",False
+Ti4.5Nb86.4Zr8.9,973,anneal,BCC,"Whitfield et al., Metals 11 (2021) 1244","1000 h, ice water; measured composition; 0.2 at.% O",False
+Mo11.5Nb23.2Ta12.7Ti24.6Zr27.9,1773,anneal,BCC,"Whitfield et al., Scripta Mater. 180 (2020) 71","24 h, slow cooling; measured composition; Zr-Ti-rich precipitates formed on cooling according to the paper; published letter, repository copy",False
+NbTaTiV,1473,anneal,BCC,"Lee et al., Acta Mater. 160 (2018) 158","72 h, water; homogeneous by EDS",False
+NbTaTiV,1273,anneal,BCC,"Lee et al., Acta Mater. 160 (2018) 158","24 h, water; dendritic segregation remains, so not equilibrated",True
+NbTaTiV,973,anneal,BCC+HCP,"Liu et al., Sci. Adv. 9 (2023) eadj1511","40 days; 3 % alpha-Ti with 18 at.% O and 6 at.% N by APT: driven by interstitials, which RHEA9 does not describe",True
+HfNbTaTiZr,1273,anneal,BCC,"Chen et al., Scripta Mater. 158 (2019) 50; accepted manuscript",96 h after homogenisation; synchrotron XRD,False
+HfNbTaTiZr,1173,anneal,BCC+BCC,"Chen et al., Scripta Mater. 158 (2019) 50; accepted manuscript",96 h; only peak splitting seen; contradicts the 1000 h anneal with oxygen protection (Poulain et al. 2024),True
+HfNbTaTiZr,973,anneal,2BCC+HCP,"Chen et al., Scripta Mater. 158 (2019) 50; accepted manuscript","96 h and 192 h; synchrotron XRD, TEM, APT; oxygen content not given",False
+HfNbTaTiZr,823,anneal,2BCC+HCP,"Chen et al., Scripta Mater. 158 (2019) 50; accepted manuscript",96 h; synchrotron XRD; oxygen content not given,False
+W52.3Ta42.7V5.0,2073,anneal,BCC,"Robin et al., Adv. Sci. 13 (2026) e22334",24 h; measured composition; XRD; V segregation removed,False
+Ti23.6V24.0Cr4.7Nb20.6Ta27.0,1473,anneal,BCC,"J. Liu et al., J. Alloys Compd. 932 (2023) 167651","48 h, water; measured composition; homogeneous by EDX, EBSD",False
+Ti20.2V19.0Cr20.2Nb19.9Ta20.8,1473,anneal,BCC+Laves,"J. Liu et al., J. Alloys Compd. 932 (2023) 167651","48 h, water; measured composition; about 34 % C15 (EBSD), dendrites removed",False
+CrMoNbV,1373,anneal,BCC+Laves,"Feng et al., Adv. Mater. 33 (2021) 2102401; accepted manuscript","7 days, water; C15 (Cr43.8Mo5.6Nb33.2V17.4)",False
+CrMoNbV,1473,anneal,BCC+Laves,"Feng et al., Adv. Mater. 33 (2021) 2102401; accepted manuscript","7 days, water; C15 (Cr45.5Mo6.8Nb31.0V16.7)",False
+CrMoNbV,1673,anneal,BCC,"Feng et al., Adv. Mater. 33 (2021) 2102401; accepted manuscript","12 h after 7 days at 1473 K, water; the C15 dissolved and the grains recrystallised",False
+CrMoNbV,1000,anneal,BCC,"Feng et al., Adv. Mater. 33 (2021) 2102401; accepted manuscript","7 days; dendritic segregation remains: the paper calls it a supersaturated solid solution, not equilibrium",True
+CrMoNbV,1100,anneal,BCC,"Feng et al., Adv. Mater. 33 (2021) 2102401; accepted manuscript","7 days; dendritic segregation remains: the paper calls it a supersaturated solid solution, not equilibrium",True
+CrMoNbV,1273,anneal,BCC,"Feng et al., Adv. Mater. 33 (2021) 2102401; accepted manuscript","21 days; dendritic segregation remains: the paper calls it a supersaturated solid solution, not equilibrium",True
+CrNbTaTi,1473,anneal,BCC+Laves,"TiNbCrTa, J. Appl. Phys. 135 (2024), doi 10.1063/5.0206425",96 h; dendritic segregation remains (same alloy and temperature already scored from Gupta et al.),True
+HfMoNbTaTiZr,1473,anneal,BCC,"Ko et al., Materials 15 (2022) 6666","24 h, water; boron-free alloy; XRD, uniform EDS maps",False
+Zr20.8Nb19.8Ti19.8V20.2Hf19.3,1773,anneal,BCC,"Feuerbacher et al., Scripta Mater. 152 (2018) 40",6 h; measured composition; uniform EDX maps and TEM,False
+NbTaTiZr,1373,anneal,BCC,"Liu et al., Materials 12 (2019) 3508","24 h, water; single phase in SEM/EDS; the 20 nm spinodal formed on quenching according to the paper",False
+Ti30Zr30Hf16Nb24,873,anneal,BCC,"Li et al., Acta Mater. 246 (2023) 118728","200 h; XRD single bcc, but TEM shows nanometre spinodal precipitates: undecided",True
