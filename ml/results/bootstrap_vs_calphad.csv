@@ -1,53 +1,53 @@
 evaluated_on,regime,features,model,auc_model,auc_calphad_alone,diff,diff_lo,diff_hi,p_better
-tiers A + C (checked labels),A+B+C,composition,logistic,0.593,0.677,-0.082,-0.216,0.054,0.124
-tiers A + C (checked labels),A+B+C,composition,random_forest,0.69,0.677,0.014,-0.102,0.137,0.582
-tiers A + C (checked labels),A+B+C,empirical,logistic,0.402,0.677,-0.272,-0.408,-0.127,0.0
-tiers A + C (checked labels),A+B+C,empirical,random_forest,0.532,0.677,-0.145,-0.265,-0.007,0.02
-tiers A + C (checked labels),A+B+C,calphad,logistic,0.809,0.677,0.134,0.038,0.242,0.998
-tiers A + C (checked labels),A+B+C,calphad,random_forest,0.784,0.677,0.108,0.013,0.214,0.988
-tiers A + C (checked labels),A+B+C,calphad without T0,logistic,0.706,0.677,0.031,-0.054,0.128,0.74
-tiers A + C (checked labels),A+B+C,calphad without T0,random_forest,0.745,0.677,0.068,-0.025,0.173,0.916
-tiers A + C (checked labels),A+B+C,empirical+calphad,logistic,0.79,0.677,0.115,0.008,0.229,0.982
-tiers A + C (checked labels),A+B+C,empirical+calphad,random_forest,0.642,0.677,-0.034,-0.124,0.06,0.206
-tiers A + C (checked labels),A+B+C,composition+empirical+calphad,logistic,0.782,0.677,0.107,-0.004,0.225,0.968
-tiers A + C (checked labels),A+B+C,composition+empirical+calphad,random_forest,0.646,0.677,-0.03,-0.123,0.068,0.242
-tiers A + C (checked labels),A+B+C,calphad+scheil,logistic,0.815,0.677,0.139,0.029,0.255,0.995
-tiers A + C (checked labels),A+B+C,calphad+scheil,random_forest,0.725,0.677,0.048,-0.037,0.144,0.854
-tiers A + C (checked labels),A+B+C,empirical+calphad+scheil,logistic,0.779,0.677,0.103,-0.006,0.218,0.964
-tiers A + C (checked labels),A+B+C,empirical+calphad+scheil,random_forest,0.628,0.677,-0.048,-0.142,0.052,0.143
-tiers A + C (checked labels),A+C only,empirical,logistic,0.312,0.677,-0.364,-0.526,-0.185,0.0
-tiers A + C (checked labels),A+C only,empirical,random_forest,0.436,0.677,-0.242,-0.386,-0.084,0.002
-tiers A + C (checked labels),A+C only,calphad,logistic,0.796,0.677,0.121,0.028,0.226,0.995
-tiers A + C (checked labels),A+C only,calphad,random_forest,0.665,0.677,-0.011,-0.105,0.091,0.39
-tiers A + C (checked labels),A+C only,calphad without T0,logistic,0.714,0.677,0.038,-0.05,0.138,0.78
-tiers A + C (checked labels),A+C only,calphad without T0,random_forest,0.645,0.677,-0.031,-0.129,0.069,0.255
-tiers A + C (checked labels),A+C only,empirical+calphad,logistic,0.696,0.677,0.02,-0.057,0.103,0.673
-tiers A + C (checked labels),A+C only,empirical+calphad,random_forest,0.567,0.677,-0.11,-0.216,0.002,0.027
-tiers A + C (checked labels),A+C only,calphad+scheil,logistic,0.782,0.677,0.107,0.012,0.211,0.989
-tiers A + C (checked labels),A+C only,calphad+scheil,random_forest,0.651,0.677,-0.025,-0.113,0.068,0.276
-tier A (curated),A+B+C,composition,logistic,0.708,0.712,-0.006,-0.243,0.219,0.487
-tier A (curated),A+B+C,composition,random_forest,0.743,0.712,0.027,-0.178,0.214,0.618
-tier A (curated),A+B+C,empirical,logistic,0.436,0.712,-0.277,-0.519,-0.034,0.013
-tier A (curated),A+B+C,empirical,random_forest,0.681,0.712,-0.032,-0.217,0.155,0.356
-tier A (curated),A+B+C,calphad,logistic,0.809,0.712,0.096,-0.048,0.261,0.878
-tier A (curated),A+B+C,calphad,random_forest,0.788,0.712,0.074,-0.069,0.23,0.832
-tier A (curated),A+B+C,calphad without T0,logistic,0.615,0.712,-0.097,-0.186,-0.006,0.016
-tier A (curated),A+B+C,calphad without T0,random_forest,0.72,0.712,0.008,-0.135,0.164,0.533
-tier A (curated),A+B+C,empirical+calphad,logistic,0.792,0.712,0.079,-0.093,0.249,0.819
-tier A (curated),A+B+C,empirical+calphad,random_forest,0.743,0.712,0.031,-0.095,0.165,0.684
-tier A (curated),A+B+C,composition+empirical+calphad,logistic,0.767,0.712,0.054,-0.135,0.235,0.724
-tier A (curated),A+B+C,composition+empirical+calphad,random_forest,0.745,0.712,0.032,-0.108,0.17,0.669
-tier A (curated),A+B+C,calphad+scheil,logistic,0.792,0.712,0.078,-0.095,0.255,0.805
-tier A (curated),A+B+C,calphad+scheil,random_forest,0.767,0.712,0.055,-0.085,0.205,0.763
-tier A (curated),A+B+C,empirical+calphad+scheil,logistic,0.778,0.712,0.065,-0.131,0.254,0.752
-tier A (curated),A+B+C,empirical+calphad+scheil,random_forest,0.734,0.712,0.022,-0.106,0.157,0.622
-tier A (curated),A+C only,empirical,logistic,0.509,0.712,-0.205,-0.452,0.054,0.055
-tier A (curated),A+C only,empirical,random_forest,0.594,0.712,-0.119,-0.347,0.095,0.14
-tier A (curated),A+C only,calphad,logistic,0.792,0.712,0.079,-0.047,0.221,0.886
-tier A (curated),A+C only,calphad,random_forest,0.594,0.712,-0.119,-0.26,0.017,0.037
-tier A (curated),A+C only,calphad without T0,logistic,0.63,0.712,-0.081,-0.18,0.016,0.047
-tier A (curated),A+C only,calphad without T0,random_forest,0.569,0.712,-0.143,-0.286,-0.015,0.017
-tier A (curated),A+C only,empirical+calphad,logistic,0.74,0.712,0.028,-0.095,0.163,0.646
-tier A (curated),A+C only,empirical+calphad,random_forest,0.641,0.712,-0.072,-0.238,0.098,0.199
-tier A (curated),A+C only,calphad+scheil,logistic,0.795,0.712,0.082,-0.067,0.245,0.85
-tier A (curated),A+C only,calphad+scheil,random_forest,0.595,0.712,-0.116,-0.247,0.007,0.03
+tiers A + C (checked labels),A+B+C,composition,logistic,0.593,0.671,-0.076,-0.213,0.065,0.146
+tiers A + C (checked labels),A+B+C,composition,random_forest,0.69,0.671,0.02,-0.099,0.145,0.614
+tiers A + C (checked labels),A+B+C,empirical,logistic,0.402,0.671,-0.266,-0.399,-0.123,0.0
+tiers A + C (checked labels),A+B+C,empirical,random_forest,0.532,0.671,-0.139,-0.256,-0.004,0.023
+tiers A + C (checked labels),A+B+C,calphad,logistic,0.811,0.671,0.141,0.026,0.267,0.994
+tiers A + C (checked labels),A+B+C,calphad,random_forest,0.716,0.671,0.045,-0.055,0.155,0.81
+tiers A + C (checked labels),A+B+C,calphad without T0,logistic,0.696,0.671,0.026,-0.054,0.122,0.698
+tiers A + C (checked labels),A+B+C,calphad without T0,random_forest,0.692,0.671,0.022,-0.076,0.124,0.646
+tiers A + C (checked labels),A+B+C,empirical+calphad,logistic,0.81,0.671,0.14,0.016,0.269,0.988
+tiers A + C (checked labels),A+B+C,empirical+calphad,random_forest,0.68,0.671,0.01,-0.098,0.114,0.575
+tiers A + C (checked labels),A+B+C,composition+empirical+calphad,logistic,0.795,0.671,0.124,0.006,0.251,0.98
+tiers A + C (checked labels),A+B+C,composition+empirical+calphad,random_forest,0.663,0.671,-0.007,-0.106,0.097,0.447
+tiers A + C (checked labels),A+B+C,calphad+scheil,logistic,0.817,0.671,0.147,0.024,0.276,0.994
+tiers A + C (checked labels),A+B+C,calphad+scheil,random_forest,0.707,0.671,0.036,-0.067,0.14,0.752
+tiers A + C (checked labels),A+B+C,empirical+calphad+scheil,logistic,0.786,0.671,0.116,-0.009,0.247,0.964
+tiers A + C (checked labels),A+B+C,empirical+calphad+scheil,random_forest,0.643,0.671,-0.027,-0.13,0.075,0.287
+tiers A + C (checked labels),A+C only,empirical,logistic,0.312,0.671,-0.358,-0.522,-0.181,0.0
+tiers A + C (checked labels),A+C only,empirical,random_forest,0.436,0.671,-0.236,-0.378,-0.081,0.002
+tiers A + C (checked labels),A+C only,calphad,logistic,0.775,0.671,0.105,0.006,0.216,0.982
+tiers A + C (checked labels),A+C only,calphad,random_forest,0.642,0.671,-0.028,-0.119,0.067,0.268
+tiers A + C (checked labels),A+C only,calphad without T0,logistic,0.709,0.671,0.039,-0.059,0.153,0.746
+tiers A + C (checked labels),A+C only,calphad without T0,random_forest,0.63,0.671,-0.041,-0.134,0.058,0.206
+tiers A + C (checked labels),A+C only,empirical+calphad,logistic,0.698,0.671,0.028,-0.055,0.12,0.74
+tiers A + C (checked labels),A+C only,empirical+calphad,random_forest,0.583,0.671,-0.088,-0.194,0.022,0.058
+tiers A + C (checked labels),A+C only,calphad+scheil,logistic,0.747,0.671,0.077,-0.028,0.184,0.93
+tiers A + C (checked labels),A+C only,calphad+scheil,random_forest,0.631,0.671,-0.039,-0.122,0.045,0.182
+tier A (curated),A+B+C,composition,logistic,0.708,0.7,0.006,-0.234,0.234,0.528
+tier A (curated),A+B+C,composition,random_forest,0.743,0.7,0.039,-0.171,0.23,0.66
+tier A (curated),A+B+C,empirical,logistic,0.436,0.7,-0.265,-0.498,-0.024,0.014
+tier A (curated),A+B+C,empirical,random_forest,0.681,0.7,-0.02,-0.197,0.163,0.404
+tier A (curated),A+B+C,calphad,logistic,0.755,0.7,0.054,-0.1,0.228,0.728
+tier A (curated),A+B+C,calphad,random_forest,0.694,0.7,-0.006,-0.148,0.142,0.465
+tier A (curated),A+B+C,calphad without T0,logistic,0.578,0.7,-0.121,-0.2,-0.043,0.001
+tier A (curated),A+B+C,calphad without T0,random_forest,0.668,0.7,-0.031,-0.164,0.101,0.31
+tier A (curated),A+B+C,empirical+calphad,logistic,0.781,0.7,0.081,-0.088,0.244,0.828
+tier A (curated),A+B+C,empirical+calphad,random_forest,0.773,0.7,0.071,-0.071,0.218,0.846
+tier A (curated),A+B+C,composition+empirical+calphad,logistic,0.762,0.7,0.06,-0.121,0.234,0.753
+tier A (curated),A+B+C,composition+empirical+calphad,random_forest,0.748,0.7,0.047,-0.104,0.189,0.738
+tier A (curated),A+B+C,calphad+scheil,logistic,0.764,0.7,0.062,-0.13,0.248,0.745
+tier A (curated),A+B+C,calphad+scheil,random_forest,0.722,0.7,0.022,-0.116,0.167,0.624
+tier A (curated),A+B+C,empirical+calphad+scheil,logistic,0.747,0.7,0.046,-0.146,0.229,0.686
+tier A (curated),A+B+C,empirical+calphad+scheil,random_forest,0.734,0.7,0.034,-0.111,0.189,0.674
+tier A (curated),A+C only,empirical,logistic,0.509,0.7,-0.192,-0.431,0.059,0.064
+tier A (curated),A+C only,empirical,random_forest,0.594,0.7,-0.107,-0.326,0.104,0.162
+tier A (curated),A+C only,calphad,logistic,0.712,0.7,0.011,-0.123,0.157,0.548
+tier A (curated),A+C only,calphad,random_forest,0.573,0.7,-0.127,-0.261,-0.003,0.022
+tier A (curated),A+C only,calphad without T0,logistic,0.566,0.7,-0.133,-0.24,-0.035,0.002
+tier A (curated),A+C only,calphad without T0,random_forest,0.562,0.7,-0.138,-0.27,-0.025,0.012
+tier A (curated),A+C only,empirical+calphad,logistic,0.693,0.7,-0.007,-0.135,0.129,0.45
+tier A (curated),A+C only,empirical+calphad,random_forest,0.649,0.7,-0.052,-0.212,0.115,0.272
+tier A (curated),A+C only,calphad+scheil,logistic,0.7,0.7,-0.002,-0.17,0.172,0.488
+tier A (curated),A+C only,calphad+scheil,random_forest,0.568,0.7,-0.131,-0.254,-0.008,0.018

@@ -5,33 +5,33 @@ tier C,22,14,"composition, logistic",0.562,5,0,0.679,0.41
 tier C,22,14,"composition, random_forest",0.616,3,0,0.607,0.3
 tier C,22,14,"empirical, logistic",0.384,6,8,0.214,-0.571
 tier C,22,14,"empirical, random_forest",0.411,4,0,0.643,0.356
-tier C,22,14,"calphad, logistic",0.688,7,0,0.75,0.516
-tier C,22,14,"calphad, random_forest",0.625,6,0,0.714,0.463
-tier C,22,14,"calphad without T0, logistic",0.554,7,2,0.625,0.245
-tier C,22,14,"calphad without T0, random_forest",0.696,5,0,0.679,0.41
-tier C,22,14,"empirical+calphad, logistic",0.607,7,0,0.75,0.516
-tier C,22,14,"empirical+calphad, random_forest",0.446,5,0,0.679,0.41
-tier C,22,14,"composition+empirical+calphad, logistic",0.643,8,0,0.786,0.571
-tier C,22,14,"composition+empirical+calphad, random_forest",0.455,5,0,0.679,0.41
-tier C,22,14,"calphad+scheil, logistic",0.652,7,0,0.75,0.516
-tier C,22,14,"calphad+scheil, random_forest",0.696,4,0,0.643,0.356
-tier C,22,14,"empirical+calphad+scheil, logistic",0.643,7,0,0.75,0.516
-tier C,22,14,"empirical+calphad+scheil, random_forest",0.42,5,0,0.679,0.41
+tier C,22,14,"calphad, logistic",0.812,5,0,0.679,0.41
+tier C,22,14,"calphad, random_forest",0.696,5,0,0.679,0.41
+tier C,22,14,"calphad without T0, logistic",0.393,6,5,0.402,-0.189
+tier C,22,14,"calphad without T0, random_forest",0.616,5,0,0.679,0.41
+tier C,22,14,"empirical+calphad, logistic",0.902,5,0,0.679,0.41
+tier C,22,14,"empirical+calphad, random_forest",0.455,5,0,0.679,0.41
+tier C,22,14,"composition+empirical+calphad, logistic",0.929,5,0,0.679,0.41
+tier C,22,14,"composition+empirical+calphad, random_forest",0.438,5,0,0.679,0.41
+tier C,22,14,"calphad+scheil, logistic",0.92,5,0,0.679,0.41
+tier C,22,14,"calphad+scheil, random_forest",0.679,5,0,0.679,0.41
+tier C,22,14,"empirical+calphad+scheil, logistic",0.964,5,0,0.679,0.41
+tier C,22,14,"empirical+calphad+scheil, random_forest",0.464,5,0,0.679,0.41
 tier C without the doubtful alloys,17,9,window rule (AUC: T_solvus/T_solidus),0.861,5,0,0.778,0.609
 tier C without the doubtful alloys,17,9,window rule or T0 > 600 K,,5,0,0.778,0.609
 tier C without the doubtful alloys,17,9,"composition, logistic",0.875,5,0,0.778,0.609
 tier C without the doubtful alloys,17,9,"composition, random_forest",0.903,3,0,0.667,0.436
 tier C without the doubtful alloys,17,9,"empirical, logistic",0.597,6,8,0.333,-0.436
 tier C without the doubtful alloys,17,9,"empirical, random_forest",0.639,4,0,0.722,0.523
-tier C without the doubtful alloys,17,9,"calphad, logistic",0.931,7,0,0.889,0.789
-tier C without the doubtful alloys,17,9,"calphad, random_forest",0.944,6,0,0.833,0.696
-tier C without the doubtful alloys,17,9,"calphad without T0, logistic",0.861,7,2,0.764,0.528
-tier C without the doubtful alloys,17,9,"calphad without T0, random_forest",0.986,5,0,0.778,0.609
-tier C without the doubtful alloys,17,9,"empirical+calphad, logistic",0.944,7,0,0.889,0.789
-tier C without the doubtful alloys,17,9,"empirical+calphad, random_forest",0.667,5,0,0.778,0.609
-tier C without the doubtful alloys,17,9,"composition+empirical+calphad, logistic",0.889,8,0,0.944,0.889
-tier C without the doubtful alloys,17,9,"composition+empirical+calphad, random_forest",0.694,5,0,0.778,0.609
-tier C without the doubtful alloys,17,9,"calphad+scheil, logistic",1.0,7,0,0.889,0.789
-tier C without the doubtful alloys,17,9,"calphad+scheil, random_forest",0.944,4,0,0.722,0.523
-tier C without the doubtful alloys,17,9,"empirical+calphad+scheil, logistic",1.0,7,0,0.889,0.789
+tier C without the doubtful alloys,17,9,"calphad, logistic",0.736,5,0,0.778,0.609
+tier C without the doubtful alloys,17,9,"calphad, random_forest",0.778,5,0,0.778,0.609
+tier C without the doubtful alloys,17,9,"calphad without T0, logistic",0.611,6,5,0.521,0.044
+tier C without the doubtful alloys,17,9,"calphad without T0, random_forest",0.722,5,0,0.778,0.609
+tier C without the doubtful alloys,17,9,"empirical+calphad, logistic",0.847,5,0,0.778,0.609
+tier C without the doubtful alloys,17,9,"empirical+calphad, random_forest",0.653,5,0,0.778,0.609
+tier C without the doubtful alloys,17,9,"composition+empirical+calphad, logistic",0.889,5,0,0.778,0.609
+tier C without the doubtful alloys,17,9,"composition+empirical+calphad, random_forest",0.653,5,0,0.778,0.609
+tier C without the doubtful alloys,17,9,"calphad+scheil, logistic",0.875,5,0,0.778,0.609
+tier C without the doubtful alloys,17,9,"calphad+scheil, random_forest",0.75,5,0,0.778,0.609
+tier C without the doubtful alloys,17,9,"empirical+calphad+scheil, logistic",0.944,5,0,0.778,0.609
 tier C without the doubtful alloys,17,9,"empirical+calphad+scheil, random_forest",0.653,5,0,0.778,0.609
