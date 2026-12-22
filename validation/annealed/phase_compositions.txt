@@ -20,11 +20,11 @@ Ti5.0Nb55.6Zr39.2, 973 K   (Nb, Ti, Zr)
 CrMoNbV, 1373 K   (Cr, Mo, Nb, V)
   measured  bcc           22.5   25.1   23.7   28.7
   measured  C15           43.8    5.6   33.2   17.4
-  RHEA9     BCC_A2        46.2    5.7    5.0   43.0   fraction 0.48
-  RHEA9     BCC_A2         5.5   42.7   43.4    8.4   fraction 0.52
+  RHEA9     BCC_A2         8.1   37.9   40.1   13.9   fraction 0.55
+  RHEA9     BCC_A2        45.5    9.3    6.7   38.4   fraction 0.45
 
 CrMoNbV, 1473 K   (Cr, Mo, Nb, V)
   measured  bcc           24.4   23.9   25.0   26.7
   measured  C15           45.5    6.8   31.0   16.7
-  RHEA9     BCC_A2        43.8    8.1    7.5   40.7   fraction 0.47
-  RHEA9     BCC_A2         8.1   40.2   40.8   10.9   fraction 0.53
+  RHEA9     BCC_A2        41.6   12.3   10.2   35.9   fraction 0.44
+  RHEA9     BCC_A2        12.0   35.0   36.6   16.4   fraction 0.56

@@ -1,0 +1,13 @@
+# MoV-21Yan
+dH_mix (kJ/mol) at x(V) = 0.25, 0.5, 0.75: -4.3, -3.7, -4.3
+bcc gap at 873 K, at.% V: 36-64
+bcc gap at 1023 K, at.% V: 40-60
+bcc gap at 1100 K, at.% V: 45-55
+bcc gap at 1124 K, at.% V: 49-51
+bcc gap at 1160 K, at.% V: none
+bcc gap at 1300 K, at.% V: none
+x(V) = 0.2: solidus 2725 K, liquidus 2783 K
+x(V) = 0.4: solidus 2567 K, liquidus 2690 K
+x(V) = 0.5: solidus 2500 K, liquidus 2636 K
+x(V) = 0.6: solidus 2443 K, liquidus 2571 K
+x(V) = 0.8: solidus 2336 K, liquidus 2403 K

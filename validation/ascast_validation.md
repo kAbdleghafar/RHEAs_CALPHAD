@@ -10,7 +10,7 @@ Prediction: single-BCC window >= 100 K below the solidus.
 | observed single BCC | 49 | 0 |
 | observed multiphase | 9 | 4 |
 
-accuracy 0.85; single-BCC recall 1.00; multiphase recall 0.31; ROC AUC of T_solvus/T_solidus 0.72
+accuracy 0.85; single-BCC recall 1.00; multiphase recall 0.31; ROC AUC of T_solvus/T_solidus 0.73
 
 ## Within Ti-Zr-Hf-Nb-Ta-Mo (29 alloys)
 
@@ -57,4 +57,4 @@ accuracy 0.97; single-BCC recall 1.00; multiphase recall 0.80; ROC AUC of T_solv
 
 |   count |   mean |   std |   min |   25% |   50% |   75% |   max |
 |--------:|-------:|------:|------:|------:|------:|------:|------:|
-|      49 |    990 |   505 |   169 |   654 |   825 |  1291 |  2367 |
+|      49 |   1017 |   517 |   169 |   645 |   825 |  1481 |  2367 |

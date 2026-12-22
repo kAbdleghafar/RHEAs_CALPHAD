@@ -74,8 +74,10 @@ compensate for binary errors.
 ## Validation
 
 9. **Annealed-alloy benchmark (extended).**
-   - `validation/annealed/`: 103 entries, 92 scored. Class accuracy 0.88; 0.94 on the 50 later entries, whose labels were fixed first (40/43 on the strictly blind ones). Second-phase type right in 18/41.
-   - **Next lead: CrMoNbV** (bcc + C15 measured, bcc + bcc predicted). Check Mo–V: RHEA9's MoV-02Bra is +19 kJ/mol, MoV-99Zhe and MoV-21Yan are near zero at 1473 K and give the measured single bcc at 1673 K. Separately, C15 is not stable enough (Cr–Nb–V, Cr–Mo–Nb).
+   - `validation/annealed/`: 103 entries, 92 scored. Class accuracy 0.89. First run on the 43 strictly blind entries: 40 right. Second-phase type right in 18/41.
+   - **Mo–V: done** (`build/mov_check/`). RHEA9 uses Yang et al. 2021 (measured bcc gap, closes at 1124 K) instead of Bratberg & Frisk 2002. CrMoNbV at 1673 K is now right. Their full paper is still needed for the measured gap compositions.
+   - **Next: V–W.** Same pattern: VW-05Bra gives +4.5 kJ/mol at x = 0.5, DFT −6.2, the other open assessment (VW-05Hua) −9.7. It matters for all W + V alloys, including the CrTaVW Laves misses.
+   - **CrMoNbV C15** (measured at 1373–1473 K) is 5 kJ/mol short of stable: see item 4.
    - More data still useful: Mo + V, W, Hf + V. Leads: Metals 13 (2023) 343 (HfₓTi₁₋ₓNbVZr, one month at 873 K), Cao et al. (HfNbTiZr, 100 h).
 10. **Curation of the as-cast set: done as far as reachable** (`validation/curation/`).
     - All 89 observations carry a DOI. The labels are curated, the MPEA label is kept as `observed_class_mpea`, and `curation_status` is added.

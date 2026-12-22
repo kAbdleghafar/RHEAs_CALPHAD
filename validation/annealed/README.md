@@ -40,20 +40,20 @@ Output: `annealed_rhea9.csv` and `annealed_validation.md`.
 
 | | predicted single BCC | predicted multiphase |
 |---|---|---|
-| observed single BCC | 48 | 3 |
+| observed single BCC | 49 | 2 |
 | observed multiphase | 8 | 33 |
 
 | entries | scored | class accuracy | single-BCC recall | multiphase recall | second-phase type right |
 |---|---|---|---|---|---|
-| **all** | 92 | **0.88** | 48/51 | 33/41 | 18/41 |
+| **all** | 92 | **0.89** | 49/51 | 33/41 | 18/41 |
 | first 45 entries | 42 | 0.81 | 14/15 | 20/27 | 11/27 |
-| **later entries (labels fixed first)** | 50 | **0.94** | 34/36 | 13/14 | 7/14 |
+| **later entries (labels fixed first)** | 50 | **0.96** | 35/36 | 13/14 | 7/14 |
 | – Ta–Ti–Zr and Nb–Ti–Zr series | 36 | 0.97 | 26/27 | 9/9 | 6/9 |
-| – other alloys | 14 | 0.86 | 8/9 | 4/5 | 1/5 |
+| – other alloys | 14 | 0.93 | 9/9 | 4/5 | 1/5 |
 
 How to read it:
-- **Strictly blind entries:** 40 of 43 right (0.93).
-- **The later entries are partly easy.** 36 of the 50 are single bcc, so "always bcc" would score 0.72. Most come from two ternaries by one group. Counting each of the 30 alloy systems once gives 0.92.
+- **Strictly blind entries:** 40 of 43 right (0.93; 47 of all 50 later entries) in the first run. The table above is after the Mo–V change (`../../build/mov_check/`), which one of these misses prompted. It corrects CrMoNbV at 1673 K, and that entry no longer counts as blind.
+- **The later entries are partly easy.** 36 of the 50 are single bcc, so "always bcc" would score 0.72. Most come from two ternaries by one group. Counting each of the 30 alloy systems once gives 0.93.
 - **The phase type is the weak point:** the class is often right with the wrong second phase. In three Nb–Ti–Zr entries the missing phase is an oxygen-rich hcp near grain boundaries, which RHEA9 cannot describe.
 - For comparison, the as-cast test has a multiphase recall of 0.31, as expected for an equilibrium model.
 
@@ -73,12 +73,11 @@ Both ternary gaps are slightly too wide in RHEA9 (by 2–7 at.%), and none of th
 
 - **First 45 entries** (unchanged): HfNbTaTiZr at 1173 K gets a false second phase, 19 % of a (Nb,Ta)-rich bcc (solvus 1208 K; 1288 K before the Hf–Nb change, `../../build/hfnbtatizr_split/`).
   The seven missed second phases are four doubtful Liang entries, NbTiV2Zr, HfNbTiVZr, and NbTiVZr at 1273 K.
-- **Later entries, three misses (all blind):**
+- **Later entries, two misses left of three (all blind):**
   - **Ti5Nb56Zr39, 1173 K:** the bcc gap is predicted to close at 1185 K, 12 K too high.
   - **TiVCrNbTa, 1473 K:** about 34 % C15 is measured; RHEA9 forms C15 only below 1451 K. The same weakness as before: Laves phases with V are not stable enough.
-  - **CrMoNbV, 1673 K:** measured single bcc. RHEA9 splits it into two bcc phases below 1685 K, so it misses by 12 K. At 1373 and 1473 K it also gives bcc + bcc instead of bcc + C15 (class right, phase wrong).
-    **Mo–V is part of it:** RHEA9 uses the SGTE assessment MoV-02Bra (+19 kJ/mol, strongly repulsive). At 1473 K the regular term is −2 kJ/mol in MoV-99Zhe and +4 kJ/mol in MoV-21Yan.
-    In a trial, either one makes the alloy single bcc at 1673 K. At 1373 and 1473 K the false bcc split stays and C15 still does not form, so the missing C15 stability (Cr–Nb–V, Cr–Mo–Nb) is a separate problem.
+  - **CrMoNbV, 1673 K (corrected):** measured single bcc. RHEA9 split it into two bcc phases below 1685 K with the old Mo–V binary; now below 1602 K.
+    At 1373 and 1473 K it still gives bcc + bcc instead of bcc + C15 (class right, phase wrong): C15 is 5 kJ/mol short of stable.
 - **V–Zr:** the change of `../../build/vzr_ternary/` fixed the class of five of the first 45 entries (accuracy 0.69 → 0.81). The type is right in only one of them (NbVZr), because the Zr-rich phase is reported as hcp;
   that hcp cannot be a metal-only equilibrium phase (`../../build/hcp_nbtivzr/`).
 

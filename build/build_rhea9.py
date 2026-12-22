@@ -90,7 +90,9 @@ SELECTION = {
     "Cr-Zr": ("sgte", "CrZr-98Zen-LB"),
     # V
     "Hf-V": ("sgte", "HfV-05Ser"),          # only dataset; LB convention
-    "Mo-V": ("sgte", "MoV-02Bra-LB"),
+    "Mo-V": ("sgte", "MoV-21Yan"),          # Yang et al. 2021: fitted to the measured bcc gap (closes at
+                                            # 1124 K); replaces Bratberg 2002, whose bcc mixing enthalpy
+                                            # has the wrong sign against DFT (build/mov_check/)
     "Nb-V": ("sgte", "NbV-94Har-LB"),
     "Ta-V": ("sgte", "TaV-04Dan-LB"),
     "Ti-V": ("sgte", "TiV-02Gho-LB"),

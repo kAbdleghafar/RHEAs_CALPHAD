@@ -1,0 +1,13 @@
+# MoV-02Bra-LB
+dH_mix (kJ/mol) at x(V) = 0.25, 0.5, 0.75: 3.6, 4.8, 3.6
+bcc gap at 873 K, at.% V: 12-88
+bcc gap at 1023 K, at.% V: 22-78
+bcc gap at 1100 K, at.% V: 31-69
+bcc gap at 1124 K, at.% V: 36-64
+bcc gap at 1160 K, at.% V: none
+bcc gap at 1300 K, at.% V: none
+x(V) = 0.2: solidus 2733 K, liquidus 2787 K
+x(V) = 0.4: solidus 2572 K, liquidus 2675 K
+x(V) = 0.5: solidus 2500 K, liquidus 2616 K
+x(V) = 0.6: solidus 2434 K, liquidus 2549 K
+x(V) = 0.8: solidus 2311 K, liquidus 2386 K
