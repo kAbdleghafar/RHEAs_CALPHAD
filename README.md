@@ -389,9 +389,9 @@ temperature limits only keep the widest range.
        ones: sintered, untraceable or with self-contradictory labels. They used composition,
        empirical descriptors, and RHEA9 features including T0 and a Scheil simulation, with
        grouped cross-validation.
-     - No model beats CALPHAD alone on the 82 alloys with checked labels. The best AUC
-       difference is +0.04 (95 % interval −0.04 to +0.13), and the rule with T0 stays better in
-       MCC (0.61, against 0.45 for the best model).
+     - No model is reliably better than CALPHAD alone on the 82 alloys with checked labels. The rule with T0
+       has the best MCC (0.61, against 0.44 for the best model). The best AUC difference is +0.14 (95 % interval +0.03 to +0.26)
+       since the Mo–V change, but all of the gain comes from fragile yes/no features that flipped in 10 alloys (`ml/README.md`).
      - 22 of these alloys (four papers, 2024–2025) were new to the project. RHEA9 finds the C15
        Laves in all five HfMoTaTiZrCr_x alloys and gives no false alarm on eight single-bcc
        Nb–Ti–V–Zr alloys. It misses four bcc + bcc alloys and five with doubtful phases.

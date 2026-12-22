@@ -1,0 +1,19 @@
+T_solvus/T_solidus, no training: old 0.68 / 0.76, new 0.68 / 0.76
+old features                                                   A+C 0.68   without doubtful 0.81
+new features                                                   A+C 0.81   without doubtful 0.84
+old, with the new first-second-phase flags                     A+C 0.82   without doubtful 0.85
+old, with everything new except the flags                      A+C 0.67   without doubtful 0.80
+old, flags not used at all                                     A+C 0.70   without doubtful 0.84
+new, flags not used at all                                     A+C 0.70   without doubtful 0.85
+
+flags changed in 21 alloys, 10 of them with checked labels:
+  Mo0.211 Nb0.211 Ti0.211 V0.158 Zr0.211               laves  -> bcc2   multiphase=0 doubtful=False
+  Mo0.200 Nb0.200 Ti0.200 V0.200 Zr0.200               laves  -> bcc2   multiphase=0 doubtful=False
+  Mo0.182 Nb0.182 Ti0.182 V0.273 Zr0.182               laves  -> bcc2   multiphase=0 doubtful=False
+  Mo0.167 Nb0.167 Ti0.167 V0.333 Zr0.167               laves  -> bcc2   multiphase=0 doubtful=False
+  Mo0.143 Nb0.143 Ti0.143 V0.429 Zr0.143               laves  -> bcc2   multiphase=0 doubtful=False
+  Hf0.250 Mo0.125 Nb0.250 Ti0.250 V0.125               laves  -> hcp    multiphase=0 doubtful=False
+  Mo0.250 Ta0.250 Ti0.250 V0.250                       bcc2   -> none   multiphase=0 doubtful=False
+  Mo0.200 Nb0.200 Ta0.200 Ti0.200 V0.200               bcc2   -> none   multiphase=0 doubtful=False
+  Cr0.050 Mo0.150 Nb0.350 Ti0.350 V0.100               bcc2   -> laves  multiphase=1 doubtful=True
+  Cr0.050 Mo0.150 Nb0.300 Ti0.350 V0.150               bcc2   -> laves  multiphase=1 doubtful=True
