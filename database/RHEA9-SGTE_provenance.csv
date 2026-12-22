@@ -340,10 +340,11 @@ parameter,source_dataset
 "L(BCC_A2,TI,V:VA;1)",TiV-02Gho-LB
 "L(HCP_A3,TI,V:VA;0)",TiV-02Gho-LB
 "L(FCC_A1,TI,V:VA;0)",TiV-02Gho-LB
-"L(LIQUID,V,W;0)",VW-05Bra-LB
-"L(BCC_A2,V,W:VA;0)",VW-05Bra-LB
-"L(FCC_A1,V,W:VA;0)",VW-05Bra-LB
-"L(HCP_A3,V,W:VA;0)",VW-05Bra-LB
+"L(LIQUID,V,W;0)",VW-26fit
+"L(LIQUID,V,W;1)",VW-26fit
+"L(BCC_A2,V,W:VA;0)",VW-26fit
+"L(FCC_A1,V,W:VA;0)",VW-26fit
+"L(HCP_A3,V,W:VA;0)",VW-26fit
 "L(LIQUID,V,ZR;0)",VZr-16Cui
 "L(LIQUID,V,ZR;1)",VZr-16Cui
 "L(LIQUID,V,ZR;2)",VZr-16Cui

@@ -1,5 +1,5 @@
 3
-== RHEA9-SGTE.tdb
+== RHEA9 with VW-05Bra (before)
 CrTaVW 1773 K: bcc [47.1, 8.1, 39.8, 5.0] (0.46) + bcc [6.3, 39.3, 12.5, 41.9] (0.54); gain 519 J/mol
     C15 shortfall 3292 J/mol at [42.0, 33.3, 24.7, 0.0] ['CR', 'TA', 'V', 'W']
 Cr24Ta24Ti4V24W24 1773 K: bcc [6.4, 38.0, 2.3, 11.9, 41.3] (0.51) + bcc [42.5, 9.3, 5.8, 36.7, 5.8] (0.49); gain 396 J/mol
@@ -8,7 +8,7 @@ Cr23Ta23Ti7V23W23 1773 K: bcc [39.1, 10.2, 10.0, 34.1, 6.6] (0.52) + bcc [6.3, 3
     C15 shortfall 4606 J/mol at [52.6, 26.3, 7.0, 14.0, 0.0] ['CR', 'TA', 'TI', 'V', 'W']
 W52.3Ta42.7V5.0 2073 K: bcc [42.7, 5.0, 52.3] (1.00); gain 0 J/mol
     C15 shortfall 16230 J/mol at [47.5, 44.4, 8.2] ['TA', 'V', 'W']
-== RHEA9_05Hua.tdb
+== RHEA9 with VW-05Hua (test)
 CrTaVW 1773 K: bcc [49.4, 8.6, 34.4, 7.5] (0.36) + bcc [11.5, 34.1, 19.8, 34.6] (0.64); gain 149 J/mol
     C15 shortfall 3175 J/mol at [48.4, 33.3, 18.2, 0.0] ['CR', 'TA', 'V', 'W']
 Cr24Ta24Ti4V24W24 1773 K: bcc [43.3, 10.5, 5.6, 31.4, 9.1] (0.38) + bcc [12.1, 32.3, 3.0, 19.4, 33.2] (0.62); gain 88 J/mol
@@ -17,7 +17,7 @@ Cr23Ta23Ti7V23W23 1773 K: bcc [38.7, 12.0, 9.6, 29.3, 10.4] (0.41) + bcc [12.5, 
     C15 shortfall 4019 J/mol at [54.4, 27.2, 6.1, 12.3, 0.0] ['CR', 'TA', 'TI', 'V', 'W']
 W52.3Ta42.7V5.0 2073 K: bcc [42.7, 5.0, 52.3] (1.00); gain 0 J/mol
     C15 shortfall 18885 J/mol at [59.0, 29.7, 11.3] ['TA', 'V', 'W']
-== RHEA9_trial.tdb
+== RHEA9 with VW-26fit (current)
 CrTaVW 1773 K: bcc [11.3, 34.3, 19.5, 34.9] (0.64) + bcc [49.4, 8.5, 34.7, 7.4] (0.36); gain 159 J/mol
     C15 shortfall 3198 J/mol at [48.1, 33.3, 18.6, 0.0] ['CR', 'TA', 'V', 'W']
 Cr24Ta24Ti4V24W24 1773 K: bcc [43.3, 10.4, 5.6, 31.8, 8.9] (0.39) + bcc [11.8, 32.6, 3.0, 19.1, 33.5] (0.61); gain 96 J/mol

@@ -64,7 +64,7 @@ $   Mo-V   MoV-26fit          this work (build/mov_check/): bcc and liquid inter
 $   Nb-V   NbV-94Har-LB       K.C. Hari Kumar, P. Wollants, L. Delaey, Calphad, 18, 71-79(1994). Dataset created 2010.07.11 by Bengt Hallstedt. 2021.01.31: Modified for use with GES6. ------------------------------------------------------------------------------
 $   Ta-V   TaV-04Dan-LB       C.A. Danon, C. Servant, J. Alloys Compd., 366, 191-200(2004). Dataset created 2010.10.10 by Bengt Hallstedt. 2021.02.05: Modified for use with GES6. This is the "first" version from 04Dan, not the final version. There is no
 $   Ti-V   TiV-02Gho-LB       G. Ghosh, J. Phase Equilib., 23, 310-28(2002). Dataset created 2010.07.11 by Bengt Hallstedt. 2021.02.05: Modified for use with GES6. ------------------------------------------------------------------------------
-$   V-W    VW-05Bra-LB        J. Bratberg, Z. Metallkd., 96, 335-44(2005). Dataset created 2014.04.06 by Bengt Hallstedt. 2021.02.05: Modified for use with GES6. ------------------------------------------------------------------------------
+$   V-W    VW-26fit           this work (build/vw_check/): bcc, liquid, fcc and hcp interactions of VW-05Bra-LB refitted to DFT and the measured solidus (Rudy 1969); J. Bratberg, Z. Metallkd., 96, 335-44(2005). Dataset created 2014.04.06 by Bengt Hallstedt. 2021.02.05: Modified for use with GES6. ------------------------------------------------------------------------------
 $   V-Zr   VZr-16Cui          J. Cui, C. Guo, L. Zou, C. Li, Z. Du, Calphad, 55, 189-198(2016). Made for RHEA9 from VZr-05Ser. Dataset created 2016.02.15 by Bengt Hallstedt. 2021.02.05: Modified for use with GES6.
 $   Hf-W   HfW-02Sha-LB       G. Shao, Intermetallics, 10, 429-34(2002). Dataset created 2014.04.06 by Bengt Hallstedt. 2021.01.17: Modified for use with GES6. ------------------------------------------------------------------------------
 $   Mo-W   MoW-88Gus-LB       P. Gustafson, Z. Metallkd., 79, 388-96(1988). Dataset created 2010.02.14 by Bengt Hallstedt. 2021.01.31: Modified for use with GES6. ------------------------------------------------------------------------------
@@ -74,7 +74,7 @@ $   Ti-W   TiW-96Jon-LB       S. Jonsson, Z. Metallkd., 87, 784-87(1996). Datase
 $   W-Zr   WZr-05Che-LB-C15   P.-Y. Chevalier, unpublished, 2005. Dataset created 2013.04.21 by Bengt Hallstedt. 2021.02.05: Modified for use with GES6. ------------------------------------------------------------------------------
 $ ======================================================================
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
-$ Date: 2026-12-22 15:39
+$ Date: 2026-12-22 20:11
 $ Components: CR, HF, MO, NB, TA, TI, V, VA, W, ZR
 $ Phases: BCC_A2, C14_LAVES, C15_LAVES, C36_LAVES, FCC_A1, HCP_A3, LIQUID,
 $  OMEGA_C32
@@ -970,12 +970,13 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 $                                    V-W                                     $
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-PARAMETER L(BCC_A2,V,W:VA;0) 0.01 17828.0; , N !
+PARAMETER L(BCC_A2,V,W:VA;0) 0.01 -24900.0+11.94*T; , N !
 PARAMETER G(C15_LAVES,V:W;0) 298.15 60000+GHSERWW+2*GHSERVV; 6000 N !
 PARAMETER G(C15_LAVES,W:V;0) 298.15 60000+GHSERVV+2*GHSERWW; 6000 N !
-PARAMETER L(FCC_A1,V,W:VA;0) 0.01 17828.0; , N !
-PARAMETER L(HCP_A3,V,W:VA;0) 0.01 17828.0; , N !
-PARAMETER L(LIQUID,V,W;0) 0.01 3972.0; , N !
+PARAMETER L(FCC_A1,V,W:VA;0) 0.01 -24900.0+11.94*T; , N !
+PARAMETER L(HCP_A3,V,W:VA;0) 0.01 -24900.0+11.94*T; , N !
+PARAMETER L(LIQUID,V,W;0) 0.01 -8200.0; , N !
+PARAMETER L(LIQUID,V,W;1) 0.01 6470.0; , N !
 
 
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$

@@ -20,6 +20,8 @@ One assessment per binary (SELECTION, 36 binaries). Rules:
     with the bcc and liquid interactions refitted (see mota_refit/README.md).
   * Mo-V likewise: mov_check/MoV-26fit.tdb is Yang et al. 2021 (MoV-21Yan) with
     the bcc and liquid interactions refitted (see mov_check/README.md).
+  * V-W likewise: vw_check/VW-26fit.tdb is Bratberg 2005 (VW-05Bra-LB) with all
+    interactions refitted (see vw_check/README.md).
   * Symbols must be identical wherever repeated. Phases must have the same
     site ratios and model hints; constituents are merged (union).
   * A parameter given by several sources must have the same expression. If
@@ -98,7 +100,8 @@ SELECTION = {
     "Nb-V": ("sgte", "NbV-94Har-LB"),
     "Ta-V": ("sgte", "TaV-04Dan-LB"),
     "Ti-V": ("sgte", "TiV-02Gho-LB"),
-    "V-W": ("sgte", "VW-05Bra-LB"),
+    "V-W": ("refit_vw", "VW-26fit"),        # Bratberg 2005 (LB) refitted to DFT and the solidus of Rudy 1969; its
+                                            # bcc enthalpy had the wrong sign (build/vw_check/)
     "V-Zr": ("vzr", "VZr-16Cui"),           # Cui et al. 2016 (build/vzr_ternary/): fits the measured
                                             # eutectoid (1070 K; VZr-05Ser: 1046 K), and the Nb-V-Zr
                                             # Laves description below is built on it
@@ -126,14 +129,16 @@ REFIT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "timo_refit
 REFIT_DIRS = {"refit": REFIT_DIR,
               "refit_mota": os.path.join(os.path.dirname(os.path.abspath(__file__)), "mota_refit"),
               "refit_mov": os.path.join(os.path.dirname(os.path.abspath(__file__)), "mov_check"),
+              "refit_vw": os.path.join(os.path.dirname(os.path.abspath(__file__)), "vw_check"),
               "vzr": os.path.join(os.path.dirname(os.path.abspath(__file__)), "vzr_ternary")}
 REFIT_NOTE = {"MoTi-26fit": ("build/timo_refit/", "bcc, liquid and hcp interactions", "DFT and the consensus phase diagram"),
               "MoTa-26fit": ("build/mota_refit/", "bcc and liquid interactions",
                              "DFT, the bcc excess Gibbs energy at 1200 K and the consensus liquidus/solidus"),
-              "MoV-26fit": ("build/mov_check/", "bcc and liquid interactions", "DFT and the measured solidus and liquidus (Rudy 1969)")}
+              "MoV-26fit": ("build/mov_check/", "bcc and liquid interactions", "DFT and the measured solidus and liquidus (Rudy 1969)"),
+              "VW-26fit": ("build/vw_check/", "bcc, liquid, fcc and hcp interactions", "DFT and the measured solidus (Rudy 1969)")}
 TERNARY_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ternary", "ternary_parameters.csv")
 ORIGINAL = {"CrHf-10Pav-LBconv": "CrHf-10Pav", "CrTi-24Flo-LBconv": "CrTi-24Flo", "WZr-05Che-LB-C15": "WZr-05Che-LB", "MoTi-26fit": "MoTi-98Sau-LB",
-            "MoTa-26fit": "MoTa-91Kau-LB", "MoV-26fit": "MoV-21Yan"}
+            "MoTa-26fit": "MoTa-91Kau-LB", "MoV-26fit": "MoV-21Yan", "VW-26fit": "VW-05Bra-LB"}
 # Laves parameters from ternary systems: extra constituents, endmembers (value = excess over 2*GHSER_i + GHSER_j,
 # replacing the estimate) and interactions
 LAVES_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ternary", "laves_parameters.csv")

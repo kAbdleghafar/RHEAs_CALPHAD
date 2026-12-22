@@ -24,9 +24,9 @@ MoNbTaTi,1673,anneal,BCC,2520.3,700.0,none above 700 K,BCC_A2,1.0,0.0,0.0,ok,Fal
 NbTaTiW,1673,anneal,BCC,2535.9,1392.2,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
 MoNbTaTiW,1673,anneal,BCC,2629.7,1073.4,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
 MoNbTaTiZr,1273,anneal,BCC+BCC,2048.4,1517.2,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,
-CrTaVW,1773,sintered,BCC+Laves,2198.4,2198.4,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,
-Cr24Ta24Ti4V24W24,1773,sintered,BCC+Laves,2123.4,2123.4,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,
-Cr23Ta23Ti7V23W23,1773,sintered,BCC+Laves,2079.7,2079.7,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,
+CrTaVW,1773,sintered,BCC+Laves,2254.7,2007.8,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,
+Cr24Ta24Ti4V24W24,1773,sintered,BCC+Laves,2170.3,1957.8,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,
+Cr23Ta23Ti7V23W23,1773,sintered,BCC+Laves,2120.3,1898.4,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,
 CrMoNbTiW,1273,sintered,BCC+Laves,2142.2,1482.8,C15_LAVES,BCC_A2+C15_LAVES,0.7715,0.2285,0.0,ok,False,
 NbTiVZr,1073,anneal,BCC+HCP+Sec.,1739.1,1164.1,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,"100 h after 24 h at 1473 K, air cooled (full text): Nb-V-rich bcc + Zr-rich hcp + a Ti-rich fcc phase. The paper calls the last one C15 Laves, but its composition Ti56Zr36Nb5V3 is not that of a Laves phase, so it is scored as Sec."
 NbTiVZr,1273,anneal,BCC+HCP+Sec.,1739.1,1164.1,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"100 h after 24 h at 1473 K, air cooled (full text): Nb-V-rich bcc + Zr-rich hcp + a Ti-rich fcc phase. The paper calls the last one C15 Laves, but its composition Ti77Nb9V9Zr5 is not that of a Laves phase, so it is scored as Sec."
@@ -88,7 +88,7 @@ HfNbTaTiZr,1273,anneal,BCC,2126.6,1207.8,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,96
 HfNbTaTiZr,1173,anneal,BCC+BCC,2126.6,1207.8,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,True,96 h; only peak splitting seen; contradicts the 1000 h anneal with oxygen protection (Poulain et al. 2024)
 HfNbTaTiZr,973,anneal,2BCC+HCP,2126.6,1207.8,BCC_A2#2,BCC_A2#2+HCP_A3,0.8379,0.0,0.1621,ok,False,"96 h and 192 h; synchrotron XRD, TEM, APT; oxygen content not given"
 HfNbTaTiZr,823,anneal,2BCC+HCP,2126.6,1207.8,BCC_A2#2,BCC_A2+HCP_A3,0.4623,0.0,0.5377,ok,False,96 h; synchrotron XRD; oxygen content not given
-W52.3Ta42.7V5.0,2073,anneal,BCC,3326.6,860.9,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,24 h; measured composition; XRD; V segregation removed
+W52.3Ta42.7V5.0,2073,anneal,BCC,3279.7,700.0,none above 700 K,BCC_A2,1.0,0.0,0.0,ok,False,24 h; measured composition; XRD; V segregation removed
 Ti23.6V24.0Cr4.7Nb20.6Ta27.0,1473,anneal,BCC,2135.9,942.2,C15_LAVES,BCC_A2,1.0,0.0,0.0,ok,False,"48 h, water; measured composition; homogeneous by EDX, EBSD"
 Ti20.2V19.0Cr20.2Nb19.9Ta20.8,1473,anneal,BCC+Laves,1926.6,1451.4,C15_LAVES,BCC_A2,1.0,0.0,0.0,ok,False,"48 h, water; measured composition; about 34 % C15 (EBSD), dendrites removed"
 CrMoNbV,1373,anneal,BCC+Laves,2210.9,1507.8,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,"7 days, water; C15 (Cr43.8Mo5.6Nb33.2V17.4)"

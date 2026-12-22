@@ -19,7 +19,7 @@ flags changed in 21 alloys, 10 of them with checked labels:
   Cr0.050 Mo0.150 Nb0.350 Ti0.350 V0.100               bcc2   -> laves  multiphase=1 doubtful=True
   Cr0.050 Mo0.150 Nb0.300 Ti0.350 V0.150               bcc2   -> laves  multiphase=1 doubtful=True
 
-##### 2. MoV-21Yan (old) -> MoV-26fit (new, current)
+##### 2. MoV-21Yan (old) -> MoV-26fit (new)
 T_solvus/T_solidus, no training: old 0.68 / 0.76, new 0.67 / 0.76
 old features                                                   A+C 0.81   without doubtful 0.84
 new features                                                   A+C 0.81   without doubtful 0.80
@@ -32,7 +32,7 @@ flags changed in 7 alloys, 2 of them with checked labels:
   Mo0.250 Nb0.250 Ti0.250 V0.250                       bcc2   -> none   multiphase=0 doubtful=False
   Cr0.050 Mo0.150 Nb0.350 Ti0.300 V0.150               bcc2   -> laves  multiphase=1 doubtful=True
 
-##### 3. Both steps: MoV-02Bra (old) -> MoV-26fit (new, current)
+##### 3. Both steps: MoV-02Bra (old) -> MoV-26fit (new)
 T_solvus/T_solidus, no training: old 0.68 / 0.76, new 0.67 / 0.76
 old features                                                   A+C 0.68   without doubtful 0.81
 new features                                                   A+C 0.81   without doubtful 0.80
@@ -54,3 +54,16 @@ flags changed in 27 alloys, 12 of them with checked labels:
   Cr0.050 Mo0.150 Nb0.350 Ti0.350 V0.100               bcc2   -> laves  multiphase=1 doubtful=True
   Cr0.050 Mo0.150 Nb0.350 Ti0.300 V0.150               bcc2   -> laves  multiphase=1 doubtful=True
   Cr0.050 Mo0.150 Nb0.300 Ti0.350 V0.150               bcc2   -> laves  multiphase=1 doubtful=True
+
+##### 4. VW-05Bra (old) -> VW-26fit (new, current), both with MoV-26fit
+T_solvus/T_solidus, no training: old 0.67 / 0.76, new 0.68 / 0.76
+old features                                                   A+C 0.81   without doubtful 0.80
+new features                                                   A+C 0.84   without doubtful 0.81
+old, with the new first-second-phase flags                     A+C 0.81   without doubtful 0.79
+old, with everything new except the flags                      A+C 0.84   without doubtful 0.81
+old, flags not used at all                                     A+C 0.65   without doubtful 0.77
+new, flags not used at all                                     A+C 0.66   without doubtful 0.77
+
+flags changed in 4 alloys, 2 of them with checked labels:
+  Mo0.200 Nb0.200 Ta0.200 V0.200 W0.200                bcc2   -> none   multiphase=0 doubtful=False
+  Nb0.250 Ta0.250 V0.250 W0.250                        bcc2   -> none   multiphase=0 doubtful=False

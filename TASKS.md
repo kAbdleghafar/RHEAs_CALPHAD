@@ -57,7 +57,7 @@ compensate for binary errors.
 4. **Laves solubility.**
    - The estimated Laves endmembers (82, set clearly unstable) leave most cross-solubilities out: e.g. Nb, Ta, V and W are not C36 constituents at all, and W has assessed endmembers only in HfW₂ and ZrW₂.
    - DFT C15/C14 endmember energies for Nb, Ta, Ti, V and W would replace the estimates.
-   - W first: the sintered CrTaVW alloys show (Cr,V)₂Ta Laves, but RHEA9 gives bcc+bcc, missing by 3.3–4.1 kJ/mol at 1773 K, because Cr:W and V:W are estimates (`build/laves_v/`).
+   - W first: the sintered CrTaVW alloys show (Cr,V)₂Ta Laves, but RHEA9 gives bcc+bcc, missing by 3.2–4.0 kJ/mol at 1773 K, because Cr:W and V:W are estimates (`build/laves_v/`).
    - 0 K DFT endmembers are not accurate enough (`build/laves_v/dft/`): the raw V₂W / Cr₂W values create Laves phases in binary V–W / Cr–W, and they still give no Laves in CrTaVW.
    - Options:
      - finite-temperature DFT (phonons or AIMD) for a few key endmembers, with full SQS bcc references (costly);
@@ -77,8 +77,8 @@ compensate for binary errors.
    - `validation/annealed/`: 103 entries, 92 scored. Class accuracy 0.89. First run on the 43 strictly blind entries: 40 right. Second-phase type right in 18/41.
    - **Mo–V: done** (`build/mov_check/`). RHEA9 uses a refit (DFT enthalpy, entropy and liquid from the melting data, no bcc gap). CrMoNbV at 1673 K is right.
      Open: the entropy term is large (0.5 J/mol/K of mixing entropy left at x = 0.5). Rudy (1969) was read and does not settle it (Rudy's own curves would need an even larger term). Activity data or phonon calculations would test it.
-   - **V–W: checked, decision open** (`build/vw_check/`). The bcc enthalpy of VW-05Bra has the wrong sign (+4.5 kJ/mol, DFT −6.2). A trial description (DFT enthalpy, entropy and liquid from the melting range) is in the middle of what the data of Rudy (1969) allow; the liquid terms should be refitted to Rudy's solidus if it is adopted.
-     No scored prediction changes. The excess Gibbs energy stays uncertain by about 2.5 kJ/mol, because the liquidus is.
+   - **V–W: done** (`build/vw_check/`). RHEA9 uses a refit (DFT enthalpy, liquid from the solidus of Rudy 1969, no bcc gap). No scored prediction changes.
+     Open: the bcc excess Gibbs energy is uncertain by about ±2.5 kJ/mol, because the liquidus is.
    - **CrMoNbV C15** (measured at 1373–1473 K) is 4–4.5 kJ/mol short of stable: see item 4.
    - More data still useful: Mo + V, W, Hf + V. Leads: Metals 13 (2023) 343 (HfₓTi₁₋ₓNbVZr, one month at 873 K), Cao et al. (HfNbTiZr, 100 h).
 10. **Curation of the as-cast set: done as far as reachable** (`validation/curation/`).
@@ -92,7 +92,7 @@ compensate for binary errors.
 
 11. **ML as-cast phase model (done for the available data, `ml/`).**
     - 200 reliable alloys (60 curated, 118 from the Peivaste compilation, 22 from the user spreadsheet with labels checked in the papers), 37 multiphase. 18 were dropped as unreliable (`ml/data/dropped.csv`): sintered CrTaVW, untraceable Ti-rich / TiZr "single bcc" labels, and self-contradictory records.
-    - With grouped CV by element system, no trained model beats CALPHAD alone on the checked labels reliably (best AUC difference +0.15 since the Mo–V changes, but only through fragile first-phase flags; `ml/README.md`). The empirical descriptors do not transfer between the tiers.
+    - With grouped CV by element system, no trained model beats CALPHAD alone on the checked labels reliably (best AUC difference +0.16 since the Mo–V changes, but only through fragile first-phase flags; `ml/README.md`). The empirical descriptors do not transfer between the tiers.
     - On the 22 new alloys, unseen when the rules were set, T_solvus/T_solidus had AUC 0.96, but only 0.55 with the current database (0.86 without the five doubtful alloys). They are only four composition series.
     - T0(bcc/hcp) adds real information: "window < 100 K or T0 > 600 K" gives balanced accuracy 0.79 and MCC 0.73 on the curated tier (0.73 and 0.61 with the new alloys).
     - Scheil (`ml/scheil.py`) reproduces the measured MoNbTaTiZr segregation, but its spread does not predict the reported bcc + bcc (AUC 0.44).

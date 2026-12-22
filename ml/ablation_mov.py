@@ -1,10 +1,10 @@
 """
 Why did the trained models gain AUC with the Mo-V change?  python ablation_mov.py OLD_features.csv
 
-The outputs for both Mo-V steps are collected in results/ablation_mov.txt; the old feature files are in the git history.
+The outputs for both Mo-V steps and the V-W step are collected in results/ablation_mov.txt; the old feature files are in the git history.
 
 Logistic model, CALPHAD features, training on A + B + C, the same 20 grouped CV repeats as train_eval.py. The features of the old database
-are exchanged for the new ones group by group (only alloys with Mo and V differ).
+are exchanged for the new ones group by group (only alloys with the changed pair differ).
 """
 import os
 import sys

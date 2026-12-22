@@ -95,7 +95,7 @@ This is our reading of the paper, not a disproof. TEM satellites after 1 h at 87
 
 - `MoV-26fit.tdb`: the refit, on the file of Yang et al. (SGTE collection).
 - `compare_assessments.py`, `MoV-*.txt`: gap, mixing enthalpy and melting for each assessment, inside RHEA9.
-- `survey_dft.py`, `survey_dft.txt`: all 36 binaries against two DFT sets (with the new Mo–V).
+- `survey_dft.py`, `survey_dft.txt`: all 36 binaries against two DFT sets (with the refitted Mo–V and V–W).
 - `melting_and_refit.py`, `.txt`: the assessments and two trial descriptions against Rudy's melting data.
 - `fit_sensitivity.py`, `entropy_profile.py`, `.txt`: how firm the refit is.
 - `crmonbv.py`, `crmonbv.txt`: phases and C15 shortfall of CrMoNbV in each version.
