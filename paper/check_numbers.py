@@ -1,0 +1,90 @@
+"""
+Recompute the headline numbers of the manuscript from the result files of the repository.
+
+    python paper/check_numbers.py > paper/numbers.txt
+
+Every score quoted in manuscript.md, sections 3.1-3.5, should appear here or in the file named beside it.
+"""
+import os
+import re
+import sys
+
+import numpy as np
+import pandas as pd
+from sklearn.metrics import balanced_accuracy_score as bacc, matthews_corrcoef as mcc, roc_auc_score as auc
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+sys.path.insert(0, os.path.join(ROOT, "validation", "annealed"))
+from score_annealed import obs_types, pred_types, system  # noqa: E402
+
+
+def path(*p):
+    return os.path.join(ROOT, *p)
+
+
+def wilson(k, n, z=1.96):
+    p, d = k / n, 1 + z * z / n
+    c, h = (p + z * z / (2 * n)) / d, z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return f"{k}/{n} = {p:.2f} (95 % interval {c - h:.2f}-{c + h:.2f})"
+
+
+print("## Database")
+tdb = open(path("database", "RHEA9-SGTE.tdb")).read()
+prov = pd.read_csv(path("database", "RHEA9-SGTE_provenance.csv"))
+print("parameters:", len(re.findall(r"^PARAMETER", tdb, re.M)), "| phases:", len(re.findall(r"^PHASE", tdb, re.M)))
+print("estimated Laves endmembers:", int((prov.source_dataset == "estimate (convention)").sum()))
+print("from ternary systems:", int(prov.source_dataset.isin(["Sun2024", "RHEA9-vzr_ternary", "RHEA9-tmt_fit"]).sum()))
+b = pd.read_csv(path("validation", "binary_reproduction9.csv"))
+print(f"binaries: {len(b)}, grid points {b.points.sum()}, phase-set mismatches {b.phase_set_mismatches.sum()}, max |dG| {b.max_abs_dGM_J_per_mol.max()} J/mol")
+
+print("\n## DFT comparison (build/mov_check/survey_dft.txt), bcc mixing enthalpy at x = 0.5, kJ/mol")
+s = pd.read_csv(path("build", "mov_check", "survey_dft.txt"), sep=r"\s+").set_index("pair")
+before = {"Mo-Ti": 0.5, "Mo-Ta": -4.75, "Mo-V": 4.8, "V-W": 4.5, "Ti-W": 1.1}
+old = s.RHEA9.copy()
+old.update(pd.Series(before))
+for name, x in (("RHEA9", s.RHEA9), ("before the five changes", old)):
+    d = x - s.Bokas
+    print(f"{name}: rms {np.sqrt((d ** 2).mean()):.1f}, without Cr-Zr and V-Zr {np.sqrt((d.drop(['Cr-Zr', 'V-Zr']) ** 2).mean()):.1f}, "
+          f"median |difference| {d.abs().median():.1f}")
+
+print("\n## As-cast alloys (62)")
+a = pd.read_csv(path("validation", "mpea_ascast_9el_calphad.csv"))
+y = (a.observed_class != "single BCC").values
+w = (a.bcc_window_K < 100).values
+t0 = pd.read_csv(path("ml", "data", "t0.csv"))
+key = "key" if "key" in t0 else "composition"
+T = a.composition.map(dict(zip(t0[key], t0.T0_bcc_hcp_K)))
+print("T0 known for", int(T.notna().sum()), "of", len(a))
+r = w | (T.fillna(300).values > 600)
+print("always single bcc:", wilson(int((~y).sum()), len(y)))
+for n, p in (("window rule", w), ("window or T0 rule", r)):
+    print(f"{n}: accuracy {wilson(int((p == y).sum()), len(y))}, multiphase found {(p & y).sum()}/{y.sum()}, "
+          f"false alarms {(p & ~y).sum()}/{(~y).sum()}, balanced accuracy {bacc(y, p):.2f}, MCC {mcc(y, p):.2f}")
+print(f"AUC of T_solvus/T_solidus: {auc(y, a.T_solvus_K / a.T_solidus_K):.2f}")
+
+print("\n## Annealed alloys")
+d = pd.read_csv(path("validation", "annealed", "annealed_rhea9.csv"))
+d["first"] = np.arange(len(d)) < 45
+u = d[~d.exclude].copy()
+u["single"] = u.observed.str.strip() == "BCC"
+u["ps"] = u.predicted == "BCC_A2"
+u["ok"] = u.single == u.ps
+u["type"] = [not q and obs_types(o) <= pred_types(p) for q, o, p in zip(u.ps, u.observed, u.predicted)]
+print(f"entries {len(d)}, scored {len(u)}, distinct alloys scored {u.alloy.nunique()}, systems {u.alloy.map(system).nunique()}, "
+      f"T {u.T_K.min():.0f}-{u.T_K.max():.0f} K")
+for n, g in (("all", u), ("first 45", u[u["first"]]), ("later, labels fixed first", u[~u["first"]])):
+    m = g[~g.single]
+    print(f"{n}: accuracy {wilson(int(g.ok.sum()), len(g))}; always single bcc {g.single.mean():.2f}; single kept {int((g.single & g.ps).sum())}/{int(g.single.sum())}; "
+          f"multiphase found {int((~m.ps).sum())}/{len(m)}; type right {int(m.type.sum())}/{len(m)}; MCC {mcc(~g.single, ~g.ps):.2f}")
+print(f"each alloy system counted once: {u.groupby(u.alloy.map(system)).ok.mean().mean():.2f}")
+miss = u[~u.ok]
+print("wrong class:", "; ".join(f"{r.alloy} {r.T_K:.0f} K (solvus {r.T_solvus_K:.0f})" for r in miss.itertuples()))
+near = u[(u.T_K - u.T_solvus_K).abs() <= 100]
+print(f"within 100 K of the calculated solvus: {len(near)} entries, {int(near.ok.sum())} right; further away: {len(u) - len(near)}, {int(u.ok.sum() - near.ok.sum())} right")
+
+print("\n## As-cast classifier, tiers A + C (82 alloys): ml/results/RESULTS.md")
+f = pd.read_csv(path("ml", "data", "features.csv"))
+f = f[f.tier.isin(["A", "C"])]
+p1 = f.bcc_window_K < 100
+p2 = p1 | (f.T0_bcc_hcp_K > 600)
+print(f"window rule MCC {mcc(f.multiphase, p1):.2f}, with T0 {mcc(f.multiphase, p2):.2f}, AUC of T_solvus/T_solidus {auc(f.multiphase, f.solvus_over_solidus):.2f}")

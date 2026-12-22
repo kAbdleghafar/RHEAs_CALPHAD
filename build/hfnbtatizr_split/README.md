@@ -16,7 +16,7 @@ Scripts in sections 1–3 use `RHEA9_before.tdb`, the database before this chang
 
 - The spinodal was at 1257 K. At 1173 K the alloy would have separated without a nucleation barrier, so slow nucleation cannot explain the single bcc.
 - The driving force at 1173 K was only 185 J/mol (31 J/mol now). The solvus is very sensitive: ±2 kJ/mol on every binary bcc L0 gives ±61 K (`combine.py` → `combine.txt`).
-- The independent database of Gao et al. (CMC 85 (2025), doi 10.32604/cmc.2025.067266) has the same problem, with a solvus of 1303 K.
+- The independent database of Ding et al. (CMC 85 (2025), doi 10.32604/cmc.2025.067266) has the same problem, with a solvus of 1303 K.
 
 | pair (`sensitivity.py`) | bcc L0 at 1173 K (kJ/mol) | solvus change per −1 kJ/mol (K) | L0 change needed alone (kJ/mol) |
 |---|---|---|---|

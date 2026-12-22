@@ -97,7 +97,7 @@ CrMoNbV,1673,anneal,BCC,2210.9,1507.8,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"12 h
 CrMoNbV,1000,anneal,BCC,2210.9,1507.8,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,True,"7 days; dendritic segregation remains: the paper calls it a supersaturated solid solution, not equilibrium"
 CrMoNbV,1100,anneal,BCC,2210.9,1507.8,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,True,"7 days; dendritic segregation remains: the paper calls it a supersaturated solid solution, not equilibrium"
 CrMoNbV,1273,anneal,BCC,2210.9,1507.8,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,True,"21 days; dendritic segregation remains: the paper calls it a supersaturated solid solution, not equilibrium"
-CrNbTaTi,1473,anneal,BCC+Laves,1807.8,1807.8,C15_LAVES,BCC_A2+C15_LAVES,0.7305,0.2695,0.0,ok,True,96 h; dendritic segregation remains (same alloy and temperature already scored from Gupta et al.)
+CrNbTaTi,1473,anneal,BCC+Laves,1807.8,1807.8,C15_LAVES,BCC_A2+C15_LAVES,0.7305,0.2695,0.0,ok,True,96 h; duplicate of the other CrNbTaTi 1473 K entry (same paper: Gupta et al.)
 HfMoNbTaTiZr,1473,anneal,BCC,2107.8,1451.4,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"24 h, water; boron-free alloy; XRD, uniform EDS maps"
 Zr20.8Nb19.8Ti19.8V20.2Hf19.3,1773,anneal,BCC,1781.4,1064.1,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,6 h; measured composition; uniform EDX maps and TEM
 NbTaTiZr,1373,anneal,BCC,2064.1,1239.1,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"24 h, water; single phase in SEM/EDS; the 20 nm spinodal formed on quenching according to the paper"

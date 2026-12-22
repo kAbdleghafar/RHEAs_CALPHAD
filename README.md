@@ -3,9 +3,9 @@
 Two open thermodynamic databases (TDB), for Hf–Mo–Nb–Ta–Ti–Zr (**RHEA6-SGTE**) and for
 Cr–Hf–Mo–Nb–Ta–Ti–V–W–Zr (**RHEA9-SGTE**), and scripts that add phase stability to the
 [ML_RHEAs](https://github.com/kAbdleghafar/ML_RHEAs) screening. RHEA9 contains RHEA6 except for
-Mo–Ta, Mo–Ti, Mo–V and V–W, which this work refits to DFT, to the available thermochemistry and to the
-consensus of the published phase diagrams. Both change the BCC
-solvus of alloys that contain them (see
+Hf–Nb (another published assessment), and Mo–Ta and Mo–Ti, which this work refits to DFT, to the available
+thermochemistry and to the consensus of the published phase diagrams. These changes move the BCC
+solvus of alloys that contain the pairs (see
 [RHEA9-SGTE](#rhea9-sgte-cr-hf-mo-nb-ta-ti-v-w-zr)). It runs with
 [pycalphad](https://pycalphad.org); no commercial software or database is needed.
 
@@ -18,7 +18,7 @@ solvus of alloys that contain them (see
 | `database/RHEA6-SGTE.tdb` | The database: 6 elements, 7 phases (LIQUID, BCC_A2, HCP_A3, FCC_A1, C15_LAVES, C36_LAVES, OMEGA_C32), 141 parameters. |
 | `database/RHEA6-SGTE_provenance.csv` | Source binary dataset for every parameter. |
 | `build/build_tdb.py` | Rebuilds the database from the 15 source files. Checks that the unary functions, phase definitions and parameters of each source agree. |
-| `database/RHEA9-SGTE.tdb` | The 9-element database: 8 phases (adds C14_LAVES), 489 parameters (36 binaries, one ternary). |
+| `database/RHEA9-SGTE.tdb` | The 9-element database: 8 phases (adds C14_LAVES), 519 parameters (36 binaries; 27 parameters from three ternary systems). |
 | `database/RHEA9-SGTE_provenance.csv` | Source dataset (or estimate) for every RHEA9 parameter. |
 | `build/build_rhea9.py` | Rebuilds RHEA9 from the 36 source files; same checks as `build_tdb.py`, plus the Laves rules below. |
 | `build/harmonise_laves.py`, `build/harmonised/` | Puts the Cr–Hf and W–Zr Laves descriptions on the common convention; harmonised files and fitted values (`HARMONISATION.txt`). |
@@ -40,7 +40,7 @@ solvus of alloys that contain them (see
 | `build/hcp_check/` | Ti-corner hcp (α-Ti) solvus: Mo and Ta α solubility vs binary data and assessments, Ti–Mo–Ta corner at 873 K vs Nikitin. RHEA9 unchanged; no hcp ternary. |
 | `validation/annealed/` | Annealed-alloy benchmark: 103 entries for heat-treated alloys (primary references), RHEA9 phases at the anneal temperature. Class accuracy 0.88 on 92 scored entries. |
 | `build/crti_check/` | Cr–Ti: the eight open assessments compared (polytypes, invariants, Cr₂Ti enthalpy vs PBE), two RHEA9 variants benchmarked. Result: Flores 2024 (harmonised) replaces Saunders 1998. |
-| `build/laves_v/` | Why RHEA9 misses the V- and W-Laves: driving forces, binary checks, endmember sensitivity, and C15 DFT (`dft/`, PBE, 22 cells). Result: a ternary description is needed; DFT is too inaccurate for it; RHEA9 unchanged. |
+| `build/laves_v/` | Why RHEA9 misses the V- and W-Laves: driving forces, binary checks, endmember sensitivity, and C15 DFT (`dft/`, PBE, 22 cells). Result: a ternary description is needed; DFT is too inaccurate for it; RHEA9 unchanged. `vw_sensitivity/`: what stable V- and W-Laves phases would gain on the benchmarks (best case: annealed class 0.88 → 0.90, phase type 17 → 25 of 41, as-cast nothing). |
 | `build/hfnbtatizr_split/` | Why RHEA9 split HfNbTaTiZr at 1173 K: solvus sensitivity to every binary and ternary, tested on Hf–Nb, Hf–Ta, Ta–Ti–Zr and Nb–Ti–Zr data. Hf–Nb replaced (Ghosh 2002); solvus 1288 → 1208 K. |
 | `build/vw_check/` | V–W refit: DFT enthalpy, liquid fitted to the solidus of Rudy (1969); replaces Bratberg 2005, whose bcc enthalpy has the wrong sign. |
 | `build/tiw_check/` | Ti–W: five assessments against the gap and melting data of Rudy (1969) and DFT with a corrected bcc-Ti reference. Spitaler & Romaner (2025) replaces Jonsson (1996) in RHEA9. |
@@ -57,6 +57,7 @@ solvus of alloys that contain them (see
 | `results/` | Screening output for the 1000 compositions, `SUMMARY.md` and figures. |
 | `feasibility/` | How many experimentally characterised as-cast alloys open datasets provide for an ML phase classifier, by element set (6, 9, 9 + Al). See `feasibility/README.md`. |
 | `ml/` | As-cast phase classifier (single BCC vs multiphase) on 200 reliable alloys vs. CALPHAD alone, with grouped cross-validation; the T0(bcc/hcp) martensite criterion and a Scheil solidification model. See `ml/README.md`. |
+| `paper/` | First draft of the paper (`manuscript.md`), its figures, references and a script that recomputes the main numbers. See `paper/README.md`. |
 | `LICENSE`, `database/LICENSE`, `data/LICENSE` | MIT for code; CC BY 4.0 for the database and data. |
 
 ## Sources
@@ -170,8 +171,8 @@ in `sigma_y.py` and match the flags in `pareto_updated.xlsx`:
 
 ## Limitations
 
-- **One ternary parameter only** (bcc Ti–Mo–Ta, `build/tmt_fit/`). Otherwise multicomponent
-  solution phases are extrapolated from the binaries (Muggianu). This is adequate for ranking compositions, but expect errors of
+- **Few ternary parameters.** RHEA6 has none. RHEA9 has 27, for Ti–Mo–Ta, Ti–V–Zr and Nb–V–Zr (`build/tmt_fit/`,
+  `build/vzr_ternary/`). Otherwise multicomponent solution phases are extrapolated from the binaries (Muggianu). This is adequate for ranking compositions, but expect errors of
   roughly 50–150 K in solvus temperatures and in the extent of miscibility gaps. Published
   ternary assessments, such as Marker et al., Calphad 61 (2018) 72 for Ti–Mo–Nb–Ta–Zr, are not
   in the open SGTE collection.
@@ -215,8 +216,8 @@ records which setting each alloy used. After the re-run:
 
 ## RHEA9-SGTE (Cr–Hf–Mo–Nb–Ta–Ti–V–W–Zr)
 
-RHEA9 adds Cr, V and W. It contains all 36 binaries of the nine elements: 13 of the 15 of
-RHEA6, unchanged except Hf–Nb (another assessment), plus Mo–Ta and Mo–Ti refitted in this work and the 21 below (Mo–V and V–W also refitted), all from the same SGTE
+RHEA9 adds Cr, V and W. It contains all 36 binaries of the nine elements: 12 of the 15 of
+RHEA6 unchanged, Hf–Nb from another assessment, Mo–Ta and Mo–Ti refitted in this work, and the 21 below. V–Zr (Cui 2016) and Ti–W (Spitaler 2025) are transcribed from papers, Mo–V and V–W are refitted; the others come from the same SGTE
 collection (Hallstedt 2025, CC BY 4.0).
 
 | Binary | Dataset | Assessment |

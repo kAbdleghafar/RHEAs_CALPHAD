@@ -72,7 +72,7 @@ Both ternary gaps are slightly too wide in RHEA9 (by 2–7 at.%), and none of th
 ### Misses
 
 - **First 45 entries** (unchanged): HfNbTaTiZr at 1173 K gets a false second phase, 19 % of a (Nb,Ta)-rich bcc (solvus 1208 K; 1288 K before the Hf–Nb change, `../../build/hfnbtatizr_split/`).
-  The seven missed second phases are four doubtful Liang entries, NbTiV2Zr, HfNbTiVZr, and NbTiVZr at 1273 K.
+  The eight missed second phases are four doubtful Liang entries, NbTiV2Zr, HfNbTiVZr, NbTiVZr at 1273 K, and CrNbTiW at 1673 K (solvus 1651 K, since the Ti–W change).
 - **Later entries, two misses left of three (all blind):**
   - **Ti5Nb56Zr39, 1173 K:** the bcc gap is predicted to close at 1185 K, 12 K too high.
   - **TiVCrNbTa, 1473 K:** about 34 % C15 is measured; RHEA9 forms C15 only below 1451 K. The same weakness as before: Laves phases with V are not stable enough.

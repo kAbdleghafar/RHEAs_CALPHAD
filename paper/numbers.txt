@@ -1,0 +1,28 @@
+## Database
+parameters: 519 | phases: 8
+estimated Laves endmembers: 83
+from ternary systems: 27
+binaries: 36, grid points 18900, phase-set mismatches 0, max |dG| 0.0 J/mol
+
+## DFT comparison (build/mov_check/survey_dft.txt), bcc mixing enthalpy at x = 0.5, kJ/mol
+RHEA9: rms 5.2, without Cr-Zr and V-Zr 3.4, median |difference| 2.9
+before the five changes: rms 6.6, without Cr-Zr and V-Zr 5.4, median |difference| 4.1
+
+## As-cast alloys (62)
+T0 known for 62 of 62
+always single bcc: 49/62 = 0.79 (95 % interval 0.67-0.87)
+window rule: accuracy 53/62 = 0.85 (95 % interval 0.75-0.92), multiphase found 4/13, false alarms 0/49, balanced accuracy 0.65, MCC 0.51
+window or T0 rule: accuracy 57/62 = 0.92 (95 % interval 0.82-0.97), multiphase found 8/13, false alarms 0/49, balanced accuracy 0.81, MCC 0.75
+AUC of T_solvus/T_solidus: 0.72
+
+## Annealed alloys
+entries 103, scored 92, distinct alloys scored 51, systems 30, T 773-2073 K
+all: accuracy 81/92 = 0.88 (95 % interval 0.80-0.93); always single bcc 0.55; single kept 49/51; multiphase found 32/41; type right 17/41; MCC 0.76
+first 45: accuracy 33/42 = 0.79 (95 % interval 0.64-0.88); always single bcc 0.36; single kept 14/15; multiphase found 19/27; type right 10/27; MCC 0.61
+later, labels fixed first: accuracy 48/50 = 0.96 (95 % interval 0.87-0.99); always single bcc 0.72; single kept 35/36; multiphase found 13/14; type right 7/14; MCC 0.90
+each alloy system counted once: 0.89
+wrong class: CrNbTiW 1673 K (solvus 1651); NbTiV2Zr 1473 K (solvus 1298); HfNbTiVZr 1173 K (solvus 1042); NbTiVZr 1273 K (solvus 1164); V10Ti35Cr5Nb35Mo15 1473 K (solvus 1027); V15Ti30Cr5Nb35Mo15 1473 K (solvus 992); V15Ti35Cr5Nb30Mo15 1473 K (solvus 961); V5Ti35Cr5Nb40Mo15 1473 K (solvus 1092); HfNbTaTiZr 1173 K (solvus 1208); Ti5.0Nb55.6Zr39.2 1173 K (solvus 1185); Ti20.2V19.0Cr20.2Nb19.9Ta20.8 1473 K (solvus 1451)
+within 100 K of the calculated solvus: 22 entries, 18 right; further away: 70, 63 right
+
+## As-cast classifier, tiers A + C (82 alloys): ml/results/RESULTS.md
+window rule MCC 0.48, with T0 0.61, AUC of T_solvus/T_solidus 0.68

@@ -101,7 +101,7 @@ CrMoNbV,1673,anneal,BCC,"Feng et al., Adv. Mater. 33 (2021) 2102401; accepted ma
 CrMoNbV,1000,anneal,BCC,"Feng et al., Adv. Mater. 33 (2021) 2102401; accepted manuscript","7 days; dendritic segregation remains: the paper calls it a supersaturated solid solution, not equilibrium",True
 CrMoNbV,1100,anneal,BCC,"Feng et al., Adv. Mater. 33 (2021) 2102401; accepted manuscript","7 days; dendritic segregation remains: the paper calls it a supersaturated solid solution, not equilibrium",True
 CrMoNbV,1273,anneal,BCC,"Feng et al., Adv. Mater. 33 (2021) 2102401; accepted manuscript","21 days; dendritic segregation remains: the paper calls it a supersaturated solid solution, not equilibrium",True
-CrNbTaTi,1473,anneal,BCC+Laves,"TiNbCrTa, J. Appl. Phys. 135 (2024), doi 10.1063/5.0206425",96 h; dendritic segregation remains (same alloy and temperature already scored from Gupta et al.),True
+CrNbTaTi,1473,anneal,BCC+Laves,"Gupta et al., J. Appl. Phys. 136 (2024) 054901",96 h; duplicate of the other CrNbTaTi 1473 K entry (same paper: Gupta et al.),True
 HfMoNbTaTiZr,1473,anneal,BCC,"Ko et al., Materials 15 (2022) 6666","24 h, water; boron-free alloy; XRD, uniform EDS maps",False
 Zr20.8Nb19.8Ti19.8V20.2Hf19.3,1773,anneal,BCC,"Feuerbacher et al., Scripta Mater. 152 (2018) 40",6 h; measured composition; uniform EDX maps and TEM,False
 NbTaTiZr,1373,anneal,BCC,"Liu et al., Materials 12 (2019) 3508","24 h, water; single phase in SEM/EDS; the 20 nm spinodal formed on quenching according to the paper",False

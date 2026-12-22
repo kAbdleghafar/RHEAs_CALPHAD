@@ -48,7 +48,8 @@ compensate for binary errors.
      - Cost: single-bcc as-cast Nb–Ti–V–Zr alloys rank less stable, and the T_solvus/T_solidus AUC on the 82 checked ML alloys falls from 0.74 to 0.67. The window rule finds the same alloys.
      - **hcp in NbTiVZr checked** (`build/hcp_nbtivzr/`): the reported hcp phases were annealed above their transus, so no hcp parameter is added. Forcing one in contradicts the Nb–Ti–Zr section at 973 K.
      - Correction: the V–Zr binary was partly to blame (eutectoid 1046 K against about 1070 K measured).
-   - **Still open:** C15 is 1.9 kJ/mol short in NbTiV2Zr and 1.5 in HfNbTiVZr. Next candidates: Hf–Nb–V and Hf–V–Zr data.
+   - **Still open:** C15 is 1.6 kJ/mol short in NbTiV2Zr and 1.1 in HfNbTiVZr. Next candidates: Hf–Nb–V and Hf–V–Zr data.
+   - **What a fix would gain** (`build/laves_v/vw_sensitivity/`, items 3 and 4 together, best case): annealed class 0.88 → 0.89–0.90, phase type 17 → 21–25 of 41, as-cast and ML rules unchanged. It improves the phase type, not the class.
    - To add when the as-cast and ML sets are next extended: NbVZr (bcc + C14 + C15 as cast, Li 2021), and NbTiVZr₀.₅ and NbTiVZr₂ (single bcc by XRD, King 2019).
    - The V:Nb / V:Ti endmembers cannot close the gap without making Laves stable in binary V–Nb / V–Ti. It needs a ternary (Laves large-site mixing, or bcc Nb–V–Zr / Ti–V–Zr / Hf–Nb–V).
    - C15 DFT done (`build/laves_v/dft/`): it cannot decide this. PBE is off by ±9–11 kJ/mol-atom on the assessed Laves phases, and it predicts false V₂Nb / V₂W Laves phases. It found Zr–Nb / Zr–Ti large-site mixing repulsive, but the measured Laves phases in Nb–V–Zr dissolve much Nb, so this does not rule out a Laves-side fix.
@@ -57,7 +58,7 @@ compensate for binary errors.
 4. **Laves solubility.**
    - The estimated Laves endmembers (82, set clearly unstable) leave most cross-solubilities out: e.g. Nb, Ta, V and W are not C36 constituents at all, and W has assessed endmembers only in HfW₂ and ZrW₂.
    - DFT C15/C14 endmember energies for Nb, Ta, Ti, V and W would replace the estimates.
-   - W first: the sintered CrTaVW alloys show (Cr,V)₂Ta Laves, but RHEA9 gives bcc+bcc, missing by 3.2–4.0 kJ/mol at 1773 K, because Cr:W and V:W are estimates (`build/laves_v/`).
+   - W first: the sintered CrTaVW alloys show (Cr,V)₂Ta Laves, but RHEA9 gives bcc+bcc, missing by 2.9–3.5 kJ/mol at 1773 K, because Cr:W and V:W are estimates (`build/laves_v/`).
    - 0 K DFT endmembers are not accurate enough (`build/laves_v/dft/`): the raw V₂W / Cr₂W values create Laves phases in binary V–W / Cr–W, and they still give no Laves in CrTaVW.
    - Options:
      - finite-temperature DFT (phonons or AIMD) for a few key endmembers, with full SQS bcc references (costly);
@@ -99,7 +100,8 @@ compensate for binary errors.
     - T0(bcc/hcp) adds real information: "window < 100 K or T0 > 600 K" gives balanced accuracy 0.79 and MCC 0.73 on the curated tier (0.73 and 0.61 with the new alloys).
     - Scheil (`ml/scheil.py`) reproduces the measured MoNbTaTiZr segregation, but its spread does not predict the reported bcc + bcc (AUC 0.44).
     - Revisit only with more curated data (the LLM-set leads, post-2020 papers; arc-melted CrTaVW is a lead) or uniform characterisation.
-12. **Paper: an open CALPHAD database for RHEAs.**
+12. **Paper: an open CALPHAD database for RHEAs. First draft in `paper/`.**
+    - Written: methods and validation. Still plans: abstract, introduction, discussion, conclusions. Open points are listed in `paper/README.md`.
     - Methods: sources, merging, Laves harmonisation, the DFT checks, the refits (Mo–Ti, Mo–Ta), the Cr–Ti choice, the Hf/Zr check and the Ti–Mo–Ta ternary.
     - Validation: binaries, as-cast (curated labels, T0 criterion, ML comparison) and annealed.
     - Limitations.
