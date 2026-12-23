@@ -123,3 +123,10 @@ measured, but the first one is not ordered. Al0.5NbTa0.8Ti1.5V0.2Zr: right at 16
 Laves phases with Zr). This is no better than always answering "single phase".
 
 Both tests show one systematic error: **bcc is too stable against the compounds at high temperature.**
+
+### After the blind tests: what is improved, and how (rule written before the results)
+
+At 1473 K the Al3M5 phase misses stability in AlMo0.5NbTa0.5TiZr by 1.2 kJ/mol, the Laves phase in AlCrNbTiV by 6.4 kJ/mol. Two known shortcuts are replaced by proper values:
+1. Al3M5: the DFT cells had the fixed positions of the prototype; now they are relaxed (all cells with Zr on 6g, and the D8_m reference).
+2. Al on the small site of the Laves phases was a convention (+20 kJ/mol of atoms); now DFT of Al2X and of half-filled (Cr,Al)2X and (V,Al)2X (`../dft/make_laves_al.py`).
+The values are used as they come out. Tests A, C and D are no longer blind for the next version; the blind results above stay the reported ones, and a new blind set is needed for the next version.
