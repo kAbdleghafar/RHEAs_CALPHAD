@@ -414,7 +414,7 @@ temperature limits only keep the widest range.
        empirical descriptors, and RHEA9 features including T0 and a Scheil simulation, with
        grouped cross-validation.
      - No model is reliably better than CALPHAD alone on the 82 alloys with checked labels. The rule with T0
-       has the best MCC (0.61, against 0.44 for the best model). The best AUC difference is +0.15 (95 % interval +0.03 to +0.27)
+       has the best MCC (0.61, against 0.44 for the best model). The best AUC difference is +0.14 (95 % interval +0.03 to +0.26)
        since the Mo–V changes, but the gain comes from fragile yes/no features that flipped in 12 alloys (`ml/README.md`).
      - 22 of these alloys (four papers, 2024–2025) were new to the project. RHEA9 finds the C15
        Laves in all five HfMoTaTiZrCr_x alloys and gives no false alarm on eight single-bcc

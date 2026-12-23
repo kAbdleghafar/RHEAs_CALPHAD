@@ -104,7 +104,7 @@ The spreadsheet has 204 records, 122 of them inside the nine elements.
 
 ## Results (`results/RESULTS.md`)
 
-All numbers are for the current RHEA9. Six database changes since the first version left the rules' hits on the checked alloys as they
+All numbers are for the current RHEA9, which includes the ternary Laves parameter for Cr–Nb–V (`../build/crnbv_ternary/`; it changed the trained models by at most 0.06 and no rule). Six earlier database changes since the first version left the rules' hits on the checked alloys as they
 were, but moved the ranking score T_solvus/T_solidus:
 
 | AUC of T_solvus/T_solidus | first version | after V–Zr (`../build/vzr_ternary/`) | after Hf–Nb (`../build/hfnbtatizr_split/`) | after Mo–V Yang 2021 (`../build/mov_check/`) | after the Mo–V refit | after the V–W refit (`../build/vw_check/`) | after Ti–W (`../build/tiw_check/`), now |
@@ -125,10 +125,10 @@ Checked labels, tiers A + C (82 alloys, 26 multiphase), and tier A alone (60, 12
 | CALPHAD alone: window rule (T_solvus/T_solidus for AUC) | 0.68 | 0.65 | 0.48 | 0.70 | 0.62 | 0.46 |
 | **CALPHAD alone + T0: window rule or T0 > 600 K** | – | **0.73** | **0.61** | – | **0.79** | **0.73** |
 | Scheil lattice-parameter spread (score only) | 0.54 | – | – | 0.44 | – | – |
-| logistic, CALPHAD features incl. T0 and Scheil | 0.80 | 0.67 | 0.37 | 0.74 | 0.68 | 0.33 |
-| logistic, all feature groups but Scheil | 0.76 | 0.66 | 0.35 | 0.72 | 0.66 | 0.31 |
-| logistic, CALPHAD features incl. T0 | 0.79 | 0.68 | 0.40 | 0.74 | 0.66 | 0.31 |
-| random forest, CALPHAD features incl. T0 | 0.72 | 0.65 | 0.44 | 0.70 | 0.63 | 0.40 |
+| logistic, CALPHAD features incl. T0 and Scheil | 0.79 | 0.66 | 0.34 | 0.74 | 0.68 | 0.33 |
+| logistic, all feature groups but Scheil | 0.75 | 0.66 | 0.34 | 0.72 | 0.67 | 0.32 |
+| logistic, CALPHAD features incl. T0 | 0.78 | 0.65 | 0.34 | 0.74 | 0.66 | 0.31 |
+| random forest, CALPHAD features incl. T0 | 0.71 | 0.65 | 0.44 | 0.70 | 0.63 | 0.39 |
 | logistic, composition only | 0.59 | 0.61 | 0.23 | 0.70 | 0.65 | 0.27 |
 | logistic, empirical descriptors | 0.42 | 0.44 | −0.11 | 0.45 | 0.46 | −0.07 |
 
@@ -156,8 +156,8 @@ element systems of tier C):
 With the five doubtful alloys included, the window rule finds 5/14 and the AUC is 0.55.
 
 1. **No trained model beats CALPHAD used directly.**
-   - **Ranking (AUC): an apparent gain that does not hold up.** On A + C the best models score up to +0.15 (95 % interval +0.03 to +0.27); with the first
-     Mo–V binary it was +0.04 (−0.04 to +0.13). On tier A the best is +0.07 (−0.10 to +0.25), not significant.
+   - **Ranking (AUC): an apparent gain that does not hold up.** On A + C the best models score up to +0.14 (95 % interval +0.03 to +0.26); with the first
+     Mo–V binary it was +0.04 (−0.04 to +0.13). On tier A the best is +0.08 (−0.10 to +0.25), not significant.
    - The gain comes from the yes/no features "first second phase is Laves / hcp / bcc" (`ablation_mov.py`, `results/ablation_mov.txt`).
      They flipped in 12 checked alloys over the two Mo–V changes, for example from Laves to bcc in five Mo–Nb–Ti–V–Zr alloys; three of the 12 have doubtful labels.
      Without these features the logistic model has AUC 0.70, 0.70 and 0.65 with the three Mo–V versions, 0.66 after V–W and 0.67 now. Without the doubtful alloys the full model has 0.81, 0.84 and 0.80, and 0.81 now: no gain.

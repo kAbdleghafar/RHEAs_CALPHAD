@@ -327,12 +327,12 @@ We trained logistic regression and random forest models on 200 as-cast alloys: 6
 |------------------------|------|--------|------|
 | RHEA9, window rule (AUC: solvus/solidus) | 0.68 | 0.65 | 0.48 |
 | **RHEA9, window or *T*~0~ rule** | – | **0.73** | **0.61** |
-| logistic regression, RHEA9 features | 0.79 | 0.68 | 0.40 |
-| random forest, RHEA9 features | 0.72 | 0.65 | 0.44 |
+| logistic regression, RHEA9 features | 0.78 | 0.65 | 0.34 |
+| random forest, RHEA9 features | 0.71 | 0.65 | 0.44 |
 | logistic regression, composition | 0.59 | 0.61 | 0.23 |
 | logistic regression, empirical descriptors | 0.42 | 0.44 | −0.11 |
 
-No trained model reaches the MCC of the simple rule. The best AUC difference to RHEA9 alone is +0.15 (95 % bootstrap interval +0.03 to +0.27), but it depends on yes/no features (which phase appears first below the solidus) that flip with small changes of the database, and it is not significant without the five doubtful alloys (AUC 0.81 against 0.76). The empirical descriptors do not transfer between the data sources.
+No trained model reaches the MCC of the simple rule. The best AUC difference to RHEA9 alone is +0.14 (95 % bootstrap interval +0.03 to +0.26), but it depends on yes/no features (which phase appears first below the solidus) that flip with small changes of the database, and it is not significant without the five doubtful alloys (AUC 0.81 against 0.76). The empirical descriptors do not transfer between the data sources.
 
 On the 22 newer alloys, which were added after the rules had been fixed, the window rule finds 5 of 14 multiphase alloys, all with the right phase, and gives no false alarm on 8 single-bcc alloys. This is 13 of 22 right, clearly less than for the 62 alloys of Section 3.3. Five of the nine misses are V–Ti–Cr–Nb–Mo alloys whose second phase is doubtful. The *T*~0~ condition changes nothing here, because *T*~0~ is at most 300 K for all 22 alloys: it raises no false alarm, but its ability to find martensite remains untested outside the alloys on which it was chosen. The 22 alloys belong to only four composition series.
 

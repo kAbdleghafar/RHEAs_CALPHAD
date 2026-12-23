@@ -5,18 +5,18 @@ tier C,22,14,"composition, logistic",0.562,5,0,0.679,0.41
 tier C,22,14,"composition, random_forest",0.616,3,0,0.607,0.3
 tier C,22,14,"empirical, logistic",0.384,6,8,0.214,-0.571
 tier C,22,14,"empirical, random_forest",0.411,4,0,0.643,0.356
-tier C,22,14,"calphad, logistic",0.848,5,0,0.679,0.41
-tier C,22,14,"calphad, random_forest",0.705,5,0,0.679,0.41
-tier C,22,14,"calphad without T0, logistic",0.446,5,5,0.366,-0.259
-tier C,22,14,"calphad without T0, random_forest",0.616,5,0,0.679,0.41
-tier C,22,14,"empirical+calphad, logistic",0.848,5,0,0.679,0.41
+tier C,22,14,"calphad, logistic",0.786,5,0,0.679,0.41
+tier C,22,14,"calphad, random_forest",0.652,5,0,0.679,0.41
+tier C,22,14,"calphad without T0, logistic",0.402,5,5,0.366,-0.259
+tier C,22,14,"calphad without T0, random_forest",0.643,5,0,0.679,0.41
+tier C,22,14,"empirical+calphad, logistic",0.795,5,0,0.679,0.41
 tier C,22,14,"empirical+calphad, random_forest",0.438,5,0,0.679,0.41
-tier C,22,14,"composition+empirical+calphad, logistic",0.857,5,0,0.679,0.41
-tier C,22,14,"composition+empirical+calphad, random_forest",0.438,5,0,0.679,0.41
-tier C,22,14,"calphad+scheil, logistic",0.955,5,0,0.679,0.41
-tier C,22,14,"calphad+scheil, random_forest",0.598,5,0,0.679,0.41
-tier C,22,14,"empirical+calphad+scheil, logistic",0.929,5,0,0.679,0.41
-tier C,22,14,"empirical+calphad+scheil, random_forest",0.446,5,0,0.679,0.41
+tier C,22,14,"composition+empirical+calphad, logistic",0.795,5,0,0.679,0.41
+tier C,22,14,"composition+empirical+calphad, random_forest",0.429,5,0,0.679,0.41
+tier C,22,14,"calphad+scheil, logistic",0.946,5,0,0.679,0.41
+tier C,22,14,"calphad+scheil, random_forest",0.625,5,0,0.679,0.41
+tier C,22,14,"empirical+calphad+scheil, logistic",0.857,5,0,0.679,0.41
+tier C,22,14,"empirical+calphad+scheil, random_forest",0.429,5,0,0.679,0.41
 tier C without the doubtful alloys,17,9,window rule (AUC: T_solvus/T_solidus),0.861,5,0,0.778,0.609
 tier C without the doubtful alloys,17,9,window rule or T0 > 600 K,,5,0,0.778,0.609
 tier C without the doubtful alloys,17,9,"composition, logistic",0.875,5,0,0.778,0.609
@@ -24,14 +24,14 @@ tier C without the doubtful alloys,17,9,"composition, random_forest",0.903,3,0,0
 tier C without the doubtful alloys,17,9,"empirical, logistic",0.597,6,8,0.333,-0.436
 tier C without the doubtful alloys,17,9,"empirical, random_forest",0.639,4,0,0.722,0.523
 tier C without the doubtful alloys,17,9,"calphad, logistic",0.792,5,0,0.778,0.609
-tier C without the doubtful alloys,17,9,"calphad, random_forest",0.764,5,0,0.778,0.609
+tier C without the doubtful alloys,17,9,"calphad, random_forest",0.75,5,0,0.778,0.609
 tier C without the doubtful alloys,17,9,"calphad without T0, logistic",0.625,5,5,0.465,-0.07
-tier C without the doubtful alloys,17,9,"calphad without T0, random_forest",0.764,5,0,0.778,0.609
-tier C without the doubtful alloys,17,9,"empirical+calphad, logistic",0.806,5,0,0.778,0.609
+tier C without the doubtful alloys,17,9,"calphad without T0, random_forest",0.75,5,0,0.778,0.609
+tier C without the doubtful alloys,17,9,"empirical+calphad, logistic",0.819,5,0,0.778,0.609
 tier C without the doubtful alloys,17,9,"empirical+calphad, random_forest",0.653,5,0,0.778,0.609
 tier C without the doubtful alloys,17,9,"composition+empirical+calphad, logistic",0.889,5,0,0.778,0.609
 tier C without the doubtful alloys,17,9,"composition+empirical+calphad, random_forest",0.653,5,0,0.778,0.609
-tier C without the doubtful alloys,17,9,"calphad+scheil, logistic",0.931,5,0,0.778,0.609
-tier C without the doubtful alloys,17,9,"calphad+scheil, random_forest",0.722,5,0,0.778,0.609
+tier C without the doubtful alloys,17,9,"calphad+scheil, logistic",0.917,5,0,0.778,0.609
+tier C without the doubtful alloys,17,9,"calphad+scheil, random_forest",0.667,5,0,0.778,0.609
 tier C without the doubtful alloys,17,9,"empirical+calphad+scheil, logistic",0.889,5,0,0.778,0.609
-tier C without the doubtful alloys,17,9,"empirical+calphad+scheil, random_forest",0.639,5,0,0.778,0.609
+tier C without the doubtful alloys,17,9,"empirical+calphad+scheil, random_forest",0.625,5,0,0.778,0.609
