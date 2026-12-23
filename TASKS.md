@@ -107,8 +107,11 @@ compensate for binary errors.
     - Limitations.
     - Melting temperatures of multicomponent alloys: tested in `validation/melting/`, Section 3.6. The solidus is mostly too low (58 K on average in Nb–Ti–Zr, up to 150 K).
       Leads not read: Nb–Mo–V, Nb–Mo–W and Nb–W–Zr solidus maps (only abstracts found).
-    - First phase to solidify in Cr–Nb–Ta and Cr–Nb–V: tested in `validation/primary_phase/`, Section 3.7. Possible next step: a ternary Laves parameter for Cr–Nb–V, fitted to these fields and the isothermal sections.
+    - First phase to solidify in Cr–Nb–Ta and Cr–Nb–V: tested in `validation/primary_phase/`, Section 3.7. A ternary Laves parameter for Cr–Nb–V, fitted to the 1623 K tie-lines only, is ready as a trial (`build/crnbv_ternary/`); adoption is open.
     - Figures exist in each `build/*/` folder.
 13. **Release.**
     - Open a pull request from `claude/rhea6-sgte-database-1797526242` when ready (not opened yet).
-    - Tag a version, and archive it with a DOI (e.g. Zenodo).
+    - Zenodo: a private draft record exists, reserved DOI 10.5281/zenodo.25565130 (metadata in `.zenodo.json`; not published, no files yet). Upload and publish once the
+      database is final: a published record cannot be deleted, only followed by a new version. Leave `paper/` out of the archive until submission. Then cite the DOI in the paper.
+14. **GUI (last step, after the database is final).** A small app in which a researcher picks a composition and gets melting range, stable phases against temperature, phase
+    fractions and compositions, and a cast-alloy forecast, with the reliability notes of the paper. Built on pycalphad and `calphad_screen.py`, no licence needed.

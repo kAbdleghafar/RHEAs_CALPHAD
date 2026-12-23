@@ -46,6 +46,7 @@ solvus of alloys that contain the pairs (see
 | `build/tiw_check/` | Ti–W: five assessments against the gap and melting data of Rudy (1969) and DFT with a corrected bcc-Ti reference. Spitaler & Romaner (2025) replaces Jonsson (1996) in RHEA9. |
 | `build/mov_check/` | Mo–V: three assessments compared, and the refit to DFT and the measured melting range used in RHEA9. Includes all 36 binaries against DFT. |
 | `build/hcp_nbtivzr/` | The hcp phase reported in annealed NbTiVZr alloys: not an equilibrium phase of the metals. No hcp parameter; RHEA9 unchanged. |
+| `build/crnbv_ternary/` | Trial: a ternary C15/C14 parameter for Cr–Nb–V fitted to measured tie-lines at 1623 K, with tests on other data. Not in RHEA9. |
 | `build/vzr_ternary/` | V–Zr, Nb–V–Zr and Ti–V–Zr fitted to or taken from published ternary data (Sun 2024, Cui 2016). Adopted in RHEA9. |
 | `validation/binary_reproduction.csv` | The result: 15 binaries, 0 mismatches. |
 | `validation/equiatomic_HfMoNbTaTiZr*.csv` | Predictions for six as-cast equiatomic alloys from the literature. |

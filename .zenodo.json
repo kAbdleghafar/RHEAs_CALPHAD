@@ -1,0 +1,34 @@
+{
+  "title": "RHEA9-SGTE: an open CALPHAD database for refractory high-entropy alloys (Cr-Hf-Mo-Nb-Ta-Ti-V-W-Zr)",
+  "upload_type": "dataset",
+  "description": "<p>Open thermodynamic databases in TDB format for refractory high-entropy alloys: RHEA9-SGTE (Cr, Hf, Mo, Nb, Ta, Ti, V, W, Zr) and RHEA6-SGTE (Hf, Mo, Nb, Ta, Ti, Zr). They are built by a script from published binary assessments, mainly the SGTE collection of binary datasets (Hallstedt 2025, CC BY 4.0), with the source of every parameter recorded. The archive also holds the refits, the validation sets (as-cast and heat-treated alloys, melting temperatures, first phase to solidify) and the scripts. The databases run with pycalphad; no commercial software is needed.</p><p>Licences: databases CC BY 4.0, scripts MIT; third-party data keep the licences named in the folders.</p>",
+  "creators": [
+    {
+      "name": "Abdelghafar, Khaled",
+      "orcid": "0000-0003-3989-4382"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "CALPHAD",
+    "thermodynamic database",
+    "refractory high-entropy alloys",
+    "phase diagrams",
+    "pycalphad",
+    "TDB"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1016/j.calphad.2025.102833",
+      "relation": "isDerivedFrom",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://github.com/kAbdleghafar/ML_RHEAs",
+      "relation": "references",
+      "resource_type": "software"
+    }
+  ],
+  "version": "0.1.0"
+}

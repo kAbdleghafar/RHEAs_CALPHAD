@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use these databases, please cite them, the SGTE collection (Hallstedt 2025) and the assessments of the systems you calculate."
+title: "RHEA9-SGTE: an open CALPHAD database for refractory high-entropy alloys (Cr-Hf-Mo-Nb-Ta-Ti-V-W-Zr)"
+type: dataset
+authors:
+  - family-names: Abdelghafar
+    given-names: Khaled
+    orcid: "https://orcid.org/0000-0003-3989-4382"
+license: CC-BY-4.0
+repository-code: "https://github.com/kAbdleghafar/RHEAs_CALPHAD"
+references:
+  - type: article
+    title: "The SGTE collection of binary datasets"
+    authors:
+      - family-names: Hallstedt
+        given-names: B.
+    journal: Calphad
+    volume: 89
+    start: 102833
+    year: 2025
+    doi: 10.1016/j.calphad.2025.102833
