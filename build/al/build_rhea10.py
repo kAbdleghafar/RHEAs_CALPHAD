@@ -29,6 +29,7 @@ SELECTION = {"Al-Cr": "AlCr-15Wit", "Al-Hf": "AlHf-02Wan", "Al-Mo": "AlMo-10Cup"
              "Al-Ti": "AlTi-08Wit", "Al-V": "AlV-18Ber", "Al-W": "AlW-17Wan", "Al-Zr": "AlZr-20Lon"}
 TERNARY_CSV = os.path.join(HERE, "al_ternary_parameters.csv")
 B2_CSV = os.path.join(HERE, "b2_parameters.csv")
+AL3M5_CSV = os.path.join(HERE, "dft", "al3m5.csv")
 SHARED = {"LIQUID", "BCC_A2", "FCC_A1", "HCP_A3"}
 SKIP = {"A2_BCC", "B2_BCC"}
 # Parameters changed against the source dataset (build/al/README.md, "Al-Ta"): (dataset, phase, constituents, order): new expression
@@ -244,6 +245,28 @@ def main(base_path, sgte, out):
         n_est[p] = sum(add(p, tuple((e,) for e in c), sum(int(s) * ghser(e) for s, e in zip(ph.sublattices, c)) + EST_IM * int(sum(ph.sublattices)), "estimate (compound)")
                        for c in combos)
 
+    # Al3M5, D8_8: (Al)3(M)2(M)3 with M = Hf, Nb, Ta, Ti, Zr, from DFT (dft/al3m5.csv). The difference between the assessed and the DFT energy of Al3Zr5 (D8_m) and the
+    # entropy term of the assessment belong to Al-Zr and enter with the share of Zr. Pairs without DFT: E(a,b) = E(a,Zr) + E(Zr,b) - E(Zr,Zr).
+    n_m5 = 0
+    if os.path.exists(AL3M5_CSV):
+        q = Phase()
+        q.name = "AL3M5_D88"
+        q.model_hints = {}
+        ms = ["HF", "NB", "TA", "TI", "ZR"]
+        q.sublattices, q.constituents = (3.0, 2.0, 3.0), (frozenset([sp["AL"]]), frozenset(sp[e] for e in ms), frozenset(sp[e] for e in ms))
+        db.phases[q.name] = q
+        d = {r["cell"]: r for r in csv.DictReader(open(AL3M5_CSV))}
+        E = {(r["M_4d"].upper(), r["M_6g"].upper()): float(r["E_HSER"]) for c, r in d.items() if c.endswith("D88")}
+        k = ("AL3ZR5_D8M", ((sp["AL"],), (sp["ZR"],)), "G", 0, NONE)
+        ref = symengine.expand(params[k]["parameter"].args[0] - 3 * ghser("AL") - 5 * ghser("ZR"))      # per 8 atoms
+        off = ref - 8000 * float(d["Al3Zr5_D8m"]["E_HSER"])
+        for a in ms:
+            for b in ms:
+                e = E.get((a, b), E[a, "ZR"] + E["ZR", b] - E["ZR", "ZR"])
+                n_zr = 2 * (a == "ZR") + 3 * (b == "ZR")
+                n_m5 += add(q.name, (("AL",), (a,), (b,)), 3 * ghser("AL") + 2 * ghser(a) + 3 * ghser(b) + round(8000 * e) + symengine.Rational(n_zr, 5) * off,
+                            "DFT (this work)" if (a, b) in E else "DFT, additive (this work)")
+
     n_b2 = 0
     if os.path.exists(B2_CSV):                            # ordered bcc
         for p in ("A2_BCC", "B2_BCC"):
@@ -286,6 +309,7 @@ def main(base_path, sgte, out):
     hdr += ["$  Merged compounds (new name = source phases):"] + [f"$    {n} = {', '.join(o)}" for n, (_, o) in MERGE.items()]
     hdr += [f"$  Estimated endmembers: {', '.join(f'{p} {n}' for p, n in n_est.items() if n)}",
             f"$    Laves: 3*GHSER_i+15000 and 2*GHSER_i+GHSER_j+{EST_CROSS}; others: +{EST_IM:.0f} J per mole of atoms",
+            f"$  AL3M5_D88 (Al3Zr5 with Hf, Nb, Ta, Ti): {n_m5} endmembers from DFT (build/al/dft/al3m5.csv, this work)",
             f"$  Pure-Al endmember of ALM3_A15 from {A15_REFERENCE}; difference moved into L0(AL:AL,M) for {'; '.join(a15)}",
             f"$  B2 ordering parameters: {n_b2} (build/al/b2_parameters.csv)", f"$  Parameters of Al-Nb-Ti: {n_tern} (V.T. Witusiewicz et al., J. Alloys Compd. 472 (2009) 133-161;",
             "$    build/al/al_ternary_parameters.csv). All other ternaries with Al: Muggianu extrapolation only", "$ " + "=" * 70]
@@ -296,7 +320,7 @@ def main(base_path, sgte, out):
             c = ":".join(",".join(sorted(s.name for s in q)) for q in k[1])
             f.write(f"{k[0]},\"{c}\",{k[2]},{k[3]},{source.get(k, 'RHEA9-SGTE')}\n")
     print(f"wrote {out}: {len(db.elements) - 1} elements, {len(db.phases)} phases, {len(params)} parameters ({len(base_keys)} from RHEA9)")
-    print("estimated endmembers:", n_est, " Al-Nb-Ti:", n_tern, " B2 parameters:", n_b2, " range-only differences:", len(notes))
+    print("estimated endmembers:", n_est, " Al-Nb-Ti:", n_tern, " Al3M5:", n_m5, " B2 parameters:", n_b2, " range-only differences:", len(notes))
 
 
 if __name__ == "__main__":

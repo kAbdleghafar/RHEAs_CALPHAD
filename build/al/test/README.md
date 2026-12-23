@@ -68,3 +68,9 @@ calculated (`../dft/make_al3m5.py`, `al3m5_eval.py`). The need was seen in the t
 
 B2 parameters are added on top of the assessed bcc phases, limited by the binaries: the largest value (steps of 2 kJ/mol) that leaves every point of the binary diagram unchanged, −18 kJ/mol for both
 (`../check_b2_limit.py`; DFT alone −25 and −20). The rule was fixed before the alloys were recalculated.
+
+### Al3M5 with solubility: rule, fixed before the Ta, Ti and Hf results
+
+New phase AL3M5_D88 = (Al)3(M)2(M)3, M = Hf, Nb, Ta, Ti, Zr. Endmembers from DFT; pairs without a calculation are additive. The assessed Al3Zr5 (D8_m) is more negative than its DFT energy; that difference and
+the entropy term of the assessment belong to Al–Zr and enter with the share of Zr on the metal sites. No interaction parameters. First results (kJ/mol of atoms, fcc Al and bcc metals): Al3Zr5 D8_m −40.7,
+D8_8 −38.4 (so the tetragonal form is the stable one in the binary, as measured); Nb on 4d −37.1, Nb on 6g −13.2. Nb fits on the 4d site (25 at.%) and not on 6g; the highest measured Nb content is 22.7 at.%.
