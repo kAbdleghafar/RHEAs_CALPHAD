@@ -1,0 +1,13 @@
+AlMo0.5NbTa0.5TiZr 1673 K: measured ['AlZr', 'bcc'], calculated [('bcc', 100.0)]
+    bcc: calculated - measured {'Al': np.float64(1.2), 'Mo': np.float64(-0.1), 'Nb': np.float64(0.0), 'Ta': np.float64(0.4), 'Ti': np.float64(-1.0), 'V': np.float64(0.0), 'Zr': np.float64(-0.6)} mean absolute 0.6 at.%
+AlMo0.5NbTa0.5TiZr 1473 K: measured ['AlZr', 'bcc'], calculated [('bcc', 100.0)]
+    bcc: calculated - measured {'Al': np.float64(10.9), 'Mo': np.float64(-7.5), 'Nb': np.float64(-8.7), 'Ta': np.float64(-7.4), 'Ti': np.float64(-5.8), 'V': np.float64(0.0), 'Zr': np.float64(18.3)} mean absolute 9.8 at.%
+AlMo0.5NbTa0.5TiZr 1273 K: measured ['AlZr', 'B2', 'bcc'], calculated [('bcc', 77.35), ('AlZr', 22.65)]
+    AlZr: calculated - measured {'Al': np.float64(6.7), 'Mo': np.float64(-2.6), 'Nb': np.float64(-3.8), 'Ta': np.float64(-0.3), 'Ti': np.float64(-6.7), 'V': np.float64(0.0), 'Zr': np.float64(6.7)} mean absolute 4.5 at.%
+    bcc: calculated - measured {'Al': np.float64(4.2), 'Mo': np.float64(-4.6), 'Nb': np.float64(-4.9), 'Ta': np.float64(-5.7), 'Ti': np.float64(4.5), 'V': np.float64(0.0), 'Zr': np.float64(6.5)} mean absolute 5.1 at.%
+AlMo0.5NbTa0.5TiZr 1073 K: measured ['AlZr', 'B2', 'bcc'], calculated [('bcc', 33.15), ('bcc', 34.84), ('AlZr', 32.02)]
+AlMo0.5NbTa0.5TiZr0.5 1473 K: measured ['AlZr'] (order not known), calculated [('bcc', 100.0)]
+AlMo0.5NbTa0.5TiZr0.5 1073 K: measured ['AlZr', 'B2', 'bcc'], calculated [('SIGMA_D8B', 13.79), ('bcc', 6.78), ('bcc', 53.18), ('AlZr', 26.25)]
+Al0.5NbTa0.8Ti1.5V0.2Zr 1673 K: measured ['bcc'], calculated [('bcc', 100.0)]
+Al0.5NbTa0.8Ti1.5V0.2Zr 873 K: measured ['B2', 'bcc'], calculated [('B2', 49.29), ('bcc', 35.91), ('AlZr', 14.8)]
+correct: {'AlZr': '4 of 8', 'B2': '4 of 7', 'bcc': '7 of 7', 'whole': '1 of 7'}

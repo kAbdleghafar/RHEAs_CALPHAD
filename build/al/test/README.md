@@ -112,3 +112,14 @@ Composition of Al3Zr5 (`al3zr5_kozlik.py`), 8 of 12 alloys predicted, none wrong
 superalloys. XRD was done after cooling, so this agrees with the B2 + bcc seen there, but ordering is also predicted at 900–1100 K for alloys where XRD shows only bcc; these data cannot separate the two cases.
 
 **Freeze for the blind tests C and D:** `database/RHEA10-SGTE_trial.tdb` of this commit (1069 parameters). Checks: binaries (1 point of 1944 differs, as before), 90 random alloys without Al identical to RHEA9.
+
+## Blind results (database of commit 49f0fac, nothing adjusted)
+
+**D, superalloys** (`blind_superalloys.csv`, `blind_superalloys_score.txt`): Al–Zr phase 4 of 8, B2 4 of 7, disordered bcc 7 of 7, whole phase set **1 of 7**. The hexagonal Al3Zr5-type phase is predicted at 1273 and
+1073 K, as measured, but it dissolves 200 K or more too low: at 1473 K (about 50 % measured) and 1673 K (13 %) only bcc is calculated. At 1073 K the bcc phase splits into Al–Ti–Zr-rich and Mo–Nb–Ta-rich bcc as
+measured, but the first one is not ordered. Al0.5NbTa0.8Ti1.5V0.2Zr: right at 1673 K; B2 + bcc at 873 K as measured, with 15 % AlZr2 that is not reported.
+
+**C, annealed alloys of Borg et al.** (`blind_annealed.csv`, `blind_annealed_score.txt`): **9 of 18**. All 9 single-phase entries are right, all 9 with a second phase are wrong (Laves phases with Cr, Al–Zr compounds and
+Laves phases with Zr). This is no better than always answering "single phase".
+
+Both tests show one systematic error: **bcc is too stable against the compounds at high temperature.**
