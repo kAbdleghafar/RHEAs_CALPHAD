@@ -1,7 +1,7 @@
 """
 RHEA9 features of every alloy in data/*.csv -> data/calphad.csv (one row per alloy) and data/at_T.csv (alloy, temperature).
 
-    python calphad_features.py        (about 30 minutes on 4 cores; finished alloys are kept in data/calphad.partial.jsonl)
+    python calphad_features.py        (about 40 minutes on 4 cores; finished alloys are kept in data/calphad.partial.jsonl)
 
 data/calphad.csv  solidus, liquidus, solvus, single-bcc window, first second phase, state at 1273 K (calphad_screen.py), T0(bcc/hcp) and the Scheil
                   quantities of ../ml/ (taken from ../ml/data/scheil.csv where the alloy is there).

@@ -1,0 +1,25 @@
+test,part,n,features,MAE,R2,MAE_ridge,MAE_trees
+"strength, all temperatures",all,245,temperature,270.991,0.626,274.724,273.373
+"strength, all temperatures",all,245,composition,191.264,0.774,201.078,203.888
+"strength, all temperatures",all,245,base,155.958,0.824,167.423,163.806
+"strength, all temperatures",all,245,base + RHEA9,156.96,0.829,174.147,165.324
+"strength, all temperatures",room temperature,108,temperature,277.585,0.235,279.594,276.651
+"strength, all temperatures",room temperature,108,composition,204.873,0.478,198.678,224.157
+"strength, all temperatures",room temperature,108,base,170.682,0.573,169.658,184.664
+"strength, all temperatures",room temperature,108,base + RHEA9,176.092,0.564,186.673,182.619
+"strength, all temperatures",303-1073 K,44,temperature,320.141,-0.473,321.266,323.345
+"strength, all temperatures",303-1073 K,44,composition,198.568,0.383,205.828,224.194
+"strength, all temperatures",303-1073 K,44,base,148.802,0.641,160.04,146.614
+"strength, all temperatures",303-1073 K,44,base + RHEA9,150.344,0.592,164.614,155.746
+"strength, all temperatures",1073 K and above,93,temperature,240.079,0.103,247.048,245.923
+"strength, all temperatures",1073 K and above,93,composition,172.006,0.458,201.619,170.742
+"strength, all temperatures",1073 K and above,93,base,142.244,0.567,168.321,147.719
+"strength, all temperatures",1073 K and above,93,base + RHEA9,137.873,0.646,164.111,149.771
+"strength, room temperature only",all,108,temperature,273.349,0.233,277.199,275.515
+"strength, room temperature only",all,108,composition,204.258,0.499,207.796,218.754
+"strength, room temperature only",all,108,base,171.238,0.559,178.034,188.582
+"strength, room temperature only",all,108,base + RHEA9,178.036,0.537,193.227,182.29
+hardness,all,56,temperature,108.601,0.201,110.144,107.251
+hardness,all,56,composition,66.104,0.582,75.362,62.425
+hardness,all,56,base,55.394,0.692,56.587,61.585
+hardness,all,56,base + RHEA9,51.779,0.756,51.952,54.54

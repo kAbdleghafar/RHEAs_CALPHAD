@@ -1,0 +1,124 @@
+## strength, all temperatures, all: 245 values, 85 alloys, 48 systems; mean 955 MPa, error of guessing the mean 433
+   Maresca-Curtin, no fit   MAE  608.5   R2 -1.42
+   temperature              MAE  271.0   R2 +0.63   (ridge 274.7, trees 273.4)
+   composition              MAE  191.3   R2 +0.77   (ridge 201.1, trees 203.9)
+   base                     MAE  156.0   R2 +0.82   (ridge 167.4, trees 163.8)
+   base + RHEA9             MAE  157.0   R2 +0.83   (ridge 174.1, trees 165.3)
+   gain by RHEA9, mean of both  -1.0 MPa (95 % interval -14.9 to +12.3)
+   gain by RHEA9, ridge         -6.7 MPa (95 % interval -28.5 to +15.9)
+   gain by RHEA9, trees         -1.5 MPa (95 % interval -13.9 to +11.4)
+
+## strength, all temperatures, room temperature: 108 values, 85 alloys, 48 systems; mean 1403 MPa, error of guessing the mean 290
+   Maresca-Curtin, no fit   MAE  654.4   R2 -3.33
+   temperature              MAE  277.6   R2 +0.24   (ridge 279.6, trees 276.7)
+   composition              MAE  204.9   R2 +0.48   (ridge 198.7, trees 224.2)
+   base                     MAE  170.7   R2 +0.57   (ridge 169.7, trees 184.7)
+   base + RHEA9             MAE  176.1   R2 +0.56   (ridge 186.7, trees 182.6)
+   gain by RHEA9, mean of both  -5.4 MPa (95 % interval -26.1 to +10.8)
+   gain by RHEA9, ridge         -17.0 MPa (95 % interval -42.1 to +5.3)
+   gain by RHEA9, trees         +2.0 MPa (95 % interval -15.8 to +20.4)
+
+## strength, all temperatures, 303-1073 K: 44 values, 20 alloys, 16 systems; mean 802 MPa, error of guessing the mean 242
+   Maresca-Curtin, no fit   MAE  556.9   R2 -5.00
+   temperature              MAE  320.1   R2 -0.47   (ridge 321.3, trees 323.3)
+   composition              MAE  198.6   R2 +0.38   (ridge 205.8, trees 224.2)
+   base                     MAE  148.8   R2 +0.64   (ridge 160.0, trees 146.6)
+   base + RHEA9             MAE  150.3   R2 +0.59   (ridge 164.6, trees 155.7)
+   gain by RHEA9, mean of both  -1.5 MPa (95 % interval -23.7 to +23.1)
+   gain by RHEA9, ridge         -4.6 MPa (95 % interval -44.3 to +37.0)
+   gain by RHEA9, trees         -9.1 MPa (95 % interval -38.4 to +18.8)
+
+## strength, all temperatures, 1073 K and above: 93 values, 36 alloys, 32 systems; mean 508 MPa, error of guessing the mean 254
+   Maresca-Curtin, no fit   MAE  579.7   R2 -7.72
+   temperature              MAE  240.1   R2 +0.10   (ridge 247.0, trees 245.9)
+   composition              MAE  172.0   R2 +0.46   (ridge 201.6, trees 170.7)
+   base                     MAE  142.2   R2 +0.57   (ridge 168.3, trees 147.7)
+   base + RHEA9             MAE  137.9   R2 +0.65   (ridge 164.1, trees 149.8)
+   gain by RHEA9, mean of both  +4.4 MPa (95 % interval -22.5 to +30.9)
+   gain by RHEA9, ridge         +4.2 MPa (95 % interval -36.8 to +50.1)
+   gain by RHEA9, trees         -2.1 MPa (95 % interval -14.9 to +12.5)
+
+## strength, room temperature only, all: 108 values, 85 alloys, 48 systems; mean 1403 MPa, error of guessing the mean 290
+   Maresca-Curtin, no fit   MAE  654.4   R2 -3.33
+   temperature              MAE  273.3   R2 +0.23   (ridge 277.2, trees 275.5)
+   composition              MAE  204.3   R2 +0.50   (ridge 207.8, trees 218.8)
+   base                     MAE  171.2   R2 +0.56   (ridge 178.0, trees 188.6)
+   base + RHEA9             MAE  178.0   R2 +0.54   (ridge 193.2, trees 182.3)
+   gain by RHEA9, mean of both  -6.8 MPa (95 % interval -26.6 to +9.4)
+   gain by RHEA9, ridge         -15.2 MPa (95 % interval -32.5 to +4.1)
+   gain by RHEA9, trees         +6.3 MPa (95 % interval -11.2 to +23.7)
+
+## hardness, all: 56 values, 46 alloys, 32 systems; mean 459 HV, error of guessing the mean 112
+   temperature              MAE  108.6   R2 +0.20   (ridge 110.1, trees 107.3)
+   composition              MAE   66.1   R2 +0.58   (ridge 75.4, trees 62.4)
+   base                     MAE   55.4   R2 +0.69   (ridge 56.6, trees 61.6)
+   base + RHEA9             MAE   51.8   R2 +0.76   (ridge 52.0, trees 54.5)
+   gain by RHEA9, mean of both  +3.6 HV (95 % interval -5.7 to +13.8)
+   gain by RHEA9, ridge         +4.6 HV (95 % interval -7.7 to +17.0)
+   gain by RHEA9, trees         +7.0 HV (95 % interval -3.1 to +16.9)
+
+## External strength, compression: 16 values, 15 alloys, mean 1291; error of the training mean 752
+   Maresca-Curtin, no fit   MAE 1100.9
+   temperature              MAE  414.4   bias  -229.2
+   composition              MAE  208.2   bias  -128.1
+   base                     MAE  129.2   bias   -75.5
+   base + RHEA9             MAE  112.8   bias   -47.9
+
+## External strength, compression, new alloys: 13 values, 13 alloys, mean 1566; error of the training mean 729
+   Maresca-Curtin, no fit   MAE 1324.4
+   temperature              MAE  416.0   bias  -376.1
+   composition              MAE  218.8   bias  -191.7
+   base                     MAE  134.7   bias  -112.4
+   base + RHEA9             MAE  115.0   bias   -80.2
+
+## External strength, tension (listed only): 6 values, 2 alloys, mean 538; error of the training mean 443
+   Maresca-Curtin, no fit   MAE  333.0
+   temperature              MAE   62.9   bias   +62.9
+   composition              MAE  130.8   bias  -119.1
+   base                     MAE  105.2   bias   -90.9
+   base + RHEA9             MAE   89.5   bias   -78.9
+
+## External hardness, new alloys: 13 values, 13 alloys, mean 540; error of the training mean 134
+   temperature              MAE  158.3   bias  -118.1
+   composition              MAE  118.6   bias   -74.9
+   base                     MAE   95.3   bias   -60.0
+   base + RHEA9             MAE  101.2   bias   -66.3
+
+                                          alloy    T_K test_type  known  measured  MC_MPa   base  base + RHEA9
+          Ta0.200 Ti0.200 V0.200 W0.200 Zr0.200  298.0         C  False    1600.0  3079.0 1569.0        1388.0
+         Mo0.267 Nb0.267 Ta0.267 Ti0.133 W0.067  298.0         C  False    1128.0   851.0 1265.0        1209.0
+Cr0.091 Hf0.182 Mo0.182 Ta0.182 Ti0.182 Zr0.182  298.0         C  False    1780.0  3064.0 1600.0        1672.0
+Cr0.131 Hf0.174 Mo0.174 Ta0.174 Ti0.174 Zr0.174  298.0         C  False    1983.0  3436.0 1618.0        1706.0
+Cr0.167 Hf0.167 Mo0.167 Ta0.167 Ti0.167 Zr0.167  298.0         C  False    2003.0  3755.0 1635.0        1729.0
+Cr0.231 Hf0.154 Mo0.154 Ta0.154 Ti0.154 Zr0.154  298.0         C  False    1662.0  4293.0 1670.0        1763.0
+                        Cr0.333 Mo0.333 Nb0.333  298.0         C  False    1864.0  3411.0 1678.0        1860.0
+                Cr0.317 Mo0.317 Nb0.317 Ti0.048  298.0         C  False    1786.0  3282.0 1692.0        1735.0
+                Cr0.303 Mo0.303 Nb0.303 Ti0.091  298.0         C  False    1781.0  3161.0 1687.0        1706.0
+                Cr0.290 Mo0.290 Nb0.290 Ti0.130  298.0         C  False    1780.0  3047.0 1676.0        1681.0
+                Cr0.278 Mo0.278 Nb0.278 Ti0.167  298.0         C  False    1663.0  2935.0 1662.0        1656.0
+                 Nb0.133 Ti0.400 V0.267 Zr0.200  298.0         T  False    1034.0  1847.0 1077.0        1066.0
+                 Nb0.133 Ti0.400 V0.267 Zr0.200  873.0         T  False     783.0  1255.0  551.0         557.0
+          Cr0.244 Ta0.244 Ti0.024 V0.244 W0.244 1073.0         C  False    1140.0  2475.0 1020.0         977.0
+                        Nb0.333 Ti0.333 Zr0.333 1073.0         C   True     100.0   254.0  317.0         323.0
+                        Nb0.333 Ti0.333 Zr0.333 1273.0         C   True      75.0   189.0  143.0         145.0
+                        Nb0.332 Ta0.343 Ti0.325 1473.0         C   True     129.0     0.0   98.0         112.0
+                        Nb0.344 Ta0.346 Zr0.311 1473.0         C  False     183.0   230.0  117.0         227.0
+        Hf0.150 Nb0.400 Ta0.250 Ti0.150 Zr0.050 1173.0         T  False     392.0   202.0  334.0         343.0
+        Hf0.150 Nb0.400 Ta0.250 Ti0.150 Zr0.050 1273.0         T  False     361.0   174.0  260.0         281.0
+        Hf0.150 Nb0.400 Ta0.250 Ti0.150 Zr0.050 1273.0         T  False     354.0   174.0  260.0         281.0
+        Hf0.150 Nb0.400 Ta0.250 Ti0.150 Zr0.050 1373.0         T  False     305.0   150.0  202.0         227.0
+        Hf0.200 Nb0.200 Ta0.200 Ti0.200 Zr0.200  298.0        HV   True     336.0     NaN  379.0         358.0
+                Hf0.300 Nb0.150 Ta0.150 Zr0.400  298.0        HV  False     259.0     NaN  348.0         400.0
+                        Hf0.250 Ta0.250 Zr0.500  298.0        HV  False     586.0     NaN  319.0         403.0
+                        Hf0.375 Ta0.250 Zr0.375  298.0        HV  False     636.0     NaN  317.0         323.0
+                Hf0.450 Mo0.150 Nb0.200 Ta0.200  298.0        HV  False     490.0     NaN  451.0         373.0
+                Hf0.300 Mo0.250 Nb0.300 Ta0.150  298.0        HV  False     473.0     NaN  506.0         438.0
+                 Hf0.250 Mo0.250 Nb0.250 W0.250  298.0        HV  False     604.0     NaN  598.0         610.0
+                 Hf0.250 Mo0.250 Ta0.250 W0.250  298.0        HV  False     664.0     NaN  606.0         622.0
+                Hf0.250 Mo0.250 Nb0.250 Ta0.250  298.0        HV  False     478.0     NaN  509.0         446.0
+                 Hf0.250 Nb0.250 Ta0.250 W0.250  298.0        HV  False     543.0     NaN  524.0         560.0
+         Hf0.200 Mo0.200 Nb0.200 Ta0.200 W0.200  298.0        HV  False     590.0     NaN  590.0         571.0
+                         Hf0.333 Mo0.333 W0.333  298.0        HV  False     924.0     NaN  630.0         584.0
+                        Mo0.455 Nb0.141 Ti0.404  298.0        HV  False     450.0     NaN  441.0         442.0
+                 Mo0.250 Nb0.250 Ta0.250 W0.250  298.0        HV   True     476.0     NaN  465.0         440.0
+                         Nb0.412 Ta0.434 W0.155  298.0        HV  False     324.0     NaN  401.0         386.0

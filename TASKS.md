@@ -117,3 +117,7 @@ compensate for binary errors.
     - Optional for the paper: a short application section, the 172 front alloys of ML_RHEAs screened with RHEA9 (`results/rhea9_front/`). The other 828 were screened with RHEA6 only.
 14. **GUI: done** (`gui/`). A browser app: one alloy, a list of alloys, binary diagrams, and what was tested. Runs on the user's computer.
     - Optional: host it on Streamlit Community Cloud (needs the owner's GitHub sign-in; steps in `gui/README.md`).
+15. **Strength model: first test done** (`strength/`, a separate study, not part of the database paper).
+    - 250 compressive yield strengths of 85 alloys, rules fixed before scoring. RHEA9 features do not improve the estimate (gain −1.0 MPa, 95 % interval −14.9 to +12.3).
+    - The model with descriptors alone has an error of 156 MPa (R² 0.82) in the internal test and 129 MPa on 16 newer compression tests.
+    - Revisit only with uniform data (one laboratory, with grain size, oxygen and measured phase fractions).

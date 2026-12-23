@@ -74,6 +74,7 @@ More in [`gui/README.md`](gui/README.md).
 | `results/rhea9_front/` | The 172 front alloys screened again with RHEA9: the solvus changes by up to about 300 K, and 4 of the 13 shortlist alloys that are single bcc at 1273 K are different. |
 | `feasibility/` | How many experimentally characterised as-cast alloys open datasets provide for an ML phase classifier, by element set (6, 9, 9 + Al). See `feasibility/README.md`. |
 | `ml/` | As-cast phase classifier (single BCC vs multiphase) on 200 reliable alloys vs. CALPHAD alone, with grouped cross-validation; the T0(bcc/hcp) martensite criterion and a Scheil solidification model. See `ml/README.md`. |
+| `strength/` | Separate study: do RHEA9 phases help to predict yield strength and hardness? (Not measurably; see `strength/README.md`.) |
 | `validation/binary_diagrams.py`, `.csv` | Phase boundaries of the five binaries changed because of their mixing energy, RHEA9 and the assessment before (Fig. 2 of the paper). |
 | `validation/raptor_comparison/` | RHEA9 against RAPTOR, the other open set of databases for these elements (DFT-based), on the same 92 heat-treated entries: 82 against 73 right. |
 | `validation/melting/` | Calculated solidus and liquidus against published melting temperatures of alloys with three or more elements (Nb–Ti–Zr map, eight commercial alloys, HfNbTiVZr, MoNbTaWZr). The solidus is mostly too low, by 58 K on average in Nb–Ti–Zr. |

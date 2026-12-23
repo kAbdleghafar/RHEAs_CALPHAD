@@ -1,0 +1,28 @@
+all temperatures: 245 values, 85 alloys, 48 systems
+   descriptors                            MAE  161.2
+   descriptors + Maresca-Curtin           MAE  156.0
+   descriptors + RHEA9                    MAE  161.3
+   descriptors + Maresca-Curtin + RHEA9   MAE  157.0
+   gain from 'descriptors' to 'descriptors + Maresca-Curtin': +5.3 MPa (-1.8 to +12.2)
+   gain from 'descriptors' to 'descriptors + RHEA9': -0.1 MPa (-14.2 to +13.9)
+   gain from 'descriptors + Maresca-Curtin' to 'descriptors + Maresca-Curtin + RHEA9': -1.0 MPa (-14.0 to +11.7)
+
+room temperature: 108 values, 85 alloys, 48 systems
+   descriptors                            MAE  174.1
+   descriptors + Maresca-Curtin           MAE  171.2
+   descriptors + RHEA9                    MAE  180.8
+   descriptors + Maresca-Curtin + RHEA9   MAE  178.0
+   gain from 'descriptors' to 'descriptors + Maresca-Curtin': +2.9 MPa (-3.2 to +7.8)
+   gain from 'descriptors' to 'descriptors + RHEA9': -6.7 MPa (-32.0 to +12.7)
+   gain from 'descriptors + Maresca-Curtin' to 'descriptors + Maresca-Curtin + RHEA9': -6.8 MPa (-27.0 to +9.5)
+
+room temperature, cast alloys only: 53 values, 47 alloys, 29 systems
+   descriptors                            MAE  129.3
+   descriptors + Maresca-Curtin           MAE  125.5
+   descriptors + RHEA9                    MAE  118.4
+   descriptors + Maresca-Curtin + RHEA9   MAE  114.9
+   gain from 'descriptors' to 'descriptors + Maresca-Curtin': +3.8 MPa (-5.5 to +14.3)
+   gain from 'descriptors' to 'descriptors + RHEA9': +11.0 MPa (-16.9 to +39.0)
+   gain from 'descriptors + Maresca-Curtin' to 'descriptors + Maresca-Curtin + RHEA9': +10.6 MPa (-11.5 to +31.2)
+
+external compression tests, gain by RHEA9: +16.4 MPa (-28.8 to +52.7), 16 values, 9 systems

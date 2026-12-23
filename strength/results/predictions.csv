@@ -1,0 +1,410 @@
+alloy,system,T_K,route,test,measured,temperature,composition,base,base + RHEA9
+Hf0.200 Nb0.200 Ta0.200 Ti0.200 Zr0.200,Hf-Nb-Ta-Ti-Zr,298.2,cast,"strength, all temperatures",960.0,1358.4,1235.7,1212.0,1233.0
+Mo0.250 Nb0.250 Ti0.250 V0.250,Mo-Nb-Ti-V,298.2,cast,"strength, all temperatures",1200.0,1313.2,1404.2,1364.6,1277.8
+Nb0.250 Ta0.250 Ti0.250 V0.250,Nb-Ta-Ti-V,298.2,cast,"strength, all temperatures",1028.5,1336.1,1085.6,988.8,999.1
+Cr0.200 Mo0.100 Nb0.200 Ta0.100 Ti0.200 Zr0.200,Cr-Mo-Nb-Ta-Ti-Zr,298.2,other,"strength, all temperatures",1595.0,1123.5,1333.5,1548.2,1447.9
+Cr0.200 Mo0.100 Nb0.200 Ta0.100 Ti0.200 Zr0.200,Cr-Mo-Nb-Ta-Ti-Zr,1073.2,other,"strength, all temperatures",983.0,484.2,706.0,846.4,754.4
+Cr0.200 Mo0.100 Nb0.200 Ta0.100 Ti0.200 Zr0.200,Cr-Mo-Nb-Ta-Ti-Zr,1273.2,other,"strength, all temperatures",546.0,356.5,536.4,636.7,533.5
+Cr0.200 Mo0.100 Nb0.200 Ta0.100 Ti0.200 Zr0.200,Cr-Mo-Nb-Ta-Ti-Zr,1473.2,other,"strength, all temperatures",170.0,254.2,389.0,458.0,374.0
+Cr0.200 Nb0.200 Ti0.200 V0.200 Zr0.200,Cr-Nb-Ti-V-Zr,298.2,other,"strength, all temperatures",1298.0,1175.8,1284.4,1382.7,1502.5
+Cr0.200 Nb0.200 Ti0.200 V0.200 Zr0.200,Cr-Nb-Ti-V-Zr,873.2,other,"strength, all temperatures",1230.0,719.7,758.4,831.6,921.6
+Cr0.200 Nb0.200 Ti0.200 V0.200 Zr0.200,Cr-Nb-Ti-V-Zr,1073.2,other,"strength, all temperatures",615.0,518.5,507.9,544.8,620.4
+Cr0.200 Nb0.200 Ti0.200 V0.200 Zr0.200,Cr-Nb-Ti-V-Zr,1273.2,other,"strength, all temperatures",259.0,373.1,333.4,329.8,390.4
+Cr0.250 Nb0.250 Ti0.250 Zr0.250,Cr-Nb-Ti-Zr,298.2,other,"strength, all temperatures",1260.0,1168.9,1272.9,1321.8,1317.4
+Cr0.250 Nb0.250 Ti0.250 Zr0.250,Cr-Nb-Ti-Zr,873.2,other,"strength, all temperatures",1035.0,748.8,850.4,860.2,857.2
+Cr0.250 Nb0.250 Ti0.250 Zr0.250,Cr-Nb-Ti-Zr,1073.2,other,"strength, all temperatures",300.0,556.7,680.3,627.2,622.7
+Cr0.250 Nb0.250 Ti0.250 Zr0.250,Cr-Nb-Ti-Zr,1273.2,other,"strength, all temperatures",115.0,411.7,522.6,418.4,393.8
+Nb0.200 Ti0.200 V0.400 Zr0.200,Nb-Ti-V-Zr,298.2,other,"strength, all temperatures",918.0,1230.9,1269.8,1223.5,1340.8
+Nb0.200 Ti0.200 V0.400 Zr0.200,Nb-Ti-V-Zr,873.2,other,"strength, all temperatures",571.0,812.9,797.1,697.2,730.0
+Nb0.200 Ti0.200 V0.400 Zr0.200,Nb-Ti-V-Zr,1073.2,other,"strength, all temperatures",240.0,607.1,569.0,432.6,476.4
+Nb0.200 Ti0.200 V0.400 Zr0.200,Nb-Ti-V-Zr,1273.2,other,"strength, all temperatures",72.0,421.4,386.3,182.9,216.1
+Nb0.250 Ti0.250 V0.250 Zr0.250,Nb-Ti-V-Zr,298.2,other,"strength, all temperatures",1105.0,1230.9,1168.9,1163.1,1104.6
+Nb0.250 Ti0.250 V0.250 Zr0.250,Nb-Ti-V-Zr,873.2,other,"strength, all temperatures",834.0,812.9,707.7,658.7,572.1
+Nb0.250 Ti0.250 V0.250 Zr0.250,Nb-Ti-V-Zr,1073.2,other,"strength, all temperatures",187.0,607.1,470.8,320.5,240.0
+Nb0.250 Ti0.250 V0.250 Zr0.250,Nb-Ti-V-Zr,1273.2,other,"strength, all temperatures",58.0,421.4,312.3,165.2,109.1
+Hf0.125 Mo0.125 Nb0.250 Ti0.250 Zr0.250,Hf-Mo-Nb-Ti-Zr,298.2,cast,"strength, all temperatures",1163.0,1318.6,1366.5,1319.7,1286.6
+Hf0.190 Mo0.048 Nb0.190 Ta0.190 Ti0.190 Zr0.190,Hf-Mo-Nb-Ta-Ti-Zr,298.2,cast,"strength, all temperatures",1112.0,1308.4,1230.8,1233.1,1437.4
+Hf0.182 Mo0.091 Nb0.182 Ta0.182 Ti0.182 Zr0.182,Hf-Mo-Nb-Ta-Ti-Zr,298.2,cast,"strength, all temperatures",1317.0,1308.4,1331.1,1317.4,1495.0
+Hf0.174 Mo0.130 Nb0.174 Ta0.174 Ti0.174 Zr0.174,Hf-Mo-Nb-Ta-Ti-Zr,298.2,cast,"strength, all temperatures",1373.0,1308.4,1396.1,1382.3,1530.1
+Hf0.167 Mo0.167 Nb0.167 Ta0.167 Ti0.167 Zr0.167,Hf-Mo-Nb-Ta-Ti-Zr,298.2,cast,"strength, all temperatures",1512.0,1308.4,1449.5,1459.3,1560.2
+Hf0.167 Mo0.167 Nb0.167 Ta0.167 Ti0.167 Zr0.167,Hf-Mo-Nb-Ta-Ti-Zr,1073.2,cast,"strength, all temperatures",1007.0,668.7,817.0,842.1,930.7
+Hf0.167 Mo0.167 Nb0.167 Ta0.167 Ti0.167 Zr0.167,Hf-Mo-Nb-Ta-Ti-Zr,1273.2,cast,"strength, all temperatures",814.0,575.4,666.7,688.7,775.9
+Hf0.167 Mo0.167 Nb0.167 Ta0.167 Ti0.167 Zr0.167,Hf-Mo-Nb-Ta-Ti-Zr,1473.2,cast,"strength, all temperatures",556.0,455.6,491.8,437.7,389.0
+Hf0.200 Mo0.200 Ta0.200 Ti0.200 Zr0.200,Hf-Mo-Ta-Ti-Zr,298.2,cast,"strength, all temperatures",1600.0,1310.8,1458.7,1477.9,1510.6
+Hf0.200 Mo0.200 Ta0.200 Ti0.200 Zr0.200,Hf-Mo-Ta-Ti-Zr,1073.2,cast,"strength, all temperatures",1045.0,676.0,889.5,810.1,892.2
+Hf0.200 Mo0.200 Ta0.200 Ti0.200 Zr0.200,Hf-Mo-Ta-Ti-Zr,1273.2,cast,"strength, all temperatures",855.0,578.8,754.8,653.9,733.3
+Hf0.200 Mo0.200 Ta0.200 Ti0.200 Zr0.200,Hf-Mo-Ta-Ti-Zr,1473.2,cast,"strength, all temperatures",404.0,467.8,585.7,390.7,452.7
+Hf0.200 Mo0.200 Nb0.200 Ti0.200 Zr0.200,Hf-Mo-Nb-Ti-Zr,298.2,anneal,"strength, all temperatures",1575.0,1369.4,1488.4,1416.6,1408.1
+Hf0.200 Mo0.200 Nb0.200 Ti0.200 Zr0.200,Hf-Mo-Nb-Ti-Zr,1073.2,anneal,"strength, all temperatures",825.0,786.0,864.4,815.4,825.4
+Hf0.200 Mo0.200 Nb0.200 Ti0.200 Zr0.200,Hf-Mo-Nb-Ti-Zr,1273.2,anneal,"strength, all temperatures",635.0,654.8,717.8,626.7,653.8
+Hf0.200 Mo0.200 Nb0.200 Ti0.200 Zr0.200,Hf-Mo-Nb-Ti-Zr,1473.2,anneal,"strength, all temperatures",187.0,534.7,566.4,360.2,393.5
+Hf0.200 Mo0.200 Nb0.200 Ti0.200 Zr0.200,Hf-Mo-Nb-Ti-Zr,298.2,cast,"strength, all temperatures",1719.0,1318.6,1528.6,1460.9,1421.7
+Hf0.200 Nb0.200 Ta0.200 Ti0.200 Zr0.200,Hf-Nb-Ta-Ti-Zr,298.2,other,"strength, all temperatures",929.0,1228.5,1162.5,1160.3,1210.7
+Hf0.200 Nb0.200 Ta0.200 Ti0.200 Zr0.200,Hf-Nb-Ta-Ti-Zr,673.2,other,"strength, all temperatures",790.0,923.0,781.9,775.8,870.2
+Hf0.200 Nb0.200 Ta0.200 Ti0.200 Zr0.200,Hf-Nb-Ta-Ti-Zr,873.2,other,"strength, all temperatures",675.0,815.0,629.0,627.9,734.0
+Hf0.200 Nb0.200 Ta0.200 Ti0.200 Zr0.200,Hf-Nb-Ta-Ti-Zr,1073.2,other,"strength, all temperatures",535.0,543.3,442.1,433.9,549.3
+Hf0.200 Nb0.200 Ta0.200 Ti0.200 Zr0.200,Hf-Nb-Ta-Ti-Zr,1273.2,other,"strength, all temperatures",295.0,389.9,288.5,292.3,404.6
+Hf0.200 Nb0.200 Ta0.200 Ti0.200 Zr0.200,Hf-Nb-Ta-Ti-Zr,1473.2,other,"strength, all temperatures",92.0,275.3,171.2,166.1,275.8
+Mo0.250 Nb0.250 Ta0.250 V0.250,Mo-Nb-Ta-V,298.2,anneal,"strength, all temperatures",1525.0,1351.0,1415.5,1286.7,1309.5
+Mo0.200 Nb0.200 Ta0.200 V0.200 W0.200,Mo-Nb-Ta-V-W,298.2,cast,"strength, all temperatures",1246.0,1308.2,1477.4,1435.5,1469.4
+Mo0.200 Nb0.200 Ta0.200 V0.200 W0.200,Mo-Nb-Ta-V-W,873.2,cast,"strength, all temperatures",862.0,775.5,957.5,925.2,964.9
+Mo0.200 Nb0.200 Ta0.200 V0.200 W0.200,Mo-Nb-Ta-V-W,1073.2,cast,"strength, all temperatures",846.0,662.2,838.8,825.8,880.8
+Mo0.200 Nb0.200 Ta0.200 V0.200 W0.200,Mo-Nb-Ta-V-W,1273.2,cast,"strength, all temperatures",842.0,564.5,725.3,718.2,788.1
+Mo0.200 Nb0.200 Ta0.200 V0.200 W0.200,Mo-Nb-Ta-V-W,1473.2,cast,"strength, all temperatures",735.0,443.2,607.4,567.5,628.7
+Mo0.200 Nb0.200 Ta0.200 V0.200 W0.200,Mo-Nb-Ta-V-W,1673.2,cast,"strength, all temperatures",656.0,333.4,487.7,449.1,529.4
+Mo0.200 Nb0.200 Ta0.200 V0.200 W0.200,Mo-Nb-Ta-V-W,1873.2,cast,"strength, all temperatures",477.0,253.6,405.4,345.3,431.0
+Mo0.250 Nb0.250 Ta0.250 W0.250,Mo-Nb-Ta-W,298.2,cast,"strength, all temperatures",1027.0,1315.9,1500.5,1303.5,1361.5
+Mo0.250 Nb0.250 Ta0.250 W0.250,Mo-Nb-Ta-W,873.2,cast,"strength, all temperatures",561.0,805.4,1041.1,883.6,954.8
+Mo0.250 Nb0.250 Ta0.250 W0.250,Mo-Nb-Ta-W,1073.2,cast,"strength, all temperatures",552.0,692.0,940.3,786.1,868.4
+Mo0.250 Nb0.250 Ta0.250 W0.250,Mo-Nb-Ta-W,1273.2,cast,"strength, all temperatures",548.0,593.5,836.8,663.5,749.3
+Mo0.250 Nb0.250 Ta0.250 W0.250,Mo-Nb-Ta-W,1473.2,cast,"strength, all temperatures",506.0,475.4,714.9,582.2,673.8
+Mo0.250 Nb0.250 Ta0.250 W0.250,Mo-Nb-Ta-W,1673.2,cast,"strength, all temperatures",421.0,374.2,591.5,495.0,597.0
+Mo0.250 Nb0.250 Ta0.250 W0.250,Mo-Nb-Ta-W,1873.2,cast,"strength, all temperatures",405.0,295.2,507.2,390.0,505.4
+Mo0.070 Nb0.233 Ti0.233 V0.233 Zr0.233,Mo-Nb-Ti-V-Zr,298.2,anneal,"strength, all temperatures",1289.0,1282.1,1218.2,1322.7,1251.9
+Mo0.111 Nb0.222 Ti0.222 V0.222 Zr0.222,Mo-Nb-Ti-V-Zr,298.2,anneal,"strength, all temperatures",1473.0,1282.1,1280.4,1398.9,1408.1
+Mo0.149 Nb0.213 Ti0.213 V0.213 Zr0.213,Mo-Nb-Ti-V-Zr,298.2,anneal,"strength, all temperatures",1706.0,1282.1,1329.6,1447.2,1479.9
+Mo0.245 Nb0.189 Ti0.189 V0.189 Zr0.189,Mo-Nb-Ti-V-Zr,298.2,anneal,"strength, all temperatures",1496.0,1282.1,1420.2,1546.7,1641.1
+Mo0.273 Nb0.182 Ti0.182 V0.182 Zr0.182,Mo-Nb-Ti-V-Zr,298.2,anneal,"strength, all temperatures",1603.0,1282.1,1445.0,1568.3,1682.3
+Mo0.298 Nb0.175 Ti0.175 V0.175 Zr0.175,Mo-Nb-Ti-V-Zr,298.2,anneal,"strength, all temperatures",1645.0,1282.1,1468.6,1585.0,1710.3
+Mo0.333 Nb0.167 Ti0.167 V0.167 Zr0.167,Mo-Nb-Ti-V-Zr,298.2,anneal,"strength, all temperatures",1765.0,1282.1,1501.1,1598.9,1733.3
+Mo0.200 Nb0.200 Ti0.200 V0.200 Zr0.200,Mo-Nb-Ti-V-Zr,298.2,anneal,"strength, all temperatures",1779.0,1282.1,1385.3,1502.6,1568.1
+Mo0.233 Nb0.233 Ti0.233 V0.070 Zr0.233,Mo-Nb-Ti-V-Zr,298.2,anneal,"strength, all temperatures",1455.0,1282.1,1361.7,1491.9,1577.9
+Mo0.029 Nb0.294 Ti0.294 V0.088 Zr0.294,Mo-Nb-Ti-V-Zr,298.2,anneal,"strength, all temperatures",932.0,1282.1,1057.5,1145.5,1128.8
+Mo0.083 Nb0.278 Ti0.278 V0.083 Zr0.278,Mo-Nb-Ti-V-Zr,298.2,anneal,"strength, all temperatures",1312.0,1282.1,1156.9,1264.1,1275.3
+Mo0.132 Nb0.263 Ti0.263 V0.079 Zr0.263,Mo-Nb-Ti-V-Zr,298.2,anneal,"strength, all temperatures",1301.0,1282.1,1234.7,1353.5,1390.6
+Mo0.175 Nb0.250 Ti0.250 V0.075 Zr0.250,Mo-Nb-Ti-V-Zr,298.2,anneal,"strength, all temperatures",1436.0,1282.1,1299.2,1422.8,1512.2
+Mo0.283 Nb0.217 Ti0.217 V0.065 Zr0.217,Mo-Nb-Ti-V-Zr,298.2,anneal,"strength, all temperatures",1603.0,1282.1,1412.1,1533.7,1616.6
+Mo0.312 Nb0.208 Ti0.208 V0.062 Zr0.208,Mo-Nb-Ti-V-Zr,298.2,anneal,"strength, all temperatures",1576.0,1282.1,1440.5,1548.8,1635.9
+Nb0.303 Ti0.303 V0.091 Zr0.303,Nb-Ti-V-Zr,298.2,anneal,"strength, all temperatures",866.0,1392.7,1092.1,1081.6,1027.2
+Nb0.250 Ti0.250 V0.250 Zr0.250,Nb-Ti-V-Zr,298.2,anneal,"strength, all temperatures",1104.0,1392.7,1233.4,1183.9,1098.7
+Mo0.235 Nb0.235 Ti0.235 V0.059 Zr0.235,Mo-Nb-Ti-V-Zr,298.2,cast,"strength, all temperatures",1776.0,1267.8,1414.6,1527.0,1588.4
+Mo0.222 Nb0.222 Ti0.222 V0.111 Zr0.222,Mo-Nb-Ti-V-Zr,298.2,cast,"strength, all temperatures",1647.0,1267.8,1421.9,1532.2,1616.1
+Mo0.211 Nb0.211 Ti0.211 V0.158 Zr0.211,Mo-Nb-Ti-V-Zr,298.2,cast,"strength, all temperatures",1708.0,1267.8,1431.3,1532.7,1604.9
+Mo0.200 Nb0.200 Ti0.200 V0.200 Zr0.200,Mo-Nb-Ti-V-Zr,298.2,cast,"strength, all temperatures",1786.0,1267.8,1438.0,1530.4,1579.9
+Mo0.182 Nb0.182 Ti0.182 V0.273 Zr0.182,Mo-Nb-Ti-V-Zr,298.2,cast,"strength, all temperatures",1735.0,1267.8,1429.7,1522.4,1534.9
+Mo0.167 Nb0.167 Ti0.167 V0.333 Zr0.167,Mo-Nb-Ti-V-Zr,298.2,cast,"strength, all temperatures",1538.0,1267.8,1436.3,1510.1,1486.9
+Mo0.143 Nb0.143 Ti0.143 V0.429 Zr0.143,Mo-Nb-Ti-V-Zr,298.2,cast,"strength, all temperatures",1418.0,1267.8,1425.8,1487.4,1416.5
+Mo0.250 Nb0.250 Ti0.250 Zr0.250,Mo-Nb-Ti-Zr,298.2,cast,"strength, all temperatures",1592.0,1307.4,1461.7,1509.1,1531.3
+Cr0.200 Hf0.200 Nb0.200 Ti0.200 Zr0.200,Cr-Hf-Nb-Ti-Zr,298.2,anneal,"strength, all temperatures",1374.0,1351.5,1308.1,1287.8,1335.1
+Cr0.200 Hf0.200 Nb0.200 Ti0.200 Zr0.200,Cr-Hf-Nb-Ti-Zr,298.2,cast,"strength, all temperatures",1375.0,1304.9,1291.7,1302.3,1350.8
+Hf0.200 Nb0.200 Ti0.200 V0.200 Zr0.200,Hf-Nb-Ti-V-Zr,298.2,anneal,"strength, all temperatures",1148.5,1369.2,1246.2,1185.7,1156.6
+Hf0.200 Nb0.200 Ti0.200 V0.200 Zr0.200,Hf-Nb-Ti-V-Zr,298.2,cast,"strength, all temperatures",1170.0,1345.3,1226.1,1200.0,1174.6
+Cr0.240 Ta0.240 Ti0.041 V0.240 W0.240,Cr-Ta-Ti-V-W,298.2,powder,"strength, all temperatures",2034.0,2075.0,2074.5,2392.0,2417.0
+Cr0.240 Ta0.240 Ti0.041 V0.240 W0.240,Cr-Ta-Ti-V-W,1473.2,powder,"strength, all temperatures",750.0,1229.7,1251.1,1331.5,1203.5
+Cr0.233 Ta0.233 Ti0.070 V0.233 W0.233,Cr-Ta-Ti-V-W,298.2,powder,"strength, all temperatures",2050.0,2075.0,2062.5,2390.3,2387.7
+Cr0.233 Ta0.233 Ti0.070 V0.233 W0.233,Cr-Ta-Ti-V-W,1473.2,powder,"strength, all temperatures",586.0,1229.7,1236.5,1315.3,1166.7
+Cr0.250 Ta0.250 V0.250 W0.250,Cr-Ta-V-W,298.2,powder,"strength, all temperatures",2327.0,2032.5,2027.6,2154.7,2233.4
+Cr0.250 Ta0.250 V0.250 W0.250,Cr-Ta-V-W,1473.2,powder,"strength, all temperatures",979.0,916.1,1000.3,1021.7,1013.0
+Hf0.080 Nb0.307 Ta0.307 Ti0.178 Zr0.128,Hf-Nb-Ta-Ti-Zr,333.2,cast,"strength, all temperatures",795.0,1319.1,1110.8,1114.0,1176.7
+Hf0.080 Nb0.307 Ta0.307 Ti0.178 Zr0.128,Hf-Nb-Ta-Ti-Zr,373.2,cast,"strength, all temperatures",765.0,1270.8,1064.4,1063.0,1133.7
+Hf0.080 Nb0.307 Ta0.307 Ti0.178 Zr0.128,Hf-Nb-Ta-Ti-Zr,473.2,cast,"strength, all temperatures",650.0,1165.6,952.7,947.4,1015.4
+Hf0.080 Nb0.307 Ta0.307 Ti0.178 Zr0.128,Hf-Nb-Ta-Ti-Zr,573.2,cast,"strength, all temperatures",590.0,1068.2,867.8,866.5,924.7
+Hf0.080 Nb0.307 Ta0.307 Ti0.178 Zr0.128,Hf-Nb-Ta-Ti-Zr,298.2,cast,"strength, all temperatures",845.0,1358.4,1152.7,1164.9,1212.5
+Hf0.150 Nb0.200 Ta0.100 Ti0.300 Zr0.250,Hf-Nb-Ta-Ti-Zr,345.2,wrought,"strength, all temperatures",1020.0,693.6,833.3,915.8,961.6
+Hf0.150 Nb0.200 Ta0.100 Ti0.300 Zr0.250,Hf-Nb-Ta-Ti-Zr,298.2,wrought,"strength, all temperatures",1100.0,738.1,878.6,972.2,1003.2
+Hf0.250 Mo0.125 Nb0.250 Ti0.250 V0.125,Hf-Mo-Nb-Ti-V,1273.2,cast,"strength, all temperatures",368.0,610.1,520.8,509.9,500.3
+Hf0.250 Mo0.125 Nb0.250 Ti0.250 V0.125,Hf-Mo-Nb-Ti-V,1473.2,cast,"strength, all temperatures",60.0,494.8,384.5,318.0,317.3
+Hf0.250 Mo0.125 Nb0.250 Ti0.250 V0.125,Hf-Mo-Nb-Ti-V,298.2,cast,"strength, all temperatures",1260.0,1315.5,1266.6,1444.6,1333.6
+Mo0.250 Ta0.250 Ti0.250 V0.250,Mo-Ta-Ti-V,298.2,cast,"strength, all temperatures",1221.0,1311.0,1417.6,1342.6,1310.7
+Hf0.250 Nb0.250 Ta0.250 Zr0.250,Hf-Nb-Ta-Zr,298.2,anneal,"strength, all temperatures",2060.0,1323.5,1129.6,901.2,1056.4
+Hf0.250 Nb0.250 Ta0.250 Zr0.250,Hf-Nb-Ta-Zr,298.2,cast,"strength, all temperatures",1315.0,1309.0,1167.4,954.9,1096.5
+Mo0.235 Nb0.235 Ta0.235 Ti0.059 W0.235,Mo-Nb-Ta-Ti-W,298.2,cast,"strength, all temperatures",1109.0,1316.6,1374.5,1240.9,1240.7
+Mo0.222 Nb0.222 Ta0.222 Ti0.111 W0.222,Mo-Nb-Ta-Ti-W,298.2,cast,"strength, all temperatures",1211.0,1316.6,1363.0,1257.4,1247.7
+Mo0.211 Nb0.211 Ta0.211 Ti0.158 W0.211,Mo-Nb-Ta-Ti-W,298.2,cast,"strength, all temperatures",1304.0,1316.6,1350.7,1262.2,1275.0
+Mo0.200 Nb0.200 Ta0.200 Ti0.200 W0.200,Mo-Nb-Ta-Ti-W,298.2,cast,"strength, all temperatures",1399.0,1316.6,1332.0,1262.9,1252.2
+Mo0.200 Nb0.200 Ta0.200 Ti0.200 V0.200,Mo-Nb-Ta-Ti-V,298.2,cast,"strength, all temperatures",1400.0,1311.8,1329.4,1328.8,1279.6
+Mo0.167 Nb0.167 Ta0.167 Ti0.167 V0.167 W0.167,Mo-Nb-Ta-Ti-V-W,873.2,cast,"strength, all temperatures",973.0,787.2,849.7,922.2,915.8
+Mo0.167 Nb0.167 Ta0.167 Ti0.167 V0.167 W0.167,Mo-Nb-Ta-Ti-V-W,1073.2,cast,"strength, all temperatures",791.3,694.3,745.9,832.2,831.2
+Mo0.167 Nb0.167 Ta0.167 Ti0.167 V0.167 W0.167,Mo-Nb-Ta-Ti-V-W,1273.2,cast,"strength, all temperatures",752.9,594.4,623.0,680.6,684.1
+Mo0.167 Nb0.167 Ta0.167 Ti0.167 V0.167 W0.167,Mo-Nb-Ta-Ti-V-W,1473.2,cast,"strength, all temperatures",659.0,463.7,497.2,579.5,592.1
+Mo0.167 Nb0.167 Ta0.167 Ti0.167 V0.167 W0.167,Mo-Nb-Ta-Ti-V-W,298.2,cast,"strength, all temperatures",1515.0,1313.8,1358.4,1426.2,1415.0
+Mo0.200 Nb0.200 Ta0.200 Ti0.200 W0.200,Mo-Nb-Ta-Ti-W,873.2,cast,"strength, all temperatures",689.0,792.0,855.1,833.9,821.5
+Mo0.200 Nb0.200 Ta0.200 Ti0.200 W0.200,Mo-Nb-Ta-Ti-W,1073.2,cast,"strength, all temperatures",674.0,679.0,754.5,714.5,702.6
+Mo0.200 Nb0.200 Ta0.200 Ti0.200 W0.200,Mo-Nb-Ta-Ti-W,1273.2,cast,"strength, all temperatures",620.0,586.2,635.5,628.6,623.9
+Mo0.200 Nb0.200 Ta0.200 Ti0.200 W0.200,Mo-Nb-Ta-Ti-W,1473.2,cast,"strength, all temperatures",586.0,463.0,500.7,543.2,550.5
+Mo0.200 Nb0.200 Ta0.200 Ti0.200 Zr0.200,Mo-Nb-Ta-Ti-Zr,298.2,cast,"strength, all temperatures",1382.5,1311.8,1450.9,1469.4,1489.7
+Mo0.200 Nb0.200 Ta0.200 Ti0.200 Zr0.200,Mo-Nb-Ta-Ti-Zr,298.2,anneal,"strength, all temperatures",1100.0,1362.6,1432.5,1452.9,1492.8
+Mo0.200 Nb0.200 Ta0.200 V0.200 W0.200,Mo-Nb-Ta-V-W,298.2,powder,"strength, all temperatures",2612.0,2026.6,2072.4,1912.0,1719.8
+Nb0.200 Ta0.200 Ti0.200 V0.200 W0.200,Nb-Ta-Ti-V-W,298.2,cast,"strength, all temperatures",1420.0,1311.9,1164.9,1357.4,1301.1
+Nb0.250 Ta0.250 V0.250 W0.250,Nb-Ta-V-W,298.2,cast,"strength, all temperatures",1530.0,1305.8,1266.2,1285.4,1338.2
+Nb0.250 Ta0.250 Ti0.250 V0.250,Nb-Ta-Ti-V,298.2,powder,"strength, all temperatures",1308.0,2152.1,1778.9,1580.9,1549.8
+Cr0.167 Mo0.167 Nb0.167 Ta0.167 V0.167 W0.167,Cr-Mo-Nb-Ta-V-W,298.2,powder,"strength, all temperatures",3410.0,1970.7,2144.7,2167.1,2156.9
+Hf0.250 Mo0.125 Nb0.250 Ti0.250 V0.125,Hf-Mo-Nb-Ti-V,296.2,cast,"strength, all temperatures",1260.0,1362.9,1267.9,1445.6,1334.7
+Hf0.167 Mo0.167 Nb0.167 Ta0.167 Ti0.167 Zr0.167,Hf-Mo-Nb-Ta-Ti-Zr,296.2,cast,"strength, all temperatures",1512.0,1339.0,1450.5,1459.6,1560.8
+Hf0.200 Mo0.200 Nb0.200 Ti0.200 Zr0.200,Hf-Mo-Nb-Ti-Zr,296.2,cast,"strength, all temperatures",1575.0,1347.0,1529.2,1463.4,1422.6
+Hf0.200 Mo0.200 Ta0.200 Ti0.200 Zr0.200,Hf-Mo-Ta-Ti-Zr,296.2,cast,"strength, all temperatures",1600.0,1336.2,1461.2,1477.3,1512.4
+Hf0.200 Nb0.200 Ta0.200 Ti0.200 Zr0.200,Hf-Nb-Ta-Ti-Zr,296.2,other,"strength, all temperatures",929.0,1247.5,1177.1,1154.5,1207.8
+Mo0.167 Nb0.167 Ta0.167 Ti0.167 V0.167 W0.167,Mo-Nb-Ta-Ti-V-W,296.2,cast,"strength, all temperatures",1515.0,1346.9,1358.5,1424.4,1413.6
+Mo0.200 Nb0.200 Ta0.200 Ti0.200 W0.200,Mo-Nb-Ta-Ti-W,296.2,cast,"strength, all temperatures",1343.0,1355.8,1333.8,1261.0,1251.1
+Mo0.200 Nb0.200 Ta0.200 V0.200 W0.200,Mo-Nb-Ta-V-W,296.2,other,"strength, all temperatures",1246.0,1195.3,1419.3,1397.8,1464.9
+Mo0.250 Nb0.250 Ta0.250 W0.250,Mo-Nb-Ta-W,296.2,other,"strength, all temperatures",996.0,1206.9,1479.9,1279.0,1372.7
+Mo0.333 Nb0.333 Ti0.333,Mo-Nb-Ti,296.2,other,"strength, all temperatures",1100.0,1190.3,1228.4,1135.3,1078.4
+Nb0.303 Ta0.091 Ti0.303 Zr0.303,Nb-Ta-Ti-Zr,296.2,other,"strength, all temperatures",882.0,1223.3,978.3,1011.5,980.5
+Nb0.333 Ti0.333 Zr0.333,Nb-Ti-Zr,296.2,other,"strength, all temperatures",975.0,1242.8,931.0,907.0,880.3
+Cr0.500 Nb0.167 Ti0.167 Zr0.167,Cr-Nb-Ti-Zr,296.2,other,"strength, all temperatures",1576.0,1170.9,1485.1,1555.4,1271.7
+Cr0.200 Mo0.100 Nb0.200 Ta0.100 Ti0.200 Zr0.200,Cr-Mo-Nb-Ta-Ti-Zr,296.2,other,"strength, all temperatures",1595.0,1152.0,1339.3,1550.7,1452.3
+Mo0.200 Nb0.200 Ti0.200 V0.200 Zr0.200,Mo-Nb-Ti-V-Zr,296.2,other,"strength, all temperatures",1706.0,1147.1,1360.6,1505.1,1585.9
+Nb0.200 Ta0.200 Ti0.200 V0.200 Zr0.200,Nb-Ta-Ti-V-Zr,296.2,other,"strength, all temperatures",1395.0,1200.0,1082.6,1144.1,1131.2
+Hf0.200 Mo0.200 Nb0.200 Ti0.200 Zr0.200,Hf-Mo-Nb-Ti-Zr,1273.2,cast,"strength, all temperatures",678.0,596.2,654.9,634.7,658.8
+Mo0.200 Nb0.200 Ta0.200 V0.200 W0.200,Mo-Nb-Ta-V-W,1273.2,other,"strength, all temperatures",842.0,346.1,630.5,678.1,781.2
+Mo0.250 Nb0.250 Ta0.250 W0.250,Mo-Nb-Ta-W,1273.2,other,"strength, all temperatures",548.0,365.2,792.6,632.5,743.2
+Mo0.333 Nb0.333 Ti0.333,Mo-Nb-Ti,1273.2,other,"strength, all temperatures",504.0,355.3,475.3,446.4,434.6
+Nb0.303 Ta0.091 Ti0.303 Zr0.303,Nb-Ta-Ti-Zr,1273.2,other,"strength, all temperatures",274.0,392.5,180.4,147.7,172.4
+Nb0.333 Ti0.333 Zr0.333,Nb-Ti-Zr,1273.2,other,"strength, all temperatures",141.0,401.4,174.1,98.7,108.4
+Cr0.500 Nb0.167 Ti0.167 Zr0.167,Cr-Nb-Ti-Zr,1273.2,other,"strength, all temperatures",139.0,411.7,729.1,718.1,415.7
+Mo0.200 Nb0.200 Ti0.200 V0.200 Zr0.200,Mo-Nb-Ti-V-Zr,1273.2,other,"strength, all temperatures",467.0,374.6,573.1,630.8,715.6
+Nb0.200 Ta0.200 Ti0.200 V0.200 Zr0.200,Nb-Ta-Ti-V-Zr,1273.2,other,"strength, all temperatures",190.0,392.6,296.0,266.2,220.6
+Hf0.200 Mo0.200 Nb0.200 Ti0.200 Zr0.200,Hf-Mo-Nb-Ti-Zr,1473.2,cast,"strength, all temperatures",244.0,485.4,488.0,361.0,396.9
+Mo0.200 Nb0.200 Ta0.200 V0.200 W0.200,Mo-Nb-Ta-V-W,1473.2,other,"strength, all temperatures",735.0,227.1,506.7,523.8,621.5
+Mo0.250 Nb0.250 Ta0.250 W0.250,Mo-Nb-Ta-W,1473.2,other,"strength, all temperatures",506.0,245.8,678.7,553.3,669.6
+Mo0.333 Nb0.333 Ti0.333,Mo-Nb-Ti,1473.2,other,"strength, all temperatures",324.0,241.8,322.5,304.9,333.2
+Nb0.303 Ta0.091 Ti0.303 Zr0.303,Nb-Ta-Ti-Zr,1473.2,other,"strength, all temperatures",102.0,285.6,97.8,68.2,70.8
+Nb0.333 Ti0.333 Zr0.333,Nb-Ti-Zr,1473.2,other,"strength, all temperatures",61.0,284.5,98.8,74.4,70.2
+Cr0.500 Nb0.167 Ti0.167 Zr0.167,Cr-Nb-Ti-Zr,1473.2,other,"strength, all temperatures",32.0,298.2,608.0,595.7,322.9
+Mo0.200 Nb0.200 Ti0.200 V0.200 Zr0.200,Mo-Nb-Ti-V-Zr,1473.2,other,"strength, all temperatures",116.0,274.8,394.0,374.9,425.6
+Nb0.200 Ta0.200 Ti0.200 V0.200 Zr0.200,Nb-Ta-Ti-V-Zr,1473.2,other,"strength, all temperatures",78.0,276.2,179.5,121.8,106.8
+Cr0.120 Mo0.200 Nb0.420 Ta0.010 Ti0.130 V0.120,Cr-Mo-Nb-Ta-Ti-V,298.2,powder,"strength, all temperatures",2680.0,2037.4,1973.5,1928.8,2018.8
+Hf0.167 Nb0.167 Ta0.167 Ti0.167 W0.167 Zr0.167,Hf-Nb-Ta-Ti-W-Zr,298.2,cast,"strength, all temperatures",1550.0,1307.2,1173.7,1507.2,1440.7
+Hf0.143 Mo0.143 Nb0.143 Ta0.143 Ti0.143 W0.143 Zr0.143,Hf-Mo-Nb-Ta-Ti-W-Zr,298.2,cast,"strength, all temperatures",1637.0,1300.8,1420.1,1646.7,1503.3
+Hf0.167 Nb0.167 Ta0.167 Ti0.167 W0.167 Zr0.167,Hf-Nb-Ta-Ti-W-Zr,1073.2,cast,"strength, all temperatures",577.0,689.8,582.9,929.5,879.5
+Hf0.143 Mo0.143 Nb0.143 Ta0.143 Ti0.143 W0.143 Zr0.143,Hf-Mo-Nb-Ta-Ti-W-Zr,1073.2,cast,"strength, all temperatures",1065.0,666.0,776.0,965.7,777.7
+Hf0.167 Nb0.167 Ta0.167 Ti0.167 W0.167 Zr0.167,Hf-Nb-Ta-Ti-W-Zr,1273.2,cast,"strength, all temperatures",409.0,599.6,449.6,788.4,716.4
+Hf0.143 Mo0.143 Nb0.143 Ta0.143 Ti0.143 W0.143 Zr0.143,Hf-Mo-Nb-Ta-Ti-W-Zr,1273.2,cast,"strength, all temperatures",736.0,578.1,641.3,835.3,641.8
+Hf0.167 Nb0.167 Ta0.167 Ti0.167 W0.167 Zr0.167,Hf-Nb-Ta-Ti-W-Zr,1473.2,cast,"strength, all temperatures",345.0,474.0,336.2,570.8,499.6
+Hf0.143 Mo0.143 Nb0.143 Ta0.143 Ti0.143 W0.143 Zr0.143,Hf-Mo-Nb-Ta-Ti-W-Zr,1473.2,cast,"strength, all temperatures",703.0,448.8,484.5,706.4,507.1
+Nb0.333 Ti0.333 Zr0.333,Nb-Ti-Zr,298.2,cast,"strength, all temperatures",1223.0,1340.9,992.4,935.6,880.7
+Hf0.250 Nb0.250 Ti0.250 Zr0.250,Hf-Nb-Ti-Zr,298.2,cast,"strength, all temperatures",1000.0,1317.8,1171.3,1081.8,968.8
+Nb0.333 Ti0.333 Zr0.333,Nb-Ti-Zr,1073.2,cast,"strength, all temperatures",462.0,704.8,361.5,210.6,214.4
+Hf0.250 Nb0.250 Ti0.250 Zr0.250,Hf-Nb-Ti-Zr,1073.2,cast,"strength, all temperatures",303.0,691.2,493.3,354.2,363.2
+Nb0.333 Ti0.333 Zr0.333,Nb-Ti-Zr,1273.2,cast,"strength, all temperatures",218.0,611.8,247.0,108.0,112.9
+Hf0.250 Nb0.250 Ti0.250 Zr0.250,Hf-Nb-Ti-Zr,1273.2,cast,"strength, all temperatures",154.0,607.7,355.7,211.1,210.8
+Nb0.333 Ta0.333 Ti0.333,Nb-Ta-Ti,293.2,wrought,"strength, all temperatures",573.0,1129.3,859.7,792.7,814.7
+Nb0.333 Ta0.333 Ti0.333,Nb-Ta-Ti,373.2,wrought,"strength, all temperatures",486.0,1061.1,795.1,718.3,754.4
+Nb0.333 Ta0.333 Ti0.333,Nb-Ta-Ti,473.2,wrought,"strength, all temperatures",378.0,989.7,701.9,610.4,643.5
+Nb0.333 Ta0.333 Ti0.333,Nb-Ta-Ti,573.2,wrought,"strength, all temperatures",314.0,926.9,633.7,546.5,577.1
+Nb0.333 Ta0.333 Ti0.333,Nb-Ta-Ti,673.2,wrought,"strength, all temperatures",232.0,872.5,573.8,491.9,528.9
+Nb0.333 Ta0.333 Ti0.333,Nb-Ta-Ti,873.2,wrought,"strength, all temperatures",222.0,776.9,457.2,395.1,442.4
+Nb0.333 Ta0.333 Ti0.333,Nb-Ta-Ti,1073.2,wrought,"strength, all temperatures",210.0,588.3,303.6,288.4,363.4
+Nb0.333 Ta0.333 Ti0.333,Nb-Ta-Ti,1273.2,wrought,"strength, all temperatures",160.0,443.7,213.6,188.8,270.4
+Mo0.250 Nb0.250 Ta0.250 Ti0.250,Mo-Nb-Ta-Ti,293.2,anneal,"strength, all temperatures",1210.0,1327.2,1333.7,1159.2,1112.9
+Mo0.250 Nb0.250 Ta0.250 Ti0.250,Mo-Nb-Ta-Ti,333.2,anneal,"strength, all temperatures",1071.0,1315.2,1294.9,1126.3,1080.0
+Mo0.250 Nb0.250 Ta0.250 Ti0.250,Mo-Nb-Ta-Ti,373.2,anneal,"strength, all temperatures",1029.0,1250.1,1253.4,1079.1,1032.2
+Mo0.250 Nb0.250 Ta0.250 Ti0.250,Mo-Nb-Ta-Ti,473.2,anneal,"strength, all temperatures",868.0,1105.8,1149.7,976.0,918.2
+Mo0.250 Nb0.250 Ta0.250 Ti0.250,Mo-Nb-Ta-Ti,573.2,anneal,"strength, all temperatures",732.0,1054.3,1067.5,892.9,829.2
+Mo0.250 Nb0.250 Ta0.250 Ti0.250,Mo-Nb-Ta-Ti,673.2,anneal,"strength, all temperatures",685.0,1006.6,994.1,822.9,760.7
+Mo0.250 Nb0.250 Ta0.250 Ti0.250,Mo-Nb-Ta-Ti,873.2,anneal,"strength, all temperatures",593.0,863.8,861.8,687.1,634.6
+Mo0.250 Nb0.250 Ta0.250 Ti0.250,Mo-Nb-Ta-Ti,1073.2,anneal,"strength, all temperatures",564.0,810.4,765.1,600.2,558.8
+Mo0.250 Nb0.250 Ta0.250 Ti0.250,Mo-Nb-Ta-Ti,1273.2,anneal,"strength, all temperatures",539.0,647.2,643.0,505.5,479.5
+Nb0.250 Ta0.250 Ti0.250 W0.250,Nb-Ta-Ti-W,293.2,anneal,"strength, all temperatures",1054.0,1369.3,968.4,1143.3,1151.8
+Nb0.250 Ta0.250 Ti0.250 W0.250,Nb-Ta-Ti-W,373.2,anneal,"strength, all temperatures",968.0,1251.8,877.0,1064.9,1078.4
+Nb0.250 Ta0.250 Ti0.250 W0.250,Nb-Ta-Ti-W,473.2,anneal,"strength, all temperatures",869.0,1126.5,764.4,957.6,957.4
+Nb0.250 Ta0.250 Ti0.250 W0.250,Nb-Ta-Ti-W,573.2,anneal,"strength, all temperatures",754.0,1059.7,690.4,871.7,858.0
+Nb0.250 Ta0.250 Ti0.250 W0.250,Nb-Ta-Ti-W,673.2,anneal,"strength, all temperatures",627.0,1023.3,624.5,806.8,784.2
+Nb0.250 Ta0.250 Ti0.250 W0.250,Nb-Ta-Ti-W,873.2,anneal,"strength, all temperatures",596.0,880.6,495.9,673.6,644.1
+Nb0.250 Ta0.250 Ti0.250 W0.250,Nb-Ta-Ti-W,1073.2,anneal,"strength, all temperatures",564.0,822.8,362.5,595.2,558.6
+Nb0.250 Ta0.250 Ti0.250 W0.250,Nb-Ta-Ti-W,1273.2,anneal,"strength, all temperatures",459.0,669.1,265.3,524.4,491.1
+Hf0.250 Nb0.250 Ta0.250 Ti0.250,Hf-Nb-Ta-Ti,293.2,anneal,"strength, all temperatures",847.0,1364.3,1053.4,1063.9,923.6
+Hf0.250 Nb0.250 Ta0.250 Ti0.250,Hf-Nb-Ta-Ti,473.2,anneal,"strength, all temperatures",610.0,1126.9,866.0,850.3,770.2
+Hf0.250 Nb0.250 Ta0.250 Ti0.250,Hf-Nb-Ta-Ti,873.2,anneal,"strength, all temperatures",473.0,870.5,581.7,591.0,524.7
+Cr0.250 Mo0.250 Nb0.250 Ti0.250,Cr-Mo-Nb-Ti,293.2,anneal,"strength, all temperatures",1630.0,1283.7,1431.0,1606.9,1598.0
+Cr0.250 Mo0.250 Nb0.250 Ti0.250,Cr-Mo-Nb-Ti,473.2,anneal,"strength, all temperatures",1268.0,1037.3,1248.3,1351.0,1346.5
+Cr0.250 Mo0.250 Nb0.250 Ti0.250,Cr-Mo-Nb-Ti,673.2,anneal,"strength, all temperatures",1115.0,918.7,1095.6,1196.9,1198.6
+Cr0.250 Mo0.250 Nb0.250 Ti0.250,Cr-Mo-Nb-Ti,873.2,anneal,"strength, all temperatures",1062.0,786.9,969.8,1078.5,1086.7
+Cr0.250 Mo0.250 Nb0.250 Ti0.250,Cr-Mo-Nb-Ti,1073.2,anneal,"strength, all temperatures",1058.0,730.9,823.3,946.0,958.4
+Cr0.250 Mo0.250 Ta0.250 Ti0.250,Cr-Mo-Ta-Ti,293.2,anneal,"strength, all temperatures",1795.0,1279.8,1377.9,1527.9,1567.8
+Cr0.250 Mo0.250 Ta0.250 Ti0.250,Cr-Mo-Ta-Ti,373.2,anneal,"strength, all temperatures",1506.0,1145.1,1292.6,1415.3,1462.6
+Cr0.250 Mo0.250 Ta0.250 Ti0.250,Cr-Mo-Ta-Ti,473.2,anneal,"strength, all temperatures",1266.0,1038.6,1202.6,1294.9,1343.0
+Cr0.250 Mo0.250 Ta0.250 Ti0.250,Cr-Mo-Ta-Ti,573.2,anneal,"strength, all temperatures",1183.0,951.3,1125.5,1205.5,1251.7
+Cr0.250 Mo0.250 Ta0.250 Ti0.250,Cr-Mo-Ta-Ti,673.2,anneal,"strength, all temperatures",1175.0,907.7,1061.9,1129.4,1177.2
+Cr0.250 Mo0.250 Ta0.250 Ti0.250,Cr-Mo-Ta-Ti,873.2,anneal,"strength, all temperatures",1162.0,777.0,945.2,1003.5,1044.8
+Cr0.250 Mo0.250 Ta0.250 Ti0.250,Cr-Mo-Ta-Ti,1073.2,anneal,"strength, all temperatures",1162.0,714.5,833.4,883.2,923.2
+Cr0.250 Mo0.250 Ta0.250 Ti0.250,Cr-Mo-Ta-Ti,1273.2,anneal,"strength, all temperatures",1159.0,542.9,695.4,703.5,723.5
+Hf0.111 Ti0.444 V0.222 Zr0.222,Hf-Ti-V-Zr,298.2,cast,"strength, all temperatures",1160.0,1318.5,1090.6,1043.0,1072.0
+Hf0.111 Ti0.444 V0.222 Zr0.222,Hf-Ti-V-Zr,873.2,cast,"strength, all temperatures",405.0,818.4,691.6,546.3,566.6
+Hf0.111 Ti0.444 V0.222 Zr0.222,Hf-Ti-V-Zr,1073.2,cast,"strength, all temperatures",85.0,709.2,429.4,279.2,290.4
+Hf0.105 Nb0.053 Ti0.421 V0.211 Zr0.211,Hf-Nb-Ti-V-Zr,298.2,cast,"strength, all temperatures",1115.0,1345.3,1061.9,1088.1,1122.3
+Hf0.100 Nb0.100 Ti0.400 V0.200 Zr0.200,Hf-Nb-Ti-V-Zr,298.2,cast,"strength, all temperatures",1065.0,1345.3,1067.1,1112.4,1123.8
+Hf0.100 Nb0.100 Ti0.400 V0.200 Zr0.200,Hf-Nb-Ti-V-Zr,873.2,cast,"strength, all temperatures",718.0,803.8,563.0,580.3,583.4
+Hf0.100 Nb0.100 Ti0.400 V0.200 Zr0.200,Hf-Nb-Ti-V-Zr,1073.2,cast,"strength, all temperatures",135.0,731.5,378.0,297.5,285.4
+Hf0.095 Nb0.143 Ti0.381 V0.190 Zr0.190,Hf-Nb-Ti-V-Zr,298.2,cast,"strength, all temperatures",1025.0,1345.3,1072.2,1124.1,1118.4
+Hf0.091 Nb0.182 Ti0.364 V0.182 Zr0.182,Hf-Nb-Ti-V-Zr,298.2,cast,"strength, all temperatures",980.0,1345.3,1073.3,1099.8,1101.1
+Hf0.091 Nb0.182 Ti0.364 V0.182 Zr0.182,Hf-Nb-Ti-V-Zr,873.2,cast,"strength, all temperatures",859.0,803.8,568.6,586.4,588.4
+Hf0.091 Nb0.182 Ti0.364 V0.182 Zr0.182,Hf-Nb-Ti-V-Zr,1073.2,cast,"strength, all temperatures",195.0,731.5,377.6,308.4,312.1
+Cr0.200 Mo0.200 Nb0.200 Ti0.200 W0.200,Cr-Mo-Nb-Ti-W,298.2,powder,"strength, all temperatures",1920.0,2091.8,2241.4,2380.3,2338.2
+Mo0.250 Nb0.250 Ta0.250 W0.250,Mo-Nb-Ta-W,298.2,powder,"strength, all temperatures",1217.0,2174.7,2388.9,2018.0,2029.1
+Hf0.333 Ti0.333 Zr0.333,Hf-Ti-Zr,298.2,cast,"strength, all temperatures",773.0,1319.9,1208.4,798.0,889.9
+Hf0.200 Mo0.200 Nb0.200 Ta0.200 Zr0.200,Hf-Mo-Nb-Ta-Zr,298.2,cast,"strength, all temperatures",1524.0,1298.8,1527.3,1485.2,1565.3
+Hf0.200 Mo0.200 Nb0.200 Ta0.200 Ti0.200,Hf-Mo-Nb-Ta-Ti,298.2,cast,"strength, all temperatures",1369.0,1310.2,1329.8,1398.1,1253.9
+Hf0.200 Mo0.200 Nb0.200 Ti0.200 Zr0.200,Hf-Mo-Nb-Ti-Zr,1073.2,cast,"strength, all temperatures",829.0,689.8,816.8,833.4,839.9
+Hf0.200 Mo0.200 Nb0.200 Ta0.200 Zr0.200,Hf-Mo-Nb-Ta-Zr,1073.2,cast,"strength, all temperatures",1005.0,671.4,945.3,864.3,930.5
+Hf0.200 Mo0.200 Nb0.200 Ta0.200 Ti0.200,Hf-Mo-Nb-Ta-Ti,1073.2,cast,"strength, all temperatures",822.0,678.8,731.6,822.2,684.8
+Hf0.200 Mo0.200 Nb0.200 Ta0.200 Zr0.200,Hf-Mo-Nb-Ta-Zr,1273.2,cast,"strength, all temperatures",927.0,578.8,801.3,721.2,794.7
+Hf0.200 Mo0.200 Nb0.200 Ta0.200 Ti0.200,Hf-Mo-Nb-Ta-Ti,1273.2,cast,"strength, all temperatures",778.0,587.5,599.1,590.8,472.6
+Hf0.200 Mo0.200 Nb0.200 Ta0.200 Zr0.200,Hf-Mo-Nb-Ta-Zr,1473.2,cast,"strength, all temperatures",694.0,454.6,618.0,500.5,557.1
+Hf0.200 Mo0.200 Nb0.200 Ta0.200 Ti0.200,Hf-Mo-Nb-Ta-Ti,1473.2,cast,"strength, all temperatures",699.0,460.4,427.3,459.3,357.2
+Hf0.200 Mo0.200 Nb0.200 Ta0.200 Zr0.200,Hf-Mo-Nb-Ta-Zr,1673.2,cast,"strength, all temperatures",278.0,371.8,527.4,366.0,421.8
+Hf0.200 Mo0.200 Nb0.200 Ta0.200 Ti0.200,Hf-Mo-Nb-Ta-Ti,1673.2,cast,"strength, all temperatures",367.0,363.0,332.8,323.8,233.0
+Hf0.200 Nb0.200 Ta0.200 Ti0.200 Zr0.200,Hf-Nb-Ta-Ti-Zr,298.2,cast,"strength, room temperature only",960.0,1364.9,1233.4,1203.2,1186.4
+Mo0.250 Nb0.250 Ti0.250 V0.250,Mo-Nb-Ti-V,298.2,cast,"strength, room temperature only",1200.0,1331.9,1445.4,1392.3,1308.5
+Nb0.250 Ta0.250 Ti0.250 V0.250,Nb-Ta-Ti-V,298.2,cast,"strength, room temperature only",1028.5,1354.0,1135.5,1026.5,1051.1
+Cr0.200 Mo0.100 Nb0.200 Ta0.100 Ti0.200 Zr0.200,Cr-Mo-Nb-Ta-Ti-Zr,298.2,other,"strength, room temperature only",1595.0,1206.7,1386.9,1574.3,1461.8
+Cr0.200 Nb0.200 Ti0.200 V0.200 Zr0.200,Cr-Nb-Ti-V-Zr,298.2,other,"strength, room temperature only",1298.0,1277.3,1400.0,1456.1,1510.4
+Cr0.250 Nb0.250 Ti0.250 Zr0.250,Cr-Nb-Ti-Zr,298.2,other,"strength, room temperature only",1260.0,1248.7,1386.7,1376.5,1306.6
+Nb0.200 Ti0.200 V0.400 Zr0.200,Nb-Ti-V-Zr,298.2,other,"strength, room temperature only",918.0,1329.3,1319.5,1222.3,1375.0
+Nb0.250 Ti0.250 V0.250 Zr0.250,Nb-Ti-V-Zr,298.2,other,"strength, room temperature only",1105.0,1329.3,1205.8,1148.1,1134.0
+Hf0.125 Mo0.125 Nb0.250 Ti0.250 Zr0.250,Hf-Mo-Nb-Ti-Zr,298.2,cast,"strength, room temperature only",1163.0,1339.3,1363.1,1283.1,1196.7
+Hf0.190 Mo0.048 Nb0.190 Ta0.190 Ti0.190 Zr0.190,Hf-Mo-Nb-Ta-Ti-Zr,298.2,cast,"strength, room temperature only",1112.0,1334.1,1233.3,1253.2,1433.8
+Hf0.182 Mo0.091 Nb0.182 Ta0.182 Ti0.182 Zr0.182,Hf-Mo-Nb-Ta-Ti-Zr,298.2,cast,"strength, room temperature only",1317.0,1334.1,1332.0,1328.2,1484.6
+Hf0.174 Mo0.130 Nb0.174 Ta0.174 Ti0.174 Zr0.174,Hf-Mo-Nb-Ta-Ti-Zr,298.2,cast,"strength, room temperature only",1373.0,1334.1,1396.7,1384.1,1508.5
+Hf0.167 Mo0.167 Nb0.167 Ta0.167 Ti0.167 Zr0.167,Hf-Mo-Nb-Ta-Ti-Zr,298.2,cast,"strength, room temperature only",1512.0,1334.1,1452.2,1469.5,1551.9
+Hf0.200 Mo0.200 Ta0.200 Ti0.200 Zr0.200,Hf-Mo-Ta-Ti-Zr,298.2,cast,"strength, room temperature only",1600.0,1337.3,1429.1,1501.7,1508.1
+Hf0.200 Mo0.200 Nb0.200 Ti0.200 Zr0.200,Hf-Mo-Nb-Ti-Zr,298.2,anneal,"strength, room temperature only",1575.0,1422.9,1454.1,1427.5,1305.5
+Hf0.200 Mo0.200 Nb0.200 Ti0.200 Zr0.200,Hf-Mo-Nb-Ti-Zr,298.2,cast,"strength, room temperature only",1719.0,1339.3,1515.8,1448.9,1315.9
+Hf0.200 Nb0.200 Ta0.200 Ti0.200 Zr0.200,Hf-Nb-Ta-Ti-Zr,298.2,other,"strength, room temperature only",929.0,1314.1,1158.3,1168.4,1159.7
+Mo0.250 Nb0.250 Ta0.250 V0.250,Mo-Nb-Ta-V,298.2,anneal,"strength, room temperature only",1525.0,1412.9,1477.9,1320.4,1298.3
+Mo0.200 Nb0.200 Ta0.200 V0.200 W0.200,Mo-Nb-Ta-V-W,298.2,cast,"strength, room temperature only",1246.0,1337.5,1502.2,1441.7,1443.7
+Mo0.250 Nb0.250 Ta0.250 W0.250,Mo-Nb-Ta-W,298.2,cast,"strength, room temperature only",1027.0,1339.0,1472.6,1341.6,1363.2
+Mo0.070 Nb0.233 Ti0.233 V0.233 Zr0.233,Mo-Nb-Ti-V-Zr,298.2,anneal,"strength, room temperature only",1289.0,1333.4,1261.3,1354.9,1322.6
+Mo0.111 Nb0.222 Ti0.222 V0.222 Zr0.222,Mo-Nb-Ti-V-Zr,298.2,anneal,"strength, room temperature only",1473.0,1333.4,1320.1,1431.5,1446.2
+Mo0.149 Nb0.213 Ti0.213 V0.213 Zr0.213,Mo-Nb-Ti-V-Zr,298.2,anneal,"strength, room temperature only",1706.0,1333.4,1365.7,1479.0,1515.6
+Mo0.245 Nb0.189 Ti0.189 V0.189 Zr0.189,Mo-Nb-Ti-V-Zr,298.2,anneal,"strength, room temperature only",1496.0,1333.4,1448.4,1571.4,1673.0
+Mo0.273 Nb0.182 Ti0.182 V0.182 Zr0.182,Mo-Nb-Ti-V-Zr,298.2,anneal,"strength, room temperature only",1603.0,1333.4,1469.4,1591.0,1714.5
+Mo0.298 Nb0.175 Ti0.175 V0.175 Zr0.175,Mo-Nb-Ti-V-Zr,298.2,anneal,"strength, room temperature only",1645.0,1333.4,1491.1,1605.8,1742.4
+Mo0.333 Nb0.167 Ti0.167 V0.167 Zr0.167,Mo-Nb-Ti-V-Zr,298.2,anneal,"strength, room temperature only",1765.0,1333.4,1520.7,1617.9,1767.9
+Mo0.200 Nb0.200 Ti0.200 V0.200 Zr0.200,Mo-Nb-Ti-V-Zr,298.2,anneal,"strength, room temperature only",1779.0,1333.4,1416.9,1529.9,1601.3
+Mo0.233 Nb0.233 Ti0.233 V0.070 Zr0.233,Mo-Nb-Ti-V-Zr,298.2,anneal,"strength, room temperature only",1455.0,1333.4,1379.2,1511.1,1597.2
+Mo0.029 Nb0.294 Ti0.294 V0.088 Zr0.294,Mo-Nb-Ti-V-Zr,298.2,anneal,"strength, room temperature only",932.0,1333.4,1087.3,1156.0,1158.7
+Mo0.083 Nb0.278 Ti0.278 V0.083 Zr0.278,Mo-Nb-Ti-V-Zr,298.2,anneal,"strength, room temperature only",1312.0,1333.4,1183.3,1272.6,1309.6
+Mo0.132 Nb0.263 Ti0.263 V0.079 Zr0.263,Mo-Nb-Ti-V-Zr,298.2,anneal,"strength, room temperature only",1301.0,1333.4,1261.2,1368.5,1435.0
+Mo0.175 Nb0.250 Ti0.250 V0.075 Zr0.250,Mo-Nb-Ti-V-Zr,298.2,anneal,"strength, room temperature only",1436.0,1333.4,1323.6,1440.7,1527.2
+Mo0.283 Nb0.217 Ti0.217 V0.065 Zr0.217,Mo-Nb-Ti-V-Zr,298.2,anneal,"strength, room temperature only",1603.0,1333.4,1422.4,1550.5,1644.8
+Mo0.312 Nb0.208 Ti0.208 V0.062 Zr0.208,Mo-Nb-Ti-V-Zr,298.2,anneal,"strength, room temperature only",1576.0,1333.4,1447.1,1565.0,1668.7
+Nb0.303 Ti0.303 V0.091 Zr0.303,Nb-Ti-V-Zr,298.2,anneal,"strength, room temperature only",866.0,1476.5,1123.7,1108.7,1055.3
+Nb0.250 Ti0.250 V0.250 Zr0.250,Nb-Ti-V-Zr,298.2,anneal,"strength, room temperature only",1104.0,1476.5,1284.0,1208.1,1146.0
+Mo0.235 Nb0.235 Ti0.235 V0.059 Zr0.235,Mo-Nb-Ti-V-Zr,298.2,cast,"strength, room temperature only",1776.0,1285.9,1428.9,1511.9,1590.2
+Mo0.222 Nb0.222 Ti0.222 V0.111 Zr0.222,Mo-Nb-Ti-V-Zr,298.2,cast,"strength, room temperature only",1647.0,1285.9,1444.3,1520.4,1618.8
+Mo0.211 Nb0.211 Ti0.211 V0.158 Zr0.211,Mo-Nb-Ti-V-Zr,298.2,cast,"strength, room temperature only",1708.0,1285.9,1458.2,1524.7,1612.2
+Mo0.200 Nb0.200 Ti0.200 V0.200 Zr0.200,Mo-Nb-Ti-V-Zr,298.2,cast,"strength, room temperature only",1786.0,1285.9,1471.1,1525.5,1595.0
+Mo0.182 Nb0.182 Ti0.182 V0.273 Zr0.182,Mo-Nb-Ti-V-Zr,298.2,cast,"strength, room temperature only",1735.0,1285.9,1476.0,1519.8,1564.4
+Mo0.167 Nb0.167 Ti0.167 V0.333 Zr0.167,Mo-Nb-Ti-V-Zr,298.2,cast,"strength, room temperature only",1538.0,1285.9,1497.8,1506.6,1524.9
+Mo0.143 Nb0.143 Ti0.143 V0.429 Zr0.143,Mo-Nb-Ti-V-Zr,298.2,cast,"strength, room temperature only",1418.0,1285.9,1510.2,1484.7,1461.7
+Mo0.250 Nb0.250 Ti0.250 Zr0.250,Mo-Nb-Ti-Zr,298.2,cast,"strength, room temperature only",1592.0,1328.6,1468.7,1482.2,1524.8
+Cr0.200 Hf0.200 Nb0.200 Ti0.200 Zr0.200,Cr-Hf-Nb-Ti-Zr,298.2,anneal,"strength, room temperature only",1374.0,1407.2,1403.0,1411.8,1354.1
+Cr0.200 Hf0.200 Nb0.200 Ti0.200 Zr0.200,Cr-Hf-Nb-Ti-Zr,298.2,cast,"strength, room temperature only",1375.0,1327.6,1404.7,1408.4,1370.3
+Hf0.200 Nb0.200 Ti0.200 V0.200 Zr0.200,Hf-Nb-Ti-V-Zr,298.2,anneal,"strength, room temperature only",1148.5,1429.5,1278.5,1209.3,1129.6
+Hf0.200 Nb0.200 Ti0.200 V0.200 Zr0.200,Hf-Nb-Ti-V-Zr,298.2,cast,"strength, room temperature only",1170.0,1361.8,1272.1,1201.7,1140.1
+Cr0.240 Ta0.240 Ti0.041 V0.240 W0.240,Cr-Ta-Ti-V-W,298.2,powder,"strength, room temperature only",2034.0,2053.6,2240.6,2393.3,2502.9
+Cr0.233 Ta0.233 Ti0.070 V0.233 W0.233,Cr-Ta-Ti-V-W,298.2,powder,"strength, room temperature only",2050.0,2053.6,2216.5,2395.9,2477.2
+Cr0.250 Ta0.250 V0.250 W0.250,Cr-Ta-V-W,298.2,powder,"strength, room temperature only",2327.0,2015.2,2143.6,2152.0,2281.2
+Hf0.080 Nb0.307 Ta0.307 Ti0.178 Zr0.128,Hf-Nb-Ta-Ti-Zr,298.2,cast,"strength, room temperature only",845.0,1364.9,1168.1,1159.7,1205.4
+Hf0.150 Nb0.200 Ta0.100 Ti0.300 Zr0.250,Hf-Nb-Ta-Ti-Zr,298.2,wrought,"strength, room temperature only",1100.0,1069.4,971.5,1067.6,1027.0
+Hf0.250 Mo0.125 Nb0.250 Ti0.250 V0.125,Hf-Mo-Nb-Ti-V,298.2,cast,"strength, room temperature only",1260.0,1335.0,1255.4,1425.2,1274.9
+Mo0.250 Ta0.250 Ti0.250 V0.250,Mo-Ta-Ti-V,298.2,cast,"strength, room temperature only",1221.0,1333.6,1434.4,1351.5,1314.4
+Hf0.250 Nb0.250 Ta0.250 Zr0.250,Hf-Nb-Ta-Zr,298.2,anneal,"strength, room temperature only",2060.0,1364.2,1143.9,887.3,1013.8
+Hf0.250 Nb0.250 Ta0.250 Zr0.250,Hf-Nb-Ta-Zr,298.2,cast,"strength, room temperature only",1315.0,1327.2,1190.6,932.5,1059.7
+Mo0.235 Nb0.235 Ta0.235 Ti0.059 W0.235,Mo-Nb-Ta-Ti-W,298.2,cast,"strength, room temperature only",1109.0,1341.8,1348.3,1283.3,1256.6
+Mo0.222 Nb0.222 Ta0.222 Ti0.111 W0.222,Mo-Nb-Ta-Ti-W,298.2,cast,"strength, room temperature only",1211.0,1341.8,1329.4,1303.9,1277.6
+Mo0.211 Nb0.211 Ta0.211 Ti0.158 W0.211,Mo-Nb-Ta-Ti-W,298.2,cast,"strength, room temperature only",1304.0,1341.8,1309.2,1312.5,1340.5
+Mo0.200 Nb0.200 Ta0.200 Ti0.200 W0.200,Mo-Nb-Ta-Ti-W,298.2,cast,"strength, room temperature only",1399.0,1341.8,1281.3,1315.8,1327.2
+Mo0.200 Nb0.200 Ta0.200 Ti0.200 V0.200,Mo-Nb-Ta-Ti-V,298.2,cast,"strength, room temperature only",1400.0,1333.6,1344.0,1340.1,1276.6
+Mo0.167 Nb0.167 Ta0.167 Ti0.167 V0.167 W0.167,Mo-Nb-Ta-Ti-V-W,298.2,cast,"strength, room temperature only",1515.0,1336.5,1347.4,1441.2,1421.6
+Mo0.200 Nb0.200 Ta0.200 Ti0.200 Zr0.200,Mo-Nb-Ta-Ti-Zr,298.2,cast,"strength, room temperature only",1382.5,1331.4,1467.9,1466.8,1535.2
+Mo0.200 Nb0.200 Ta0.200 Ti0.200 Zr0.200,Mo-Nb-Ta-Ti-Zr,298.2,anneal,"strength, room temperature only",1100.0,1439.1,1459.7,1479.9,1543.6
+Mo0.200 Nb0.200 Ta0.200 V0.200 W0.200,Mo-Nb-Ta-V-W,298.2,powder,"strength, room temperature only",2612.0,2022.7,2046.0,1994.1,1757.8
+Nb0.200 Ta0.200 Ti0.200 V0.200 W0.200,Nb-Ta-Ti-V-W,298.2,cast,"strength, room temperature only",1420.0,1329.0,1147.5,1382.2,1347.7
+Nb0.250 Ta0.250 V0.250 W0.250,Nb-Ta-V-W,298.2,cast,"strength, room temperature only",1530.0,1325.0,1279.5,1307.2,1321.8
+Nb0.250 Ta0.250 Ti0.250 V0.250,Nb-Ta-Ti-V,298.2,powder,"strength, room temperature only",1308.0,2188.3,1832.5,1729.9,1706.6
+Cr0.167 Mo0.167 Nb0.167 Ta0.167 V0.167 W0.167,Cr-Mo-Nb-Ta-V-W,298.2,powder,"strength, room temperature only",3410.0,1974.5,2220.9,2211.8,2221.6
+Hf0.250 Mo0.125 Nb0.250 Ti0.250 V0.125,Hf-Mo-Nb-Ti-V,296.2,cast,"strength, room temperature only",1260.0,1403.6,1271.1,1424.2,1277.1
+Hf0.167 Mo0.167 Nb0.167 Ta0.167 Ti0.167 Zr0.167,Hf-Mo-Nb-Ta-Ti-Zr,296.2,cast,"strength, room temperature only",1512.0,1374.1,1466.9,1469.8,1570.1
+Hf0.200 Mo0.200 Nb0.200 Ti0.200 Zr0.200,Hf-Mo-Nb-Ti-Zr,296.2,cast,"strength, room temperature only",1575.0,1367.8,1535.0,1446.7,1315.5
+Hf0.200 Mo0.200 Ta0.200 Ti0.200 Zr0.200,Hf-Mo-Ta-Ti-Zr,296.2,cast,"strength, room temperature only",1600.0,1370.3,1447.9,1495.8,1518.6
+Hf0.200 Nb0.200 Ta0.200 Ti0.200 Zr0.200,Hf-Nb-Ta-Ti-Zr,296.2,other,"strength, room temperature only",929.0,1305.6,1188.9,1148.6,1155.1
+Mo0.167 Nb0.167 Ta0.167 Ti0.167 V0.167 W0.167,Mo-Nb-Ta-Ti-V-W,296.2,cast,"strength, room temperature only",1515.0,1379.0,1363.5,1435.4,1424.4
+Mo0.200 Nb0.200 Ta0.200 Ti0.200 W0.200,Mo-Nb-Ta-Ti-W,296.2,cast,"strength, room temperature only",1343.0,1394.4,1298.7,1303.8,1329.7
+Mo0.200 Nb0.200 Ta0.200 V0.200 W0.200,Mo-Nb-Ta-V-W,296.2,other,"strength, room temperature only",1246.0,1267.5,1458.8,1394.8,1425.4
+Mo0.250 Nb0.250 Ta0.250 W0.250,Mo-Nb-Ta-W,296.2,other,"strength, room temperature only",996.0,1272.4,1458.7,1320.6,1361.1
+Mo0.333 Nb0.333 Ti0.333,Mo-Nb-Ti,296.2,other,"strength, room temperature only",1100.0,1258.3,1239.0,1159.0,1115.1
+Nb0.303 Ta0.091 Ti0.303 Zr0.303,Nb-Ta-Ti-Zr,296.2,other,"strength, room temperature only",882.0,1291.2,996.3,975.4,996.4
+Nb0.333 Ti0.333 Zr0.333,Nb-Ti-Zr,296.2,other,"strength, room temperature only",975.0,1302.2,954.8,855.6,874.1
+Cr0.500 Nb0.167 Ti0.167 Zr0.167,Cr-Nb-Ti-Zr,296.2,other,"strength, room temperature only",1576.0,1218.8,1677.2,1602.2,1276.7
+Cr0.200 Mo0.100 Nb0.200 Ta0.100 Ti0.200 Zr0.200,Cr-Mo-Nb-Ta-Ti-Zr,296.2,other,"strength, room temperature only",1595.0,1211.5,1417.0,1577.4,1476.6
+Mo0.200 Nb0.200 Ti0.200 V0.200 Zr0.200,Mo-Nb-Ti-V-Zr,296.2,other,"strength, room temperature only",1706.0,1218.3,1383.8,1486.6,1575.2
+Nb0.200 Ta0.200 Ti0.200 V0.200 Zr0.200,Nb-Ta-Ti-V-Zr,296.2,other,"strength, room temperature only",1395.0,1254.4,1111.6,1113.6,1158.2
+Cr0.120 Mo0.200 Nb0.420 Ta0.010 Ti0.130 V0.120,Cr-Mo-Nb-Ta-Ti-V,298.2,powder,"strength, room temperature only",2680.0,2033.6,2015.1,2011.4,1959.2
+Hf0.167 Nb0.167 Ta0.167 Ti0.167 W0.167 Zr0.167,Hf-Nb-Ta-Ti-W-Zr,298.2,cast,"strength, room temperature only",1550.0,1329.2,1147.3,1518.2,1472.3
+Hf0.143 Mo0.143 Nb0.143 Ta0.143 Ti0.143 W0.143 Zr0.143,Hf-Mo-Nb-Ta-Ti-W-Zr,298.2,cast,"strength, room temperature only",1637.0,1325.2,1403.8,1653.4,1609.9
+Nb0.333 Ti0.333 Zr0.333,Nb-Ti-Zr,298.2,cast,"strength, room temperature only",1223.0,1358.4,1012.8,900.5,886.5
+Hf0.250 Nb0.250 Ti0.250 Zr0.250,Hf-Nb-Ti-Zr,298.2,cast,"strength, room temperature only",1000.0,1337.1,1179.1,1089.1,905.8
+Nb0.333 Ta0.333 Ti0.333,Nb-Ta-Ti,293.2,wrought,"strength, room temperature only",573.0,1197.4,931.5,852.2,878.7
+Mo0.250 Nb0.250 Ta0.250 Ti0.250,Mo-Nb-Ta-Ti,293.2,anneal,"strength, room temperature only",1210.0,1291.4,1298.8,1192.9,1128.9
+Nb0.250 Ta0.250 Ti0.250 W0.250,Nb-Ta-Ti-W,293.2,anneal,"strength, room temperature only",1054.0,1335.3,988.1,1208.4,1305.8
+Hf0.250 Nb0.250 Ta0.250 Ti0.250,Hf-Nb-Ta-Ti,293.2,anneal,"strength, room temperature only",847.0,1376.7,1072.1,1113.6,934.5
+Cr0.250 Mo0.250 Nb0.250 Ti0.250,Cr-Mo-Nb-Ti,293.2,anneal,"strength, room temperature only",1630.0,1237.3,1553.7,1632.2,1634.3
+Cr0.250 Mo0.250 Ta0.250 Ti0.250,Cr-Mo-Ta-Ti,293.2,anneal,"strength, room temperature only",1795.0,1212.5,1511.6,1557.8,1603.4
+Hf0.111 Ti0.444 V0.222 Zr0.222,Hf-Ti-V-Zr,298.2,cast,"strength, room temperature only",1160.0,1336.8,1068.5,1075.0,1090.5
+Hf0.105 Nb0.053 Ti0.421 V0.211 Zr0.211,Hf-Nb-Ti-V-Zr,298.2,cast,"strength, room temperature only",1115.0,1361.8,1093.6,1118.9,1132.3
+Hf0.100 Nb0.100 Ti0.400 V0.200 Zr0.200,Hf-Nb-Ti-V-Zr,298.2,cast,"strength, room temperature only",1065.0,1361.8,1099.2,1132.4,1120.7
+Hf0.095 Nb0.143 Ti0.381 V0.190 Zr0.190,Hf-Nb-Ti-V-Zr,298.2,cast,"strength, room temperature only",1025.0,1361.8,1103.3,1132.0,1103.4
+Hf0.091 Nb0.182 Ti0.364 V0.182 Zr0.182,Hf-Nb-Ti-V-Zr,298.2,cast,"strength, room temperature only",980.0,1361.8,1104.9,1049.5,996.6
+Cr0.200 Mo0.200 Nb0.200 Ti0.200 W0.200,Cr-Mo-Nb-Ti-W,298.2,powder,"strength, room temperature only",1920.0,2110.6,2284.8,2418.9,2354.5
+Mo0.250 Nb0.250 Ta0.250 W0.250,Mo-Nb-Ta-W,298.2,powder,"strength, room temperature only",1217.0,2214.4,2382.5,2180.5,2125.1
+Hf0.333 Ti0.333 Zr0.333,Hf-Ti-Zr,298.2,cast,"strength, room temperature only",773.0,1342.2,1229.5,783.6,804.4
+Hf0.200 Mo0.200 Nb0.200 Ta0.200 Zr0.200,Hf-Mo-Nb-Ta-Zr,298.2,cast,"strength, room temperature only",1524.0,1320.9,1554.8,1505.8,1573.3
+Hf0.200 Mo0.200 Nb0.200 Ta0.200 Ti0.200,Hf-Mo-Nb-Ta-Ti,298.2,cast,"strength, room temperature only",1369.0,1331.5,1320.8,1396.2,1267.0
+Hf0.200 Nb0.200 Ta0.200 Ti0.200 Zr0.200,Hf-Nb-Ta-Ti-Zr,298.2,cast,hardness,335.0,425.5,375.3,409.0,365.4
+Mo0.250 Nb0.250 Ti0.250 V0.250,Mo-Nb-Ti-V,298.2,cast,hardness,441.0,421.9,439.0,494.6,466.2
+Cr0.200 Mo0.100 Nb0.200 Ta0.100 Ti0.200 Zr0.200,Cr-Mo-Nb-Ta-Ti-Zr,298.2,other,hardness,540.0,414.7,500.0,540.2,534.5
+Cr0.200 Nb0.200 Ti0.200 V0.200 Zr0.200,Cr-Nb-Ti-V-Zr,298.2,other,hardness,482.0,428.9,496.8,476.1,469.7
+Cr0.250 Nb0.250 Ti0.250 Zr0.250,Cr-Nb-Ti-Zr,298.2,other,hardness,418.0,443.6,520.6,474.1,466.9
+Nb0.200 Ti0.200 V0.400 Zr0.200,Nb-Ti-V-Zr,298.2,other,hardness,304.0,472.3,428.5,398.5,461.9
+Nb0.250 Ti0.250 V0.250 Zr0.250,Nb-Ti-V-Zr,298.2,other,hardness,335.0,472.3,408.6,369.0,369.4
+Hf0.190 Mo0.048 Nb0.190 Ta0.190 Ti0.190 Zr0.190,Hf-Mo-Nb-Ta-Ti-Zr,298.2,cast,hardness,395.0,418.0,385.8,424.4,485.2
+Hf0.182 Mo0.091 Nb0.182 Ta0.182 Ti0.182 Zr0.182,Hf-Mo-Nb-Ta-Ti-Zr,298.2,cast,hardness,480.0,418.0,406.5,445.0,503.4
+Hf0.174 Mo0.130 Nb0.174 Ta0.174 Ti0.174 Zr0.174,Hf-Mo-Nb-Ta-Ti-Zr,298.2,cast,hardness,492.0,418.0,424.0,459.5,515.0
+Hf0.167 Mo0.167 Nb0.167 Ta0.167 Ti0.167 Zr0.167,Hf-Mo-Nb-Ta-Ti-Zr,298.2,cast,hardness,505.0,418.0,439.5,487.7,532.3
+Hf0.200 Mo0.200 Ta0.200 Ti0.200 Zr0.200,Hf-Mo-Ta-Ti-Zr,298.2,cast,hardness,542.0,418.6,448.2,482.5,511.8
+Hf0.125 Nb0.125 Ta0.125 Ti0.375 Zr0.250,Hf-Nb-Ta-Ti-Zr,298.2,cast,hardness,301.0,425.5,351.8,366.8,337.9
+Mo0.250 Nb0.250 Ta0.250 V0.250,Mo-Nb-Ta-V,298.2,anneal,hardness,504.0,473.0,509.2,512.6,478.8
+Mo0.200 Nb0.200 Ta0.200 V0.200 W0.200,Mo-Nb-Ta-V-W,298.2,cast,hardness,536.0,416.3,525.1,536.8,499.0
+Mo0.250 Nb0.250 Ta0.250 W0.250,Mo-Nb-Ta-W,298.2,cast,hardness,454.0,420.0,542.2,520.7,479.7
+Cr0.240 Ta0.240 Ti0.041 V0.240 W0.240,Cr-Ta-Ti-V-W,298.2,powder,hardness,715.0,607.6,724.6,742.6,779.5
+Cr0.233 Ta0.233 Ti0.070 V0.233 W0.233,Cr-Ta-Ti-V-W,298.2,powder,hardness,780.0,607.6,715.2,735.8,775.4
+Cr0.250 Ta0.250 V0.250 W0.250,Cr-Ta-V-W,298.2,powder,hardness,715.0,625.4,761.8,752.1,774.2
+Hf0.125 Mo0.125 Nb0.250 Ti0.250 Zr0.250,Hf-Mo-Nb-Ti-Zr,298.2,cast,hardness,400.0,422.7,410.9,436.1,399.3
+Hf0.200 Nb0.200 Ta0.200 Ti0.200 Zr0.200,Hf-Nb-Ta-Ti-Zr,298.2,other,hardness,420.0,427.5,342.2,376.2,374.6
+Hf0.200 Nb0.200 Ta0.200 Ti0.200 Zr0.200,Hf-Nb-Ta-Ti-Zr,298.2,wrought,hardness,351.0,427.5,342.2,376.2,374.6
+Hf0.250 Nb0.250 Ta0.250 Zr0.250,Hf-Nb-Ta-Zr,298.2,anneal,hardness,550.0,459.1,401.6,341.5,434.3
+Hf0.250 Nb0.250 Ta0.250 Zr0.250,Hf-Nb-Ta-Zr,298.2,cast,hardness,365.0,424.6,399.7,346.0,432.6
+Mo0.235 Nb0.235 Ta0.235 Ti0.059 W0.235,Mo-Nb-Ta-Ti-W,298.2,cast,hardness,478.3,414.6,500.8,491.1,472.5
+Mo0.222 Nb0.222 Ta0.222 Ti0.111 W0.222,Mo-Nb-Ta-Ti-W,298.2,cast,hardness,481.2,414.6,494.6,491.8,492.1
+Mo0.211 Nb0.211 Ta0.211 Ti0.158 W0.211,Mo-Nb-Ta-Ti-W,298.2,cast,hardness,495.6,414.6,488.2,489.7,513.4
+Mo0.200 Nb0.200 Ta0.200 Ti0.200 W0.200,Mo-Nb-Ta-Ti-W,298.2,cast,hardness,476.8,414.6,481.5,484.7,516.8
+Nb0.250 Ta0.250 Ti0.250 V0.250,Nb-Ta-Ti-V,298.2,powder,hardness,444.3,674.9,489.5,464.1,412.7
+Cr0.167 Mo0.167 Nb0.167 Ta0.167 V0.167 W0.167,Cr-Mo-Nb-Ta-V-W,298.2,powder,hardness,1000.6,598.5,644.9,700.0,697.9
+Cr0.167 Mo0.167 Nb0.167 Ta0.167 V0.167 W0.167,Cr-Mo-Nb-Ta-V-W,298.2,cast,hardness,704.6,414.8,562.7,595.1,637.4
+Cr0.120 Mo0.200 Nb0.420 Ta0.010 Ti0.130 V0.120,Cr-Mo-Nb-Ta-Ti-V,298.2,powder,hardness,741.0,636.2,568.4,612.8,555.6
+Nb0.333 Ti0.333 Zr0.333,Nb-Ti-Zr,298.2,cast,hardness,333.5,419.6,337.3,309.0,307.4
+Hf0.250 Nb0.250 Ti0.250 Zr0.250,Hf-Nb-Ti-Zr,298.2,cast,hardness,351.0,424.6,341.1,337.0,261.3
+Hf0.111 Ti0.444 V0.222 Zr0.222,Hf-Ti-V-Zr,298.2,cast,hardness,338.3,425.6,334.2,338.4,331.3
+Hf0.105 Nb0.053 Ti0.421 V0.211 Zr0.211,Hf-Nb-Ti-V-Zr,298.2,cast,hardness,332.4,434.1,345.3,359.9,348.2
+Hf0.100 Nb0.100 Ti0.400 V0.200 Zr0.200,Hf-Nb-Ti-V-Zr,298.2,cast,hardness,322.5,434.1,345.7,365.9,345.4
+Hf0.095 Nb0.143 Ti0.381 V0.190 Zr0.190,Hf-Nb-Ti-V-Zr,298.2,cast,hardness,318.9,434.1,345.8,367.0,344.5
+Hf0.091 Nb0.182 Ti0.364 V0.182 Zr0.182,Hf-Nb-Ti-V-Zr,298.2,cast,hardness,310.4,434.1,345.9,336.6,321.1
+Mo0.250 Nb0.250 Ta0.250 W0.250,Mo-Nb-Ta-W,298.2,powder,hardness,420.0,691.2,702.1,684.0,579.8
+Hf0.333 Ti0.333 Zr0.333,Hf-Ti-Zr,298.2,cast,hardness,211.0,428.8,383.1,254.6,265.9
+Nb0.250 Ta0.250 Ti0.250 Zr0.250,Nb-Ta-Ti-Zr,298.2,cast,hardness,358.0,420.9,374.0,353.0,387.9
+Nb0.333 Ta0.333 Ti0.333,Nb-Ta-Ti,298.2,cast,hardness,246.0,428.3,355.3,304.8,307.1
+Ta0.333 Ti0.333 Zr0.333,Ta-Ti-Zr,298.2,cast,hardness,485.0,420.9,346.1,321.7,404.1
+Nb0.375 Ta0.250 Ti0.250 Zr0.125,Nb-Ta-Ti-Zr,298.2,cast,hardness,294.0,420.9,355.8,331.0,383.3
+Nb0.125 Ta0.250 Ti0.250 Zr0.375,Nb-Ta-Ti-Zr,298.2,cast,hardness,489.0,420.9,385.8,365.3,422.2
+Cr0.250 Mo0.250 Ta0.250 Ti0.250,Cr-Mo-Ta-Ti,298.2,anneal,hardness,555.0,464.9,595.3,605.6,615.5
+Cr0.250 Mo0.250 Ta0.250 Ti0.250,Cr-Mo-Ta-Ti,298.2,cast,hardness,539.0,416.4,583.3,593.7,602.4
+Cr0.250 Nb0.250 Ta0.250 Ti0.250,Cr-Nb-Ta-Ti,298.2,cast,hardness,495.0,422.2,503.8,452.8,494.6
+Cr0.250 Nb0.250 Ti0.250 W0.250,Cr-Nb-Ti-W,298.2,anneal,hardness,630.0,455.7,494.4,578.3,571.3
+Cr0.250 Nb0.250 Ti0.250 W0.250,Cr-Nb-Ti-W,298.2,cast,hardness,630.0,415.5,488.4,570.0,559.1
+Hf0.250 Nb0.250 Ta0.250 Ti0.250,Hf-Nb-Ta-Ti,298.2,anneal,hardness,280.0,509.7,408.5,414.4,361.9
+Hf0.250 Nb0.250 Ta0.250 Ti0.250,Hf-Nb-Ta-Ti,298.2,cast,hardness,270.0,425.6,367.4,372.3,332.8
+Mo0.200 Nb0.200 Ta0.200 Ti0.200 W0.200,Mo-Nb-Ta-Ti-W,298.2,anneal,hardness,482.0,476.7,490.3,492.4,527.7
+Mo0.250 Nb0.250 Ta0.250 Ti0.250,Mo-Nb-Ta-Ti,298.2,anneal,hardness,407.0,499.9,463.5,449.3,444.0
+Mo0.250 Nb0.250 Ta0.250 Ti0.250,Mo-Nb-Ta-Ti,298.2,cast,hardness,431.0,424.9,444.1,434.1,429.5
