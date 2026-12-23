@@ -9,7 +9,7 @@
 - On the metal-rich side the assessments mostly agree (`al_solubility.txt`): the bcc boundary at 1473 K is at 43–47 at.% Al in Cr, 9–10 in Nb and 47–52 in V. The spread is larger for
   Mo (3–8), Ta (0–4), W (9–14) and Zr (16–21). For Hf there is one assessment only.
 - B2 ordering is described for Al–Cr, Al–Mo, Al–Nb and Al–Ti only. In the compilation of Borg et al. (2020) 59 alloy and route entries (44 alloys, nearly all 5–25 at.% Al) contain Al, and
-  15 of these are reported with B2. B2 therefore has to be modelled for all nine pairs.
+  18 of these are reported with B2. B2 therefore has to be modelled for all nine pairs.
 - RAPTOR, the other open set of databases for the nine elements, has no Al.
 
 ## Open problem seen before any test
