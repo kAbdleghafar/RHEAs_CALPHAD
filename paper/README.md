@@ -1,6 +1,6 @@
 # Paper draft
 
-**Status:** first draft for a journal such as *Calphad*. Introduction, methods, validation and discussion are written; abstract and conclusions are plans.
+**Status:** first draft for a journal such as *Calphad*. All sections are written; the declarations and the points below are open.
 
 | File | Content |
 |---|---|

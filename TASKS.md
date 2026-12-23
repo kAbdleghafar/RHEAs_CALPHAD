@@ -101,7 +101,7 @@ compensate for binary errors.
     - Scheil (`ml/scheil.py`) reproduces the measured MoNbTaTiZr segregation, but its spread does not predict the reported bcc + bcc (AUC 0.44).
     - Revisit only with more curated data (the LLM-set leads, post-2020 papers; arc-melted CrTaVW is a lead) or uniform characterisation.
 12. **Paper: an open CALPHAD database for RHEAs. First draft in `paper/`.**
-    - Written: introduction, methods, validation and discussion. Still plans: abstract and conclusions. Open points are listed in `paper/README.md`.
+    - All sections are written, including abstract and conclusions; the declarations are missing. Open points are listed in `paper/README.md`.
     - Methods: sources, merging, Laves harmonisation, the DFT checks, the refits (Mo–Ti, Mo–Ta), the Cr–Ti choice, the Hf/Zr check and the Ti–Mo–Ta ternary.
     - Validation: binaries, as-cast (curated labels, T0 criterion, ML comparison) and annealed.
     - Limitations.

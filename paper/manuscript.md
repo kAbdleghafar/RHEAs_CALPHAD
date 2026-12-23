@@ -6,19 +6,14 @@ csl: elsevier-with-titles.csl
 link-citations: true
 ---
 
-> **First draft.** Sections 1 to 4 are written. The abstract and Section 5 are plans in note form.
+> **First draft.** All sections are written; the declarations are missing.
 > Numbers come from the result files of the repository; `numbers.txt` recomputes the main scores. Open points are marked **[check]**.
 
 # Abstract
 
-*[Plan, about 200 words. To be written last.]*
+Phase predictions for refractory high-entropy alloys usually rely on commercial thermodynamic databases, whose parameters cannot be inspected or corrected. We present RHEA9-SGTE, an open CALPHAD database for Cr, Hf, Mo, Nb, Ta, Ti, V, W and Zr. It describes the liquid and seven solid phases, among them three Laves phases, and covers all 36 binary systems and three ternary ones. A script builds it from published assessments and records the source of every parameter. The merged database reproduces the source description of every binary. A comparison with density functional theory exposed doubtful bcc mixing enthalpies that the binary phase diagrams hardly reveal; we refitted Mo–Ta, Mo–Ti, Mo–V and V–W and replaced Ti–W. No parameter was fitted to the test alloys, although early misses prompted three of the binary checks. For 92 heat-treated states, the database predicts correctly in 88 % whether the alloy is single-phase bcc (always assuming so: 55 %). Of the 43 states calculated for the first time after their labels had been fixed, 40 are right. The type of the second phase is right in only 17 of 41 multiphase states, partly because Laves phases with V or W are not stable enough. For 62 as-cast alloys the equilibrium calculation reaches 85 % (always single-phase bcc: 79 %). A martensite criterion from the same database raises this to 92 %, but its threshold was chosen on the same alloys. Trained machine-learning classifiers gave no reliable improvement. The database, the scripts and the test sets are openly available.
 
-- Refractory high-entropy alloys need phase predictions. The usual databases are commercial, and the open ones rest on first-principles energies alone.
-- We present an open database for nine elements: all 36 binaries, 8 phases, 519 parameters, every parameter with its source, rebuilt by a script.
-- Four binaries were refitted and others replaced, because their bcc mixing enthalpy disagreed with DFT or with newer measurements.
-- Tested on 62 as-cast alloys (accuracy 0.85) and 92 heat-treated states (0.88; 47 of 50 right for entries labelled before the calculation).
-- The weak point is the type of second phase (17 of 41), mostly Laves phases with V and W.
-- A martensite criterion from the same database finds half of the hcp and multiphase alloys that equilibrium misses. Trained classifiers do not reliably improve on it.
+**Keywords:** CALPHAD; refractory high-entropy alloys; thermodynamic database; open data; phase stability; Laves phases
 
 # 1. Introduction
 
@@ -354,7 +349,15 @@ Because every parameter has a documented source and the database is rebuilt by a
 
 # 5. Conclusions
 
-*[Plan: four or five sentences that answer the three questions of Section 1.]*
+RHEA9-SGTE is an open CALPHAD database for the nine refractory elements Cr, Hf, Mo, Nb, Ta, Ti, V, W and Zr. The three questions of the introduction can be answered as follows.
+
+1. **Can published binaries be merged unchanged?** Largely yes. Of the 36 binaries, 27 were taken unchanged from the SGTE collection, and the merged database reproduces the phase sets and Gibbs energies of all 36 source files. For the merging, only the Laves phases needed work: three systems had to be adapted to a common convention, and 83 endmembers had to be estimated. The results depend little on these estimates.
+2. **Which binaries are doubtful?** Five have a bcc mixing enthalpy that disagrees with DFT: Mo–Ta, Mo–Ti, Mo–V, V–W and Ti–W. Their phase diagrams hardly show this, but it matters in alloys with more elements. Hf–Nb, V–Zr and Cr–Ti were changed on phase-equilibrium evidence. DFT is a good detector of such cases, but it does not replace the assessment.
+3. **How well are real alloys predicted?** After heat treatment, the database is right in 81 of 92 cases about whether an alloy is single bcc. No parameter was fitted to these alloys, but misses among them prompted the checks of V–Zr, Hf–Nb and Mo–V. Of the 43 entries calculated for the first time after their labels had been fixed, 40 were right. The type of the second phase is not reliable (17 of 41). For as-cast alloys, equilibrium is only slightly better than always assuming single bcc (53 against 49 of 62), because the misses come from martensite, segregation and metastable phases. A criterion based on *T*~0~ finds the martensitic alloys, but it needs a test on new alloys.
+
+Machine learning on the as-cast data available today did not reliably improve on these rules. Compared with the open DFT-based databases of RAPTOR [@Omprakash2026a; @Omprakash2026b], RHEA9 is right more often on the heat-treated alloys (81 against 73 of 92), but the difference is not statistically significant, and the two fail on different alloys.
+
+The database is most useful for deciding whether an alloy is single bcc at a given temperature, above all when this temperature is more than 100 K from the calculated solvus. The most valuable next step is to measure Laves phase compositions in alloys with V and W. As the database is open and rebuilt by a script, others can add such data and see the effect on all tests.
 
 # Data and code availability
 
