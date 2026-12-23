@@ -23,3 +23,29 @@ authors list. Both are extracted from supplementary material A by `extract_kozli
 
 44 alloys, 59 entries. As-cast: single bcc if the bcc window below the solidus is at least 100 K wide, as for RHEA9. Heat-treated: at the annealing temperature where a source gives it (AlNbTiV–Cr and AlNbTiV–Zr
 series: 1473 K, 24 h); entries without a known temperature are not scored. An alloy that is only B2 counts as single-phase; B2 is scored on its own.
+
+# Results
+
+## A, first run (database frozen in commit d2874d1, nothing adjusted)
+
+`kozlik_trial1.csv`, `kozlik_trial1_score.txt`. Correct decisions:
+
+| | TCHEA4 | TCHEA8 | RHEA10 trial 1 |
+|---|---|---|---|
+| S1, 19 alloys: single bcc or not | 11 | 18 | 11 |
+| S2, 7 alloys: single bcc or not | 7 | 7 | 2 |
+| S3, 16 alloys without Al | 16 | 16 | 16 |
+
+**The first trial fails for alloys with Al:** it gives bcc almost everywhere, no sigma phase and no Al–Zr compound. Everything done after this point is no longer blind for test A. Test C (Borg et al.)
+has not been run and stays blind.
+
+### Cause 1: sigma with several metals (error of the build script, corrected)
+
+The build script gave sigma endmembers with Nb and Ta together +10 kJ/mol, although Nb2Al and Ta2Al are both stable sigma phases (−28 and −22 kJ/mol). Along Nb2Al–Ta2Al sigma lost its stability in the
+middle, which is not physical. Now these endmembers are the site-weighted mean of the binary ones, and endmembers with Ti follow Al–Nb–Ti with Ta in place of Nb. No measured alloy enters the rule.
+Trial 2 (`kozlik_trial2.csv`): sigma is right in the three quinary alloys that have it, and wrongly predicted in three others (S1_C11, C12, C13), the same ones as with TCHEA4 and TCHEA8.
+
+### Cause 2 (open): bcc Al–Zr and Al–Hf too stable?
+
+AlZr-20Lon and AlHf-02Wan have −38.6 and −36.2 kJ/mol for disordered bcc at x = 1/2; the random DFT cells give −24.6 and −22.8 (unrelaxed). That would suppress the Al–Zr compounds in the alloys.
+Relaxed cells are running. The decision will be made on the binary evidence (DFT, binary phase diagram), not on the score.

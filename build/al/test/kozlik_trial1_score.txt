@@ -1,0 +1,12 @@
+     database             group  n  single bcc right  sigma right  Al-Zr right  whole phase set right  liquid predicted
+       TCHEA4 S1 Al-Ti-Nb-Zr-Ta 19                11           15           16                      7                 6
+       TCHEA4    S2 Al-Nb-Zr-Ta  7                 7            5            7                      1                 0
+       TCHEA4          S3 no Al 16                16           16           16                     16                 0
+       TCHEA8 S1 Al-Ti-Nb-Zr-Ta 19                18           15           14                     14                 0
+       TCHEA8    S2 Al-Nb-Zr-Ta  7                 7            5            7                      1                 0
+       TCHEA8          S3 no Al 16                16           16           16                     16                 0
+RHEA10-trial1 S1 Al-Ti-Nb-Zr-Ta 19                11           16           13                     10                 1
+RHEA10-trial1    S2 Al-Nb-Zr-Ta  7                 2            2            0                      0                 2
+RHEA10-trial1          S3 no Al 16                16           16           16                     16                 0
+
+measured: S1: single bcc 10, sigma 3, Al-Zr 6; S2: single bcc 0, sigma 5, Al-Zr 7; S3: single bcc 16, sigma 0, Al-Zr 0

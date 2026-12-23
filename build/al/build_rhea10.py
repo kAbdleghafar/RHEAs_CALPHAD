@@ -5,13 +5,14 @@ Build RHEA10-SGTE: RHEA9-SGTE plus aluminium.
 
 RHEA9-SGTE.tdb is read as it is; nothing in it is changed, parameters are only added:
   * nine Al binaries of the SGTE collection (SELECTION); isostructural compounds of different binaries are merged into one phase (MERGE);
-  * endmembers that no binary describes are estimated: Laves phases by the convention of build_rhea9.py, other merged compounds +EST_IM J per mole of atoms above the
-    pure elements in their reference states;
+  * endmembers that no binary describes are estimated: Laves phases by the convention of build_rhea9.py; sigma with several metals from the binaries and Al-Nb-Ti;
+    other merged compounds +EST_IM J per mole of atoms above the pure elements in their reference states;
   * B2 ordering of bcc (phase B2_BCC with the disordered part A2_BCC, a copy of BCC_A2), from B2_CSV. Use B2_BCC in place of BCC_A2 when ordering is wanted.
 Ternary parameters of Al-Nb-Ti (Witusiewicz et al. 2009, Appendix A) from TERNARY_CSV; no other ternary with Al.
 """
 import csv
 import datetime
+import itertools
 import os
 import sys
 
@@ -202,7 +203,33 @@ def main(base_path, sgte, out):
             raise SystemExit(f"ternary parameter already present: {row}")
         n_tern += 1
 
+    # sigma: endmembers with two or three metals. Nb and Ta: mean of the endmembers with one metal, weighted with the sites (Nb2Al and Ta2Al are isostructural).
+    # With Ti: the value of Al-Nb-Ti (excess over the elements) with Ta in place of Nb.
     n_est = {}
+    ph = db.phases["SIGMA_D8B"]
+    sites = [int(q) for q in ph.sublattices]
+
+    def excess(c):
+        k = ("SIGMA_D8B", tuple((sp[e],) for e in c), "G", 0, NONE)
+        if k not in params:
+            return None
+        return symengine.expand(params[k]["parameter"].args[0] - sum(n * ghser(e) for n, e in zip(sites, c)))
+
+    known = {c: excess(c) for c in itertools.product(["AL", "NB", "TA", "TI"], repeat=3)}
+    n_sigma = 0
+    for c, e in known.items():
+        metals = {q for q in c if q != "AL"}
+        if e is not None or not metals or c[1] not in {q.name for q in ph.constituents[1]}:
+            continue
+        if metals == {"NB", "TA"}:
+            w = {x: sum(n for n, q in zip(sites, c) if q == x) for x in metals}
+            one = {x: known[tuple(q if q == "AL" else x for q in c)] for x in metals}
+            e = None if None in one.values() else sum(w[x] * one[x] for x in metals) / sum(w.values())
+        elif "TI" in metals and "TA" in metals:
+            e = known[tuple("NB" if q == "TA" else q for q in c)]
+        if e is not None:
+            n_sigma += add("SIGMA_D8B", tuple((q,) for q in c), sum(n * ghser(q) for n, q in zip(sites, c)) + e, "estimate (sigma, mean of Nb and Ta or Al-Nb-Ti)")
+    n_est["SIGMA_D8B from Al-Nb, Al-Ta, Al-Nb-Ti"] = n_sigma
     for p, ph in db.phases.items():                       # Laves: all metals and Al on both sublattices
         if "LAVES" in p:
             els = sorted({s.name for c in ph.constituents for s in c} | {"AL"})
@@ -213,7 +240,6 @@ def main(base_path, sgte, out):
         if "LAVES" in p:
             continue
         ph = db.phases[p]
-        import itertools
         combos = itertools.product(*[sorted(s.name for s in c) for c in ph.constituents])
         n_est[p] = sum(add(p, tuple((e,) for e in c), sum(int(s) * ghser(e) for s, e in zip(ph.sublattices, c)) + EST_IM * int(sum(ph.sublattices)), "estimate (compound)")
                        for c in combos)
