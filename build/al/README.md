@@ -89,3 +89,14 @@ Eight-atom SQS on ideal lattice positions; kJ/mol of atoms at x = 1/2. Relaxed c
 - For Al–Ti the SQS is close to the assessments, so the method can be used for the other pairs.
 - **Al–Nb: the stronger assessments are supported.**
 - **Al–Ta: the nearly zero interaction of 10Wit and 96Du-LB is contradicted.** The original suspicion was right. 90Kat (−15.2) is closest.
+
+## First ten-element build (`build_rhea10.py`), provisional
+
+- Reads `database/RHEA9-SGTE.tdb` and only adds parameters (521 kept, 322 added; 51 phases, B2 not yet included). No database file is released yet: the selection of the binaries is
+  provisional until the random cells of all nine pairs are done.
+- Provisional selection: AlCr-15Wit, AlHf-02Wan, AlMo-10Cup, AlNb-09Wit, AlTa-90Kat, AlTi-08Wit, AlV-18Ber, AlW-17Wan, AlZr-20Lon. `AlTa-90Kat` is unpublished work, distributed in the collection.
+- Isostructural compounds of different binaries are one phase (list in the file header). The only conflict was the pure-Al endmember of A15; the difference is moved into an interaction parameter.
+- `check_binaries10.py` (216 points for each pair, 700-2300 K): same phases as the source datasets except one point of Al–Zr at a liquidus (3 J/mol); Gibbs energies within 58 J/mol
+  (`check_binaries10.csv`).
+- `check_without_al.py`: 50 random alloys without Al give exactly the RHEA9 results.
+- Known weakness: Al in the Laves phases is an estimate (+60 kJ/mol of formula units) except Al2Hf and Al2Zr, so Al will hardly dissolve in Laves phases, although up to about 40 at.% is measured in C14 of Al–Cr–Ti.

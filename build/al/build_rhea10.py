@@ -1,0 +1,252 @@
+"""
+Build RHEA10-SGTE: RHEA9-SGTE plus aluminium.
+
+    python build_rhea10.py RHEA9.tdb SGTE_DATASET_DIR OUT.tdb
+
+RHEA9-SGTE.tdb is read as it is; nothing in it is changed, parameters are only added:
+  * nine Al binaries of the SGTE collection (SELECTION); isostructural compounds of different binaries are merged into one phase (MERGE);
+  * endmembers that no binary describes are estimated: Laves phases by the convention of build_rhea9.py, other merged compounds +EST_IM J per mole of atoms above the
+    pure elements in their reference states;
+  * B2 ordering of bcc (phase B2_BCC with the disordered part A2_BCC, a copy of BCC_A2), from B2_CSV. Use B2_BCC in place of BCC_A2 when ordering is wanted.
+No ternary parameter with Al is included.
+"""
+import csv
+import datetime
+import os
+import sys
+
+import symengine
+from pycalphad import Database, variables as v
+from pycalphad.io.database import Phase
+from pycalphad.variables import Species
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, ".."))
+from build_rhea9 import EST_CROSS, ghser, header_reference, same_but_range, same_expr, span  # noqa: E402
+
+SELECTION = {"Al-Cr": "AlCr-15Wit", "Al-Hf": "AlHf-02Wan", "Al-Mo": "AlMo-10Cup", "Al-Nb": "AlNb-09Wit", "Al-Ta": "AlTa-90Kat",
+             "Al-Ti": "AlTi-08Wit", "Al-V": "AlV-18Ber", "Al-W": "AlW-17Wan", "Al-Zr": "AlZr-20Lon"}
+B2_CSV = os.path.join(HERE, "b2_parameters.csv")
+SHARED = {"LIQUID", "BCC_A2", "FCC_A1", "HCP_A3"}
+SKIP = {"A2_BCC", "B2_BCC"}
+# new name: site ratio, source phases. A source phase may have its sublattices in another order and be written for another number of atoms.
+MERGE = {
+    "AL3M_D022": ((3, 1), ["AL3NB_D022", "AL3TI_D022", "AL3TA_D022", "AL3M_D022", "AL3HF_D022"]),
+    "AL3M_D023": ((3, 1), ["AL3HF_D023", "AL3ZR_D023"]),
+    "ALM3_A15": ((1, 3), ["ALMO3_A15", "ALNB3_A15", "ALV3_A15"]),
+    "ALM_B33": ((1, 1), ["ALHF_B33", "ALZR_B33"]),
+    "AL3M2": ((3, 2), ["AL3HF2", "AL3ZR2"]),
+    "AL2M3": ((2, 3), ["AL2HF3", "AL2ZR3"]),
+    "AL3M4": ((3, 4), ["AL3HF4", "AL3ZR4"]),
+    "AL12M": ((12, 1), ["AL12MO", "AL12W"]),
+    "AL5M": ((5, 1), ["AL5MO", "AL5W"]),
+    "AL4M": ((4, 1), ["AL4MO", "AL4W"]),
+    "C14_LAVES": ((2, 1), ["AL2HF_C14", "AL2ZR_C14"]),
+}
+NEW = {old: new for new, (_, olds) in MERGE.items() for old in olds}
+# The pure-Al endmember of A15 differs between the datasets. The value of this dataset is used; in the others the difference D is moved into L0(ALM3_A15,AL:AL,M). The
+# error left is D*y'(Al)*y''(Al)^2, small because the second sublattice holds little Al.
+A15_REFERENCE = "AlNb-09Wit"
+EST_IM = 10000.0
+RNG = symengine.And(v.T >= 298.15, v.T < 6000)
+NONE = Species(None)
+
+
+def key(rec):
+    return rec["phase_name"], rec["constituent_array"], rec["parameter_type"], rec["parameter_order"], rec.get("diffusing_species")
+
+
+def scaled(expr, f):
+    if f == 1:
+        return expr
+    if isinstance(expr, symengine.Piecewise):
+        a = expr.args
+        return symengine.Piecewise(*[(symengine.Integer(0) if c == symengine.true else f * e, c) for e, c in zip(a[0::2], a[1::2])])
+    return f * expr
+
+
+def layout(name, ph):
+    """(new phase name, site ratios, sublattice order, factor on the Gibbs energy) of a source phase."""
+    if name not in NEW:
+        return name, tuple(ph.sublattices), tuple(range(len(ph.sublattices))), 1
+    new = NEW[name]
+    sites = MERGE[new][0]
+    order = tuple(range(len(sites)))
+    if len(ph.sublattices) == 2 and {s.name for s in ph.constituents[0]} != {"AL"} and {s.name for s in ph.constituents[1]} == {"AL"}:
+        order = (1, 0)
+    src = [ph.sublattices[i] for i in order]
+    f = sites[0] / src[0]
+    assert all(abs(q * f - s) < 1e-9 for q, s in zip(src, sites)), (name, src, sites)
+    return new, tuple(float(s) for s in sites), order, (int(round(f)) if abs(f - round(f)) < 1e-9 else f)
+
+
+def simple(expr):
+    """The expression of a one-branch Piecewise."""
+    a = expr.args
+    assert len(a) == 4 and a[2] == 0, expr
+    return a[0]
+
+
+def harmonise_a15(src, name, ref):
+    """{(phase, constituents, type, order): new expression} for the A15 phase of a dataset."""
+    for p in src.phases:
+        if NEW.get(p) != "ALM3_A15":
+            continue
+        rec = {(":".join(",".join(sorted(s.name for s in c)) for c in r["constituent_array"]), r["parameter_order"]): r for r in src._parameters.all() if r["phase_name"] == p}
+        m = (set(name.split("-")[0].upper().split("AL")) - {""}).pop()
+        d = symengine.expand(simple(rec["AL:AL", 0]["parameter"]) - ref)
+        k = f"AL:AL,{m}", 0
+        old = simple(rec[k]["parameter"]) if k in rec else 0
+        rec["AL:AL", 0]["parameter"] = symengine.Piecewise((ref, RNG), (0, True))
+        if k in rec:
+            rec[k]["parameter"] = symengine.Piecewise((old + d, RNG), (0, True))
+            extra = []
+        else:
+            al, mm = [next(s for s in src.species if s.name == e) for e in ("AL", m)]
+            extra = [{"phase_name": p, "constituent_array": ((al,), (al, mm)), "parameter_type": "L", "parameter_order": 0,
+                      "parameter": symengine.Piecewise((old + d, RNG), (0, True)), "diffusing_species": NONE, "reference": "harmonised"}]
+        return p, list(rec.values()) + extra, d
+    return None, [], 0
+
+
+def main(base_path, sgte, out):
+    db = Database(base_path)
+    params = {key(r): dict(r) for r in db._parameters.all()}
+    base_keys = set(params)
+    source, refs, notes, a15 = {}, {}, [], []
+    r = Database(os.path.join(sgte, A15_REFERENCE + ".tdb"))
+    a15_ref = next(simple(q["parameter"]) for q in r._parameters.all() if NEW.get(q["phase_name"]) == "ALM3_A15"
+                   and all({s.name for s in c} == {"AL"} for c in q["constituent_array"]))
+    for system, name in SELECTION.items():
+        path = os.path.join(sgte, name + ".tdb")
+        src = Database(path)
+        refs[system] = (name, header_reference(path))
+        db.elements |= src.elements
+        db.species |= src.species
+        for s, e in src.symbols.items():
+            if s in db.symbols and not same_expr(db.symbols[s], e):
+                raise SystemExit(f"symbol {s} differs in {name}")
+            db.symbols.setdefault(s, e)
+        maps = {}
+        for p, ph in src.phases.items():
+            if p in SKIP:
+                continue
+            new, sites, order, f = maps[p] = layout(p, ph)
+            cons = tuple(frozenset(ph.constituents[i]) for i in order)
+            if new in db.phases:
+                old = db.phases[new]
+                if tuple(old.sublattices) != sites:
+                    raise SystemExit(f"{new}: site ratios differ in {name}: {old.sublattices} {sites}")
+                old.constituents = tuple(frozenset(a) | b for a, b in zip(old.constituents, cons))
+            else:
+                q = Phase()
+                q.name, q.constituents, q.sublattices, q.model_hints = new, cons, sites, dict(ph.model_hints)
+                db.phases[new] = q
+        records = [dict(r) for r in src._parameters.all()]
+        pa, recs, d = harmonise_a15(src, name, a15_ref)
+        if pa and abs(float(d.subs({v.T: 1000}))) > 1e-9:
+            records = [r for r in records if r["phase_name"] != pa] + recs
+            a15.append(f"{name}: {d}")
+        for r in records:
+            if r["phase_name"] in SKIP:
+                continue
+            new, _, order, f = maps[r["phase_name"]]
+            r = dict(r)
+            r["phase_name"] = new
+            r["constituent_array"] = tuple(r["constituent_array"][i] for i in order)
+            r["parameter"] = scaled(r["parameter"], f)
+            k = key(r)
+            if k in params:
+                if same_expr(params[k]["parameter"], r["parameter"]):
+                    continue
+                if same_but_range(params[k]["parameter"], r["parameter"]):
+                    if k not in base_keys and span(r["parameter"])[1] - span(r["parameter"])[0] > span(params[k]["parameter"])[1] - span(params[k]["parameter"])[0]:
+                        params[k] = r
+                    notes.append(str(k[:2]))
+                    continue
+                raise SystemExit(f"parameter {k} differs in {name}")
+            params[k] = r
+            source[k] = name
+
+    sp = {s.name: s for s in db.species}
+
+    def add(phase, arr, value, src_name, ptype="G", order=0):
+        k = (phase, tuple(tuple(sp[e] for e in s) for s in arr), ptype, order, NONE)
+        if k in params:
+            return 0
+        params[k] = {"phase_name": phase, "constituent_array": k[1], "parameter_type": ptype, "parameter_order": order,
+                     "parameter": symengine.Piecewise((value, RNG), (0, True)), "diffusing_species": NONE, "reference": "EST"}
+        source[k] = src_name
+        return 1
+
+    n_est = {}
+    for p, ph in db.phases.items():                       # Laves: all metals and Al on both sublattices
+        if "LAVES" in p:
+            els = sorted({s.name for c in ph.constituents for s in c} | {"AL"})
+            ph.constituents = tuple(frozenset(sp[e] for e in els) for _ in ph.constituents)
+            n_est[p] = sum(add(p, ((i,), (j,)), 3 * ghser(i) + 15000 if i == j else 2 * ghser(i) + ghser(j) + EST_CROSS, "estimate (convention)")
+                           for i in els for j in els)
+    for p in list(MERGE) + ["SIGMA_D8B"]:                 # other merged compounds
+        if "LAVES" in p:
+            continue
+        ph = db.phases[p]
+        import itertools
+        combos = itertools.product(*[sorted(s.name for s in c) for c in ph.constituents])
+        n_est[p] = sum(add(p, tuple((e,) for e in c), sum(int(s) * ghser(e) for s, e in zip(ph.sublattices, c)) + EST_IM * int(sum(ph.sublattices)), "estimate (compound)")
+                       for c in combos)
+
+    n_b2 = 0
+    if os.path.exists(B2_CSV):                            # ordered bcc
+        for p in ("A2_BCC", "B2_BCC"):
+            q = Phase()
+            q.name = p
+            q.model_hints = {**db.phases["BCC_A2"].model_hints, "ordered_phase": "B2_BCC", "disordered_phase": "A2_BCC"}
+            m, va = db.phases["BCC_A2"].constituents
+            q.sublattices, q.constituents = ((1.0, 3.0), (m, va)) if p == "A2_BCC" else ((0.5, 0.5, 3.0), (m, m, va))
+            db.phases[p] = q
+        for k, r in list(params.items()):
+            if k[0] == "BCC_A2":
+                params[("A2_BCC",) + k[1:]] = {**r, "phase_name": "A2_BCC"}
+                source[("A2_BCC",) + k[1:]] = source.get(k, "RHEA9-SGTE")
+        for row in csv.DictReader(open(B2_CSV)):
+            if row["status"] != "adopted":
+                continue
+            e = symengine.sympify(row["value"]).xreplace({symengine.Symbol("T"): v.T})
+            a, b = row["elements"].split(":")
+            a, b = tuple(sorted(a.split(","))), tuple(sorted(b.split(",")))
+            for arr in {(a, b, ("VA",)), (b, a, ("VA",))}:
+                n_b2 += add("B2_BCC", arr, e, row["source"], row["type"], int(row["order"]))
+
+    assert all(k in params for k in base_keys)
+    from tinydb import TinyDB
+    from tinydb.storages import MemoryStorage
+    db._parameters = TinyDB(storage=MemoryStorage).table("params")
+    for r in params.values():
+        db._parameters.insert(r)
+    tmp = out + ".tmp"
+    db.to_file(tmp, fmt="tdb", if_exists="overwrite")
+    body = open(tmp).read()
+    os.remove(tmp)
+    hdr = ["$ " + "=" * 70, "$  RHEA10-SGTE: RHEA9-SGTE extended with aluminium (Al-Cr-Hf-Mo-Nb-Ta-Ti-V-W-Zr)",
+           f"$  Built {datetime.date.today().isoformat()} by build/al/build_rhea10.py from RHEA9-SGTE.tdb and",
+           "$    B. Hallstedt, The SGTE collection of binary datasets,", "$    Calphad 89 (2025) 102833, doi:10.1016/j.calphad.2025.102833",
+           "$  Licence: CC BY 4.0 (as the source). Cite Hallstedt (2025) and every binary",
+           "$  assessment listed below and in the header of RHEA9-SGTE.tdb.", "$", "$  All parameters of RHEA9-SGTE are kept unchanged. Added:"]
+    hdr += [f"$    {s:6s} {n:12s} {r}" for s, (n, r) in refs.items()]
+    hdr += ["$  Merged compounds (new name = source phases):"] + [f"$    {n} = {', '.join(o)}" for n, (_, o) in MERGE.items()]
+    hdr += [f"$  Estimated endmembers: {', '.join(f'{p} {n}' for p, n in n_est.items() if n)}",
+            f"$    Laves: 3*GHSER_i+15000 and 2*GHSER_i+GHSER_j+{EST_CROSS}; others: +{EST_IM:.0f} J per mole of atoms",
+            f"$  Pure-Al endmember of ALM3_A15 from {A15_REFERENCE}; difference moved into L0(AL:AL,M) for {'; '.join(a15)}",
+            f"$  B2 ordering parameters: {n_b2} (build/al/b2_parameters.csv)", "$  Al-containing ternaries: Muggianu extrapolation only", "$ " + "=" * 70]
+    open(out, "w").write("\n".join(hdr) + "\n" + body)
+    with open(os.path.splitext(out)[0] + "_provenance.csv", "w") as f:
+        f.write("phase,constituents,type,order,source\n")
+        for k in params:
+            c = ":".join(",".join(sorted(s.name for s in q)) for q in k[1])
+            f.write(f"{k[0]},\"{c}\",{k[2]},{k[3]},{source.get(k, 'RHEA9-SGTE')}\n")
+    print(f"wrote {out}: {len(db.elements) - 1} elements, {len(db.phases)} phases, {len(params)} parameters ({len(base_keys)} from RHEA9)")
+    print("estimated endmembers:", n_est, " B2 parameters:", n_b2, " range-only differences:", len(notes))
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:4])
