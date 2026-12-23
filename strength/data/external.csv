@@ -1,0 +1,23 @@
+alloy,system,T_K,route,test,YS_MPa,alloy_in_training,condition,doi,collection
+Ta0.200 Ti0.200 V0.200 W0.200 Zr0.200,Ta-Ti-V-W-Zr,298.15,cast,C,1600.0,False,"as-cast (arc melted, re-melted 5x)",10.3390/e27080777,Yadav F-005
+Mo0.267 Nb0.267 Ta0.267 Ti0.133 W0.067,Mo-Nb-Ta-Ti-W,298.15,cast,C,1128.0,False,as-cast (arc melting),10.1016/j.scriptamat.2024.116260,Yadav F-019
+Cr0.091 Hf0.182 Mo0.182 Ta0.182 Ti0.182 Zr0.182,Cr-Hf-Mo-Ta-Ti-Zr,298.15,cast,C,1779.6,False,"as-cast, arc melted, re-melted 5x",10.1039/d5ra05085e,Yadav E-005
+Cr0.131 Hf0.174 Mo0.174 Ta0.174 Ti0.174 Zr0.174,Cr-Hf-Mo-Ta-Ti-Zr,298.15,cast,C,1982.7,False,"as-cast, arc melted, re-melted 5x",10.1039/d5ra05085e,Yadav E-006
+Cr0.167 Hf0.167 Mo0.167 Ta0.167 Ti0.167 Zr0.167,Cr-Hf-Mo-Ta-Ti-Zr,298.15,cast,C,2003.0,False,"as-cast, arc melted, re-melted 5x",10.1039/d5ra05085e,Yadav E-007
+Cr0.231 Hf0.154 Mo0.154 Ta0.154 Ti0.154 Zr0.154,Cr-Hf-Mo-Ta-Ti-Zr,298.15,cast,C,1662.0,False,"as-cast, arc melted, re-melted 5x",10.1039/d5ra05085e,Yadav E-008
+Cr0.333 Mo0.333 Nb0.333,Cr-Mo-Nb,298.15,cast,C,1864.0,False,"as-cast, arc melted, re-melted at least 8 times, no heat treatment",10.1016/j.matdes.2026.115847,Yadav E-012
+Cr0.317 Mo0.317 Nb0.317 Ti0.048,Cr-Mo-Nb-Ti,298.15,cast,C,1786.0,False,"as-cast, arc melted, re-melted at least 8 times, no heat treatment",10.1016/j.matdes.2026.115847,Yadav E-013
+Cr0.303 Mo0.303 Nb0.303 Ti0.091,Cr-Mo-Nb-Ti,298.15,cast,C,1781.0,False,"as-cast, arc melted, re-melted at least 8 times, no heat treatment",10.1016/j.matdes.2026.115847,Yadav E-014
+Cr0.290 Mo0.290 Nb0.290 Ti0.130,Cr-Mo-Nb-Ti,298.15,cast,C,1780.0,False,"as-cast, arc melted, re-melted at least 8 times, no heat treatment",10.1016/j.matdes.2026.115847,Yadav E-015
+Cr0.278 Mo0.278 Nb0.278 Ti0.167,Cr-Mo-Nb-Ti,298.15,cast,C,1663.0,False,"as-cast, arc melted, re-melted at least 8 times, no heat treatment",10.1016/j.matdes.2026.115847,Yadav E-016
+Nb0.133 Ti0.400 V0.267 Zr0.200,Nb-Ti-V-Zr,298.15,cast,T,1033.9,False,as-cast,10.1063/5.0170416,Yadav N-024
+Nb0.133 Ti0.400 V0.267 Zr0.200,Nb-Ti-V-Zr,873.15,cast,T,783.2,False,as-cast,10.1063/5.0170416,Yadav N-025
+Cr0.244 Ta0.244 Ti0.024 V0.244 W0.244,Cr-Ta-Ti-V-W,1073.15,cast,C,1140.0,False,As-cast,10.1016/j.mtcomm.2026.115099,de Queiroz
+Nb0.333 Ti0.333 Zr0.333,Nb-Ti-Zr,1073.15,cast,C,100.0,True,As-cast,10.1016/j.ijrmhm.2025.107628,de Queiroz
+Nb0.333 Ti0.333 Zr0.333,Nb-Ti-Zr,1273.15,cast,C,75.0,True,As-cast,10.1016/j.ijrmhm.2025.107628,de Queiroz
+Nb0.332 Ta0.343 Ti0.325,Nb-Ta-Ti,1473.15,other,C,129.0,True,HIP'd,10.1016/j.jallcom.2020.158003,de Queiroz
+Nb0.344 Ta0.346 Zr0.311,Nb-Ta-Zr,1473.15,other,C,183.0,False,HIP'd,10.1016/j.jallcom.2020.158003,de Queiroz
+Hf0.150 Nb0.400 Ta0.250 Ti0.150 Zr0.050,Hf-Nb-Ta-Ti-Zr,1173.15,other,T,392.5,False,AM-Nb40; as-built; no post-heat treatment,10.1038/s41467-026-71995-8,de Queiroz
+Hf0.150 Nb0.400 Ta0.250 Ti0.150 Zr0.050,Hf-Nb-Ta-Ti-Zr,1273.15,other,T,361.1,False,AM-Nb40; as-built; no post-heat treatment,10.1038/s41467-026-71995-8,de Queiroz
+Hf0.150 Nb0.400 Ta0.250 Ti0.150 Zr0.050,Hf-Nb-Ta-Ti-Zr,1273.15,other,T,354.0,False,HT-AM-Nb40,10.1038/s41467-026-71995-8,de Queiroz
+Hf0.150 Nb0.400 Ta0.250 Ti0.150 Zr0.050,Hf-Nb-Ta-Ti-Zr,1373.15,other,T,304.9,False,AM-Nb40; as-built; no post-heat treatment,10.1038/s41467-026-71995-8,de Queiroz
