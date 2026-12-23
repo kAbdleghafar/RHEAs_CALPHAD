@@ -1,5 +1,5 @@
 """
-Energies of the cells of make_laves_al.py. python laves_al_eval.py DIR -> laves_al.csv
+Energies of the cells of make_laves_al.py. python laves_al_eval.py DIR [DIR ...] -> laves_al.csv
 
 E_f: kJ/mol of atoms against fcc Al, hcp Zr, Ti, Hf and bcc Cr, V, Nb, Ta (DFT), after -P^2 V / (2 B) with B = 140 GPa. L: J per mole of formula M2X, regular interaction of Cr or V with Al on the small site,
 4 [E(M2Al2X2) - (E(M2X) + E(Al2X)) / 2]; M2X from ../../laves_v/dft/outputs (relaxed volume).
@@ -19,7 +19,7 @@ O = os.path.join(HERE, "outputs")
 B = 140.
 REF = {x: find(O, x + ("_fcc" if x == "Al" else "_hcp" if x in ("Zr", "Ti", "Hf") else "_bcc"))[0] for x in ("Al", "Zr", "Ti", "Hf", "Cr", "V", "Nb", "Ta")}
 rows, E = [], {}
-for d in (sys.argv[1], O):
+for d in sys.argv[1:] + [O]:
     for f in sorted(glob.glob(os.path.join(d, "*Al2*_C15.out*"))):
         n = os.path.basename(f).split(".")[0]
         t = lzma.open(f, "rt").read() if f.endswith("xz") else open(f).read()

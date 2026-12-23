@@ -3,7 +3,7 @@ DFT inputs for Al on the small site of the C15 Laves phases (6 atoms): Al2X, and
 
     python make_laves_al.py OUT_DIR PSEUDO_DIR
 
-One self-consistent calculation each at an estimated lattice parameter; laves_al_eval.py corrects the remaining pressure.
+One self-consistent calculation each at an estimated lattice parameter (Al2Nb, Al2Ta, M2Al2Nb2: second estimate from the pressure of a first run); laves_al_eval.py corrects the remaining pressure.
 """
 import os
 import sys
@@ -12,8 +12,8 @@ import numpy as np
 
 from make_inputs import MASS, PP
 
-A2X = {"Zr": 7.62, "Hf": 7.57, "Nb": 7.45, "Ta": 7.44, "Ti": 7.33, "V": 7.12}
-HALF = {("Cr", "Nb"): 7.20, ("V", "Nb"): 7.30, ("Cr", "Zr"): 7.40, ("V", "Zr"): 7.52, ("Cr", "Ti"): 7.12}
+A2X = {"Zr": 7.62, "Hf": 7.57, "Nb": 7.284, "Ta": 7.248, "Ti": 7.33, "V": 7.12}
+HALF = {("Cr", "Nb"): 7.064, ("V", "Nb"): 7.21, ("Cr", "Zr"): 7.40, ("V", "Zr"): 7.52, ("Cr", "Ti"): 7.12}
 SMALL = [(5 / 8, 5 / 8, 5 / 8), (5 / 8, 7 / 8, 7 / 8), (7 / 8, 5 / 8, 7 / 8), (7 / 8, 7 / 8, 5 / 8)]
 out, pp = sys.argv[1:3]
 L = np.array([[0, .5, .5], [.5, 0, .5], [.5, .5, 0]])
