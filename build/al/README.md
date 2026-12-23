@@ -98,6 +98,9 @@ Eight-atom SQS on ideal lattice positions; kJ/mol of atoms at x = 1/2. Relaxed c
   90Kat has a bcc phase close to DFT but possibly a sigma phase that is far too stable. DFT cells of the compounds (`dft/make_compounds.py`: D0_22 Al3X, sigma X2Al) are running; the choice of the
   Al–Ta dataset is open until then.
 
+- D0_22 cells (`dft/compounds.csv`, kJ/mol of atoms): Al3Ti −39.4 (assessments −35.9 to −44.5), Al3Nb −41.0 (−34.0 to −42.7; 09Wit −42.7), Al3Ta −30.5 (10Wit −29.9, 98Sau −32.6, 96Du-LB −25.9,
+  **90Kat −39.6**). 90Kat is about 9 kJ/mol too stable. AlTa-98Sau is now a candidate: it is the only dataset with both an attractive bcc phase and a correct Al3Ta. Decided when the sigma cell is done.
+
 ## Ten-element build (`build_rhea10.py`), provisional
 
 - Reads `database/RHEA9-SGTE.tdb` and only adds parameters (521 kept, 513 added). No database file is released yet.
