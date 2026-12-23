@@ -2,6 +2,9 @@
 
 **Goal.** An extension of RHEA9 for alloys with up to about 25 at.% Al. The result will be a separate file. RHEA9 stays as it is: without Al both must give the same phases.
 
+**Why Al matters most.** Refractory superalloys (for example AlMo0.5NbTa0.5TiZr) take their strength from a fine mixture of bcc and B2, and Al is the element that forms B2. The database is only useful for
+them if it predicts B2 and the bcc + B2 field, not just the number of phases. This is a main criterion of the extension, not a side check.
+
 ## What exists
 
 - The SGTE collection (Hallstedt 2025, CC BY 4.0), the source of RHEA9, has 52 datasets for the nine Al binaries. 51 of them use the same element functions as RHEA9

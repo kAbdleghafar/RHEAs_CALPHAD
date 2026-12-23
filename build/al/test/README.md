@@ -49,3 +49,12 @@ Trial 2 (`kozlik_trial2.csv`): sigma is right in the three quinary alloys that h
 
 AlZr-20Lon and AlHf-02Wan have −38.6 and −36.2 kJ/mol for disordered bcc at x = 1/2; the random DFT cells give −24.6 and −22.8 (unrelaxed). That would suppress the Al–Zr compounds in the alloys.
 Relaxed cells are running. The decision will be made on the binary evidence (DFT, binary phase diagram), not on the score.
+
+### B2 in test A (`b2_kozlik.py`)
+
+XRD shows B2 in 9 of the 19 quinary alloys, all but one of them with 22–41 at.% Zr. Trial 2 gives no ordered phase in any of them (at 1673 K; the XRD is from cooled samples, so part of the order may form on
+cooling). The Zr-rich alloys need Al–Zr ordering, which RHEA10 does not have. This points to the same cause as the missing Al–Zr compounds: the assessments put the energy of B2 into the *disordered* bcc phase.
+
+**Planned change for Al–Zr and Al–Hf (from DFT and the binary diagrams only):** the disordered interaction gets the DFT energy of the random cell, and the difference to the DFT energy of B2 goes into an ordering
+parameter. The total energy of B2 then stays as in the assessments, so that the measured compounds of the binaries should not be displaced. (An ordering parameter *on top of* the assessed bcc phase was rejected before
+for that reason.)
