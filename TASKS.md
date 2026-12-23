@@ -113,5 +113,6 @@ compensate for binary errors.
     - Open a pull request from `claude/rhea6-sgte-database-1797526242` when ready (not opened yet).
     - Zenodo: a private draft record exists, reserved DOI 10.5281/zenodo.25565130 (metadata in `.zenodo.json`; not published, no files yet). Upload and publish once the
       database is final: a published record cannot be deleted, only followed by a new version. Leave `paper/` out of the archive until submission. Then cite the DOI in the paper.
+    - Optional for the paper: a short application section, the 172 front alloys of ML_RHEAs screened with RHEA9 (`results/rhea9_front/`). The other 828 were screened with RHEA6 only.
 14. **GUI (last step, after the database is final).** A small app in which a researcher picks a composition and gets melting range, stable phases against temperature, phase
     fractions and compositions, and a cast-alloy forecast, with the reliability notes of the paper. Built on pycalphad and `calphad_screen.py`, no licence needed.

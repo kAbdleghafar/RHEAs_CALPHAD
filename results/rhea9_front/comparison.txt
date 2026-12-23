@@ -1,0 +1,37 @@
+status RHEA9: {'ok': 172}
+
+all front alloys: 172
+  T_liquidus_K: RHEA9 - RHEA6 median -6 K, middle 90 % -41 to +3 K
+  T_solidus_K: RHEA9 - RHEA6 median -12 K, middle 90 % -72 to +17 K
+  T_solvus_K: RHEA9 - RHEA6 median +0 K, middle 90 % -285 to +239 K
+  bcc_window_K: RHEA9 - RHEA6 median -5 K, middle 90 % -300 to +293 K
+  window >= 100 K: RHEA6 168, RHEA9 157, class changed 11
+  single bcc at 1073 K: RHEA6 84, RHEA9 88, class changed 6
+  single bcc at 1273 K: RHEA6 102, RHEA9 101, class changed 9
+  single bcc at 1473 K: RHEA6 120, RHEA9 114, class changed 12
+
+shortlist: 71
+  T_liquidus_K: RHEA9 - RHEA6 median -3 K, middle 90 % -25 to +6 K
+  T_solidus_K: RHEA9 - RHEA6 median -25 K, middle 90 % -100 to +16 K
+  T_solvus_K: RHEA9 - RHEA6 median +56 K, middle 90 % -236 to +256 K
+  bcc_window_K: RHEA9 - RHEA6 median -68 K, middle 90 % -336 to +226 K
+  window >= 100 K: RHEA6 69, RHEA9 58, class changed 11
+  single bcc at 1073 K: RHEA6 6, RHEA9 8, class changed 2
+  single bcc at 1273 K: RHEA6 13, RHEA9 13, class changed 8
+  single bcc at 1473 K: RHEA6 28, RHEA9 22, class changed 10
+
+Shortlist alloys that are single bcc at 1273 K with RHEA9:
+                                Alloy  sigma_y_MPa  Pugh  E_GPa  T_solidus_K  freezing_range_K  T_solvus_K  single_bcc_1273K_6
+                 Ti28.125Zr21.875Mo50     2161.027 0.280  130.2       1957.8             393.8      1262.9               False
+              Nb28.125Mo40.625Hf31.25     2036.830 0.292  146.2       2273.4             243.8      1207.8               False
+            Zr9.375Nb28.125Mo37.5Hf25     1965.857 0.274  130.9       2189.1             278.1      1271.6               False
+            Ti9.375Nb31.25Mo50Hf9.375     1826.085 0.336  191.2       2501.6             171.9       726.6                True
+                  Ti25Mo65.625Hf9.375     1807.776 0.340  191.3       2460.9             159.4       773.4                True
+               Nb46.875Mo37.5Hf15.625     1755.904 0.306  165.0       2451.6             193.8       854.7                True
+         Zr6.25Nb40.625Mo37.5Ta15.625     1741.239 0.330  190.0       2579.7             221.9      1260.1                True
+         Nb15.625Mo34.375Ta37.5Hf12.5     1685.756 0.306  175.6       2617.2             253.1      1060.1                True
+      Ti28.125Mo46.875Ta9.375Hf15.625     1648.834 0.290  145.2       2304.7             206.2       700.0                True
+      Ti28.125Nb9.375Mo46.875Hf15.625     1611.951 0.288  142.2       2301.6             184.4       701.6                True
+          Ti9.375Nb37.5Mo46.875Hf6.25     1603.593 0.340  195.0       2557.8             137.5       700.0                True
+                         Nb50Mo25Hf25     1471.343 0.279  135.4       2354.7             171.9      1226.6               False
+Ti3.125Nb53.125Mo21.875Ta6.25Hf15.625     1205.315 0.272  136.0       2445.3             175.0       992.2                True

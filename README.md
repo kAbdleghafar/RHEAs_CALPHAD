@@ -56,6 +56,7 @@ solvus of alloys that contain the pairs (see
 | `make_figures.py` | Draws the two summary figures. |
 | `data/pareto_updated.xlsx` | The 1000 screened compositions with E, G/B, σy and Pareto flags, copied from ML_RHEAs (CC BY 4.0). |
 | `results/` | Screening output for the 1000 compositions, `SUMMARY.md` and figures. |
+| `results/rhea9_front/` | The 172 front alloys screened again with RHEA9: the solvus changes by up to about 300 K, and 4 of the 13 shortlist alloys that are single bcc at 1273 K are different. |
 | `feasibility/` | How many experimentally characterised as-cast alloys open datasets provide for an ML phase classifier, by element set (6, 9, 9 + Al). See `feasibility/README.md`. |
 | `ml/` | As-cast phase classifier (single BCC vs multiphase) on 200 reliable alloys vs. CALPHAD alone, with grouped cross-validation; the T0(bcc/hcp) martensite criterion and a Scheil solidification model. See `ml/README.md`. |
 | `validation/binary_diagrams.py`, `.csv` | Phase boundaries of the five binaries changed because of their mixing energy, RHEA9 and the assessment before (Fig. 2 of the paper). |
