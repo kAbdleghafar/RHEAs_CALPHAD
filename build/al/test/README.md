@@ -24,6 +24,22 @@ authors list. Both are extracted from supplementary material A by `extract_kozli
 44 alloys, 59 entries. As-cast: single bcc if the bcc window below the solidus is at least 100 K wide, as for RHEA9. Heat-treated: at the annealing temperature where a source gives it (AlNbTiV–Cr and AlNbTiV–Zr
 series: 1473 K, 24 h); entries without a known temperature are not scored. An alloy that is only B2 counts as single-phase; B2 is scored on its own.
 
+## D. Refractory superalloys (added on 2026-12-23, before any calculation with these alloys)
+
+`superalloys_measured.csv`, all sources CC BY 4.0. The most important test, because B2 + bcc is the structure these alloys are made for.
+
+- AlMo0.5NbTa0.5TiZr, 1000 h at 1473, 1273 and 1073 K, water-quenched, with phase compositions, and 24 h at 1673 K (T.E. Whitfield et al., Entropy 23 (2021) 80, doi:10.3390/e23010080; amount of the Al–Zr phase at
+  1673 K: P. Suárez Ocaño et al., Data in Brief 46 (2023) 108858, doi:10.1016/j.dib.2022.108858). AlMo0.5NbTa0.5TiZr0.5 at 1473 and 1073 K as described in the text of the first paper (nominal composition).
+- Al0.5NbTa0.8Ti1.5V0.2Zr at 1673 K (20 min, single bcc) and 873 K (120 h, bcc + B2) (V. Soni et al., Sci. Rep. 8 (2018) 8816, doi:10.1038/s41598-018-27144-3).
+- Calculation: measured overall composition where given, at the annealing temperature. Scored: (1) hexagonal Al–Zr phase present or not (AL3M5_D88 or any Al–Zr compound, reported separately); (2) B2 present or not
+  (site-fraction difference > 0.05 in a bcc phase of at least 1 mol%); (3) disordered bcc present or not; (4) whole phase set; (5) mean absolute difference of the phase compositions.
+- At 1673 K the structure at temperature is bcc + Al–Zr phase (the authors: B2 forms on cooling); AlMo0.5NbTa0.5TiZr0.5 at 1473 K: only the Al–Zr phase is scored, because the order at temperature is not known.
+
+Scoring of test C, details fixed on the same day: "single" = B2_BCC as the only phase at 10, 50 and 100 K below the solidus (as cast), or at the annealing temperature. Annealing temperatures: 1473 K for the
+Al–Cr–Nb–Ti–V and Al–Nb–Ti–V–Zr series; AlCrMoTi 1473 K, AlCrMoNbTi 1573 K, AlMoNbTi 1773 K. Labels: BCC, B2 and BCC+B2 count as single, everything else as not single; "Other" is not scored. If two sources of one
+alloy disagree, the alloy is scored as both and listed. List: `borg_al.csv` (Borg et al. 2020, doi:10.1038/s41597-020-00768-9, CC BY 4.0; formulas converted to at.%, states and temperatures added).
+Al0.25Cr0.5Nb0.5TiV0.25 (annealed) is not scored because no temperature was found.
+
 # Results
 
 ## A, first run (database frozen in commit d2874d1, nothing adjusted)
