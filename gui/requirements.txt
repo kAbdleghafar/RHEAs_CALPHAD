@@ -1,0 +1,5 @@
+pycalphad==0.12.1
+streamlit>=1.52
+plotly>=5.24
+pandas
+openpyxl

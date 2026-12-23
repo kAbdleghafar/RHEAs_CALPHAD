@@ -49,7 +49,7 @@ compensate for binary errors.
      - **hcp in NbTiVZr checked** (`build/hcp_nbtivzr/`): the reported hcp phases were annealed above their transus, so no hcp parameter is added. Forcing one in contradicts the Nb–Ti–Zr section at 973 K.
      - Correction: the V–Zr binary was partly to blame (eutectoid 1046 K against about 1070 K measured).
    - **Still open:** C15 is 1.6 kJ/mol short in NbTiV2Zr and 1.1 in HfNbTiVZr. Next candidates: Hf–Nb–V and Hf–V–Zr data.
-   - **What a fix would gain** (`build/laves_v/vw_sensitivity/`, items 3 and 4 together, best case): annealed class 0.88 → 0.89–0.90, phase type 17 → 21–25 of 41, as-cast and ML rules unchanged. It improves the phase type, not the class.
+   - **What a fix would gain** (`build/laves_v/vw_sensitivity/`, items 3 and 4 together, best case): annealed class 0.89 → 0.89–0.90, phase type 18 → 21–25 of 41, as-cast and ML rules unchanged. It improves the phase type, not the class.
    - To add when the as-cast and ML sets are next extended: NbVZr (bcc + C14 + C15 as cast, Li 2021), and NbTiVZr₀.₅ and NbTiVZr₂ (single bcc by XRD, King 2019).
    - The V:Nb / V:Ti endmembers cannot close the gap without making Laves stable in binary V–Nb / V–Ti. It needs a ternary (Laves large-site mixing, or bcc Nb–V–Zr / Ti–V–Zr / Hf–Nb–V).
    - C15 DFT done (`build/laves_v/dft/`): it cannot decide this. PBE is off by ±9–11 kJ/mol-atom on the assessed Laves phases, and it predicts false V₂Nb / V₂W Laves phases. It found Zr–Nb / Zr–Ti large-site mixing repulsive, but the measured Laves phases in Nb–V–Zr dissolve much Nb, so this does not rule out a Laves-side fix.
@@ -75,14 +75,14 @@ compensate for binary errors.
 ## Validation
 
 9. **Annealed-alloy benchmark (extended).**
-   - `validation/annealed/`: 103 entries, 92 scored. Class accuracy 0.88. First run on the 43 strictly blind entries: 40 right. Second-phase type right in 17/41.
+   - `validation/annealed/`: 103 entries, 92 scored. Class accuracy 0.89. First run on the 43 strictly blind entries: 40 right. Second-phase type right in 18/41.
    - **Mo–V: done** (`build/mov_check/`). RHEA9 uses a refit (DFT enthalpy, entropy and liquid from the melting data, no bcc gap). CrMoNbV at 1673 K is right.
      Open: the entropy term is large (0.5 J/mol/K of mixing entropy left at x = 0.5). Rudy (1969) was read and does not settle it (Rudy's own curves would need an even larger term). Activity data or phonon calculations would test it.
    - **V–W: done** (`build/vw_check/`). RHEA9 uses a refit (DFT enthalpy, liquid from the solidus of Rudy 1969, no bcc gap). No scored prediction changes.
      Open: the bcc excess Gibbs energy is uncertain by about ±2.5 kJ/mol, because the liquidus is.
    - **Ti–W: done** (`build/tiw_check/`). RHEA9 uses Spitaler and Romaner (2025), which matches the bcc gap and melting data of Rudy (1969), the eutectoid and DFT. No as-cast class changes; CrNbTiW at 1673 K is now a miss (solvus 22 K below the anneal).
      Open: the mixing entropy is negative in W-rich alloys. Phonon calculations or activity data would test it.
-   - **CrMoNbV C15** (measured at 1373–1473 K) is 4–4.5 kJ/mol short of stable: see item 4.
+   - **CrMoNbV C15** (measured at 1373–1473 K) is about 1 kJ/mol short of stable (4 before the Cr–Nb–V parameter): see item 4.
    - More data still useful: Mo + V, W, Hf + V. Leads: Metals 13 (2023) 343 (HfₓTi₁₋ₓNbVZr, one month at 873 K), Cao et al. (HfNbTiZr, 100 h).
 10. **Curation of the as-cast set: done as far as reachable** (`validation/curation/`).
     - All 89 observations carry a DOI. The labels are curated, the MPEA label is kept as `observed_class_mpea`, and `curation_status` is added.
@@ -107,12 +107,13 @@ compensate for binary errors.
     - Limitations.
     - Melting temperatures of multicomponent alloys: tested in `validation/melting/`, Section 3.6. The solidus is mostly too low (58 K on average in Nb–Ti–Zr, up to 150 K).
       Leads not read: Nb–Mo–V, Nb–Mo–W and Nb–W–Zr solidus maps (only abstracts found).
-    - First phase to solidify in Cr–Nb–Ta and Cr–Nb–V: tested in `validation/primary_phase/`, Section 3.7. A ternary Laves parameter for Cr–Nb–V, fitted to the 1623 K tie-lines only, is ready as a trial (`build/crnbv_ternary/`); adoption is open.
+    - First phase to solidify in Cr–Nb–Ta and Cr–Nb–V: tested in `validation/primary_phase/`, Section 3.7. A ternary Laves parameter for Cr–Nb–V, fitted to the 1623 K tie-lines only, was adopted on 23 December 2026 (`build/crnbv_ternary/`).
+      Open: Fedotov's 1173 K section conflicts with it and with other data; the original paper (1974) was not seen.
     - Figures exist in each `build/*/` folder.
 13. **Release.**
-    - Open a pull request from `claude/rhea6-sgte-database-1797526242` when ready (not opened yet).
+    - The work is merged into `main` (23 December 2026).
     - Zenodo: a private draft record exists, reserved DOI 10.5281/zenodo.25565130 (metadata in `.zenodo.json`; not published, no files yet). Upload and publish once the
       database is final: a published record cannot be deleted, only followed by a new version. Leave `paper/` out of the archive until submission. Then cite the DOI in the paper.
     - Optional for the paper: a short application section, the 172 front alloys of ML_RHEAs screened with RHEA9 (`results/rhea9_front/`). The other 828 were screened with RHEA6 only.
-14. **GUI (last step, after the database is final).** A small app in which a researcher picks a composition and gets melting range, stable phases against temperature, phase
-    fractions and compositions, and a cast-alloy forecast, with the reliability notes of the paper. Built on pycalphad and `calphad_screen.py`, no licence needed.
+14. **GUI: done** (`gui/`). A browser app: one alloy, a list of alloys, binary diagrams, and what was tested. Runs on the user's computer.
+    - Optional: host it on Streamlit Community Cloud (needs the owner's GitHub sign-in; steps in `gui/README.md`).
