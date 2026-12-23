@@ -130,3 +130,6 @@ At 1473 K the Al3M5 phase misses stability in AlMo0.5NbTa0.5TiZr by 1.2 kJ/mol, 
 1. Al3M5: the DFT cells had the fixed positions of the prototype; now they are relaxed (all cells with Zr on 6g, and the D8_m reference).
 2. Al on the small site of the Laves phases was a convention (+20 kJ/mol of atoms); now DFT of Al2X and of half-filled (Cr,Al)2X and (V,Al)2X (`../dft/make_laves_al.py`).
 The values are used as they come out. Tests A, C and D are no longer blind for the next version; the blind results above stay the reported ones, and a new blind set is needed for the next version.
+
+**C, as-cast alloys** (blind, same frozen database; `blind_ascast.csv`, `blind_ascast_score.txt`): see the last line of the score file. Only one of the 22 entries is not single-phase, so this part can only show
+that the database does not invent second phases.
