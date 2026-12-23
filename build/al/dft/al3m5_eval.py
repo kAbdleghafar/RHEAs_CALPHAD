@@ -20,7 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 O = os.path.join(HERE, "outputs")
 B = 120.
 hcp = {x: find(sys.argv[1], x + "_hcp") or find(O, x + "_hcp") for x in ("Zr", "Ti", "Hf")}
-stab = {x: find(O, x + "_bcc")[0] - e[0] / 2 for x, e in hcp.items() if e}          # bcc - hcp
+stab = {x: find(O, x + "_bcc")[0] - e[0] for x, e in hcp.items() if e}          # bcc - hcp
 print("bcc - hcp, kJ/mol:", {x: round(e, 2) for x, e in stab.items()})
 rows, seen = [], set()
 for d in (sys.argv[1], O):

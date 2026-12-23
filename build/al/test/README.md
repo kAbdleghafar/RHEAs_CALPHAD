@@ -74,3 +74,23 @@ B2 parameters are added on top of the assessed bcc phases, limited by the binari
 New phase AL3M5_D88 = (Al)3(M)2(M)3, M = Hf, Nb, Ta, Ti, Zr. Endmembers from DFT; pairs without a calculation are additive. The assessed Al3Zr5 (D8_m) is more negative than its DFT energy; that difference and
 the entropy term of the assessment belong to Al–Zr and enter with the share of Zr on the metal sites. No interaction parameters. First results (kJ/mol of atoms, fcc Al and bcc metals): Al3Zr5 D8_m −40.7,
 D8_8 −38.4 (so the tetragonal form is the stable one in the binary, as measured); Nb on 4d −37.1, Nb on 6g −13.2. Nb fits on the 4d site (25 at.%) and not on 6g; the highest measured Nb content is 22.7 at.%.
+
+### Trial 3: Al3M5 with solubility and Al–Zr/Al–Hf ordering (`kozlik_trial3.csv`, **not blind**: the causes were found on these alloys, the values are from DFT and the binaries)
+
+The binaries stay unchanged. Correct decisions:
+
+| | TCHEA4 | TCHEA8 | trial 1 | trial 2 | trial 3 |
+|---|---|---|---|---|---|
+| S1 (19): single bcc or not | 11 | 18 | 11 | 17 | 17 |
+| S1: Al–Zr compound or not | 16 | 14 | 13 | 13 | 16 |
+| S1: whole phase set | 7 | 14 | 10 | 13 | 14 |
+| S2 (7): single bcc or not | 7 | 7 | 2 | 2 | 5 |
+| S2: Al–Zr compound or not | 7 | 7 | 0 | 0 | 5 |
+| S2: whole phase set | 1 | 1 | 0 | 0 | 2 |
+
+"Al–Zr compound" counts any of them (rule of this file); TCHEA8 gives C14 Al2Zr in S2, where Al3Zr5 was measured. TCHEA4/8 have no Nb or Ta in the Al–Zr compounds, as the authors note.
+Composition of Al3Zr5 (`al3zr5_kozlik.py`), 8 of 12 alloys predicted, none wrongly: mean absolute difference Al 0.8, Ti 1.3, Zr 2.7, Nb 1.3, Ta 4.5 at.% (Ta too high).
+**Misses:** S1_C13 (0.1 % measured) and S1_C21; the two S2 alloys without Ta (C24, C33); sigma in S2; S1_C20 has too much Al3Zr5 (40 mol% against 21 vol%).
+
+**B2:** at 1673 K no alloy is ordered; on cooling the bcc phase splits into ordered and disordered bcc at 900–1300 K in the Zr-rich alloys (`kozlik_trial3_ordering.txt`), the structure of the refractory
+superalloys. XRD was done after cooling, so this agrees with the B2 + bcc seen there, but ordering is also predicted at 900–1100 K for alloys where XRD shows only bcc; these data cannot separate the two cases.

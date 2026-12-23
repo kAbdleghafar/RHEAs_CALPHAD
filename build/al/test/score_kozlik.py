@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 E = ["Al", "Ti", "Zr", "Nb", "Ta"]
 m = pd.read_csv(os.path.join(HERE, "kozlik2026_measured.csv"))
 t = pd.read_csv(os.path.join(HERE, "kozlik2026_tchea.csv"))
-ALZR = re.compile("ZR|AL3M2|AL2M3|AL3M4|ALM_B33|D023|C14|B82")
+ALZR = re.compile("ZR|AL3M5|AL3M2|AL2M3|AL3M4|ALM_B33|D023|C14|B82")
 
 
 def kind(p):

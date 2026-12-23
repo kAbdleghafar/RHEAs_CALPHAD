@@ -252,11 +252,11 @@ def main(base_path, sgte, out):
         q = Phase()
         q.name = "AL3M5_D88"
         q.model_hints = {}
-        ms = ["HF", "NB", "TA", "TI", "ZR"]
-        q.sublattices, q.constituents = (3.0, 2.0, 3.0), (frozenset([sp["AL"]]), frozenset(sp[e] for e in ms), frozenset(sp[e] for e in ms))
-        db.phases[q.name] = q
         d = {r["cell"]: r for r in csv.DictReader(open(AL3M5_CSV))}
         E = {(r["M_4d"].upper(), r["M_6g"].upper()): float(r["E_HSER"]) for c, r in d.items() if c.endswith("D88")}
+        ms = [e for e in ("HF", "NB", "TA", "TI", "ZR") if (e, "ZR") in E and ("ZR", e) in E]
+        q.sublattices, q.constituents = (3.0, 2.0, 3.0), (frozenset([sp["AL"]]), frozenset(sp[e] for e in ms), frozenset(sp[e] for e in ms))
+        db.phases[q.name] = q
         k = ("AL3ZR5_D8M", ((sp["AL"],), (sp["ZR"],)), "G", 0, NONE)
         ref = symengine.expand(params[k]["parameter"].args[0] - 3 * ghser("AL") - 5 * ghser("ZR"))      # per 8 atoms
         off = ref - 8000 * float(d["Al3Zr5_D8m"]["E_HSER"])
