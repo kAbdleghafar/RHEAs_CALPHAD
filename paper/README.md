@@ -7,7 +7,7 @@
 | `manuscript.md` | The text (Markdown, citations as `[@key]`; pandoc turns them into numbers [1], [2], … in order of appearance). Open points are marked **[check]**. |
 | `references.bib` | References. The journal articles were matched to their Crossref records, except Huang and Selleby (1997), which has none that we found. |
 | `elsevier-with-titles.csl` | Numbered citation style used by *Calphad*, from the Citation Style Language project (CC BY-SA 3.0). |
-| `make_figures.py`, `figures/` | The three figures, drawn from the result files. |
+| `make_figures.py`, `figures/` | The four figures, drawn from the result files. |
 | `check_numbers.py`, `numbers.txt` | Recomputes the main scores from the result files. |
 
 ```
@@ -20,5 +20,5 @@ pandoc manuscript.md --citeproc -o manuscript.docx      # Word version; not stor
 
 - Authors, affiliations, contributions, funding, competing interests, and the declaration on generative AI.
 - Title of Nikitin and Mikheyev (1971), the title of Huang and Selleby (1997), and the COST 507 report details of Saunders and of Zeng et al. (1998).
-- Tag a version and add a DOI for the data.
+- Make the repository public (it is private; the paper says that everything is openly available), tag a version and add a DOI.
 - Optional: more published CALPHAD calculations of the same alloys to compare with. The authors have no access to Thermo-Calc, so the paper does not rely on it.

@@ -37,6 +37,10 @@ alloys whose solvus is bracketed by anneals at several temperatures:
   Ti4.9Nb70.1Zr24.7: measured 973-1173 K, calculated 1145 K, outside by +0 K
   CrMoNbV: measured 1473-1673 K, calculated 1508 K, outside by +0 K
 RAPTOR: accuracy 73/92 = 0.79 (95 % interval 0.70-0.86); false second phase 16/51; right only with RHEA9 19 (Nb-Ti-Zr 8), only with RAPTOR 11
+bootstrap over 30 systems, accuracy: +0.75 to +0.96
+bootstrap over 30 systems, minus always bcc: +0.21 to +0.47
+bootstrap over 30 systems, minus RAPTOR: -0.07 to +0.22
+both predict single bcc: 33 entries, 20 alloys, observed single bcc 33
 
 ## As-cast classifier, tiers A + C (82 alloys): ml/results/RESULTS.md
 window rule MCC 0.48, with T0 0.61, AUC of T_solvus/T_solidus 0.68

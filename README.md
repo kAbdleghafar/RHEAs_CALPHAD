@@ -57,6 +57,7 @@ solvus of alloys that contain the pairs (see
 | `results/` | Screening output for the 1000 compositions, `SUMMARY.md` and figures. |
 | `feasibility/` | How many experimentally characterised as-cast alloys open datasets provide for an ML phase classifier, by element set (6, 9, 9 + Al). See `feasibility/README.md`. |
 | `ml/` | As-cast phase classifier (single BCC vs multiphase) on 200 reliable alloys vs. CALPHAD alone, with grouped cross-validation; the T0(bcc/hcp) martensite criterion and a Scheil solidification model. See `ml/README.md`. |
+| `validation/binary_diagrams.py`, `.csv` | Phase boundaries of the five binaries changed because of their mixing energy, RHEA9 and the assessment before (Fig. 2 of the paper). |
 | `validation/raptor_comparison/` | RHEA9 against RAPTOR, the other open set of databases for these elements (DFT-based), on the same 92 heat-treated entries: 81 against 73 right. |
 | `paper/` | First draft of the paper (`manuscript.md`), its figures, references and a script that recomputes the main numbers. See `paper/README.md`. |
 | `LICENSE`, `database/LICENSE`, `data/LICENSE` | MIT for code; CC BY 4.0 for the database and data. |

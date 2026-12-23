@@ -4,14 +4,16 @@ Figures of the manuscript, drawn from the result files of the repository (nothin
     python paper/make_figures.py        # run from anywhere; writes paper/figures/*.png and *.pdf
 
 fig1_dft_parity     bcc mixing enthalpy at x = 0.5 of the 36 binaries, RHEA9 against DFT (build/mov_check/survey_dft.txt)
-fig2_ascast_map     as-cast alloys with checked labels: single-bcc window and T0(bcc/hcp) (ml/data/features.csv)
-fig3_annealed       annealed alloys: anneal temperature minus calculated solvus (validation/annealed/annealed_rhea9.csv)
+fig2_binaries       the five binaries of Table 2: calculated diagrams (validation/binary_diagrams.csv) and the data they are judged by
+fig3_ascast_map     as-cast alloys with checked labels: single-bcc window and T0(bcc/hcp) (ml/data/features.csv)
+fig4_annealed       annealed alloys: anneal temperature minus calculated solvus (validation/annealed/annealed_rhea9.csv)
 """
 import os
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.collections import LineCollection
 import numpy as np
 import pandas as pd
 
@@ -59,6 +61,77 @@ def dft_parity():
     save(fig, "fig1_dft_parity")
 
 
+def binaries():
+    """data: Rudy 1969 as in build/mov_check/melting_and_refit.py, build/vw_check/rudy_vw.py, build/tiw_check/compare_tiw.py;
+    Mo-Ti and Mo-Ta: median and range of the published assessments, build/*_refit/survey/survey_features.csv"""
+    d = pd.read_csv(os.path.join(ROOT, "validation", "binary_diagrams.csv"))
+    C = 273.
+    solid = {"Mo-V": [(20, 2418), (30, 2376), (40, 2299), (50, 2233), (60, 2190), (70, 2124), (80, 2047), (90, 1981)],
+             "V-W": [(5, 1975), (10, 2013), (20, 2106), (30, 2189), (50, 2366), (60, 2456), (80, 2734)],
+             "Ti-W": [(2.2, 1720), (9.7, 1795), (14.7, 1833), (20, 1853), (25, 1935), (30, 1920), (35, 1990), (40, 2006), (45, 2020),
+                      (50, 2067), (55, 2102), (65, 2157), (70, 2235), (80, 2407), (90, 2870)]}
+    collapse = {"Mo-V": [(20, 2517), (30, 2480), (40, 2411), (50, 2347), (60, 2277), (70, 2217), (80, 2129), (90, 2063)],
+                "V-W": [(5, 2009), (10, 2170), (20, 2226), (30, 2293), (50, 2507), (60, 2605), (80, 2949)],
+                "Ti-W": [(10, 1845), (15, 1950), (20, 2003), (25, 2136), (30, 2143), (40, 2405), (50, 2532), (70, 2842), (80, 3042), (90, 3212)]}
+    two, one = [(25, 1206), (25, 1128), (35, 1204), (35, 1122), (45, 1131)], [(25, 1291), (35, 1287), (15, 1124), (55, 1125), (65, 1130)]
+    fig, axes = plt.subplots(2, 3, figsize=(7.3, 5.0))
+    pts = lambda ax, v, **k: ax.scatter([x / 100 for x, _ in v], [t + C for _, t in v], zorder=4, **k)  # noqa: E731
+    full, hollow = dict(s=13, color=INK, lw=0), dict(s=13, facecolor="white", edgecolor=INK, lw=0.7)
+    for ax, (pair, tag) in zip(axes.flat, (("Mo-Ti", "a"), ("Mo-Ta", "b"), ("Mo-V", "c"), ("V-W", "d"), ("Ti-W", "e"))):
+        for new, c, lw in ((False, ORANGE, 1.0), (True, BLUE, 1.4)):
+            g = d[(d.pair == pair) & ((d.database == "RHEA9") == new)]
+            seg = []
+            for (a, b), h in g.groupby(["phase_1", "phase_2"]):
+                h = h.sort_values(["T_K", "x_1"])
+                if h.T_K.duplicated().any():       # two fields of the same phases at one temperature: keep them apart
+                    h = h.assign(n=h.groupby("T_K").cumcount())
+                else:
+                    h = h.assign(n=0)
+                for _, q in h.groupby("n"):
+                    for x in ("x_1", "x_2"):
+                        p = q[["T_K", x]].to_numpy()
+                        seg += [[(u[1], u[0]), (w[1], w[0])] for u, w in zip(p[:-1], p[1:]) if w[0] - u[0] < 6 and abs(w[1] - u[1]) < 0.12]
+                    if a == b:                      # close the top of a miscibility gap
+                        e = q.iloc[-1]
+                        seg.append([(e.x_1, e.T_K), (e.x_2, e.T_K)])
+            h = g[(g.phase_1 == "HCP_A3") & (g.x_2 > 0.3)]
+            if pair == "Ti-W":                      # three-phase line hcp + bcc + bcc
+                e = h.loc[h.T_K.idxmax()]
+                seg.append([(e.x_1, e.T_K), (e.x_2, e.T_K)])
+            ax.add_collection(LineCollection(seg, colors=c, linewidths=lw, zorder=3 if new else 2, linestyles="-"))
+        if pair in solid:
+            pts(ax, solid[pair], marker="o", **full)
+            pts(ax, collapse[pair], marker="^", **hollow)
+        else:
+            f = pd.read_csv(os.path.join(ROOT, "build", {"Mo-Ti": "timo_refit", "Mo-Ta": "mota_refit"}[pair], "survey", "survey_features.csv"))
+            for k in f.columns:
+                if k[:3] in ("TL_", "TS_") or k.startswith("Tbeta_"):
+                    x = float(k.split("_")[1])
+                    x = 1 - x if pair == "Mo-Ti" else x
+                    ax.errorbar([x], [f[k].median()], [[f[k].median() - f[k].min()], [f[k].max() - f[k].median()]], fmt="s", ms=2.6,
+                                color=INK, ecolor=SOFT, elinewidth=0.7, zorder=4)
+        if pair == "Ti-W":
+            pts(ax, two, marker="D", **full)
+            pts(ax, one, marker="D", **hollow)
+        A, B = pair.split("-")
+        lo = {"Mo-Ti": 700, "Mo-Ta": 2800, "Mo-V": 700, "V-W": 700, "Ti-W": 700}[pair]
+        ax.set(xlim=(0, 1), ylim=(lo, {"Mo-Ti": 3000, "Mo-Ta": 3350, "Mo-V": 3000}.get(pair, 3800)), xlabel=f"$x$({B})")
+        ax.set_title(f"({tag}) {A}–{B}", fontsize=8.5, loc="left")
+    for ax in axes[:, 0]:
+        ax.set_ylabel("temperature (K)")
+    k = axes[1, 2]
+    k.axis("off")
+    h = [plt.Line2D([], [], color=BLUE, lw=1.4), plt.Line2D([], [], color=ORANGE, lw=1.0),
+         plt.Line2D([], [], marker="s", ms=3, color=INK, lw=0), plt.Line2D([], [], marker="o", ms=3.6, color=INK, lw=0),
+         plt.Line2D([], [], marker="^", ms=3.8, mfc="white", mec=INK, lw=0), plt.Line2D([], [], marker="D", ms=3.4, color=INK, lw=0),
+         plt.Line2D([], [], marker="D", ms=3.4, mfc="white", mec=INK, lw=0)]
+    k.legend(h, ["RHEA9", "assessment used before", "median and range of\npublished assessments", "measured solidus",
+                 "specimen collapsed\n(lower limit of liquidus)", "two bcc phases observed", "one bcc phase observed"],
+             loc="center left", bbox_to_anchor=(-0.05, 0.5), fontsize=7.5, labelspacing=0.8)
+    fig.tight_layout(w_pad=1.0, h_pad=1.2)
+    save(fig, "fig2_binaries")
+
+
 def ascast_map():
     f = pd.read_csv(os.path.join(ROOT, "ml", "data", "features.csv"))
     f = f[f.tier.isin(["A", "C"])]
@@ -78,7 +151,7 @@ def ascast_map():
            ylabel="calculated $T_0$ (bcc/hcp) (K)")
     ax.set_yticks([300, 600, 900, 1200], ["≤ 300", "600", "900", "1200"])
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.13), ncol=3, fontsize=7.5, handletextpad=0.1, columnspacing=1.2)
-    save(fig, "fig2_ascast_map")
+    save(fig, "fig3_ascast_map")
 
 
 def annealed():
@@ -101,11 +174,12 @@ def annealed():
     ax.set(yticks=[0, 1], yticklabels=["observed\nmultiphase", "observed\nsingle bcc"], xlim=(-820, 1420), ylim=(-0.45, 1.7),
            xlabel="heat-treatment temperature minus calculated bcc solvus (K)")
     ax.legend(loc="upper center", bbox_to_anchor=(0.45, 1.16), ncol=2, fontsize=7.5, handletextpad=0.1)
-    save(fig, "fig3_annealed")
+    save(fig, "fig4_annealed")
 
 
 if __name__ == "__main__":
     os.makedirs(os.path.join(HERE, "figures"), exist_ok=True)
     dft_parity()
+    binaries()
     ascast_map()
     annealed()

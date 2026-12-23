@@ -16,7 +16,8 @@ Both were run on `../annealed/annealed_benchmark.csv` with the same solver and t
 
 - **RHEA9 is right more often, but not significantly:** right alone in 19 entries, RAPTOR in 11 (exact McNemar test, p = 0.20). 8 of the 19 are Nb–Ti–Zr alloys.
 - **They fail in different places.** RAPTOR predicts a second phase too often, RHEA9 misses V-containing second phases. No entry is wrong with both.
-- **Check of the procedure:** with the labels of their paper, this run gives the 24 of 29 the authors report, and the same phase fractions where they quote them.
+- **Check of the procedure:** on the 29 alloys of their paper this run gets 24 right, as the authors report, and the main phase fraction agrees within 2 % for the five alloys where they quote it. (HfNbTiVZr is run at the temperatures of the original paper, 100 K above their table.)
+- **Entries are not independent:** resampling the 30 alloy systems gives a difference in accuracy of −0.07 to +0.22.
 - **Not compared:** the type of the second phase, because RAPTOR's compounds are defined differently.
 
 ```

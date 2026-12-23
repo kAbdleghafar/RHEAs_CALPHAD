@@ -94,6 +94,15 @@ only = u[u.ok & ~u.raptor_ok]
 print(f"RAPTOR: accuracy {wilson(int(u.raptor_ok.sum()), len(u))}; false second phase {int((u.single & ~u.raptor_ok).sum())}/{int(u.single.sum())}; "
       f"right only with RHEA9 {len(only)} (Nb-Ti-Zr {int((only.alloy.map(system) == 'Nb-Ti-Zr').sum())}), only with RAPTOR {int((~u.ok & u.raptor_ok).sum())}")
 
+u["sys"] = u.alloy.map(system)
+A = u.assign(one=1).groupby("sys")[["one", "ok", "raptor_ok", "single"]].sum().to_numpy()
+B = A[np.random.default_rng(0).integers(0, len(A), (20000, len(A)))].sum(1)
+for name, q in (("accuracy", B[:, 1]), ("minus always bcc", B[:, 1] - B[:, 3]), ("minus RAPTOR", B[:, 1] - B[:, 2])):
+    lo, hi = np.percentile(q / B[:, 0], [2.5, 97.5])
+    print(f"bootstrap over {len(A)} systems, {name}: {lo:+.2f} to {hi:+.2f}")
+both = u[(u.predicted == "BCC_A2") & (r.predicted[u.index] == "BCC_A2")]
+print(f"both predict single bcc: {len(both)} entries, {both.alloy.nunique()} alloys, observed single bcc {int(both.single.sum())}")
+
 print("\n## As-cast classifier, tiers A + C (82 alloys): ml/results/RESULTS.md")
 f = pd.read_csv(path("ml", "data", "features.csv"))
 f = f[f.tier.isin(["A", "C"])]

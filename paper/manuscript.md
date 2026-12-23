@@ -88,7 +88,9 @@ The results depend little on this choice. We rebuilt the database with +45 and +
 
 ## 2.3 Which binaries were changed, and why
 
-The phase diagram of an isomorphous binary hardly constrains its bcc mixing energy, but this energy decides whether a multicomponent bcc phase separates. We therefore compared the bcc mixing enthalpy of all 36 binaries at *x* = 0.5 with DFT values for random bcc alloys: the special-quasirandom-structure [@Zunger1990] data of Bokas et al. [@Bokas2021], as distributed with the code of Omprakash et al. [@Omprakash2026a], and, for Hf–Mo–Nb–Ta–Ti–Zr, our own set of 252 cells (PBEsol; ML_RHEAs repository).
+The phase diagram of an isomorphous binary hardly constrains its bcc mixing energy, but this energy decides whether a multicomponent bcc phase separates. We therefore compared the bcc mixing enthalpy of all 36 binaries at *x* = 0.5 with DFT values for random bcc alloys: the special-quasirandom-structure [@Zunger1990] data of Bokas et al. [@Bokas2021], as distributed with the code of Omprakash et al. [@Omprakash2026a], and, for Hf–Mo–Nb–Ta–Ti–Zr, our own set of 252 cells (PBEsol; ML_RHEAs repository). Fig. 1 shows the result.
+
+![**Fig. 1.** Bcc mixing enthalpy of the 36 binaries at *x* = 0.5: RHEA9 against the DFT data of Bokas et al. [@Bokas2021]. Open symbols: the assessments before the five changes of Table 2. For Mo–V and V–W the enthalpy was taken from DFT, so their agreement is not a test.](figures/fig1_dft_parity.png){width=11cm}
 
 DFT was used to find doubtful binaries, not to overrule measurements. We followed three rules:
 
@@ -111,6 +113,10 @@ Several checks were started because a multicomponent alloy was predicted wrongly
 ^a^ Relative to a fitted bcc Ti reference. The data of Bokas et al. give −14.1 kJ/mol relative to ideal bcc Ti (see text).
 ^b^ Ångqvist et al. [@Angqvist2019], corrected to real bcc Ti.
 
+Fig. 2 compares the diagrams with those of the earlier assessments and with the data. The earlier assessments meet the measured solidus with rms errors of 20 K (Mo–V), 57 K (V–W) and 23 K (Ti–W), RHEA9 with 12, 15 and 29 K. These are small differences for mixing enthalpies that differ by 5 to 14 kJ/mol and have opposite signs. The melting data alone could therefore not reveal the problem.
+
+![**Fig. 2.** The five binaries of Table 2, calculated with RHEA9 and with the assessments used before [@Saunders1998; @Kaufman1991; @Bratberg2002; @Bratberg2005; @Jonsson1996]. Measured points: Rudy [@Rudy1969]; the solidus is the temperature of incipient melting. For Mo–Ti and Mo–Ta the symbols are not measurements but the median and range of the boundaries calculated from eight and six published assessments.](figures/fig2_binaries.png){width=16cm}
+
 *Mo–Ta.* Six published assessments give excess Gibbs energies between −2 and −18 kJ/mol at 1800 K and *x* = 0.5. The three with a temperature-dependent bcc interaction (among them Xiong et al. [@Xiong2004] and Rajkumar et al. [@Rajkumar2020]) agree at 1200 K, where electromotive-force measurements exist, but they need excess entropies of −6 to −9 J/mol/K. These exceed the ideal mixing entropy. DFT gives about −11 kJ/mol for the random alloy and −18 kJ/mol for ordered B2, so the larger published enthalpies resemble the ordered compound. We could not obtain the original measurements; the agreement of the three assessments stands in for them.
 
 *Mo–Ti.* The assessment of Saunders [@Saunders1998] is almost ideal in bcc, against −7 to −9 kJ/mol in two DFT sets. The refit has no bcc miscibility gap, in line with the ab initio diagram of Barzilai et al. [@Barzilai2017]. Its targets are calculated boundaries of published assessments, not raw data.
@@ -123,9 +129,9 @@ Several checks were started because a multicomponent alloy was predicted wrongly
 
 *Reference state of Ti.* DFT mixing enthalpies are given relative to ideal bcc Ti, which is unstable at 0 K. Molecular dynamics places real bcc Ti 5.4 kJ/mol lower [@Angqvist2019], and our fitted reference gives 5.3 kJ/mol. At *x* = 0.5 the correction is +2.7 kJ/mol. It explains part of the remaining difference for Mo–Ti in Fig. 1.
 
-![**Fig. 1.** Bcc mixing enthalpy of the 36 binaries at *x* = 0.5: RHEA9 against the DFT data of Bokas et al. [@Bokas2021]. Open symbols: the assessments before the five changes of Table 2. For Mo–V and V–W the enthalpy was taken from DFT, so their agreement is not a test.](figures/fig1_dft_parity.png){width=11cm}
+*DFT calculations of this work.* All were done with Quantum ESPRESSO [@Giannozzi2017] and projector-augmented-wave datasets of the PSlibrary [@DalCorso2014]. The 252 bcc cells (22 binary, 101 ternary, 99 quaternary and 30 with five or six elements) are relaxed special quasirandom structures of 32–40 atoms, calculated with the PBEsol functional [@Perdew2008], cutoffs of 55 and 550 Ry, and a Gaussian smearing of 0.009 Ry. The 22 C15 cells of Section 3.5 are 6-atom cells, calculated with PBE [@Perdew1996], cutoffs of 60 and 650 Ry, an 8 × 8 × 8 *k*-point mesh, and without spin polarisation. In the mixed C15 cells each composition is represented by one ordered arrangement only.
 
-Over all 36 systems the changes lower the rms difference to DFT from 6.6 to 5.2 kJ/mol, and the median from 4.1 to 2.9 kJ/mol. The largest remaining outliers are Cr–Zr (−21.6 kJ/mol) and V–Zr (−10.2 kJ/mol). Both have little mutual solubility in bcc, so neither experiment nor DFT (bcc Zr is unstable at 0 K) constrains the value well. The nine Hf and Zr binaries within the six-element subset were also tested with their bcc enthalpy shifted to DFT. This contradicts measured diagrams, e.g. it moves the top of the Nb–Zr bcc gap from 1240 to 1710 K (measured: about 1250 K), so the shift was not adopted.
+Over all 36 systems the changes lower the rms difference to DFT from 6.6 to 5.2 kJ/mol, and the median from 4.1 to 2.9 kJ/mol. This is partly by construction, because DFT values were used in the four refits. The largest remaining outliers are Cr–Zr (−21.6 kJ/mol) and V–Zr (−10.2 kJ/mol). Both have little mutual solubility in bcc, so neither experiment nor DFT (bcc Zr is unstable at 0 K) constrains the value well. The nine Hf and Zr binaries within the six-element subset were also tested with their bcc enthalpy shifted to DFT. This contradicts measured diagrams, e.g. it moves the top of the Nb–Zr bcc gap from 1240 to 1710 K (measured: about 1250 K), so the shift was not adopted.
 
 Three further systems were changed on phase-equilibrium evidence:
 
@@ -145,25 +151,25 @@ A published Ti–Nb–Ta parameter [@Marker2018] was rejected for the same reaso
 
 ## 2.5 Calculations
 
-Equilibria were calculated with pycalphad [@Otis2017]. In five- and six-component alloys a single minimisation can miss a second bcc phase. We therefore repeated each calculation, adding every phase composition found so far, at any temperature, as a starting point, and kept the lowest Gibbs energy until nothing improved. Temperatures were scanned in steps of 50 K, and phase boundaries were refined by bisection to 5 K. The remaining numerical uncertainty is about ±35 K for a solvus near the top of a miscibility gap.
+Equilibria were calculated with pycalphad [@Otis2017]. In five- and six-component alloys a single minimisation can miss a second bcc phase. We therefore repeated each calculation, adding every phase composition found so far, at any temperature, as a starting point, and kept the lowest Gibbs energy until nothing improved. Temperatures were scanned in steps of 50 K, and phase boundaries were refined by bisection to 5 K. A phase counts as present if its molar fraction is at least 0.1 %. The remaining numerical uncertainty is about ±35 K for a solvus near the top of a miscibility gap.
 
 For each alloy we report the solidus, the *solvus* (the lower end of the single-bcc field directly below the solidus), and their difference, the *single-bcc window*. We also calculated *T*~0~(bcc/hcp), the temperature below which hcp has a lower Gibbs energy than bcc at the composition of the alloy. Below *T*~0~ a diffusionless transformation of bcc to hcp is possible.
 
 ## 2.6 Test data
 
-**As-cast alloys.** Sixty-two alloys of the dataset of Borg et al. [@Borg2020] lie within the nine elements. Each observation was traced to its paper (DOI). For 20 alloys the label was also checked in the paper, a full text where available; the other 42 labels are those of the dataset. The class changed for five. For example, the two W-containing alloys listed as bcc + Laves have two bcc phases [@Wang2019W]. An alloy is *predicted single bcc* if its single-bcc window is at least 100 K wide.
+**As-cast alloys.** Sixty-two alloys of the dataset of Borg et al. [@Borg2020] lie within the nine elements. Each observation was traced to its paper (DOI). For 20 alloys the label was also checked in the paper, a full text where available; the other 42 labels are those of the dataset. The checks concentrated on labels that other sources contest and on papers we could obtain. All 13 multiphase alloys are among the checked ones, and all 42 unchecked alloys are listed as single bcc, so a second phase overlooked in the dataset would go unnoticed here. The class changed for five. For example, the two W-containing alloys listed as bcc + Laves have two bcc phases [@Wang2019W]. An alloy is *predicted single bcc* if its single-bcc window is at least 100 K wide. Any limit up to 200 K gives the same scores.
 
 **Heat-treated alloys.** The second set has 103 entries (alloy and temperature) for annealed or sintered alloys. Of these, 29 come from the compilation of Omprakash et al. [@Omprakash2026b] and 74 from papers read in full, among them the Ti–Ta–Zr and Ti–Nb–Zr series of Whitfield et al. [@Whitfield2020; @Whitfield2021]. Eleven entries are listed but not scored: the paper shows remaining segregation, the second phase formed on cooling or through oxygen and nitrogen, the anneal was too short, the observation contradicts a longer one or is undecided, or the entry is a duplicate. The 92 scored entries cover 51 alloys in 30 systems between 773 and 2073 K.
 
-For the last 58 entries, inclusion rules were written and the labels were committed to the public version history before the benchmark was run on them. Fifty of these are scored, and for 43 no RHEA9 result of any kind existed.
+For the last 58 entries, inclusion rules were written and the labels were committed to the version history of the repository before the benchmark was run on them. Fifty of these are scored, and for 43 no RHEA9 result of any kind existed.
 
 Two scores are given. *Class*: single bcc or more than one phase. *Type*: for multiphase entries, every phase named in the observation (Laves, hcp, second bcc) must also be predicted.
 
 # 3. Validation
 
-## 3.1 Binaries
+## 3.1 Merging of the binaries
 
-The merged database reproduces all 36 binary source files. On a grid of 25 compositions and 21 temperatures from 500 to 3500 K per system (18 900 points) no phase set differs, and the largest difference in Gibbs energy is 0 J/mol. The merged phases, estimated endmembers and ternary parameters therefore do not disturb any binary, and the experimental support of each assessment carries over. For Cr–Hf, Cr–Ti and W–Zr the reference is the harmonised file.
+The merged database reproduces all 36 binary source files. On a grid of 25 compositions and 21 temperatures from 500 to 3500 K per system (18 900 points) no phase set differs, and the largest difference in Gibbs energy is 0 J/mol. The merged phases, estimated endmembers and ternary parameters therefore do not disturb any binary. This verifies the merging, not the assessments: agreement with experiment is that of the source, and for the changed systems that of Section 2.3. For Cr–Hf, Cr–Ti and W–Zr the reference is the harmonised file.
 
 ## 3.2 Ternary tie-lines
 
@@ -180,22 +186,22 @@ The merged database reproduces all 36 binary source files. On a grid of 25 compo
 **Table 4.** As-cast alloys (62; 49 single bcc, 13 multiphase). Intervals are 95 % Wilson intervals.
 
 | prediction | accuracy | multiphase found | false alarms | balanced accuracy | MCC |
-|----------------|--------------|--------|-------|--------|-----|
+|----------------|--------------|----------|-------|--------|-----|
 | always single bcc | 0.79 (0.67–0.87) | 0/13 | 0/49 | 0.50 | – |
 | window < 100 K | 0.85 (0.75–0.92) | 4/13 | 0/49 | 0.65 | 0.51 |
 | window < 100 K or *T*~0~ > 600 K | 0.92 (0.82–0.97) | 8/13 | 0/49 | 0.81 | 0.75 |
 
-The equilibrium rule never rejects an alloy that is single bcc, and it finds the alloys whose second phase is stable up to the solidus: two with C15 Laves and two with a second bcc phase. In all four the type of the phase is right. (CrNbTaTi is disputed: Coury et al. [@Coury2018] report single bcc as cast, Gupta et al. [@Gupta2024] bcc and C15.) Because most alloys are single bcc, however, the accuracy is only slightly above that of always predicting bcc.
+The equilibrium rule never rejects an alloy that is single bcc, and it finds the alloys whose second phase is stable up to the solidus: two with C15 Laves and two with a second bcc phase. In all four the type of the phase is right. (CrNbTaTi is disputed: Coury et al. [@Coury2018] report single bcc as cast, Gupta et al. [@Gupta2024] bcc and C15.) Because most alloys are single bcc, however, the accuracy is only slightly above that of always predicting bcc. The curation of the labels has little influence: with the original labels of the dataset, 52 instead of 53 alloys are right.
 
-All nine misses have a documented origin that an equilibrium calculation cannot describe:
+All nine misses are single bcc in the calculation. The papers attribute the additional phases to processes that an equilibrium calculation cannot describe:
 
 - **Martensite (4).** HfTiZr and three Hf–Ta–Ti–Zr alloys contain hcp that forms from bcc without diffusion on cooling [@Huang2017].
 - **Solidification segregation (4).** MoNbTaTiZr [@Todai2017; @WangXu2017], TaTiZr and two Nb–Ta–Ti–Zr alloys show two or more bcc phases with the composition of dendrites and interdendritic regions.
 - **A metastable phase (1).** HfNbTiVZr contains an unidentified phase that dissolves within 600 s at 573 K [@Fazakas2014].
 
-The martensitic cases can still be found with the same database (Fig. 2). *T*~0~ is 675–1165 K for the four alloys with hcp and at most 445 K for the 49 single-bcc alloys. Adding the condition *T*~0~ > 600 K finds all four without a false alarm. The threshold was chosen after seeing these data; any value between 450 and 670 K gives the same result.
+The martensitic cases can still be found with the same database (Fig. 3). *T*~0~ is 675–1165 K for the four alloys with hcp and at most 445 K for the 49 single-bcc alloys. Adding the condition *T*~0~ > 600 K finds all four without a false alarm. The threshold was chosen after seeing these data; any value between 450 and 670 K gives the same result.
 
-![**Fig. 2.** As-cast alloys with curated labels: the 60 alloys of the ML set taken from Borg et al. and 22 newer alloys (Section 3.6). Shaded: predicted multiphase, by the window rule (left) or the *T*~0~ rule (top). The search for *T*~0~ ends at 300 K.](figures/fig2_ascast_map.png){width=13cm}
+![**Fig. 3.** As-cast alloys with curated labels: the 60 alloys of the ML set taken from Borg et al. and 22 newer alloys (Section 3.6). Shaded: predicted multiphase, by the window rule (left) or the *T*~0~ rule (top). The search for *T*~0~ ends at 300 K.](figures/fig3_ascast_map.png){width=13cm}
 
 ## 3.4 Heat-treated alloys
 
@@ -209,16 +215,18 @@ The martensitic cases can still be found with the same database (Fig. 2). *T*~0~
 
 Here the equilibrium calculation is tested on its own ground, and it is far better than always predicting bcc (MCC 0.76). Counting each of the 30 alloy systems once gives 0.89.
 
-*How independent is this test?* No parameter was fitted to these alloys. However, misses among the first 45 entries prompted the checks of V–Zr and Hf–Nb, so these entries are partly development data; the V–Zr change alone raised their accuracy from 0.69 to 0.81. The later entries are a cleaner test. In the first run on them 47 of 50 were right, and 40 of the 43 for which no result had existed. One of the three misses, CrMoNbV at 1673 K, then prompted the check of Mo–V. That entry is right in Table 5 and no longer counts as blind. The change of Ti–W had the opposite effect and turned the borderline CrNbTiW into a miss. The later entries are also partly easy: 36 of the 50 belong to two ternary systems studied by one group.
+The intervals of Table 5 treat all entries as independent, which they are not, because alloys of one system tend to be right or wrong together. If whole systems are resampled instead (bootstrap), the 95 % interval of the accuracy widens to 0.75–0.96. The advantage over always predicting bcc remains clear (+0.21 to +0.47).
 
-Fig. 3 shows the errors against the distance from the calculated solvus. Of the 11 wrong entries, 4 lie within 35 K of it, which is within the numerical and thermodynamic uncertainty:
+*How independent is this test?* No parameter was fitted to these alloys, and only one of them, NbVZr, belongs to a system with ternary parameters. However, misses among the first 45 entries prompted the checks of V–Zr and Hf–Nb, so these entries are partly development data; the V–Zr change alone raised their accuracy from 0.69 to 0.81. The later entries are a cleaner test. In the first run on them 47 of 50 were right, and 40 of the 43 for which no result had existed. One of the three misses, CrMoNbV at 1673 K, then prompted the check of Mo–V. That entry is right in Table 5 and no longer counts as blind. The change of Ti–W had the opposite effect and turned the borderline CrNbTiW into a miss. The later entries are also partly easy: 36 of the 50 belong to two ternary systems studied by one group.
+
+Fig. 4 shows the errors against the distance from the calculated solvus. Of the 11 wrong entries, 4 lie within 35 K of it, which is within the numerical and thermodynamic uncertainty:
 
 - HfNbTaTiZr at 1173 K is single bcc after 1000 h when protected from oxygen [@Poulain2024]; RHEA9 splits it into two bcc phases below 1208 K.
 - The other three are Ti5Nb56Zr39 at 1173 K (solvus 1185 K), CrNbTiW at 1673 K (1651 K) and Ti~20~V~19~Cr~20~Nb~20~Ta~21~ at 1473 K (1451 K).
 
 Four more are V–Ti–Cr–Nb–Mo alloys at 1473 K whose reported hcp phase [@Liang2025] is doubtful at this temperature. The remaining three are NbTiV2Zr, HfNbTiVZr and NbTiVZr (1273 K). The first two lack a V-rich Laves phase or a second bcc phase; in the third the separation of the bcc phase is underestimated.
 
-![**Fig. 3.** Heat-treated alloys: heat-treatment temperature minus the calculated bcc solvus. The vertical spread within each row has no meaning.](figures/fig3_annealed.png){width=14cm}
+![**Fig. 4.** Heat-treated alloys: heat-treatment temperature minus the calculated bcc solvus. The vertical spread within each row has no meaning.](figures/fig4_annealed.png){width=14cm}
 
 Twelve alloys were annealed at several temperatures and change from multiphase to single bcc between two of them. Their solvus is thus known within limits, which are 100 to 500 K apart. The calculated solvus lies between the limits for nine alloys. It is too high by at least 12 K for Ti5Nb56Zr39 and by at least 35 K for HfNbTaTiZr, and too low by at least 109 K for NbTiVZr.
 
@@ -256,7 +264,7 @@ The Laves phases limit mainly the type of the second phase, which could rise fro
 
 ## 3.6 Does machine learning improve the as-cast prediction?
 
-We trained logistic regression and random forest models on 200 as-cast alloys: 60 from Borg et al., 118 from the compilation of Peivaste et al. [@Peivaste2023], and 22 from four recent papers. The features were the composition, empirical descriptors, and quantities from RHEA9, including *T*~0~ and a Scheil simulation. In the cross-validation all alloys of one element system stayed in the same fold. The scores refer to the 82 alloys of the first and third group, and are means over repeated cross-validation.
+We trained logistic regression and random forest models on 200 as-cast alloys: 60 from Borg et al., 118 from the compilation of Peivaste et al. [@Peivaste2023], and 22 from four recent papers. The features were the composition, empirical descriptors, and quantities from RHEA9, including *T*~0~ and a Scheil simulation. The logistic regression is regularised (*C* = 0.3), the forest has 200 trees with at least two alloys per leaf, and both weight the classes equally. We used five-fold cross-validation, repeated 20 times, in which all alloys of one element system stayed in the same fold. The labels of the 118 alloys were not checked, so these alloys served for training only; the scores refer to the other 82.
 
 **Table 8.** Rules without training and the main trained models, on 82 as-cast alloys (26 multiphase).
 
@@ -271,17 +279,17 @@ We trained logistic regression and random forest models on 200 as-cast alloys: 6
 
 No trained model reaches the MCC of the simple rule. The best AUC difference to RHEA9 alone is +0.15 (95 % bootstrap interval +0.03 to +0.27), but it depends on yes/no features (which phase appears first below the solidus) that flip with small changes of the database, and it is not significant without the five doubtful alloys (AUC 0.81 against 0.76). The empirical descriptors do not transfer between the data sources.
 
-On the 22 newer alloys, which were added after the rules had been fixed, the window rule finds 5 of 14 multiphase alloys, all with the right phase, and gives no false alarm on 8 single-bcc alloys. These alloys belong to only four composition series.
+On the 22 newer alloys, which were added after the rules had been fixed, the window rule finds 5 of 14 multiphase alloys, all with the right phase, and gives no false alarm on 8 single-bcc alloys. This is 13 of 22 right, clearly less than for the 62 alloys of Section 3.3. Five of the nine misses are V–Ti–Cr–Nb–Mo alloys whose second phase is doubtful. The *T*~0~ condition changes nothing here, because *T*~0~ is at most 300 K for all 22 alloys: it raises no false alarm, but its ability to find martensite remains untested outside the alloys on which it was chosen. The 22 alloys belong to only four composition series.
 
 # 4. Discussion
 
 ## 4.1 Equilibrium, casting and what the database can answer
 
-The two test sets measure different things. After heat treatment the class is right for 0.88 of the entries, against 0.55 for the guess that every alloy is single bcc. For as-cast alloys the equilibrium rule reaches 0.85, but the same guess already gives 0.79. The database is the same in both cases. The difference is that a cast alloy keeps the bcc phase in which it solidified, unless the second phase is already stable near the solidus, or forms without diffusion.
+The two test sets measure different things. The database is the same in both, yet it is far better than always guessing single bcc after heat treatment and only slightly better as cast. The reason is that a cast alloy usually keeps the bcc phase in which it solidified, unless the second phase is already stable near the solidus, or forms without diffusion.
 
-This explains why all nine as-cast misses have a non-equilibrium origin (Section 3.3). It also means that as-cast alloys, for which most data exist, are a weak test of a thermodynamic database. A high score on them mainly shows that most cast alloys are single bcc. We recommend heat-treated alloys for such tests, although far fewer data exist.
+As-cast alloys, for which most data exist, are therefore a weak test of a thermodynamic database: a high score on them mainly shows that most cast alloys are single bcc. We recommend heat-treated alloys for such tests, although far fewer data exist.
 
-The database can still say more about cast alloys than the equilibrium phases. The condition *T*~0~ > 600 K finds the martensitic alloys at almost no cost, because it needs only the Gibbs energies of bcc and hcp at the alloy composition. It rests on four alloys, however, which all contain Hf, Ti and Zr and come from two studies, and its threshold was chosen on them. It needs a test on new alloys. The trained classifiers did not improve on these two rules (Section 3.6). With 82 curated alloys, of which 26 are multiphase, a small gain could not be detected, so this result does not show that machine learning cannot help.
+The database can still say more about cast alloys than the equilibrium phases. The condition *T*~0~ > 600 K finds the martensitic alloys at almost no cost, because it needs only the Gibbs energies of bcc and hcp at the alloy composition. It rests on four alloys, however, which all contain Hf, Ti and Zr and come from two studies, and its threshold was chosen on them. The newer alloys contain no such case (Section 3.6), so a test on further Hf–Ti–Zr-rich alloys is needed. The trained classifiers did not improve on these two rules (Section 3.6). With 82 curated alloys, of which 26 are multiphase, a small gain could not be detected, so this result does not show that machine learning cannot help.
 
 Table 9 summarises which questions the database can answer, judged by the tests of Section 3.
 
@@ -293,11 +301,11 @@ Table 9 summarises which questions the database can answer, judged by the tests 
 | At which temperature does the single bcc phase end? | fair | inside the measured limits for 9 of 12 alloys; the others are off by at least 12, 35 and 109 K |
 | Which compositions do two bcc phases have? | good for Ti–Ta–Zr and Ti–Nb–Zr | within 7 at.% (Table 6) |
 | Which second phase forms? | poor | 17 of 41; Laves phases with V or W are not stable enough, and hcp stabilised by oxygen is outside the model |
-| Which phases does a cast alloy have? | fair | 57 of 62 with the *T*~0~ rule; solidification segregation is missed |
+| Is a cast alloy single bcc? | fair | 57 of 62 with the *T*~0~ rule, but 13 of the 22 newer alloys; solidification segregation is missed |
 
 ## 4.2 Comparison with other databases
 
-RAPTOR [@Omprakash2026a; @Omprakash2026b] is open and covers the same elements, so it can be compared on equal terms. We calculated all 92 heat-treated entries with its files and the solver and scoring of this work (Table 10). As a check, this procedure reproduces the result its authors report for 29 heat-treated and sintered alloys: 24 right.
+RAPTOR [@Omprakash2026a; @Omprakash2026b] is open and covers the same elements, so it can be run on the same alloys. The comparison is not fully even, because misses among the first 45 entries led to changes in RHEA9 but not in RAPTOR. We calculated all 92 heat-treated entries with its files and the solver and scoring of this work (Table 10). As a check, this procedure reproduces the result its authors report for 29 heat-treated and sintered alloys: 24 right. (For HfNbTiVZr we use the annealing temperatures of the original paper, which are 100 K higher than those in their table.)
 
 **Table 10.** RHEA9 and RAPTOR on the same heat-treated alloys (class only).
 
@@ -310,9 +318,9 @@ RAPTOR [@Omprakash2026a; @Omprakash2026b] is open and covers the same elements, 
 | later 58 (50 scored) | RHEA9 | 0.96 (48/50) | 35/36 | 13/14 | 0.90 |
 | | RAPTOR | 0.76 (38/50) | 25/36 | 13/14 | 0.56 |
 
-RHEA9 is right more often, but the two are wrong in different places. RAPTOR finds more of the multiphase alloys and predicts a second phase in 16 of the 51 single-bcc entries; RHEA9 does so in 2. Of the 30 entries on which they differ, RHEA9 is right in 19 and RAPTOR in 11 (*p* = 0.20, exact McNemar test). The overall difference is therefore not statistically significant, and it depends on the choice of alloys: 8 of the 19 are Ti–Nb–Zr alloys. No entry is wrong with both.
+RHEA9 is right more often, but the two are wrong in different places. RAPTOR finds more of the multiphase alloys and predicts a second phase in 16 of the 51 single-bcc entries; RHEA9 does so in 2. Of the 30 entries on which they differ, RHEA9 is right in 19 and RAPTOR in 11 (*p* = 0.20, exact McNemar test). The overall difference is therefore not statistically significant. Resampling whole alloy systems leads to the same conclusion (difference in accuracy −0.07 to +0.22). It also depends on the choice of alloys: 8 of the 19 are Ti–Nb–Zr alloys, and on the first 45 entries RAPTOR is slightly better. No entry is wrong with both.
 
-The Ti–Nb–Zr alloys show where the assessed binaries help. RAPTOR separates them into two bcc phases up to 1473 K, where single bcc is measured. In Section 2.3 we found the same tendency when the bcc enthalpy of Nb–Zr was shifted to the DFT value: the top of its miscibility gap rose from 1240 to 1710 K. RAPTOR is better where RHEA9 lacks stability, as in NbTiV2Zr, HfNbTiVZr and NbTiVZr. Because the errors differ, the two can be used together: in all 33 entries for which both predict single bcc, single bcc was observed.
+The Ti–Nb–Zr alloys show where the assessed binaries help. RAPTOR separates them into two bcc phases up to 1473 K, where single bcc is measured. In Section 2.3 we found the same tendency when the bcc enthalpy of Nb–Zr was shifted to the DFT value: the top of its miscibility gap rose from 1240 to 1710 K. RAPTOR is better where RHEA9 lacks stability, as in NbTiV2Zr, HfNbTiVZr and NbTiVZr. Because the errors differ, the two can be used together: in all 33 entries (20 alloys) for which both predict single bcc, single bcc was observed.
 
 A comparison with commercial databases was not possible, because we have no access to one. Published calculations exist for two alloys:
 
@@ -321,7 +329,7 @@ A comparison with commercial databases was not possible, because we have no acce
 
 ## 4.3 DFT as a test of assessed binaries
 
-Four binaries were refitted and one was replaced because their bcc mixing enthalpy disagreed with DFT. In an isomorphous system the phase diagram fixes the difference between the solid and the liquid, but hardly the energy of either. An assessment can therefore reproduce the diagram and still have the wrong sign of the mixing enthalpy, as we found for Mo–V, V–W and Ti–W. In the binary this has no visible consequence, or only a miscibility gap at temperatures where nobody has measured. In a multicomponent alloy the energies of all pairs add up and decide whether the bcc phase separates. A comparison with DFT is a quick way to find such cases, and we recommend it before binaries are combined into a multicomponent database.
+Four binaries were refitted and one was replaced because their bcc mixing enthalpy disagreed with DFT. In an isomorphous system the phase diagram fixes the difference between the solid and the liquid, but hardly the energy of either. An assessment can therefore reproduce the diagram and still have the wrong sign of the mixing enthalpy, as we found for Mo–Ti, Mo–V, V–W and Ti–W (Fig. 2). In the binary this has no visible consequence, or only a miscibility gap at temperatures where nobody has measured. In a multicomponent alloy the energies of all pairs add up and decide whether the bcc phase separates. A comparison with DFT is a quick way to find such cases, and we recommend it before binaries are combined into a multicomponent database.
 
 DFT did not replace the assessment, for three reasons:
 
@@ -333,7 +341,7 @@ The adopted enthalpies also shift the difficulty to the entropy. With the DFT en
 
 ## 4.4 How independent are the tests?
 
-No parameter was fitted to a multicomponent alloy, but the test sets were not without influence. Misses among the first 45 heat-treated entries prompted the checks of V–Zr and Hf–Nb, and one later entry prompted that of Mo–V. The decisions rest on binary and ternary data, yet a reader may fairly ask which score to trust. We suggest two values: 40 of 43 for the entries that were calculated for the first time after their labels had been fixed, and 0.79 for the first 45, which contain more multiphase alloys and more difficult systems. The first is flattered by the many alloys from two well-behaved ternaries, and the second by the changes it prompted. For a new alloy we would expect an accuracy between the two, and a lower one for alloys that contain V together with Cr, Hf or Zr.
+As described in Section 3.4, no parameter was fitted to the test alloys, but some misses prompted checks of binaries. A reader may fairly ask which score to trust. We suggest two values: 40 of 43 for the entries that were calculated for the first time after their labels had been fixed, and 0.79 for the first 45, which contain more multiphase alloys and more difficult systems. The first is flattered by the many alloys from two well-behaved ternaries, and the second by the changes it prompted. For a new alloy we would expect an accuracy between the two, and a lower one for alloys that contain V together with Cr, Hf or Zr.
 
 The labels limit the test as well. Reported phases depend on annealing time, cooling rate and oxygen content, which are often not given. Several of the remaining misses may be errors of the observation rather than of the calculation, for example the hcp phase reported at 1473 K in V–Ti–Cr–Nb–Mo alloys. We kept such entries in the score, because removing them after the calculation would bias it.
 
@@ -342,6 +350,7 @@ The labels limit the test as well. Reported phases depend on annealing time, coo
 - **Ternary systems.** Only three of the 84 ternaries have parameters of their own; the others are extrapolated. The most useful additions are measured Laves compositions and phase fractions in Cr–V–Nb, Cr–V–Ta, Cr–W–Ta and Hf–V–Nb alloys (Section 3.5).
 - **Estimated Laves endmembers.** Of the 155 endmembers, 83 are estimates. Changing them by −15 or +30 kJ per mole of formula units moves the phase boundaries by at most 34 K (Section 2.2). This matters only for alloys close to their solvus. Measured solubilities of a third element in the Laves phases could replace the estimates.
 - **Laves phase amounts.** For NbVZr at 1373 K, RHEA9 gives Laves phase only, where 28 % bcc is measured [@Li2021].
+- **Liquid.** The liquid is assessed in all binaries, but the calculated solidus and liquidus of multicomponent alloys were not compared with measurements.
 - **Uncertain binaries.** Besides the entropies of Mo–V and Ti–W, the bcc Gibbs energy of V–W is uncertain by about ±2.5 kJ/mol.
 - **Missing elements and phases.** Al, oxygen, nitrogen and B2 order are not included. Oxygen matters most for the comparison with experiments, because it can stabilise hcp and a second bcc phase in alloys with Hf, Ti and Zr [@Poulain2024].
 
@@ -353,7 +362,7 @@ RHEA9-SGTE is an open CALPHAD database for the nine refractory elements Cr, Hf, 
 
 1. **Can published binaries be merged unchanged?** Largely yes. Of the 36 binaries, 27 were taken unchanged from the SGTE collection, and the merged database reproduces the phase sets and Gibbs energies of all 36 source files. For the merging, only the Laves phases needed work: three systems had to be adapted to a common convention, and 83 endmembers had to be estimated. The results depend little on these estimates.
 2. **Which binaries are doubtful?** Five have a bcc mixing enthalpy that disagrees with DFT: Mo–Ta, Mo–Ti, Mo–V, V–W and Ti–W. Their phase diagrams hardly show this, but it matters in alloys with more elements. Hf–Nb, V–Zr and Cr–Ti were changed on phase-equilibrium evidence. DFT is a good detector of such cases, but it does not replace the assessment.
-3. **How well are real alloys predicted?** After heat treatment, the database is right in 81 of 92 cases about whether an alloy is single bcc. No parameter was fitted to these alloys, but misses among them prompted the checks of V–Zr, Hf–Nb and Mo–V. Of the 43 entries calculated for the first time after their labels had been fixed, 40 were right. The type of the second phase is not reliable (17 of 41). For as-cast alloys, equilibrium is only slightly better than always assuming single bcc (53 against 49 of 62), because the misses come from martensite, segregation and metastable phases. A criterion based on *T*~0~ finds the martensitic alloys, but it needs a test on new alloys.
+3. **How well are real alloys predicted?** After heat treatment, the database is right in 81 of 92 cases about whether an alloy is single bcc. No parameter was fitted to these alloys, but misses among them prompted the checks of V–Zr, Hf–Nb and Mo–V. Of the 43 entries calculated for the first time after their labels had been fixed, 40 were right. The type of the second phase is not reliable (17 of 41). For as-cast alloys, equilibrium is only slightly better than always assuming single bcc (53 against 49 of 62), because the misses come from martensite, segregation and metastable phases. On 22 newer as-cast alloys only 13 are right, partly because the second phase of five of them is doubtful. A criterion based on *T*~0~ finds the martensitic alloys, but it needs a test on new alloys.
 
 Machine learning on the as-cast data available today did not reliably improve on these rules. Compared with the open DFT-based databases of RAPTOR [@Omprakash2026a; @Omprakash2026b], RHEA9 is right more often on the heat-treated alloys (81 against 73 of 92), but the difference is not statistically significant, and the two fail on different alloys.
 
@@ -361,7 +370,7 @@ The database is most useful for deciding whether an alloy is single bcc at a giv
 
 # Data and code availability
 
-The database (TDB), the source and provenance of every parameter, the build scripts, both test sets with labels and references, and all results are in the repository RHEAs_CALPHAD. The database and data are under CC BY 4.0, the scripts under the MIT licence. **[check: tag a version and add a DOI, e.g. Zenodo]**
+The database (TDB), the source and provenance of every parameter, the build scripts, both test sets with labels and references, and all results are in the repository RHEAs_CALPHAD. The database and data are under CC BY 4.0, the scripts under the MIT licence. **[check: the repository is still private; make it public, tag a version and add a DOI, e.g. Zenodo]**
 
 # Declarations
 
