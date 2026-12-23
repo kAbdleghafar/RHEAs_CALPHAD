@@ -8,7 +8,7 @@ RHEA9-SGTE.tdb is read as it is; nothing in it is changed, parameters are only a
   * endmembers that no binary describes are estimated: Laves phases by the convention of build_rhea9.py, other merged compounds +EST_IM J per mole of atoms above the
     pure elements in their reference states;
   * B2 ordering of bcc (phase B2_BCC with the disordered part A2_BCC, a copy of BCC_A2), from B2_CSV. Use B2_BCC in place of BCC_A2 when ordering is wanted.
-No ternary parameter with Al is included.
+Ternary parameters of Al-Nb-Ti (Witusiewicz et al. 2009, Appendix A) from TERNARY_CSV; no other ternary with Al.
 """
 import csv
 import datetime
@@ -26,6 +26,7 @@ from build_rhea9 import EST_CROSS, ghser, header_reference, same_but_range, same
 
 SELECTION = {"Al-Cr": "AlCr-15Wit", "Al-Hf": "AlHf-02Wan", "Al-Mo": "AlMo-10Cup", "Al-Nb": "AlNb-09Wit", "Al-Ta": "AlTa-90Kat",
              "Al-Ti": "AlTi-08Wit", "Al-V": "AlV-18Ber", "Al-W": "AlW-17Wan", "Al-Zr": "AlZr-20Lon"}
+TERNARY_CSV = os.path.join(HERE, "al_ternary_parameters.csv")
 B2_CSV = os.path.join(HERE, "b2_parameters.csv")
 SHARED = {"LIQUID", "BCC_A2", "FCC_A1", "HCP_A3"}
 SKIP = {"A2_BCC", "B2_BCC"}
@@ -179,6 +180,20 @@ def main(base_path, sgte, out):
         source[k] = src_name
         return 1
 
+    fun = {n: symengine.Symbol(n) for n in ("GHSERAL", "GHSERNB", "GHSERTI", "GBCCTI", "GHCPAL")}
+    fun["GHCPNB"] = 10000 + 2.4 * v.T + fun["GHSERNB"]
+    n_tern = 0
+    for row in csv.DictReader(open(TERNARY_CSV)):
+        if row["status"] != "adopted" or os.environ.get("RHEA10_NO_TERNARY"):
+            continue
+        arr = tuple(tuple(sorted(c.split(","))) for c in row["constituents"].split(":"))
+        ph = db.phases[row["phase"]]
+        ph.constituents = tuple(frozenset(a) | {sp[e] for e in b} for a, b in zip(ph.constituents, arr))
+        e = symengine.sympify(row["value"]).xreplace({symengine.Symbol("T"): v.T, **{symengine.Symbol(n): f for n, f in fun.items()}})
+        if not add(row["phase"], arr, float(row["factor"]) * e if row["factor"] != "1" else e, row["source"], row["type"], int(row["order"])):
+            raise SystemExit(f"ternary parameter already present: {row}")
+        n_tern += 1
+
     n_est = {}
     for p, ph in db.phases.items():                       # Laves: all metals and Al on both sublattices
         if "LAVES" in p:
@@ -237,7 +252,8 @@ def main(base_path, sgte, out):
     hdr += [f"$  Estimated endmembers: {', '.join(f'{p} {n}' for p, n in n_est.items() if n)}",
             f"$    Laves: 3*GHSER_i+15000 and 2*GHSER_i+GHSER_j+{EST_CROSS}; others: +{EST_IM:.0f} J per mole of atoms",
             f"$  Pure-Al endmember of ALM3_A15 from {A15_REFERENCE}; difference moved into L0(AL:AL,M) for {'; '.join(a15)}",
-            f"$  B2 ordering parameters: {n_b2} (build/al/b2_parameters.csv)", "$  Al-containing ternaries: Muggianu extrapolation only", "$ " + "=" * 70]
+            f"$  B2 ordering parameters: {n_b2} (build/al/b2_parameters.csv)", f"$  Parameters of Al-Nb-Ti: {n_tern} (V.T. Witusiewicz et al., J. Alloys Compd. 472 (2009) 133-161;",
+            "$    build/al/al_ternary_parameters.csv). All other ternaries with Al: Muggianu extrapolation only", "$ " + "=" * 70]
     open(out, "w").write("\n".join(hdr) + "\n" + body)
     with open(os.path.splitext(out)[0] + "_provenance.csv", "w") as f:
         f.write("phase,constituents,type,order,source\n")
@@ -245,7 +261,7 @@ def main(base_path, sgte, out):
             c = ":".join(",".join(sorted(s.name for s in q)) for q in k[1])
             f.write(f"{k[0]},\"{c}\",{k[2]},{k[3]},{source.get(k, 'RHEA9-SGTE')}\n")
     print(f"wrote {out}: {len(db.elements) - 1} elements, {len(db.phases)} phases, {len(params)} parameters ({len(base_keys)} from RHEA9)")
-    print("estimated endmembers:", n_est, " B2 parameters:", n_b2, " range-only differences:", len(notes))
+    print("estimated endmembers:", n_est, " Al-Nb-Ti:", n_tern, " B2 parameters:", n_b2, " range-only differences:", len(notes))
 
 
 if __name__ == "__main__":

@@ -90,13 +90,26 @@ Eight-atom SQS on ideal lattice positions; kJ/mol of atoms at x = 1/2. Relaxed c
 - **Al–Nb: the stronger assessments are supported.**
 - **Al–Ta: the nearly zero interaction of 10Wit and 96Du-LB is contradicted.** The original suspicion was right. 90Kat (−15.2) is closest.
 
-## First ten-element build (`build_rhea10.py`), provisional
+### Random cells of Hf, Zr, V and Cr; Al–Ta again
 
-- Reads `database/RHEA9-SGTE.tdb` and only adds parameters (521 kept, 322 added; 51 phases, B2 not yet included). No database file is released yet: the selection of the binaries is
-  provisional until the random cells of all nine pairs are done.
-- Provisional selection: AlCr-15Wit, AlHf-02Wan, AlMo-10Cup, AlNb-09Wit, AlTa-90Kat, AlTi-08Wit, AlV-18Ber, AlW-17Wan, AlZr-20Lon. `AlTa-90Kat` is unpublished work, distributed in the collection.
+- SQS energies: Zr −24.6, Hf −22.8, V −15.6, Cr +1.0 kJ/mol (assessments −20 to −41, −36, −20 to −34, −7 to −15). Unrelaxed, non-magnetic. They lie above the assessments by 5 to 14 kJ/mol;
+  the order Zr, Ti, Hf < Nb, V, Ta is the same. This offset has to be kept in mind for Al–Ta (−14).
+- The Al–Ta datasets also disagree about the compounds. Enthalpy of formation of sigma Ta2Al (298 K, kJ/mol of atoms): −40 (90Kat), −22 (10Wit), −24 (98Sau), −13 (96Du-LB and neighbours).
+  90Kat has a bcc phase close to DFT but possibly a sigma phase that is far too stable. DFT cells of the compounds (`dft/make_compounds.py`: D0_22 Al3X, sigma X2Al) are running; the choice of the
+  Al–Ta dataset is open until then.
+
+## Ten-element build (`build_rhea10.py`), provisional
+
+- Reads `database/RHEA9-SGTE.tdb` and only adds parameters (521 kept, 513 added). No database file is released yet.
+- Provisional selection: AlCr-15Wit, AlHf-02Wan, AlMo-10Cup, AlNb-09Wit, AlTa-90Kat (open, see above), AlTi-08Wit, AlV-18Ber, AlW-17Wan, AlZr-20Lon.
 - Isostructural compounds of different binaries are one phase (list in the file header). The only conflict was the pure-Al endmember of A15; the difference is moved into an interaction parameter.
+- **Al–Nb–Ti** (`al_ternary_parameters.csv`): 39 parameters of bcc, liquid, hcp, A15, sigma and D0_19 from V.T. Witusiewicz et al., J. Alloys Compd. 472 (2009) 133–161, Appendix A. They were
+  fitted by the authors to ternary measurements. Left out: gamma TiAl, D0_22, TiAl2, Ti2Al5 with Nb (above about 40 at.% Al) and the low-temperature phases O1, O2 and Al3NbTi4. The authors use a slightly
+  smaller Nb–Ti interaction (bcc 8.9 against 13.0 kJ/mol, liquid 3.0 against 7.4); RHEA9 is not changed for this.
+- `check_alnbti.py`: four-phase points of the paper. L + A15 = bcc + sigma: phase compositions within 0.6 at.%; the points at 40-55 at.% Al suffer from the missing Nb in gamma, as expected.
+- **B2** (`b2_parameters.csv`): Al–Ti, Al–Nb (with the Al–Nb–Ti terms) and Al–Cr from the same authors. Al–Hf and Al–Zr from DFT were tried and **rejected**: in Al–Zr the ordered phase replaces measured
+  compounds (`check_b2.py`), because the bcc phase of the assessments already has the DFT energy of B2. V, Mo, Ta, W: B2 is not favoured in DFT, no parameter. So B2 can only be predicted for alloys in which Al–Ti, Al–Nb or Al–Cr order.
 - `check_binaries10.py` (216 points for each pair, 700-2300 K): same phases as the source datasets except one point of Al–Zr at a liquidus (3 J/mol); Gibbs energies within 58 J/mol
   (`check_binaries10.csv`).
-- `check_without_al.py`: 50 random alloys without Al give exactly the RHEA9 results.
+- `check_without_al.py`: 90 random alloys without Al give exactly the RHEA9 results.
 - Known weakness: Al in the Laves phases is an estimate (+60 kJ/mol of formula units) except Al2Hf and Al2Zr, so Al will hardly dissolve in Laves phases, although up to about 40 at.% is measured in C14 of Al–Cr–Ti.

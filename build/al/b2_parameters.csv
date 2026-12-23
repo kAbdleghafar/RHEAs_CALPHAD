@@ -1,0 +1,13 @@
+elements,type,order,value,source,status,note
+AL:TI,G,0,-17501,08Wit,adopted,
+"AL,TI:AL",L,0,6155,08Wit,adopted,
+"AL,TI:AL",L,1,6292,08Wit,adopted,
+"AL,TI:TI",L,0,-21406,08Wit,adopted,
+"AL,TI:TI",L,1,-1080,08Wit,adopted,
+AL:NB,G,0,-15164+6.694*T,09Wit,adopted,
+"AL,NB:AL",L,0,15164-6.694*T,09Wit,adopted,
+"AL,NB:NB",L,0,15164-6.694*T,09Wit,adopted,
+"AL,NB:TI",L,0,15164-6.694*T,09Wit,adopted,ternary
+AL:CR,G,0,-8800-1.42*T,15Wit,adopted,
+AL:HF,G,0,-20000,DFT,rejected,2*(E_B2 - E_random_SQS); replaces measured compounds in the binary; the bcc phase of the assessment already has the DFT energy of B2
+AL:ZR,G,0,-25000,DFT,rejected,2*(E_B2 - E_random_SQS); replaces measured compounds in the binary; the bcc phase of the assessment already has the DFT energy of B2
