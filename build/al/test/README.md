@@ -55,6 +55,11 @@ Relaxed cells are running. The decision will be made on the binary evidence (DFT
 XRD shows B2 in 9 of the 19 quinary alloys, all but one of them with 22–41 at.% Zr. Trial 2 gives no ordered phase in any of them (at 1673 K; the XRD is from cooled samples, so part of the order may form on
 cooling). The Zr-rich alloys need Al–Zr ordering, which RHEA10 does not have. This points to the same cause as the missing Al–Zr compounds: the assessments put the energy of B2 into the *disordered* bcc phase.
 
-**Planned change for Al–Zr and Al–Hf (from DFT and the binary diagrams only):** the disordered interaction gets the DFT energy of the random cell, and the difference to the DFT energy of B2 goes into an ordering
-parameter. The total energy of B2 then stays as in the assessments, so that the measured compounds of the binaries should not be displaced. (An ordering parameter *on top of* the assessed bcc phase was rejected before
-for that reason.)
+**Planned change for Al–Zr and Al–Hf, tried and rejected.** Idea: give the disordered interaction the DFT energy of the random cell and move the rest into an ordering parameter. Check on the binaries only:
+in Al–Zr 19–23 of 150 points and in Al–Hf 43 of 150 change, and the measured bcc field with 6–24 at.% Al at 1600 K disappears. The assessed bcc energy is needed by the binary diagram.
+
+### Cause 2: Al3Zr5 without solubility
+
+In the alloys the Al–Zr compounds miss stability by only 0.7–5 kJ/mol of atoms (1673 K). In the database they are pure Al + Zr, but the measured Al3Zr5 always contains 36–37 at.% Al and **15–27 at.% Nb + Ta + Ti
+in place of Zr**. Kozlik et al. identify the hexagonal form (D8_8, P6_3/mcm); the binary assessment has the tetragonal form (D8_m). The energies of Al3Zr5 with Nb, Ta and Ti on the two metal sites are being
+calculated (`../dft/make_al3m5.py`, `al3m5_eval.py`). The need was seen in the test alloys; the values come from DFT alone and are not adjusted to them.
