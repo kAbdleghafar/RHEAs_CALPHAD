@@ -117,6 +117,9 @@ for name, v in (("Nb-Ti-Zr edges, solidus", f[(f.source == "Nb-Ti-Zr map") & (f.
                 ("HfNbTiVZr, solidus", f[f.alloy == "HfNbTiVZr"].dS), ("MoNbTaWZr, liquidus", f[f.alloy == "MoNbTaWZr"].dL)):
     print(f"{name}: n = {len(v)}, mean {v.mean():+.0f}, rms {np.sqrt((v ** 2).mean()):.0f}, lowest {v.min():+.0f}, highest {v.max():+.0f}")
 
+print("\n## First phase to solidify: validation/primary_phase/comparison.txt")
+print(open(path("validation", "primary_phase", "comparison.txt")).read().split("\nWrong:")[0])
+
 print("\n## As-cast classifier, tiers A + C (82 alloys): ml/results/RESULTS.md")
 f = pd.read_csv(path("ml", "data", "features.csv"))
 f = f[f.tier.isin(["A", "C"])]

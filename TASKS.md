@@ -106,7 +106,8 @@ compensate for binary errors.
     - Validation: binaries, as-cast (curated labels, T0 criterion, ML comparison) and annealed.
     - Limitations.
     - Melting temperatures of multicomponent alloys: tested in `validation/melting/`, Section 3.6. The solidus is mostly too low (58 K on average in Nb–Ti–Zr, up to 150 K).
-      Leads not read: the 2026 open-access papers on the Cr–Nb–V and Cr–Nb–Ta liquidus (Springer blocks automated download), and Nb–Mo–V, Nb–Mo–W and Nb–W–Zr solidus maps (only abstracts found).
+      Leads not read: Nb–Mo–V, Nb–Mo–W and Nb–W–Zr solidus maps (only abstracts found).
+    - First phase to solidify in Cr–Nb–Ta and Cr–Nb–V: tested in `validation/primary_phase/`, Section 3.7. Possible next step: a ternary Laves parameter for Cr–Nb–V, fitted to these fields and the isothermal sections.
     - Figures exist in each `build/*/` folder.
 13. **Release.**
     - Open a pull request from `claude/rhea6-sgte-database-1797526242` when ready (not opened yet).

@@ -56,5 +56,12 @@ Cr-Mo-Nb ternary, solidus: n = 53, mean +16, rms 92, lowest -172, highest +156
 HfNbTiVZr, solidus: n = 1, mean -74, rms 74, lowest -74, highest -74
 MoNbTaWZr, liquidus: n = 1, mean +162, rms 162, lowest +162, highest +162
 
+## First phase to solidify: validation/primary_phase/comparison.txt
+Cr-Nb-Ta: ternary 15/15; Laves 9/9; bcc 1/1; eutectic 5/5; without U 15/15; binary 3/4
+Cr-Nb-V: ternary 16/23; Laves 3/9; bcc 12/12; eutectic 1/2; without U 16/20; binary 4/4
+both: ternary 31/38; Laves 12/18; bcc 13/13; eutectic 6/7; without U 31/35; binary 7/8
+Laves type right: {'Cr-Nb-Ta': '9/9', 'Cr-Nb-V': '3/3'}
+
+
 ## As-cast classifier, tiers A + C (82 alloys): ml/results/RESULTS.md
 window rule MCC 0.48, with T0 0.61, AUC of T_solvus/T_solidus 0.68

@@ -7,7 +7,7 @@
 | `manuscript.md` | The text (Markdown, citations as `[@key]`; pandoc turns them into numbers [1], [2], … in order of appearance). Open points are marked **[check]**. |
 | `references.bib` | References. The journal articles were matched to their Crossref records, except Huang and Selleby (1997) and Mikheev and Belousov (1961; cited after DMIC Report 183, original not seen), which have none that we found. |
 | `elsevier-with-titles.csl` | Numbered citation style used by *Calphad*, from the Citation Style Language project (CC BY-SA 3.0). |
-| `make_figures.py`, `figures/` | The five figures, drawn from the result files. |
+| `make_figures.py`, `figures/` | The six figures, drawn from the result files. |
 | `check_numbers.py`, `numbers.txt` | Recomputes the main scores from the result files. |
 
 ```

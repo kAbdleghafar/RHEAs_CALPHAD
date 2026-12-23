@@ -8,6 +8,7 @@ fig2_binaries       the five binaries of Table 2: calculated diagrams (validatio
 fig3_ascast_map     as-cast alloys with checked labels: single-bcc window and T0(bcc/hcp) (ml/data/features.csv)
 fig4_annealed       annealed alloys: anneal temperature minus calculated solvus (validation/annealed/annealed_rhea9.csv)
 fig5_melting        calculated solidus and liquidus minus the measured melting temperature (validation/melting/calculated.csv)
+fig6_primary_phase  first phase to solidify in Cr-Nb-Ta and Cr-Nb-V: observed symbols, calculated Laves field (validation/primary_phase/)
 """
 import os
 import re
@@ -209,6 +210,44 @@ def melting():
     save(fig, "fig5_melting")
 
 
+def primary_phase():
+    d = pd.read_csv(os.path.join(ROOT, "validation", "primary_phase", "labels.csv"))
+    f = pd.read_csv(os.path.join(ROOT, "validation", "primary_phase", "field.csv"))
+    h = np.sqrt(3) / 2
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.5), gridspec_kw={"wspace": 0.08})
+    for ax, sy, el, tag in zip(axes, ("Cr-Nb-Ta", "Cr-Nb-V"), ("Ta", "V"), "ab"):
+        g = f[f.system == sy]
+        nb, z = g.Nb.values, 1 - g.Cr.values - g.Nb.values
+        ax.tricontourf(z + nb / 2, nb * h, g.first_solid.str.contains("LAVES").astype(float), levels=[0.5, 1.5], colors=["#fbdccb"], zorder=1)
+        ax.plot([0, 1, 0.5, 0], [0, 0, h, 0], color=SOFT, lw=0.9, zorder=2, clip_on=False)
+        for t in (0.2, 0.4, 0.6, 0.8):
+            for a, b in (((t, 0), (0.5 + t / 2, (1 - t) * h)), ((t, 0), (t / 2, t * h)), ((t / 2, t * h), (1 - t / 2, t * h))):
+                ax.plot([a[0], b[0]], [a[1], b[1]], color=GRID, lw=0.5, zorder=1.5)
+            ax.text(t, -0.025, f"{100 * t:.0f}", ha="center", va="top", fontsize=6.5, color=SOFT)
+            ax.text(t / 2 - 0.02, t * h, f"{100 * t:.0f}", ha="right", va="center", fontsize=6.5, color=SOFT)
+        ax.text(-0.02, -0.03, "Cr", ha="right", va="top")
+        ax.text(1.02, -0.03, el, ha="left", va="top")
+        ax.text(0.5, h + 0.02, "Nb", ha="center", va="bottom")
+        ax.text(0.5, -0.09, f"at.% {el}", ha="center", va="top", fontsize=7.5, color=SOFT)
+        ax.text(0.15, 0.47, "at.% Nb", ha="right", va="bottom", rotation=60, fontsize=7.5, color=SOFT)
+        q = d[d.system == sy]
+        for sel, mk, c, face, size in ((q.primary == "bcc", "o", BLUE, BLUE, 24), ((q.primary == "Laves") & (q.type != "U"), "^", ORANGE, ORANGE, 30),
+                                       (q.type == "U", "^", ORANGE, "white", 30), (q.primary == "eutectic", "s", INK, "white", 20)):
+            tot = q[["Cr", "Nb", "Ta", "V"]].sum(axis=1)
+            x, y = (q[el] + q.Nb / 2) / tot, q.Nb / tot * h
+            ax.scatter(x[sel], y[sel], s=size, marker=mk, facecolor=face, edgecolor="white" if face == c else c, lw=0.6 if face == c else 1.0, zorder=4)
+        ax.set_title(f"({tag}) {sy.replace('-', '–')}", loc="left", fontsize=8.5)
+        ax.set_aspect("equal")
+        ax.set(xlim=(-0.08, 1.08), ylim=(-0.12, 0.95))
+        ax.axis("off")
+    hs = [plt.Line2D([], [], ls="", marker="o", color=BLUE, mec="white", ms=6), plt.Line2D([], [], ls="", marker="^", color=ORANGE, mec="white", ms=6.5),
+          plt.Line2D([], [], ls="", marker="^", mfc="white", mec=ORANGE, ms=6), plt.Line2D([], [], ls="", marker="s", mfc="white", mec=INK, ms=5),
+          plt.Rectangle((0, 0), 1, 1, fc="#fbdccb")]
+    fig.legend(hs, ["bcc first", "Laves first", "unidentified phase first", "eutectic", "calculated: Laves first"], loc="lower center",
+               ncol=5, fontsize=7.5, bbox_to_anchor=(0.5, -0.04), handletextpad=0.3, columnspacing=1.2)
+    save(fig, "fig6_primary_phase")
+
+
 if __name__ == "__main__":
     os.makedirs(os.path.join(HERE, "figures"), exist_ok=True)
     dft_parity()
@@ -216,3 +255,4 @@ if __name__ == "__main__":
     ascast_map()
     annealed()
     melting()
+    primary_phase()
