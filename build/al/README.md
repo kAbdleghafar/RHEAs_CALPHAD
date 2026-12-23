@@ -44,7 +44,7 @@ From the Al–Cr–Ti paper:
 - **The Laves phase C14 dissolves up to about 40 at.% Al** (text and Fig. 10). RHEA9's Laves phases have no Al. Without it, alloys with Cr and Al cannot be right.
 - The measured tie-lines between B2/A2 and C14 at 1073–1473 K (Fig. 10) can serve as ternary evidence.
 
-## DFT cells (`dft/`), interim: B2 only
+## DFT cells (`dft/`): B2
 
 Energy of B2 XAl relative to the bcc elements, kJ/mol of atoms (`dft/results.csv`):
 
@@ -54,15 +54,25 @@ Energy of B2 XAl relative to the bcc elements, kJ/mol of atoms (`dft/results.csv
 
 - Al–Ti agrees with the assessed B2 (AlTi-08Wit: −38.2).
 - For Al–Nb, Al–Cr and Al–Mo the assessed B2 is much more stable than the DFT value (−39.0, −17.4 and −25.3 kJ/mol in the 09Wit, 15Wit and 16Pen datasets).
-- Whether B2 is favoured against the disordered solution, and whether the Al–Ta interaction is right, can only be said when the X3Al and B32 cells are done.
 
-### Al–Ta and Al–Nb, all cells done
+### All 29 cells: the two-shell estimate of the disordered phase is not reliable enough
 
-| | E_random at x = 1/2 (DFT, from B2 and B32) | assessments, bcc at x = 1/2 |
-|---|---|---|
-| Al–Ta | +0.5 kJ/mol | −0.1 (10Wit), +1.8 (96Du-LB), −15.2 (90Kat), −22.2 (98Sau) |
-| Al–Nb | −7.6 kJ/mol | −11.9 (15He), −14.5 (97Ser-LB), −23.6 to −26.0 (23Fio, 08Zhu, 09Wit, 98Sau) |
+kJ/mol of atoms at x = 1/2, relative to the bcc elements (`dft/results.csv`, `dft/comparison.csv`):
 
-- **The weak Al–Ta interaction is confirmed.** The suspicion stated above was wrong; AlTa-10Wit can stay as it is.
-- For Al–Nb DFT favours the weaker assessments (15He, 97Ser-LB). B2 is not favoured against the disordered solution (−7.4 against −7.6 kJ/mol).
-- The pair model misses the X3Al cells by −2.3 (Nb) and −5.1 kJ/mol (Ta), so its uncertainty is a few kJ/mol. It cannot decide between 15He and 97Ser-LB.
+| X | E_B2 | E_B32 | E_random (two-shell estimate) | bcc in the assessments | miss of the pair model for X3Al |
+|---|---|---|---|---|---|
+| Cr | +13.8 | −11.7 | −2.4 | −7.5 to −14.6 | +6.1 |
+| Hf | −32.9 | −5.9 | −11.2 | −36.2 | −6.7 |
+| Mo | +5.1 | −22.4 | −9.9 | −11.6 to −21.2 | +8.4 |
+| Nb | −7.4 | −11.4 | −7.6 | −11.9 to −26.0 | −2.3 |
+| Ta | +3.5 | −0.7 | +0.5 | +1.8 to −22.2 | −5.1 |
+| Ti | −35.7 | −16.2 | −17.0 | −32.1 to −38.9 | −6.7 |
+| V | −3.2 | −11.4 | −6.5 | −19.8 to −34.2 | −5.2 |
+| W | +28.6 | −6.0 | +4.1 | −6.2, −6.7 | +8.8 |
+| Zr | −37.2 | −9.4 | −14.0 | −20.2 to −41.3 | −6.4 |
+
+- **Correction.** After the Al–Nb and Al–Ta cells alone, an earlier version of this file said that DFT confirms the weak Al–Ta interaction and favours the weaker Al–Nb assessments. That was
+  premature: the estimate is less attractive than the assessments for nearly every element, also for Al–Ti (−17 against about −33), where the assessment rests on many measurements. The pair model
+  misses the X3Al cells by up to 9 kJ/mol. It cannot judge Al–Ta or Al–Nb.
+- The energies of the ordered cells themselves are direct results. B2 is far below B32 for Ti, Zr and Hf and far above it for Cr, Mo and W.
+- Direct check, running: eight-atom SQS cells of Al–Ti (calibration), Al–Nb and Al–Ta (`dft/make_sqs8.py`).
