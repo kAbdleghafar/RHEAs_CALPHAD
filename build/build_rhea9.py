@@ -118,12 +118,10 @@ SELECTION = {
 }
 # Excess (J/mol of formula units, over 2*GHSER_i + GHSER_j) of an estimated
 # cross endmember i:j of a Laves phase that the i-j binary does not have.
-# The plain convention (+15000) is not enough: in binaries with a BCC or HCP
-# miscibility gap such a Laves phase becomes stable (Hf-Nb, Hf-Ta, Nb-Zr,
-# Ta-Zr, Cr-W, Ti-W). With +30000 Ta-Zr, Cr-W and Ti-W still fail; +45000
-# reproduces all 36 binaries (validation/check_binaries9.py). +60000 is used,
-# leaving a margin for multicomponent alloys, where a Laves phase gains more
-# configurational entropy than in a binary.
+# The plain convention (+15000) is not enough: it makes a false Laves phase
+# stable in Cr-W, Hf-Nb, Hf-Ta, Hf-V, Ta-Zr and Ti-W. With +30000 Cr-W, Hf-Nb,
+# Ta-Zr and Ti-W still fail; +45000 reproduces all 36 binaries
+# (validation/check_binaries9.py). +60000 is used, which leaves a margin.
 EST_CROSS = int(os.environ.get("RHEA9_EST_CROSS", 60000))
 DROP_PHASES = {"TaW-01Kau-LB": {"A2_BCC", "B2_BCC"}, "MoTa-05Tur": {"A2_BCC", "B2_BCC"}}
 # Ternary and higher-order parameters (see build/ternary/README.md). Set

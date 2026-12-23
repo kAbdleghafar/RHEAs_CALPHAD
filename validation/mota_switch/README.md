@@ -81,5 +81,5 @@ and these are now the next targets:
 The previous results remain in `mpea_ascast_9el_calphad_KaufmanMoTa.csv`. To rebuild with the
 old Mo–Ta, set `"Mo-Ta": ("sgte", "MoTa-91Kau-LB")` in `build/build_rhea9.py`.
 
-The EST_CROSS sensitivity study (`../sensitivity_est_cross/`) was run with Kaufman Mo–Ta. It
+The EST_CROSS sensitivity study (`../sensitivity_est_cross/`) was first run with Kaufman Mo–Ta (it has since been repeated with the final database). It
 tests the estimated Laves endmembers, which the Mo–Ta switch does not touch.

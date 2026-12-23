@@ -19,7 +19,6 @@ pandoc manuscript.md --citeproc -o manuscript.docx      # Word version; not stor
 **To do**
 
 - Authors, affiliations, contributions, funding, competing interests, and the declaration on generative AI.
-- Repeat the sensitivity test of the estimated Laves endmembers with the final database.
 - Title of Nikitin and Mikheyev (1971), the title of Huang and Selleby (1997), and the COST 507 report details of Saunders and of Zeng et al. (1998).
 - Tag a version and add a DOI for the data.
 - Optional: more published CALPHAD calculations of the same alloys to compare with. The authors have no access to Thermo-Calc, so the paper does not rely on it.

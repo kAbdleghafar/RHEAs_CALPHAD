@@ -87,7 +87,9 @@ The Laves phases are described as (A,B)~2~(A,B)~1~. A shared Laves phase require
 - **Cr–Hf and Cr–Ti** use DFT-based endmembers. We replaced the pure and antisite endmembers by the convention, kept the energy of the stoichiometric compound, and refitted the antisite interactions to the Gibbs energy of the original phase. The rms deviation is 68 J/mol for Cr–Hf and 77–82 J/mol for Cr–Ti. The phase sets of the original and harmonised Cr–Hf diagrams agree at 99.7 % of the grid points; the polytype transitions of TiCr~2~ move by at most 32 K.
 - **W–Zr** treats ZrW~2~ as a line compound. We folded it into the C15 phase, with antisite interactions that keep the composition within 1/3 ± 0.005.
 
-Of the 155 endmembers of the merged C15, C14 and C36 phases, 83 have no source. The pure ones follow the convention. The mixed ones, for pairs without such a Laves phase, are set to 2 *G*~*i*~^SER^ + *G*~*j*~^SER^ + 60 kJ. This value was chosen because +15 and +30 kJ make false Laves phases stable in binaries with a bcc or hcp miscibility gap, whereas +45 kJ and above do not. For the 33 as-cast alloys with Cr, V or W, values of +45 and +90 kJ change the solidus by at most 22 K and the solvus by at most 53 K, and no alloy changes class. *[These sensitivity numbers are from an earlier version of the database; to be repeated with the final one. **check**]*
+Of the 155 endmembers of the merged C15, C14 and C36 phases, 83 have no source. The pure ones follow the convention. The mixed ones, for pairs without such a Laves phase, are set to 2 *G*~*i*~^SER^ + *G*~*j*~^SER^ + 60 kJ. The size was chosen on the binaries alone: +15 kJ makes a false Laves phase stable in six of them and +30 kJ in four, whereas with +45 kJ and above all 36 are reproduced. We took +60 kJ to leave a margin, because a Laves phase gains more configurational entropy in a multicomponent alloy than in a binary.
+
+The results depend little on this choice. We rebuilt the database with +45 and +90 kJ. For the 33 as-cast alloys with Cr, V or W the solidus changes by at most 19 K and the solvus by at most 34 K, and no alloy changes class. Of the 92 scored heat-treated entries (Section 2.6), none changes its phases with +90 kJ. With +45 kJ three do, and two alloys whose temperature is close to the calculated solvus, CrNbTiW and Ti~20~V~19~Cr~20~Nb~20~Ta~21~, form the reported second phase (83 instead of 81 right). We kept +60 kJ, because choosing the value by this score would make the benchmark part of the fit.
 
 ## 2.3 Which binaries were changed, and why
 
@@ -343,7 +345,7 @@ The labels limit the test as well. Reported phases depend on annealing time, coo
 ## 4.5 Limitations and further work
 
 - **Ternary systems.** Only three of the 84 ternaries have parameters of their own; the others are extrapolated. The most useful additions are measured Laves compositions and phase fractions in Cr–V–Nb, Cr–V–Ta, Cr–W–Ta and Hf–V–Nb alloys (Section 3.5).
-- **Estimated Laves endmembers.** Of the 155 endmembers, 83 are estimates. Their effect is small for the as-cast alloys (Section 2.2). **[check: the repeat with the final database is running]**
+- **Estimated Laves endmembers.** Of the 155 endmembers, 83 are estimates. Changing them by −15 or +30 kJ per mole of formula units moves the phase boundaries by at most 34 K (Section 2.2). This matters only for alloys close to their solvus. Measured solubilities of a third element in the Laves phases could replace the estimates.
 - **Laves phase amounts.** For NbVZr at 1373 K, RHEA9 gives Laves phase only, where 28 % bcc is measured [@Li2021].
 - **Uncertain binaries.** Besides the entropies of Mo–V and Ti–W, the bcc Gibbs energy of V–W is uncertain by about ±2.5 kJ/mol.
 - **Missing elements and phases.** Al, oxygen, nitrogen and B2 order are not included. Oxygen matters most for the comparison with experiments, because it can stabilise hcp and a second bcc phase in alloys with Hf, Ti and Zr [@Poulain2024].

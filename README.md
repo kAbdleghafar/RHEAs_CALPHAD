@@ -282,14 +282,14 @@ V, Zr) and C36 (Cr, Hf, Mo, Ti, Zr). Of their 81, 49 and 25 endmembers, 83 have 
 - G(i:i) = 3·GHSER_i + 15000 (the convention);
 - G(i:j) = 2·GHSER_i + GHSER_j + 60000 for pairs whose binary has no such Laves phase.
 
-The plain convention (+15000) for those cross endmembers is not enough. With it, a Laves phase
-becomes stable in the six binaries that have a BCC or HCP miscibility gap (Hf–Nb, Hf–Ta,
-Nb–Zr, Ta–Zr, Cr–W, Ti–W). With +30000, Ta–Zr, Cr–W and Ti–W still fail; with +45000, all 36
-binaries are reproduced. +60000 is used, which leaves a margin for multicomponent alloys, where
-a Laves phase gains more configurational entropy than in a binary. The choice hardly matters
-for the 33 as-cast Cr/V/W alloys: with +45000 or +90000, solidus temperatures change by at
-most 22 K and solvus temperatures by at most 53 K. No alloy changes feasibility class or its
-phases at 1000 °C (`validation/sensitivity_est_cross/`).
+The plain convention (+15000) for those cross endmembers is not enough. With it, a false Laves phase
+becomes stable in six binaries (Cr–W, Hf–Nb, Hf–Ta, Hf–V, Ta–Zr, Ti–W), and with +30000 still in four
+(Cr–W, Hf–Nb, Ta–Zr, Ti–W). With +45000 or more, all 36 binaries are reproduced. +60000 is used, which
+leaves a margin for multicomponent alloys, where a Laves phase gains more configurational entropy than
+in a binary. The choice hardly matters: with +45000 or +90000, the solidus of the 33 as-cast Cr/V/W
+alloys changes by at most 19 K and the solvus by at most 34 K, and no alloy changes class. On the
+annealed benchmark +90000 changes nothing, and +45000 corrects two borderline entries (83 instead of 81
+of 92). Repeated with the final database (`validation/sensitivity_est_cross/`).
 
 Other changes: the A2_BCC/B2_BCC order–disorder description of Ta–W is left out (the LB
 selection does not include it), and 8 parameters that two sources give with different
