@@ -75,4 +75,17 @@ kJ/mol of atoms at x = 1/2, relative to the bcc elements (`dft/results.csv`, `df
   premature: the estimate is less attractive than the assessments for nearly every element, also for Al–Ti (−17 against about −33), where the assessment rests on many measurements. The pair model
   misses the X3Al cells by up to 9 kJ/mol. It cannot judge Al–Ta or Al–Nb.
 - The energies of the ordered cells themselves are direct results. B2 is far below B32 for Ti, Zr and Hf and far above it for Cr, Mo and W.
-- Direct check, running: eight-atom SQS cells of Al–Ti (calibration), Al–Nb and Al–Ta (`dft/make_sqs8.py`).
+
+### Direct check with random cells (`dft/make_sqs8.py`, `dft/sqs.csv`)
+
+Eight-atom SQS on ideal lattice positions; kJ/mol of atoms at x = 1/2. Relaxed cells are running and will lower the values somewhat.
+
+| | SQS | two-shell estimate | assessments |
+|---|---|---|---|
+| Al–Ti (calibration) | −28.4 | −17.0 | −32.1 to −38.9 |
+| Al–Nb | −19.1 | −7.6 | −23.6 to −26.0 (08Zhu, 09Wit, 23Fio, 98Sau); −14.5 (97Ser-LB); −11.9 (15He) |
+| Al–Ta | −14.0 | +0.5 | −15.2 (90Kat); −22.2 (98Sau); −0.1 (10Wit); +1.8 (96Du-LB) |
+
+- For Al–Ti the SQS is close to the assessments, so the method can be used for the other pairs.
+- **Al–Nb: the stronger assessments are supported.**
+- **Al–Ta: the nearly zero interaction of 10Wit and 96Du-LB is contradicted.** The original suspicion was right. 90Kat (−15.2) is closest.
