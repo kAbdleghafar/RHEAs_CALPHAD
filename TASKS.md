@@ -121,3 +121,6 @@ compensate for binary errors.
     - 250 compressive yield strengths of 85 alloys, rules fixed before scoring. RHEA9 features do not improve the estimate (gain −1.0 MPa, 95 % interval −14.9 to +12.3).
     - The model with descriptors alone has an error of 156 MPa (R² 0.82) in the internal test and 129 MPa on 16 newer compression tests.
     - Revisit only with uniform data (one laboratory, with grain size, oxygen and measured phase fractions).
+16. **Al as a tenth element (in work, for the paper; `build/al/`).**
+    - All nine Al binaries are in the SGTE collection and use RHEA9's element functions. RAPTOR has no Al.
+    - Next: DFT cells for the B2 ordering and the bcc interactions (Al–Ta is suspicious), then the choice of the binaries, the build, the checks, the test on 44 measured alloys, the paper section.
