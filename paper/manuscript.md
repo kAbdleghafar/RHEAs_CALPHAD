@@ -11,7 +11,7 @@ link-citations: true
 
 # Abstract
 
-Phase predictions for refractory high-entropy alloys usually rely on commercial thermodynamic databases, whose parameters cannot be inspected or corrected. We present RHEA9-SGTE, an open CALPHAD database for Cr, Hf, Mo, Nb, Ta, Ti, V, W and Zr. It describes the liquid and seven solid phases, among them three Laves phases, and covers all 36 binary systems and three ternary ones. A script builds it from published assessments and records the source of every parameter. The merged database reproduces the source description of every binary. A comparison with density functional theory exposed doubtful bcc mixing enthalpies that the binary phase diagrams hardly reveal; we refitted Mo–Ta, Mo–Ti, Mo–V and V–W and replaced Ti–W. No parameter was fitted to the test alloys, although early misses prompted three of the binary checks. For 92 heat-treated states, the database predicts correctly in 88 % whether the alloy is single-phase bcc (always assuming so: 55 %). Of the 43 states calculated for the first time after their labels had been fixed, 40 are right. The type of the second phase is right in only 17 of 41 multiphase states, partly because Laves phases with V or W are not stable enough. For 62 as-cast alloys the equilibrium calculation reaches 85 % (always single-phase bcc: 79 %). A martensite criterion from the same database raises this to 92 %, but its threshold was chosen on the same alloys. Trained machine-learning classifiers gave no reliable improvement. The database, the scripts and the test sets are openly available.
+Phase predictions for refractory high-entropy alloys usually rely on commercial databases, whose parameters cannot be inspected or corrected. We present RHEA9-SGTE, an open CALPHAD database for Cr, Hf, Mo, Nb, Ta, Ti, V, W and Zr. It describes the liquid and seven solid phases and covers all 36 binary and three ternary systems. A script builds it from published assessments, records the source of every parameter, and reproduces every binary description. A comparison with density functional theory exposed doubtful bcc mixing enthalpies that the binary phase diagrams hardly reveal; we refitted Mo–Ta, Mo–Ti, Mo–V and V–W and replaced Ti–W. No parameter was fitted to the test alloys, although early misses prompted three of the binary checks. For 92 heat-treated states, the database predicts correctly in 88 % whether the alloy is single-phase bcc (always assuming so: 55 %). Of the 43 states calculated for the first time after their labels had been fixed, 40 are right. The type of the second phase is right in only 17 of 41 multiphase states, partly because Laves phases with V or W are not stable enough. For 62 as-cast alloys the equilibrium calculation reaches 85 % (always single-phase bcc: 79 %). A martensite criterion from the same database raises this to 92 %, but its threshold was chosen on the same alloys. The calculated solidus of Nb–Ti–Zr alloys is on average 58 K too low. Trained machine-learning classifiers gave no reliable improvement. The database, the scripts and the test sets are openly available.
 
 **Keywords:** CALPHAD; refractory high-entropy alloys; thermodynamic database; open data; phase stability; Laves phases
 
@@ -201,7 +201,7 @@ All nine misses are single bcc in the calculation. The papers attribute the addi
 
 The martensitic cases can still be found with the same database (Fig. 3). *T*~0~ is 675–1165 K for the four alloys with hcp and at most 445 K for the 49 single-bcc alloys. Adding the condition *T*~0~ > 600 K finds all four without a false alarm. The threshold was chosen after seeing these data; any value between 450 and 670 K gives the same result.
 
-![**Fig. 3.** As-cast alloys with curated labels: the 60 alloys of the ML set taken from Borg et al. and 22 newer alloys (Section 3.6). Shaded: predicted multiphase, by the window rule (left) or the *T*~0~ rule (top). The search for *T*~0~ ends at 300 K.](figures/fig3_ascast_map.png){width=13cm}
+![**Fig. 3.** As-cast alloys with curated labels: the 60 alloys of the ML set taken from Borg et al. and 22 newer alloys (Section 3.7). Shaded: predicted multiphase, by the window rule (left) or the *T*~0~ rule (top). The search for *T*~0~ ends at 300 K.](figures/fig3_ascast_map.png){width=13cm}
 
 ## 3.4 Heat-treated alloys
 
@@ -262,11 +262,40 @@ To see how much this weakness matters, we added artificial three-element C15 int
 
 The Laves phases limit mainly the type of the second phase, which could rise from 41 to about 61 %. The class accuracy hardly changes, and none of the 82 curated as-cast alloys changes class. The strong variant also forms Laves phases where none is observed, for example in single-bcc Ti~24~V~24~Cr~5~Nb~21~Ta~27~. Measured Laves compositions in V- and W-containing alloys would be needed for a real improvement.
 
-## 3.6 Does machine learning improve the as-cast prediction?
+## 3.6 Melting temperatures
+
+Few melting temperatures have been published for alloys of three or more of the nine elements. We collected those we could find in papers and handbooks and compared them with the calculated solidus and liquidus (Fig. 5). None of them was used in building the database.
+
+*Maps of ternary systems.* Two maps are reproduced in a report of 1963 [@English1963], from which we read them. We checked each on its binary edges first. The melting temperatures of Nb–Ti–Zr by Mikheev and Belousov [@Mikheev1961] agree there with the calculated solidus (rms 23 K, 20 points), so we read them as solidus temperatures. The liquidus map of Cr–Mo–Nb [@Goldschmidt1961] disagrees with the assessed binaries: its Cr–Nb edge lies 229 K below the liquidus on average, and in Mo–Nb it falls below the melting points of both metals, where the assessed diagram has no minimum. We did not use it. Its ternary points lie on average 234 K below the calculated liquidus and 16 K below the calculated solidus.
+
+*Single alloys.* The liquidus of MoNbTaWZr was measured by electrostatic levitation [@Wang2016ESL] and the melting temperature of homogenised HfNbTiVZr with a pyrometer [@Feuerbacher2018]. Handbooks list melting points of eight commercial Nb and Ta alloys without naming the method [@Schmidt1963Nb; @Schmidt1963Ta]; we left out values marked as estimated or calculated.
+
+**Table 8.** Calculated minus measured melting temperature (K).
+
+| data | points | compared with | mean | rms |
+|------------------------------|-------|-------------|------|------|
+| Nb–Ti–Zr, binary edges | 20 | solidus | −17 | 23 |
+| Nb–Ti–Zr, ternary alloys | 54 | solidus | −58 | 79 |
+| – below 15 at.% Nb | 14 | solidus | +4 | 12 |
+| – 15 to 50 at.% Nb | 30 | solidus | −68 | 80 |
+| – above 50 at.% Nb | 10 | solidus | −117 | 121 |
+| commercial alloys | 8 | solidus | −16 | 93 |
+| HfNbTiVZr | 1 | solidus | −74 | |
+| MoNbTaWZr | 1 | liquidus | +162 | |
+
+![**Fig. 5.** Calculated minus measured melting temperature. (a) Solidus of Nb–Ti–Zr against the map of Mikheev and Belousov [@Mikheev1961]. (b) Solidus and liquidus of single alloys [@Wang2016ESL; @Feuerbacher2018; @Schmidt1963Nb; @Schmidt1963Ta]; for MoNbTaWZr only the liquidus was measured.](figures/fig5_melting.png)
+
+The calculated solidus is mostly too low. In Nb–Ti–Zr it is right up to about 15 at.% Nb and then falls below the measured values by up to 150 K. Nearly all measured values (52 of 54) still lie between the calculated solidus and liquidus, if this interval is widened by 20 K on both sides. The commercial alloys and HfNbTiVZr show the same tendency, with one exception: for Nb–10Ti–5Zr (wt%) the handbook value lies 208 K below the calculated solidus. It is doubtful, because the Nb–Ti–Zr map gives a value more than 200 K higher at this composition. Without this alloy the mean deviation of the commercial alloys is −48 K and the rms deviation 61 K.
+
+Three causes are possible. Nb–Ti–Zr has no ternary parameters in RHEA9, and an attractive interaction in the solid would raise the solidus. Melting that is noticed too late during heating gives too high a measured solidus, although this did not happen on the binary edges. Finally, the map itself rises by 100 K within about 4 wt% Nb near 30 wt% Nb, which is unusual for a continuous solid solution. We did not adjust the database, because one old map is not enough evidence.
+
+For comparison, the average of the melting points of the elements is 176 K too high for the 54 ternary alloys (rms 188 K). For the dilute commercial alloys, however, this simple average is not clearly worse than the database (rms 90 K without Nb–10Ti–5Zr).
+
+## 3.7 Does machine learning improve the as-cast prediction?
 
 We trained logistic regression and random forest models on 200 as-cast alloys: 60 from Borg et al., 118 from the compilation of Peivaste et al. [@Peivaste2023], and 22 from four recent papers. The features were the composition, empirical descriptors, and quantities from RHEA9, including *T*~0~ and a Scheil simulation. The logistic regression is regularised (*C* = 0.3), the forest has 200 trees with at least two alloys per leaf, and both weight the classes equally. We used five-fold cross-validation, repeated 20 times, in which all alloys of one element system stayed in the same fold. The labels of the 118 alloys were not checked, so these alloys served for training only; the scores refer to the other 82.
 
-**Table 8.** Rules without training and the main trained models, on 82 as-cast alloys (26 multiphase).
+**Table 9.** Rules without training and the main trained models, on 82 as-cast alloys (26 multiphase).
 
 | method | ROC AUC | balanced accuracy | MCC |
 |------------------------|------|--------|------|
@@ -289,11 +318,11 @@ The two test sets measure different things. The database is the same in both, ye
 
 As-cast alloys, for which most data exist, are therefore a weak test of a thermodynamic database: a high score on them mainly shows that most cast alloys are single bcc. We recommend heat-treated alloys for such tests, although far fewer data exist.
 
-The database can still say more about cast alloys than the equilibrium phases. The condition *T*~0~ > 600 K finds the martensitic alloys at almost no cost, because it needs only the Gibbs energies of bcc and hcp at the alloy composition. It rests on four alloys, however, which all contain Hf, Ti and Zr and come from two studies, and its threshold was chosen on them. The newer alloys contain no such case (Section 3.6), so a test on further Hf–Ti–Zr-rich alloys is needed. The trained classifiers did not improve on these two rules (Section 3.6). With 82 curated alloys, of which 26 are multiphase, a small gain could not be detected, so this result does not show that machine learning cannot help.
+The database can still say more about cast alloys than the equilibrium phases. The condition *T*~0~ > 600 K finds the martensitic alloys at almost no cost, because it needs only the Gibbs energies of bcc and hcp at the alloy composition. It rests on four alloys, however, which all contain Hf, Ti and Zr and come from two studies, and its threshold was chosen on them. The newer alloys contain no such case (Section 3.7), so a test on further Hf–Ti–Zr-rich alloys is needed. The trained classifiers did not improve on these two rules (Section 3.7). With 82 curated alloys, of which 26 are multiphase, a small gain could not be detected, so this result does not show that machine learning cannot help.
 
-Table 9 summarises which questions the database can answer, judged by the tests of Section 3.
+Table 10 summarises which questions the database can answer, judged by the tests of Section 3.
 
-**Table 9.** Reliability of RHEA9-SGTE for different questions.
+**Table 10.** Reliability of RHEA9-SGTE for different questions.
 
 | question | reliability | evidence |
 |----------------------------|-------------|--------------------------------|
@@ -301,13 +330,15 @@ Table 9 summarises which questions the database can answer, judged by the tests 
 | At which temperature does the single bcc phase end? | fair | inside the measured limits for 9 of 12 alloys; the others are off by at least 12, 35 and 109 K |
 | Which compositions do two bcc phases have? | good for Ti–Ta–Zr and Ti–Nb–Zr | within 7 at.% (Table 6) |
 | Which second phase forms? | poor | 17 of 41; Laves phases with V or W are not stable enough, and hcp stabilised by oxygen is outside the model |
+| At which temperature does the alloy begin to melt? | fair | solidus 58 K too low on average in Nb–Ti–Zr (rms 79 K), up to 150 K in Nb-rich alloys (Table 8) |
+| At which temperature is it fully molten? | hardly tested | one reliable measurement, 162 K below the calculated liquidus |
 | Is a cast alloy single bcc? | fair | 57 of 62 with the *T*~0~ rule, but 13 of the 22 newer alloys; solidification segregation is missed |
 
 ## 4.2 Comparison with other databases
 
-RAPTOR [@Omprakash2026a; @Omprakash2026b] is open and covers the same elements, so it can be run on the same alloys. The comparison is not fully even, because misses among the first 45 entries led to changes in RHEA9 but not in RAPTOR. We calculated all 92 heat-treated entries with its files and the solver and scoring of this work (Table 10). As a check, this procedure reproduces the result its authors report for 29 heat-treated and sintered alloys: 24 right. (For HfNbTiVZr we use the annealing temperatures of the original paper, which are 100 K higher than those in their table.)
+RAPTOR [@Omprakash2026a; @Omprakash2026b] is open and covers the same elements, so it can be run on the same alloys. The comparison is not fully even, because misses among the first 45 entries led to changes in RHEA9 but not in RAPTOR. We calculated all 92 heat-treated entries with its files and the solver and scoring of this work (Table 11). As a check, this procedure reproduces the result its authors report for 29 heat-treated and sintered alloys: 24 right. (For HfNbTiVZr we use the annealing temperatures of the original paper, which are 100 K higher than those in their table.)
 
-**Table 10.** RHEA9 and RAPTOR on the same heat-treated alloys (class only).
+**Table 11.** RHEA9 and RAPTOR on the same heat-treated alloys (class only).
 
 | entries | database | class accuracy | single bcc kept | multiphase found | MCC |
 |--------------|----------|--------------|---------|---------|------|
@@ -350,7 +381,7 @@ The labels limit the test as well. Reported phases depend on annealing time, coo
 - **Ternary systems.** Only three of the 84 ternaries have parameters of their own; the others are extrapolated. The most useful additions are measured Laves compositions and phase fractions in Cr–V–Nb, Cr–V–Ta, Cr–W–Ta and Hf–V–Nb alloys (Section 3.5).
 - **Estimated Laves endmembers.** Of the 155 endmembers, 83 are estimates. Changing them by −15 or +30 kJ per mole of formula units moves the phase boundaries by at most 34 K (Section 2.2). This matters only for alloys close to their solvus. Measured solubilities of a third element in the Laves phases could replace the estimates.
 - **Laves phase amounts.** For NbVZr at 1373 K, RHEA9 gives Laves phase only, where 28 % bcc is measured [@Li2021].
-- **Liquid.** The liquid is assessed in all binaries, but the calculated solidus and liquidus of multicomponent alloys were not compared with measurements.
+- **Melting range.** The solidus of multicomponent alloys is too low, mostly by 50 to 150 K in alloys with more than about 20 at.% Nb (Section 3.6). For choosing a homogenisation temperature this error is on the safe side. The liquidus is tested by only one reliable measurement. New measurements of solidus and liquidus, first in Nb–Ti–Zr and then in Cr-containing alloys, would show whether ternary parameters are needed.
 - **Uncertain binaries.** Besides the entropies of Mo–V and Ti–W, the bcc Gibbs energy of V–W is uncertain by about ±2.5 kJ/mol.
 - **Missing elements and phases.** Al, oxygen, nitrogen and B2 order are not included. Oxygen matters most for the comparison with experiments, because it can stabilise hcp and a second bcc phase in alloys with Hf, Ti and Zr [@Poulain2024].
 
@@ -362,7 +393,7 @@ RHEA9-SGTE is an open CALPHAD database for the nine refractory elements Cr, Hf, 
 
 1. **Can published binaries be merged unchanged?** Largely yes. Of the 36 binaries, 27 were taken unchanged from the SGTE collection, and the merged database reproduces the phase sets and Gibbs energies of all 36 source files. For the merging, only the Laves phases needed work: three systems had to be adapted to a common convention, and 83 endmembers had to be estimated. The results depend little on these estimates.
 2. **Which binaries are doubtful?** Five have a bcc mixing enthalpy that disagrees with DFT: Mo–Ta, Mo–Ti, Mo–V, V–W and Ti–W. Their phase diagrams hardly show this, but it matters in alloys with more elements. Hf–Nb, V–Zr and Cr–Ti were changed on phase-equilibrium evidence. DFT is a good detector of such cases, but it does not replace the assessment.
-3. **How well are real alloys predicted?** After heat treatment, the database is right in 81 of 92 cases about whether an alloy is single bcc. No parameter was fitted to these alloys, but misses among them prompted the checks of V–Zr, Hf–Nb and Mo–V. Of the 43 entries calculated for the first time after their labels had been fixed, 40 were right. The type of the second phase is not reliable (17 of 41). For as-cast alloys, equilibrium is only slightly better than always assuming single bcc (53 against 49 of 62), because the misses come from martensite, segregation and metastable phases. On 22 newer as-cast alloys only 13 are right, partly because the second phase of five of them is doubtful. A criterion based on *T*~0~ finds the martensitic alloys, but it needs a test on new alloys.
+3. **How well are real alloys predicted?** After heat treatment, the database is right in 81 of 92 cases about whether an alloy is single bcc. No parameter was fitted to these alloys, but misses among them prompted the checks of V–Zr, Hf–Nb and Mo–V. Of the 43 entries calculated for the first time after their labels had been fixed, 40 were right. The type of the second phase is not reliable (17 of 41). For as-cast alloys, equilibrium is only slightly better than always assuming single bcc (53 against 49 of 62), because the misses come from martensite, segregation and metastable phases. On 22 newer as-cast alloys only 13 are right, partly because the second phase of five of them is doubtful. A criterion based on *T*~0~ finds the martensitic alloys, but it needs a test on new alloys. The calculated solidus is mostly too low, on average by 58 K in Nb–Ti–Zr alloys.
 
 Machine learning on the as-cast data available today did not reliably improve on these rules. Compared with the open DFT-based databases of RAPTOR [@Omprakash2026a; @Omprakash2026b], RHEA9 is right more often on the heat-treated alloys (81 against 73 of 92), but the difference is not statistically significant, and the two fail on different alloys.
 

@@ -1,0 +1,157 @@
+source,alloy,kind,quantity,T_meas_K,u_K,note,Cr,Hf,Mo,Nb,Ta,Ti,V,W,Zr,T_solidus_K,T_liquidus_K,primary_phase,solid_below_solidus
+Nb-Ti-Zr map,Nb32.3 Ti63.6 Zr4.0,ternary,melting temperature,2123.2,,,0.0,0.0,0.0,0.32343,0.0,0.63636,0.0,0.0,0.04021,2057.8,2151.6,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb24.0 Ti68.3 Zr7.7,ternary,melting temperature,2073.2,,,0.0,0.0,0.0,0.23952,0.0,0.68332,0.0,0.0,0.07716,1989.1,2064.1,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb21.3 Ti69.8 Zr8.9,ternary,melting temperature,2053.2,,,0.0,0.0,0.0,0.21336,0.0,0.69796,0.0,0.0,0.08868,1970.3,2039.1,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb19.1 Ti71.0 Zr9.8,ternary,melting temperature,2033.2,,,0.0,0.0,0.0,0.19108,0.0,0.71043,0.0,0.0,0.0985,1954.7,2014.1,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb16.9 Ti72.3 Zr10.8,ternary,melting temperature,2013.2,,,0.0,0.0,0.0,0.16921,0.0,0.72267,0.0,0.0,0.10813,1942.2,1992.2,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb15.7 Ti73.0 Zr11.4,ternary,melting temperature,1993.2,,,0.0,0.0,0.0,0.15682,0.0,0.7296,0.0,0.0,0.11358,1932.8,1982.8,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb14.8 Ti73.5 Zr11.8,ternary,melting temperature,1953.2,,,0.0,0.0,0.0,0.14774,0.0,0.73468,0.0,0.0,0.11758,1926.6,1973.4,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb13.6 Ti74.1 Zr12.3,ternary,melting temperature,1933.2,,,0.0,0.0,0.0,0.13611,0.0,0.74119,0.0,0.0,0.1227,1920.3,1960.9,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb12.7 Ti74.6 Zr12.7,ternary,melting temperature,1913.2,,,0.0,0.0,0.0,0.12667,0.0,0.74647,0.0,0.0,0.12686,1914.1,1951.6,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb9.9 Ti76.2 Zr13.9,ternary,melting temperature,1893.2,,,0.0,0.0,0.0,0.09883,0.0,0.76205,0.0,0.0,0.13912,1898.4,1926.6,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb7.3 Ti77.7 Zr15.1,ternary,melting temperature,1873.2,,,0.0,0.0,0.0,0.07266,0.0,0.7767,0.0,0.0,0.15064,1882.8,1904.7,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb2.6 Ti80.3 Zr17.1,ternary,melting temperature,1853.2,,,0.0,0.0,0.0,0.02591,0.0,0.80286,0.0,0.0,0.17123,1857.8,1870.3,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb67.3 Ti29.8 Zr2.9,ternary,melting temperature,2423.2,,,0.0,0.0,0.0,0.67261,0.0,0.29835,0.0,0.0,0.02904,2314.1,2464.1,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb60.0 Ti34.3 Zr5.7,ternary,melting temperature,2373.2,,,0.0,0.0,0.0,0.59972,0.0,0.34282,0.0,0.0,0.05746,2223.4,2395.3,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb55.6 Ti37.0 Zr7.5,ternary,melting temperature,2323.2,,,0.0,0.0,0.0,0.55585,0.0,0.36959,0.0,0.0,0.07456,2173.4,2354.7,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb50.7 Ti39.9 Zr9.4,ternary,melting temperature,2273.2,,,0.0,0.0,0.0,0.50717,0.0,0.39929,0.0,0.0,0.09354,2126.6,2307.8,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb45.8 Ti42.9 Zr11.3,ternary,melting temperature,2223.2,,,0.0,0.0,0.0,0.45799,0.0,0.4293,0.0,0.0,0.11272,2082.8,2257.8,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb39.8 Ti46.6 Zr13.6,ternary,melting temperature,2173.2,,,0.0,0.0,0.0,0.39777,0.0,0.46604,0.0,0.0,0.13619,2039.1,2195.3,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb34.4 Ti49.9 Zr15.7,ternary,melting temperature,2123.2,,,0.0,0.0,0.0,0.34365,0.0,0.49906,0.0,0.0,0.15729,2001.6,2139.1,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb27.1 Ti54.3 Zr18.6,ternary,melting temperature,2073.2,,,0.0,0.0,0.0,0.27113,0.0,0.5433,0.0,0.0,0.18556,1957.8,2060.9,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb24.6 Ti55.9 Zr19.5,ternary,melting temperature,2053.2,,,0.0,0.0,0.0,0.2458,0.0,0.55876,0.0,0.0,0.19544,1942.2,2032.8,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb23.1 Ti56.8 Zr20.1,ternary,melting temperature,2033.2,,,0.0,0.0,0.0,0.23147,0.0,0.56751,0.0,0.0,0.20102,1935.9,2017.2,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb21.0 Ti58.1 Zr20.9,ternary,melting temperature,2013.2,,,0.0,0.0,0.0,0.20999,0.0,0.58061,0.0,0.0,0.2094,1923.4,1995.3,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb20.5 Ti58.4 Zr21.2,ternary,melting temperature,1993.2,,,0.0,0.0,0.0,0.20453,0.0,0.58394,0.0,0.0,0.21153,1920.3,1989.1,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb19.8 Ti58.8 Zr21.4,ternary,melting temperature,1953.2,,,0.0,0.0,0.0,0.19789,0.0,0.58799,0.0,0.0,0.21412,1917.2,1982.8,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb18.8 Ti59.4 Zr21.8,ternary,melting temperature,1933.2,,,0.0,0.0,0.0,0.1883,0.0,0.59385,0.0,0.0,0.21786,1914.1,1973.4,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb18.1 Ti59.8 Zr22.1,ternary,melting temperature,1913.2,,,0.0,0.0,0.0,0.18115,0.0,0.59821,0.0,0.0,0.22064,1907.8,1967.2,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb15.5 Ti61.4 Zr23.1,ternary,melting temperature,1893.2,,,0.0,0.0,0.0,0.15533,0.0,0.61396,0.0,0.0,0.23071,1895.3,1942.2,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb12.9 Ti63.0 Zr24.1,ternary,melting temperature,1873.2,,,0.0,0.0,0.0,0.12894,0.0,0.63006,0.0,0.0,0.241,1882.8,1917.2,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb8.8 Ti65.5 Zr25.7,ternary,melting temperature,1853.2,,,0.0,0.0,0.0,0.08828,0.0,0.65487,0.0,0.0,0.25685,1864.1,1885.9,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb5.3 Ti67.7 Zr27.1,ternary,melting temperature,1833.2,,,0.0,0.0,0.0,0.05275,0.0,0.67655,0.0,0.0,0.2707,1848.4,1860.9,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb2.0 Ti69.7 Zr28.4,ternary,melting temperature,1823.2,,,0.0,0.0,0.0,0.01987,0.0,0.69661,0.0,0.0,0.28352,1835.9,1839.1,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb83.1 Ti2.3 Zr14.6,ternary,melting temperature,2423.2,,,0.0,0.0,0.0,0.83084,0.0,0.02343,0.0,0.0,0.14573,2392.2,2589.1,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb74.8 Ti7.9 Zr17.3,ternary,melting temperature,2373.2,,,0.0,0.0,0.0,0.74841,0.0,0.07866,0.0,0.0,0.17293,2276.6,2517.2,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb68.0 Ti12.5 Zr19.6,ternary,melting temperature,2323.2,,,0.0,0.0,0.0,0.67993,0.0,0.12454,0.0,0.0,0.19553,2198.4,2454.7,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb63.2 Ti15.7 Zr21.1,ternary,melting temperature,2273.2,,,0.0,0.0,0.0,0.63205,0.0,0.15662,0.0,0.0,0.21133,2154.7,2410.9,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb56.2 Ti20.4 Zr23.4,ternary,melting temperature,2223.2,,,0.0,0.0,0.0,0.56186,0.0,0.20364,0.0,0.0,0.23449,2098.4,2342.2,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb50.3 Ti24.3 Zr25.4,ternary,melting temperature,2173.2,,,0.0,0.0,0.0,0.50266,0.0,0.2433,0.0,0.0,0.25403,2057.8,2282.8,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb42.9 Ti29.3 Zr27.8,ternary,melting temperature,2123.2,,,0.0,0.0,0.0,0.42923,0.0,0.29251,0.0,0.0,0.27827,2014.1,2204.7,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb34.0 Ti35.2 Zr30.8,ternary,melting temperature,2073.2,,,0.0,0.0,0.0,0.34036,0.0,0.35204,0.0,0.0,0.30759,1967.2,2104.7,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb29.8 Ti38.0 Zr32.2,ternary,melting temperature,2053.2,,,0.0,0.0,0.0,0.29819,0.0,0.3803,0.0,0.0,0.32151,1948.4,2057.8,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb26.9 Ti40.0 Zr33.1,ternary,melting temperature,2033.2,,,0.0,0.0,0.0,0.26853,0.0,0.40017,0.0,0.0,0.3313,1932.8,2026.6,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb23.1 Ti42.5 Zr34.4,ternary,melting temperature,1953.2,,,0.0,0.0,0.0,0.23144,0.0,0.42502,0.0,0.0,0.34354,1917.2,1985.9,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb21.9 Ti43.3 Zr34.8,ternary,melting temperature,1933.2,,,0.0,0.0,0.0,0.21932,0.0,0.43314,0.0,0.0,0.34754,1910.9,1973.4,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb20.7 Ti44.1 Zr35.1,ternary,melting temperature,1913.2,,,0.0,0.0,0.0,0.20733,0.0,0.44117,0.0,0.0,0.3515,1907.8,1960.9,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb17.3 Ti46.4 Zr36.3,ternary,melting temperature,1893.2,,,0.0,0.0,0.0,0.17337,0.0,0.46393,0.0,0.0,0.36271,1892.2,1932.8,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb15.0 Ti48.0 Zr37.0,ternary,melting temperature,1873.2,,,0.0,0.0,0.0,0.14979,0.0,0.47972,0.0,0.0,0.37049,1882.8,1910.9,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb10.8 Ti50.8 Zr38.4,ternary,melting temperature,1853.2,,,0.0,0.0,0.0,0.10829,0.0,0.50753,0.0,0.0,0.38418,1867.2,1882.8,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb5.3 Ti54.5 Zr40.3,ternary,melting temperature,1833.2,,,0.0,0.0,0.0,0.05252,0.0,0.54489,0.0,0.0,0.40259,1845.3,1851.6,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb45.6 Ti8.7 Zr45.7,ternary,melting temperature,2073.2,,,0.0,0.0,0.0,0.45557,0.0,0.08726,0.0,0.0,0.45716,2035.9,2217.2,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb38.9 Ti13.7 Zr47.4,ternary,melting temperature,2053.2,,,0.0,0.0,0.0,0.38866,0.0,0.13691,0.0,0.0,0.47443,2001.6,2139.1,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb31.1 Ti19.4 Zr49.4,ternary,melting temperature,2033.2,,,0.0,0.0,0.0,0.31149,0.0,0.19417,0.0,0.0,0.49434,1967.2,2051.6,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb17.2 Ti29.8 Zr53.0,ternary,melting temperature,1913.2,,,0.0,0.0,0.0,0.17183,0.0,0.29779,0.0,0.0,0.53038,1907.8,1929.7,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb11.5 Ti34.0 Zr54.5,ternary,melting temperature,1893.2,,,0.0,0.0,0.0,0.11517,0.0,0.33983,0.0,0.0,0.545,1889.1,1898.4,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb70.6 Ti29.4,binary edge,melting temperature,2423.2,,,0.0,0.0,0.0,0.7055,0.0,0.2945,0.0,0.0,0.0,2379.7,2495.3,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb54.6 Ti45.4,binary edge,melting temperature,2273.2,,,0.0,0.0,0.0,0.5459,0.0,0.4541,0.0,0.0,0.0,2239.1,2357.8,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb33.7 Ti66.3,binary edge,melting temperature,2123.2,,,0.0,0.0,0.0,0.33734,0.0,0.66266,0.0,0.0,0.0,2101.6,2176.6,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb24.8 Ti75.2,binary edge,melting temperature,2073.2,,,0.0,0.0,0.0,0.24778,0.0,0.75222,0.0,0.0,0.0,2054.7,2104.7,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb18.8 Ti81.2,binary edge,melting temperature,2053.2,,,0.0,0.0,0.0,0.18797,0.0,0.81203,0.0,0.0,0.0,2023.4,2057.8,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb13.3 Ti86.7,binary edge,melting temperature,2033.2,,,0.0,0.0,0.0,0.13337,0.0,0.86663,0.0,0.0,0.0,1998.4,2017.2,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb75.3 Zr24.7,binary edge,melting temperature,2273.2,,,0.0,0.0,0.0,0.75261,0.0,0.0,0.0,0.0,0.24739,2248.4,2520.3,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb69.6 Zr30.4,binary edge,melting temperature,2223.2,,,0.0,0.0,0.0,0.69615,0.0,0.0,0.0,0.0,0.30385,2185.9,2470.3,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb65.1 Zr34.9,binary edge,melting temperature,2173.2,,,0.0,0.0,0.0,0.65086,0.0,0.0,0.0,0.0,0.34914,2148.4,2426.6,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb59.6 Zr40.4,binary edge,melting temperature,2123.2,,,0.0,0.0,0.0,0.59561,0.0,0.0,0.0,0.0,0.40439,2114.1,2373.4,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb49.5 Zr50.5,binary edge,melting temperature,2073.2,,,0.0,0.0,0.0,0.49543,0.0,0.0,0.0,0.0,0.50457,2070.3,2260.9,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb44.5 Zr55.5,binary edge,melting temperature,2053.2,,,0.0,0.0,0.0,0.44548,0.0,0.0,0.0,0.0,0.55452,2054.7,2201.6,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Nb34.6 Zr65.4,binary edge,melting temperature,2033.2,,,0.0,0.0,0.0,0.34586,0.0,0.0,0.0,0.0,0.65414,2029.7,2082.8,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Ti93.0 Zr7.0,binary edge,melting temperature,1893.2,,,0.0,0.0,0.0,0.0,0.0,0.93027,0.0,0.0,0.06973,1892.2,1901.6,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Ti85.4 Zr14.6,binary edge,melting temperature,1853.2,,,0.0,0.0,0.0,0.0,0.0,0.85383,0.0,0.0,0.14617,1857.8,1864.1,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Ti73.8 Zr26.2,binary edge,melting temperature,1823.2,,,0.0,0.0,0.0,0.0,0.0,0.73844,0.0,0.0,0.26156,1832.8,1832.8,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Ti60.3 Zr39.7,binary edge,melting temperature,1823.2,,,0.0,0.0,0.0,0.0,0.0,0.6025,0.0,0.0,0.3975,1826.6,1829.7,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Ti45.9 Zr54.1,binary edge,melting temperature,1853.2,,,0.0,0.0,0.0,0.0,0.0,0.45894,0.0,0.0,0.54106,1848.4,1860.9,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Ti35.1 Zr64.9,binary edge,melting temperature,1913.2,,,0.0,0.0,0.0,0.0,0.0,0.35093,0.0,0.0,0.64907,1876.6,1904.7,BCC_A2,BCC_A2
+Nb-Ti-Zr map,Ti23.7 Zr76.3,binary edge,melting temperature,1953.2,,,0.0,0.0,0.0,0.0,0.0,0.23678,0.0,0.0,0.76322,1926.6,1964.1,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr8.3 Mo68.4 Nb23.2,ternary,liquidus,2673.2,,,0.08328,0.0,0.68425,0.23246,0.0,0.0,0.0,0.0,0.0,2726.6,2795.3,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr32.6 Mo65.1 Nb2.4,ternary,liquidus,2573.2,,,0.32568,0.0,0.65075,0.02356,0.0,0.0,0.0,0.0,0.0,2457.8,2639.1,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr5.2 Mo65.1 Nb29.7,ternary,liquidus,2673.2,,,0.05248,0.0,0.65075,0.29676,0.0,0.0,0.0,0.0,0.0,2764.1,2810.9,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr43.7 Mo55.0 Nb1.3,ternary,liquidus,2473.2,,,0.4367,0.0,0.55025,0.01305,0.0,0.0,0.0,0.0,0.0,2342.2,2535.9,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr40.3 Mo55.0 Nb4.7,ternary,liquidus,2373.2,,,0.40255,0.0,0.55025,0.0472,0.0,0.0,0.0,0.0,0.0,2339.1,2548.4,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr35.7 Mo55.0 Nb9.3,ternary,liquidus,2273.2,,,0.35652,0.0,0.55025,0.09323,0.0,0.0,0.0,0.0,0.0,2348.4,2573.4,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr24.2 Mo55.0 Nb20.8,ternary,liquidus,2273.2,,,0.24219,0.0,0.55025,0.20756,0.0,0.0,0.0,0.0,0.0,2429.7,2645.3,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr17.5 Mo55.0 Nb27.4,ternary,liquidus,2373.2,,,0.17538,0.0,0.55025,0.27437,0.0,0.0,0.0,0.0,0.0,2520.3,2695.3,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr12.0 Mo55.0 Nb32.9,ternary,liquidus,2473.2,,,0.12044,0.0,0.55025,0.32931,0.0,0.0,0.0,0.0,0.0,2614.1,2735.9,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr8.9 Mo55.0 Nb36.0,ternary,liquidus,2573.2,,,0.08926,0.0,0.55025,0.36049,0.0,0.0,0.0,0.0,0.0,2670.3,2760.9,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr1.2 Mo55.0 Nb43.8,ternary,liquidus,2673.2,,,0.01205,0.0,0.55025,0.4377,0.0,0.0,0.0,0.0,0.0,2814.1,2826.6,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr51.5 Mo45.0 Nb3.5,ternary,liquidus,2273.2,,,0.51505,0.0,0.44975,0.0352,0.0,0.0,0.0,0.0,0.0,2239.1,2429.7,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr46.5 Mo45.0 Nb8.6,ternary,liquidus,2173.2,,,0.46456,0.0,0.44975,0.08569,0.0,0.0,0.0,0.0,0.0,2223.4,2451.6,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr26.3 Mo45.0 Nb28.8,ternary,liquidus,2173.2,,,0.26263,0.0,0.44975,0.28762,0.0,0.0,0.0,0.0,0.0,2307.8,2595.3,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr19.6 Mo45.0 Nb35.4,ternary,liquidus,2273.2,,,0.19582,0.0,0.44975,0.35443,0.0,0.0,0.0,0.0,0.0,2410.9,2648.4,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr16.0 Mo45.0 Nb39.0,ternary,liquidus,2373.2,,,0.16018,0.0,0.44975,0.39007,0.0,0.0,0.0,0.0,0.0,2479.7,2679.7,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr11.9 Mo45.0 Nb43.1,ternary,liquidus,2473.2,,,0.11935,0.0,0.44975,0.4309,0.0,0.0,0.0,0.0,0.0,2567.2,2714.1,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr7.0 Mo45.0 Nb48.1,ternary,liquidus,2573.2,,,0.06961,0.0,0.44975,0.48064,0.0,0.0,0.0,0.0,0.0,2673.4,2757.8,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr61.7 Mo34.9 Nb3.4,ternary,liquidus,2173.2,,,0.61715,0.0,0.34925,0.0336,0.0,0.0,0.0,0.0,0.0,2164.1,2301.6,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr24.2 Mo34.9 Nb40.9,ternary,liquidus,2173.2,,,0.2415,0.0,0.34925,0.40925,0.0,0.0,0.0,0.0,0.0,2226.6,2576.6,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr20.4 Mo34.9 Nb44.6,ternary,liquidus,2273.2,,,0.20438,0.0,0.34925,0.44637,0.0,0.0,0.0,0.0,0.0,2301.6,2610.9,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr17.2 Mo34.9 Nb47.9,ternary,liquidus,2373.2,,,0.17172,0.0,0.34925,0.47903,0.0,0.0,0.0,0.0,0.0,2379.7,2642.2,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr12.3 Mo34.9 Nb52.8,ternary,liquidus,2473.2,,,0.12272,0.0,0.34925,0.52803,0.0,0.0,0.0,0.0,0.0,2504.7,2689.1,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr6.1 Mo34.9 Nb59.0,ternary,liquidus,2573.2,,,0.0611,0.0,0.34925,0.58965,0.0,0.0,0.0,0.0,0.0,2664.1,2748.4,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr66.3 Mo26.5 Nb7.1,ternary,liquidus,2073.2,,,0.66339,0.0,0.26549,0.07111,0.0,0.0,0.0,0.0,0.0,2070.3,2192.2,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr34.9 Mo26.5 Nb38.6,ternary,liquidus,2073.2,,,0.34862,0.0,0.26549,0.38589,0.0,0.0,0.0,0.0,0.0,1982.8,2439.1,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr24.2 Mo26.5 Nb49.3,ternary,liquidus,2173.2,,,0.24171,0.0,0.26549,0.49279,0.0,0.0,0.0,0.0,0.0,2120.3,2548.4,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr21.0 Mo26.5 Nb52.5,ternary,liquidus,2273.2,,,0.20979,0.0,0.26549,0.52472,0.0,0.0,0.0,0.0,0.0,2198.4,2582.8,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr16.7 Mo26.5 Nb56.7,ternary,liquidus,2373.2,,,0.16747,0.0,0.26549,0.56703,0.0,0.0,0.0,0.0,0.0,2320.3,2623.4,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr11.1 Mo26.5 Nb62.3,ternary,liquidus,2473.2,,,0.11105,0.0,0.26549,0.62345,0.0,0.0,0.0,0.0,0.0,2495.3,2679.7,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr3.6 Mo26.5 Nb69.8,ternary,liquidus,2573.2,,,0.03607,0.0,0.26549,0.69843,0.0,0.0,0.0,0.0,0.0,2704.7,2757.8,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr80.9 Mo16.5 Nb2.6,ternary,liquidus,2073.2,,,0.80856,0.0,0.16499,0.02645,0.0,0.0,0.0,0.0,0.0,2076.6,2114.1,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr69.6 Mo16.5 Nb13.9,ternary,liquidus,1973.2,,,0.69646,0.0,0.16499,0.13855,0.0,0.0,0.0,0.0,0.0,1926.6,2039.1,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr42.9 Mo16.5 Nb40.6,ternary,liquidus,1973.2,,,0.42919,0.0,0.16499,0.40581,0.0,0.0,0.0,0.0,0.0,1898.4,2292.2,BCC_A2,BCC_A2+C15_LAVES
+Cr-Mo-Nb map,Cr32.3 Mo16.5 Nb51.2,ternary,liquidus,2073.2,,,0.32303,0.0,0.16499,0.51198,0.0,0.0,0.0,0.0,0.0,1920.3,2420.3,BCC_A2,BCC_A2+C15_LAVES
+Cr-Mo-Nb map,Cr24.2 Mo16.5 Nb59.3,ternary,liquidus,2173.2,,,0.24211,0.0,0.16499,0.5929,0.0,0.0,0.0,0.0,0.0,2001.6,2514.1,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr19.2 Mo16.5 Nb64.3,ternary,liquidus,2273.2,,,0.19237,0.0,0.16499,0.64264,0.0,0.0,0.0,0.0,0.0,2154.7,2570.3,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr14.9 Mo16.5 Nb68.6,ternary,liquidus,2373.2,,,0.14931,0.0,0.16499,0.68569,0.0,0.0,0.0,0.0,0.0,2310.9,2617.2,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr7.8 Mo16.5 Nb75.7,ternary,liquidus,2473.2,,,0.07804,0.0,0.16499,0.75696,0.0,0.0,0.0,0.0,0.0,2554.7,2692.2,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr2.2 Mo16.5 Nb81.3,ternary,liquidus,2573.2,,,0.02162,0.0,0.16499,0.81339,0.0,0.0,0.0,0.0,0.0,2720.3,2754.7,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr89.6 Mo8.1 Nb2.2,ternary,liquidus,2073.2,,,0.89637,0.0,0.08124,0.02239,0.0,0.0,0.0,0.0,0.0,2064.1,2110.9,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr85.3 Mo8.1 Nb6.6,ternary,liquidus,1973.2,,,0.85257,0.0,0.08124,0.06619,0.0,0.0,0.0,0.0,0.0,1954.7,2054.7,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr81.3 Mo8.1 Nb10.6,ternary,liquidus,1873.2,,,0.81322,0.0,0.08124,0.10554,0.0,0.0,0.0,0.0,0.0,1885.9,2001.6,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr76.9 Mo8.1 Nb14.9,ternary,liquidus,1873.2,,,0.76942,0.0,0.08124,0.14934,0.0,0.0,0.0,0.0,0.0,1857.8,1945.3,BCC_A2,BCC_A2+C15_LAVES
+Cr-Mo-Nb map,Cr49.1 Mo8.1 Nb42.8,ternary,liquidus,1873.2,,,0.49102,0.0,0.08124,0.42774,0.0,0.0,0.0,0.0,0.0,1923.4,2135.9,BCC_A2,BCC_A2+C15_LAVES
+Cr-Mo-Nb map,Cr44.6 Mo8.1 Nb47.2,ternary,liquidus,1873.2,,,0.44648,0.0,0.08124,0.47228,0.0,0.0,0.0,0.0,0.0,1929.7,2204.7,BCC_A2,BCC_A2+C15_LAVES
+Cr-Mo-Nb map,Cr38.3 Mo8.1 Nb53.5,ternary,liquidus,1973.2,,,0.38338,0.0,0.08124,0.53538,0.0,0.0,0.0,0.0,0.0,1932.8,2295.3,BCC_A2,BCC_A2+C15_LAVES
+Cr-Mo-Nb map,Cr30.0 Mo8.1 Nb61.9,ternary,liquidus,2073.2,,,0.30023,0.0,0.08124,0.61853,0.0,0.0,0.0,0.0,0.0,1935.9,2407.8,BCC_A2,BCC_A2+C15_LAVES
+Cr-Mo-Nb map,Cr22.1 Mo8.1 Nb69.8,ternary,liquidus,2173.2,,,0.22079,0.0,0.08124,0.69797,0.0,0.0,0.0,0.0,0.0,2007.8,2507.8,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr15.8 Mo8.1 Nb76.0,ternary,liquidus,2273.2,,,0.15843,0.0,0.08124,0.76033,0.0,0.0,0.0,0.0,0.0,2232.8,2582.8,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr11.5 Mo8.1 Nb80.3,ternary,liquidus,2373.2,,,0.11537,0.0,0.08124,0.80339,0.0,0.0,0.0,0.0,0.0,2398.4,2632.8,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr6.3 Mo8.1 Nb85.5,ternary,liquidus,2473.2,,,0.06341,0.0,0.08124,0.85536,0.0,0.0,0.0,0.0,0.0,2576.6,2692.2,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr2.6 Mo8.1 Nb89.3,ternary,liquidus,2573.2,,,0.02554,0.0,0.08124,0.89322,0.0,0.0,0.0,0.0,0.0,2692.2,2735.9,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr17.0 Mo83.0,binary edge,liquidus,2773.2,,,0.17,0.0,0.83,0.0,0.0,0.0,0.0,0.0,0.0,2685.9,2776.6,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr29.2 Mo70.8,binary edge,liquidus,2673.2,,,0.292,0.0,0.708,0.0,0.0,0.0,0.0,0.0,0.0,2523.4,2679.7,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr39.0 Mo61.0,binary edge,liquidus,2573.2,,,0.39,0.0,0.61,0.0,0.0,0.0,0.0,0.0,0.0,2404.7,2589.1,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr48.3 Mo51.7,binary edge,liquidus,2473.2,,,0.483,0.0,0.517,0.0,0.0,0.0,0.0,0.0,0.0,2314.1,2495.3,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr55.0 Mo45.0,binary edge,liquidus,2373.2,,,0.55,0.0,0.45,0.0,0.0,0.0,0.0,0.0,0.0,2260.9,2417.2,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr64.4 Mo35.6,binary edge,liquidus,2273.2,,,0.644,0.0,0.356,0.0,0.0,0.0,0.0,0.0,0.0,2201.6,2307.8,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr73.5 Mo26.5,binary edge,liquidus,2173.2,,,0.735,0.0,0.265,0.0,0.0,0.0,0.0,0.0,0.0,2160.9,2204.7,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr97.4 Nb2.6,binary edge,liquidus,2073.2,,,0.974,0.0,0.0,0.026,0.0,0.0,0.0,0.0,0.0,2057.8,2142.2,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr94.4 Nb5.6,binary edge,liquidus,1973.2,,,0.944,0.0,0.0,0.056,0.0,0.0,0.0,0.0,0.0,1939.1,2098.4,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr45.0 Nb55.0,binary edge,liquidus,1873.2,,,0.45,0.0,0.0,0.55,0.0,0.0,0.0,0.0,0.0,1923.4,2082.8,BCC_A2,BCC_A2+C14_LAVES
+Cr-Mo-Nb map,Cr39.3 Nb60.7,binary edge,liquidus,1973.2,,,0.393,0.0,0.0,0.607,0.0,0.0,0.0,0.0,0.0,1923.4,2192.2,BCC_A2,BCC_A2+C14_LAVES
+Cr-Mo-Nb map,Cr27.0 Nb73.0,binary edge,liquidus,2073.2,,,0.27,0.0,0.0,0.73,0.0,0.0,0.0,0.0,0.0,1923.4,2398.4,BCC_A2,BCC_A2+C14_LAVES
+Cr-Mo-Nb map,Cr15.1 Nb84.9,binary edge,liquidus,2173.2,,,0.151,0.0,0.0,0.849,0.0,0.0,0.0,0.0,0.0,2251.6,2564.1,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr11.1 Nb88.9,binary edge,liquidus,2273.2,,,0.111,0.0,0.0,0.889,0.0,0.0,0.0,0.0,0.0,2395.3,2614.1,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr8.5 Nb91.5,binary edge,liquidus,2373.2,,,0.085,0.0,0.0,0.915,0.0,0.0,0.0,0.0,0.0,2485.9,2648.4,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr6.0 Nb94.0,binary edge,liquidus,2473.2,,,0.06,0.0,0.0,0.94,0.0,0.0,0.0,0.0,0.0,2570.3,2676.6,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Cr4.0 Nb96.0,binary edge,liquidus,2573.2,,,0.04,0.0,0.0,0.96,0.0,0.0,0.0,0.0,0.0,2632.8,2701.6,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Mo84.0 Nb16.0,binary edge,liquidus,2773.2,,,0.0,0.0,0.84,0.16,0.0,0.0,0.0,0.0,0.0,2876.6,2876.6,BCC_A2,BCC_A2
+Cr-Mo-Nb map,Mo50.0 Nb50.0,binary edge,liquidus,2673.2,,,0.0,0.0,0.5,0.5,0.0,0.0,0.0,0.0,0.0,2829.7,2829.7,BCC_A2,BCC_A2
+Wang 2016,MoNbTaWZr,single alloy,liquidus,2686.0,10.0,"electrostatic levitation, pyrometer calibrated with W-Re thermocouple",0.0,0.0,0.2,0.2,0.2,0.0,0.0,0.2,0.2,1951.6,2848.4,BCC_A2,BCC_A2#2
+Feuerbacher 2018,HfNbTiVZr,single alloy,melting temperature,1863.2,20.0,homogenised; ratio pyrometer during induction heating,0.0,0.2,0.0,0.2,0.0,0.2,0.2,0.0,0.2,1789.1,1948.4,BCC_A2,BCC_A2
+DMIC niobium 1963,Nb-10Ta-10W (SCb-291),commercial alloy,melting point,2872.0,,,0.0,0.0,0.0,0.88704,0.05693,0.0,0.0,0.05603,0.0,2804.7,2820.3,BCC_A2,BCC_A2
+DMIC niobium 1963,Nb-28Ta-10W-1Zr (FS-85),commercial alloy,melting point,2863.7,,,0.0,0.0,0.0,0.74894,0.17651,0.0,0.0,0.06205,0.0125,2820.3,2870.3,BCC_A2,BCC_A2
+DMIC niobium 1963,Nb-32Ta-1Zr (FS-82),commercial alloy,melting point,2794.3,,,0.0,0.0,0.0,0.79338,0.19456,0.0,0.0,0.0,0.01206,2795.3,2832.8,BCC_A2,BCC_A2
+DMIC niobium 1963,Nb-10Ti-5Zr (D-36),commercial alloy,melting point,2199.8,,,0.0,0.0,0.0,0.77625,0.0,0.17725,0.0,0.0,0.0465,2407.8,2551.6,BCC_A2,BCC_A2
+DMIC niobium 1963,Nb-10Ti-10Mo (D-31),commercial alloy,melting point,2533.2,,contains 0.1 wt% C,0.0,0.0,0.08876,0.73333,0.0,0.17792,0.0,0.0,0.0,2523.4,2617.2,BCC_A2,BCC_A2
+DMIC niobium 1963,Nb-10W-1Zr (D-43),commercial alloy,melting point,2866.5,,given as approximate; contains 0.1 wt% C,0.0,0.0,0.0,0.93613,0.0,0.0,0.0,0.05316,0.01071,2754.7,2776.6,BCC_A2,BCC_A2
+DMIC niobium 1963,Nb-5V-5Mo-1Zr (B-66),commercial alloy,melting point,2644.3,,,0.0,0.0,0.04656,0.85595,0.0,0.0,0.0877,0.0,0.00979,2567.2,2657.8,BCC_A2,BCC_A2
+DMIC tantalum 1963,Ta-28.8Nb-7.1V,commercial alloy,melting point,2702.6,50.0,,0.0,0.0,0.0,0.38575,0.44082,0.0,0.17344,0.0,0.0,2676.6,2854.7,BCC_A2,BCC_A2

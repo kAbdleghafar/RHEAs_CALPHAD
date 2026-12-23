@@ -7,8 +7,10 @@ fig1_dft_parity     bcc mixing enthalpy at x = 0.5 of the 36 binaries, RHEA9 aga
 fig2_binaries       the five binaries of Table 2: calculated diagrams (validation/binary_diagrams.csv) and the data they are judged by
 fig3_ascast_map     as-cast alloys with checked labels: single-bcc window and T0(bcc/hcp) (ml/data/features.csv)
 fig4_annealed       annealed alloys: anneal temperature minus calculated solvus (validation/annealed/annealed_rhea9.csv)
+fig5_melting        calculated solidus and liquidus minus the measured melting temperature (validation/melting/calculated.csv)
 """
 import os
+import re
 
 import matplotlib
 matplotlib.use("Agg")
@@ -177,9 +179,40 @@ def annealed():
     save(fig, "fig4_annealed")
 
 
+def melting():
+    d = pd.read_csv(os.path.join(ROOT, "validation", "melting", "calculated.csv"))
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 3.3), gridspec_kw={"width_ratios": [1.25, 1], "wspace": 0.75})
+    m = d[d.source == "Nb-Ti-Zr map"]
+    for kind, face, name in (("binary edge", "white", "binary edges (20)"), ("ternary", BLUE, "ternary alloys (54)")):
+        g = m[m.kind == kind]
+        a.scatter(100 * g.Nb, g.T_solidus_K - g.T_meas_K, s=20, facecolor=face, edgecolor=BLUE if face == "white" else "white",
+                  lw=1.0 if face == "white" else 0.6, zorder=3, label=name)
+    a.axhline(0, color=SOFT, lw=0.8, zorder=1)
+    a.set(xlabel="Nb content (at.%)", ylabel="calculated solidus minus measured (K)", xlim=(-3, 93), ylim=(-175, 75))
+    a.set_title("(a) Nb–Ti–Zr", loc="left", fontsize=8.5)
+    a.legend(loc="upper right", fontsize=7.5, handletextpad=0.1)
+    s = d[d.kind.isin(["single alloy", "commercial alloy"])].iloc[::-1].reset_index(drop=True)
+    for i, r in s.iterrows():
+        lo, hi = r.T_solidus_K - r.T_meas_K, r.T_liquidus_K - r.T_meas_K
+        if r.quantity != "liquidus":
+            b.plot([lo, hi], [i, i], color=BLUE, lw=1.4, solid_capstyle="butt", zorder=2)
+            b.scatter([lo], [i], s=24, color=BLUE, edgecolor="white", lw=0.6, zorder=3)
+        b.scatter([hi], [i], s=24, facecolor="white", edgecolor=BLUE, lw=1.1, zorder=3)
+    b.scatter([], [], s=24, color=BLUE, label="solidus")
+    b.scatter([], [], s=24, facecolor="white", edgecolor=BLUE, lw=1.1, label="liquidus")
+    b.axvline(0, color=SOFT, lw=0.8, zorder=1)
+    b.set(yticks=range(len(s)), yticklabels=[re.sub(r" \(.*", "", n) for n in s.alloy], xlabel="calculated minus measured (K)",
+          ylim=(-0.6, len(s) - 0.4), xlim=(-150, 390))
+    b.tick_params(axis="y", length=0, labelcolor=INK, labelsize=7.5)
+    b.set_title("(b) Single alloys (wt% unless equiatomic)", loc="left", fontsize=8.5, x=-0.55)
+    b.legend(loc="lower right", bbox_to_anchor=(1.02, 0.12), fontsize=7.5, handletextpad=0.1)
+    save(fig, "fig5_melting")
+
+
 if __name__ == "__main__":
     os.makedirs(os.path.join(HERE, "figures"), exist_ok=True)
     dft_parity()
     binaries()
     ascast_map()
     annealed()
+    melting()

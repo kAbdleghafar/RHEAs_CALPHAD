@@ -105,6 +105,8 @@ compensate for binary errors.
     - Methods: sources, merging, Laves harmonisation, the DFT checks, the refits (Mo–Ti, Mo–Ta), the Cr–Ti choice, the Hf/Zr check and the Ti–Mo–Ta ternary.
     - Validation: binaries, as-cast (curated labels, T0 criterion, ML comparison) and annealed.
     - Limitations.
+    - Melting temperatures of multicomponent alloys: tested in `validation/melting/`, Section 3.6. The solidus is mostly too low (58 K on average in Nb–Ti–Zr, up to 150 K).
+      Leads not read: the 2026 open-access papers on the Cr–Nb–V and Cr–Nb–Ta liquidus (Springer blocks automated download), and Nb–Mo–V, Nb–Mo–W and Nb–W–Zr solidus maps (only abstracts found).
     - Figures exist in each `build/*/` folder.
 13. **Release.**
     - Open a pull request from `claude/rhea6-sgte-database-1797526242` when ready (not opened yet).

@@ -59,6 +59,7 @@ solvus of alloys that contain the pairs (see
 | `ml/` | As-cast phase classifier (single BCC vs multiphase) on 200 reliable alloys vs. CALPHAD alone, with grouped cross-validation; the T0(bcc/hcp) martensite criterion and a Scheil solidification model. See `ml/README.md`. |
 | `validation/binary_diagrams.py`, `.csv` | Phase boundaries of the five binaries changed because of their mixing energy, RHEA9 and the assessment before (Fig. 2 of the paper). |
 | `validation/raptor_comparison/` | RHEA9 against RAPTOR, the other open set of databases for these elements (DFT-based), on the same 92 heat-treated entries: 81 against 73 right. |
+| `validation/melting/` | Calculated solidus and liquidus against published melting temperatures of alloys with three or more elements (Nb–Ti–Zr map, eight commercial alloys, HfNbTiVZr, MoNbTaWZr). The solidus is mostly too low, by 58 K on average in Nb–Ti–Zr. |
 | `paper/` | First draft of the paper (`manuscript.md`), its figures, references and a script that recomputes the main numbers. See `paper/README.md`. |
 | `LICENSE`, `database/LICENSE`, `data/LICENSE` | MIT for code; CC BY 4.0 for the database and data. |
 

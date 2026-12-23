@@ -103,6 +103,20 @@ for name, q in (("accuracy", B[:, 1]), ("minus always bcc", B[:, 1] - B[:, 3]), 
 both = u[(u.predicted == "BCC_A2") & (r.predicted[u.index] == "BCC_A2")]
 print(f"both predict single bcc: {len(both)} entries, {both.alloy.nunique()} alloys, observed single bcc {int(both.single.sum())}")
 
+print("\n## Melting temperatures, calculated minus measured (K)")
+f = pd.read_csv(path("validation", "melting", "calculated.csv"))
+f["dS"], f["dL"] = f.T_solidus_K - f.T_meas_K, f.T_liquidus_K - f.T_meas_K
+t, c = f[(f.source == "Nb-Ti-Zr map") & (f.kind == "ternary")], f[f.kind == "commercial alloy"]
+cm = f[f.source == "Cr-Mo-Nb map"]
+for name, v in (("Nb-Ti-Zr edges, solidus", f[(f.source == "Nb-Ti-Zr map") & (f.kind == "binary edge")].dS),
+                ("Nb-Ti-Zr ternary, solidus", t.dS), ("  Nb < 15 %", t[t.Nb < 0.15].dS),
+                ("  Nb 15-50 %", t[t.Nb.between(0.15, 0.5)].dS), ("  Nb > 50 %", t[t.Nb > 0.5].dS),
+                ("commercial, solidus", c.dS), ("commercial without D-36, solidus", c[~c.alloy.str.contains("D-36")].dS),
+                ("Cr-Nb edge of the Cr-Mo-Nb map, liquidus", cm[(cm.kind == "binary edge") & (cm.Mo == 0)].dL),
+                ("Cr-Mo-Nb ternary, liquidus", cm[cm.kind == "ternary"].dL), ("Cr-Mo-Nb ternary, solidus", cm[cm.kind == "ternary"].dS),
+                ("HfNbTiVZr, solidus", f[f.alloy == "HfNbTiVZr"].dS), ("MoNbTaWZr, liquidus", f[f.alloy == "MoNbTaWZr"].dL)):
+    print(f"{name}: n = {len(v)}, mean {v.mean():+.0f}, rms {np.sqrt((v ** 2).mean()):.0f}, lowest {v.min():+.0f}, highest {v.max():+.0f}")
+
 print("\n## As-cast classifier, tiers A + C (82 alloys): ml/results/RESULTS.md")
 f = pd.read_csv(path("ml", "data", "features.csv"))
 f = f[f.tier.isin(["A", "C"])]

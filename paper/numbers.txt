@@ -42,5 +42,19 @@ bootstrap over 30 systems, minus always bcc: +0.21 to +0.47
 bootstrap over 30 systems, minus RAPTOR: -0.07 to +0.22
 both predict single bcc: 33 entries, 20 alloys, observed single bcc 33
 
+## Melting temperatures, calculated minus measured (K)
+Nb-Ti-Zr edges, solidus: n = 20, mean -17, rms 23, lowest -44, highest +10
+Nb-Ti-Zr ternary, solidus: n = 54, mean -58, rms 79, lowest -150, highest +15
+  Nb < 15 %: n = 14, mean +4, rms 12, lowest -27, highest +15
+  Nb 15-50 %: n = 30, mean -68, rms 80, lowest -140, highest +2
+  Nb > 50 %: n = 10, mean -117, rms 121, lowest -150, highest -31
+commercial, solidus: n = 8, mean -16, rms 93, lowest -112, highest +208
+commercial without D-36, solidus: n = 7, mean -48, rms 61, lowest -112, highest +1
+Cr-Nb edge of the Cr-Mo-Nb map, liquidus: n = 10, mean +229, rms 249, lowest +69, highest +391
+Cr-Mo-Nb ternary, liquidus: n = 53, mean +234, rms 255, lowest +38, highest +422
+Cr-Mo-Nb ternary, solidus: n = 53, mean +16, rms 92, lowest -172, highest +156
+HfNbTiVZr, solidus: n = 1, mean -74, rms 74, lowest -74, highest -74
+MoNbTaWZr, liquidus: n = 1, mean +162, rms 162, lowest +162, highest +162
+
 ## As-cast classifier, tiers A + C (82 alloys): ml/results/RESULTS.md
 window rule MCC 0.48, with T0 0.61, AUC of T_solvus/T_solidus 0.68
