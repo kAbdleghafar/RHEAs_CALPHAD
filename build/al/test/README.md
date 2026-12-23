@@ -63,3 +63,8 @@ in Al–Zr 19–23 of 150 points and in Al–Hf 43 of 150 change, and the measur
 In the alloys the Al–Zr compounds miss stability by only 0.7–5 kJ/mol of atoms (1673 K). In the database they are pure Al + Zr, but the measured Al3Zr5 always contains 36–37 at.% Al and **15–27 at.% Nb + Ta + Ti
 in place of Zr**. Kozlik et al. identify the hexagonal form (D8_8, P6_3/mcm); the binary assessment has the tetragonal form (D8_m). The energies of Al3Zr5 with Nb, Ta and Ti on the two metal sites are being
 calculated (`../dft/make_al3m5.py`, `al3m5_eval.py`). The need was seen in the test alloys; the values come from DFT alone and are not adjusted to them.
+
+### Cause 3: no Al–Zr and Al–Hf ordering
+
+B2 parameters are added on top of the assessed bcc phases, limited by the binaries: the largest value (steps of 2 kJ/mol) that leaves every point of the binary diagram unchanged, −18 kJ/mol for both
+(`../check_b2_limit.py`; DFT alone −25 and −20). The rule was fixed before the alloys were recalculated.
