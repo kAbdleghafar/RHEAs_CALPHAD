@@ -33,7 +33,7 @@ tdb = open(path("database", "RHEA9-SGTE.tdb")).read()
 prov = pd.read_csv(path("database", "RHEA9-SGTE_provenance.csv"))
 print("parameters:", len(re.findall(r"^PARAMETER", tdb, re.M)), "| phases:", len(re.findall(r"^PHASE", tdb, re.M)))
 print("estimated Laves endmembers:", int((prov.source_dataset == "estimate (convention)").sum()))
-print("from ternary systems:", int(prov.source_dataset.isin(["Sun2024", "RHEA9-vzr_ternary", "RHEA9-tmt_fit"]).sum()))
+print("from ternary systems:", int(prov.source_dataset.isin(["Sun2024", "RHEA9-vzr_ternary", "RHEA9-tmt_fit", "RHEA9-crnbv_ternary"]).sum()))
 b = pd.read_csv(path("validation", "binary_reproduction9.csv"))
 print(f"binaries: {len(b)}, grid points {b.points.sum()}, phase-set mismatches {b.phase_set_mismatches.sum()}, max |dG| {b.max_abs_dGM_J_per_mol.max()} J/mol")
 

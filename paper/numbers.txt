@@ -1,7 +1,7 @@
 ## Database
-parameters: 519 | phases: 8
+parameters: 521 | phases: 8
 estimated Laves endmembers: 83
-from ternary systems: 27
+from ternary systems: 29
 binaries: 36, grid points 18900, phase-set mismatches 0, max |dG| 0.0 J/mol
 
 ## DFT comparison (build/mov_check/survey_dft.txt), bcc mixing enthalpy at x = 0.5, kJ/mol
@@ -17,12 +17,12 @@ AUC of T_solvus/T_solidus: 0.72
 
 ## Annealed alloys
 entries 103, scored 92, distinct alloys scored 51, systems 30, T 773-2073 K
-all: accuracy 81/92 = 0.88 (95 % interval 0.80-0.93); always single bcc 0.55; single kept 49/51; multiphase found 32/41; type right 17/41; MCC 0.76
+all: accuracy 82/92 = 0.89 (95 % interval 0.81-0.94); always single bcc 0.55; single kept 49/51; multiphase found 33/41; type right 18/41; MCC 0.78
 first 45: accuracy 33/42 = 0.79 (95 % interval 0.64-0.88); always single bcc 0.36; single kept 14/15; multiphase found 19/27; type right 10/27; MCC 0.61
-later, labels fixed first: accuracy 48/50 = 0.96 (95 % interval 0.87-0.99); always single bcc 0.72; single kept 35/36; multiphase found 13/14; type right 7/14; MCC 0.90
-each alloy system counted once: 0.89
-wrong class: CrNbTiW 1673 K (solvus 1651); NbTiV2Zr 1473 K (solvus 1298); HfNbTiVZr 1173 K (solvus 1042); NbTiVZr 1273 K (solvus 1164); V10Ti35Cr5Nb35Mo15 1473 K (solvus 1027); V15Ti30Cr5Nb35Mo15 1473 K (solvus 992); V15Ti35Cr5Nb30Mo15 1473 K (solvus 961); V5Ti35Cr5Nb40Mo15 1473 K (solvus 1092); HfNbTaTiZr 1173 K (solvus 1208); Ti5.0Nb55.6Zr39.2 1173 K (solvus 1185); Ti20.2V19.0Cr20.2Nb19.9Ta20.8 1473 K (solvus 1451)
-within 100 K of the calculated solvus: 22 entries, 18 right; further away: 70, 63 right
+later, labels fixed first: accuracy 49/50 = 0.98 (95 % interval 0.90-1.00); always single bcc 0.72; single kept 35/36; multiphase found 14/14; type right 8/14; MCC 0.95
+each alloy system counted once: 0.91
+wrong class: CrNbTiW 1673 K (solvus 1651); NbTiV2Zr 1473 K (solvus 1298); HfNbTiVZr 1173 K (solvus 1042); NbTiVZr 1273 K (solvus 1164); V10Ti35Cr5Nb35Mo15 1473 K (solvus 1033); V15Ti30Cr5Nb35Mo15 1473 K (solvus 1023); V15Ti35Cr5Nb30Mo15 1473 K (solvus 973); V5Ti35Cr5Nb40Mo15 1473 K (solvus 1098); HfNbTaTiZr 1173 K (solvus 1208); Ti5.0Nb55.6Zr39.2 1173 K (solvus 1185)
+within 100 K of the calculated solvus: 22 entries, 19 right; further away: 70, 63 right
 alloys whose solvus is bracketed by anneals at several temperatures:
   HfNbTaTiZr: measured 1073-1173 K, calculated 1208 K, outside by +35 K
   NbTiVZr: measured 1273-1473 K, calculated 1164 K, outside by -109 K
@@ -36,10 +36,10 @@ alloys whose solvus is bracketed by anneals at several temperatures:
   Ti5.0Nb55.6Zr39.2: measured 973-1173 K, calculated 1185 K, outside by +12 K
   Ti4.9Nb70.1Zr24.7: measured 973-1173 K, calculated 1145 K, outside by +0 K
   CrMoNbV: measured 1473-1673 K, calculated 1508 K, outside by +0 K
-RAPTOR: accuracy 73/92 = 0.79 (95 % interval 0.70-0.86); false second phase 16/51; right only with RHEA9 19 (Nb-Ti-Zr 8), only with RAPTOR 11
-bootstrap over 30 systems, accuracy: +0.75 to +0.96
-bootstrap over 30 systems, minus always bcc: +0.21 to +0.47
-bootstrap over 30 systems, minus RAPTOR: -0.07 to +0.22
+RAPTOR: accuracy 73/92 = 0.79 (95 % interval 0.70-0.86); false second phase 16/51; right only with RHEA9 19 (Nb-Ti-Zr 8), only with RAPTOR 10
+bootstrap over 30 systems, accuracy: +0.77 to +0.97
+bootstrap over 30 systems, minus always bcc: +0.22 to +0.49
+bootstrap over 30 systems, minus RAPTOR: -0.06 to +0.23
 both predict single bcc: 33 entries, 20 alloys, observed single bcc 33
 
 ## Melting temperatures, calculated minus measured (K)
@@ -58,9 +58,9 @@ MoNbTaWZr, liquidus: n = 1, mean +162, rms 162, lowest +162, highest +162
 
 ## First phase to solidify: validation/primary_phase/comparison.txt
 Cr-Nb-Ta: ternary 15/15; Laves 9/9; bcc 1/1; eutectic 5/5; without U 15/15; binary 3/4
-Cr-Nb-V: ternary 16/23; Laves 3/9; bcc 12/12; eutectic 1/2; without U 16/20; binary 4/4
-both: ternary 31/38; Laves 12/18; bcc 13/13; eutectic 6/7; without U 31/35; binary 7/8
-Laves type right: {'Cr-Nb-Ta': '9/9', 'Cr-Nb-V': '3/3'}
+Cr-Nb-V: ternary 16/23; Laves 5/9; bcc 11/12; eutectic 0/2; without U 16/20; binary 4/4
+both: ternary 31/38; Laves 14/18; bcc 12/13; eutectic 5/7; without U 31/35; binary 7/8
+Laves type right: {'Cr-Nb-Ta': '9/9', 'Cr-Nb-V': '5/5'}
 
 
 ## As-cast classifier, tiers A + C (82 alloys): ml/results/RESULTS.md

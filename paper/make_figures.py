@@ -219,6 +219,11 @@ def primary_phase():
         g = f[f.system == sy]
         nb, z = g.Nb.values, 1 - g.Cr.values - g.Nb.values
         ax.tricontourf(z + nb / 2, nb * h, g.first_solid.str.contains("LAVES").astype(float), levels=[0.5, 1.5], colors=["#fbdccb"], zorder=1)
+        if sy == "Cr-Nb-V":      # the same field without the ternary Laves parameter
+            o = pd.read_csv(os.path.join(ROOT, "validation", "primary_phase", "field_before_crnbv.csv"))
+            o = o[o.system == sy]
+            ax.tricontour(1 - o.Cr.values - o.Nb.values / 2, o.Nb.values * h, o.first_solid.str.contains("LAVES").astype(float), levels=[0.5],
+                          colors=[INK], linestyles="--", linewidths=0.9, zorder=3)
         ax.plot([0, 1, 0.5, 0], [0, 0, h, 0], color=SOFT, lw=0.9, zorder=2, clip_on=False)
         for t in (0.2, 0.4, 0.6, 0.8):
             for a, b in (((t, 0), (0.5 + t / 2, (1 - t) * h)), ((t, 0), (t / 2, t * h)), ((t / 2, t * h), (1 - t / 2, t * h))):
@@ -242,9 +247,9 @@ def primary_phase():
         ax.axis("off")
     hs = [plt.Line2D([], [], ls="", marker="o", color=BLUE, mec="white", ms=6), plt.Line2D([], [], ls="", marker="^", color=ORANGE, mec="white", ms=6.5),
           plt.Line2D([], [], ls="", marker="^", mfc="white", mec=ORANGE, ms=6), plt.Line2D([], [], ls="", marker="s", mfc="white", mec=INK, ms=5),
-          plt.Rectangle((0, 0), 1, 1, fc="#fbdccb")]
-    fig.legend(hs, ["bcc first", "Laves first", "unidentified phase first", "eutectic", "calculated: Laves first"], loc="lower center",
-               ncol=5, fontsize=7.5, bbox_to_anchor=(0.5, -0.04), handletextpad=0.3, columnspacing=1.2)
+          plt.Rectangle((0, 0), 1, 1, fc="#fbdccb"), plt.Line2D([], [], color=INK, ls="--", lw=0.9)]
+    fig.legend(hs, ["bcc first", "Laves first", "unidentified phase first", "eutectic", "calculated: Laves first", "without ternary parameter"], loc="lower center",
+               ncol=3, fontsize=7.5, bbox_to_anchor=(0.5, -0.08), handletextpad=0.5, columnspacing=1.6)
     save(fig, "fig6_primary_phase")
 
 

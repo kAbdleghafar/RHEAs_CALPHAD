@@ -1,5 +1,9 @@
-"""First solid phase on a 2.5 at.% grid of Cr-Nb-Ta and Cr-Nb-V -> field.csv (for the figure of the paper; about 5 minutes)."""
+"""First solid phase on a 2.5 at.% grid of Cr-Nb-Ta and Cr-Nb-V -> field.csv (for the figure of the paper; about 5 minutes).
+
+    python field.py [Cr-Nb-V]     one system only: the rows of the other are kept
+"""
 import os
+import sys
 from multiprocessing import Pool
 
 import numpy as np
@@ -37,8 +41,14 @@ if __name__ == "__main__":
                 cr = 100 - a - n
                 if cr >= 25:
                     jobs.append((s, {"Cr": cr / 100, "Nb": n / 100, e: a / 100}))
+    only = sys.argv[1] if len(sys.argv) > 1 else None
+    jobs = [j for j in jobs if only in (None, j[0])]
     print(len(jobs))
     with Pool(4, initializer=cs._init, initargs=(os.path.join(c.HERE, "..", "..", "database", "RHEA9-SGTE.tdb"),)) as p:
         r = p.map(first, jobs, chunksize=4)
-    pd.DataFrame(r, columns="system Cr Nb T_liquidus_K first_solid".split()).round(4).to_csv(
-        os.path.join(c.HERE, "field.csv"), index=False, lineterminator="\n")
+    out = os.path.join(c.HERE, "field.csv")
+    d = pd.DataFrame(r, columns="system Cr Nb T_liquidus_K first_solid".split()).round(4)
+    if only:
+        old = pd.read_csv(out)
+        d = pd.concat([old[old.system != only], d]).sort_values("system", kind="stable")
+    d.to_csv(out, index=False, lineterminator="\n")

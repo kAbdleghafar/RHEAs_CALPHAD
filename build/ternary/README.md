@@ -6,7 +6,7 @@ to build the database without them.
 
 `laves_parameters.csv` does the same for the Laves phases (C14, C15): endmembers and interactions that come from
 ternary systems. For a row of type G, `value` is the excess over 2·GHSER_i + GHSER_j, and it replaces the +60000 estimate.
-The adopted rows come from `../vzr_ternary/`. Sun et al. (2024) did not use exactly the RHEA9 binaries, so their Laves
+The adopted rows come from `../vzr_ternary/` and `../crnbv_ternary/` (Cr–Nb–V, fitted to measured tie-lines). Sun et al. (2024) did not use exactly the RHEA9 binaries, so their Laves
 parameters were accepted only after they reproduced the measured tie-lines on the RHEA9 binaries.
 
 ## Rule

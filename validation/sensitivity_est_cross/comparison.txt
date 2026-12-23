@@ -1,4 +1,4 @@
-RHEA9 (60000), heat-treated: class right 81/92, phase type right 17/41
+RHEA9 (60000), heat-treated: class right 82/92, phase type right 18/41
 
 == estimate 45000 J/mol
 as cast, T_liquidus_K: largest change 0.0 K
@@ -12,8 +12,8 @@ as cast, first_second_phase changed: 1 of 33
     Cr0.250 Mo0.250 Ta0.250 Ti0.250: solvus 1695 -> 1708 K, C15_LAVES -> C15_LAVES
     Cr0.250 Nb0.250 Ta0.250 Ti0.250: solvus 1808 -> 1827 K, C15_LAVES -> C15_LAVES
     Cr0.250 Nb0.250 Ti0.250 W0.250: solvus 1652 -> 1686 K, C15_LAVES -> C15_LAVES
-heat-treated: class right 83/92, phase type right 19/41 | largest solvus change 33.4 K
-heat-treated, predicted phases changed: 3 scored entries
+heat-treated: class right 83/92, phase type right 19/41 | largest solvus change 43.8 K
+heat-treated, predicted phases changed: 2 scored entries
     CrMoNbTi 1673 K (BCC): BCC_A2 -> BCC_A2, solvus 1580 -> 1595 K
     CrMoTaTi 1673 K (BCC+Laves): BCC_A2+C15_LAVES -> BCC_A2+C15_LAVES, solvus 1695 -> 1708 K
     CrNbTaTi 1673 K (BCC+Sec.): BCC_A2+C15_LAVES -> BCC_A2+C15_LAVES, solvus 1808 -> 1827 K
@@ -24,9 +24,12 @@ heat-treated, predicted phases changed: 3 scored entries
     HfNbTiVZr 973 K (BCC): BCC_A2+C15_LAVES -> BCC_A2+C15_LAVES, solvus 1042 -> 1067 K
     CrMoNbTiW 1273 K (BCC+Laves): BCC_A2+C15_LAVES -> BCC_A2+C15_LAVES, solvus 1483 -> 1498 K
     CrNbTaTi 1473 K (BCC+Laves): BCC_A2+C15_LAVES -> BCC_A2+C15_LAVES, solvus 1808 -> 1827 K
+    V10Ti35Cr5Nb35Mo15 1473 K (BCC+Sec.): BCC_A2 -> BCC_A2, solvus 1033 -> 1048 K
+    V15Ti30Cr5Nb35Mo15 1473 K (BCC+Sec.): BCC_A2 -> BCC_A2, solvus 1023 -> 1039 K
+    V15Ti35Cr5Nb30Mo15 1473 K (BCC+Sec.): BCC_A2 -> BCC_A2, solvus 973 -> 989 K
     NbTiVZr2 973 K (BCC+BCC+HCP+Laves): BCC_A2#2+C15_LAVES -> BCC_A2#2+C14_LAVES, solvus 1264 -> 1264 K
-    Ti23.6V24.0Cr4.7Nb20.6Ta27.0 1473 K (BCC): BCC_A2 -> BCC_A2, solvus 942 -> 961 K
-    Ti20.2V19.0Cr20.2Nb19.9Ta20.8 1473 K (BCC+Laves): BCC_A2 -> BCC_A2+C15_LAVES, solvus 1451 -> 1485 K
+    Ti23.6V24.0Cr4.7Nb20.6Ta27.0 1473 K (BCC): BCC_A2 -> BCC_A2, solvus 1039 -> 1055 K
+    Ti20.2V19.0Cr20.2Nb19.9Ta20.8 1473 K (BCC+Laves): BCC_A2+C15_LAVES -> BCC_A2+C15_LAVES, solvus 1558 -> 1602 K
     CrNbTaTi 1473 K (BCC+Laves): BCC_A2+C15_LAVES -> BCC_A2+C15_LAVES, solvus 1808 -> 1827 K
     Zr20.8Nb19.8Ti19.8V20.2Hf19.3 1773 K (BCC): BCC_A2 -> BCC_A2, solvus 1064 -> 1077 K
 
@@ -41,7 +44,7 @@ as cast, first_second_phase changed: 1 of 33
     Cr0.250 Mo0.250 Ta0.250 Ti0.250: solvus 1695 -> 1680 K, C15_LAVES -> C15_LAVES
     Cr0.250 Nb0.250 Ta0.250 Ti0.250: solvus 1808 -> 1789 K, C15_LAVES -> C15_LAVES
     Cr0.250 Nb0.250 Ti0.250 W0.250: solvus 1652 -> 1627 K, C15_LAVES -> BCC_A2#2
-heat-treated: class right 81/92, phase type right 17/41 | largest solvus change 34.2 K
+heat-treated: class right 82/92, phase type right 18/41 | largest solvus change 37.5 K
 heat-treated, predicted phases changed: 0 scored entries
     CrMoNbTi 1673 K (BCC): BCC_A2 -> BCC_A2, solvus 1580 -> 1567 K
     CrMoTaTi 1673 K (BCC+Laves): BCC_A2+C15_LAVES -> BCC_A2+C15_LAVES, solvus 1695 -> 1681 K
@@ -51,6 +54,8 @@ heat-treated, predicted phases changed: 0 scored entries
     HfNbTiVZr 973 K (BCC): BCC_A2+C15_LAVES -> BCC_A2#2+C15_LAVES, solvus 1042 -> 1042 K
     CrMoNbTiW 1273 K (BCC+Laves): BCC_A2+C15_LAVES -> BCC_A2+C15_LAVES, solvus 1483 -> 1470 K
     CrNbTaTi 1473 K (BCC+Laves): BCC_A2+C15_LAVES -> BCC_A2+C15_LAVES, solvus 1808 -> 1789 K
-    Ti23.6V24.0Cr4.7Nb20.6Ta27.0 1473 K (BCC): BCC_A2 -> BCC_A2, solvus 942 -> 927 K
-    Ti20.2V19.0Cr20.2Nb19.9Ta20.8 1473 K (BCC+Laves): BCC_A2 -> BCC_A2, solvus 1451 -> 1417 K
+    V15Ti30Cr5Nb35Mo15 1473 K (BCC+Sec.): BCC_A2 -> BCC_A2, solvus 1023 -> 1011 K
+    V15Ti35Cr5Nb30Mo15 1473 K (BCC+Sec.): BCC_A2 -> BCC_A2, solvus 973 -> 958 K
+    Ti20.2V19.0Cr20.2Nb19.9Ta20.8 1473 K (BCC+Laves): BCC_A2+C15_LAVES -> BCC_A2+C15_LAVES, solvus 1558 -> 1520 K
+    CrMoNbV 1000 K (BCC): BCC_A2#2+C15_LAVES -> BCC_A2#2, solvus 1508 -> 1508 K
     CrNbTaTi 1473 K (BCC+Laves): BCC_A2+C15_LAVES -> BCC_A2+C15_LAVES, solvus 1808 -> 1789 K

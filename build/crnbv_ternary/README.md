@@ -1,6 +1,6 @@
-# A ternary Laves parameter for Cr–Nb–V (trial; RHEA9 is not changed)
+# A ternary Laves parameter for Cr–Nb–V (adopted in RHEA9, 23 December 2026)
 
-**Question.** RHEA9 stops the C15 Laves phase of Cr–Nb–V at far too little V (`../../validation/primary_phase/`). Can one ternary
+**Question.** Without a ternary parameter RHEA9 stops the C15 Laves phase of Cr–Nb–V at far too little V (`../../validation/primary_phase/`). Can one ternary
 parameter, fitted to published isothermal sections only, repair this and hold on alloys that were not used?
 
 **Answer: yes.** L(C15,Cr,V:Nb;0) = −60 kJ/mol of formula units, the same value for C14.
@@ -18,7 +18,7 @@ All sections were digitised from Fig. 2 of Luiz et al., J. Phase Equilib. Diffus
 
 ## Fit (`fit.py` → `fit.csv`, `fit.txt`)
 
-- rms over the C15 and bcc compositions of the tie-lines: 7.8 at.% now, with C15 missing in two of five; **3.2 at.% with −60 kJ/mol**, C15 found in all.
+- rms over the C15 and bcc compositions of the tie-lines: 7.8 at.% without a parameter, with C15 missing in two of five; **3.2 at.% with −60 kJ/mol**, C15 found in all.
 - The minimum is flat: −50 to −70 kJ/mol gives 3.2–3.8 at.%.
 - An asymmetry (L1) or a bcc ternary of ±20 kJ/mol improves the rms by less than 0.1 at.%, so neither is used.
 - C14 gets the same value by assumption; no data fix it. Without it the first-phase score is the same.
@@ -27,7 +27,7 @@ All sections were digitised from Fig. 2 of Luiz et al., J. Phase Equilib. Diffus
 
 ## Tests on data not used in the fit
 
-| test | RHEA9 | trial |
+| test | without | with −60 kJ/mol |
 |---|---|---|
 | Fedotov 1273 K, alloys with C15 | 34/58 | **56/58** |
 | Fedotov 1273 K, single bcc | 6/6 | 5/6 |
@@ -47,8 +47,17 @@ All sections were digitised from Fig. 2 of Luiz et al., J. Phase Equilib. Diffus
 
 ## Files
 
-`model.py` (trial parameters), `RHEA9_trial.tdb` (RHEA9 plus the two parameters), `primary_phase_L60.csv` and `cast_L60.csv` (the 23 cast alloys).
+`model.py` (RHEA9 with other values in place of the adopted ones), `primary_phase_L60.csv` and `cast_L60.csv` (the 23 cast alloys). `apply.py` compared the tests before and after; its "old" columns come from the
+database without the parameter.
 
 ## Decision
 
-Open. If adopted: two rows in `../ternary/ternary_parameters.csv`, rebuild, rerun all checks, and update the paper.
+Adopted. The two rows are in `../ternary/laves_parameters.csv`. After the rebuild all tests that contain Cr, Nb and V together were repeated; nothing else can change:
+
+- All 36 binaries are still reproduced exactly.
+- Heat-treated alloys: class 81 → 82 of 92, type of the second phase 17 → 18 of 41 (`../../validation/annealed/`).
+- Cast Cr–Nb–V alloys, single bcc or not: 16 → 21 of 23; first phase to solidify 16 → 16 of 23 (`../../validation/primary_phase/`).
+- The 62 as-cast alloys of the main test and the melting data contain no alloy with all three elements.
+
+The alloys of Luiz et al. prompted this fit, although none of them was used in it. They are therefore no longer an independent test; their first result, without the parameter, is kept in
+`../../validation/primary_phase/comparison_before_crnbv.txt`.

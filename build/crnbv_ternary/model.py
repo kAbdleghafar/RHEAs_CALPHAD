@@ -1,4 +1,4 @@
-"""RHEA9 (Cr-Nb-V part) with trial Laves parameters; equilibrium helper."""
+"""RHEA9 with trial Laves parameters for Cr-Nb-V in place of the adopted ones; equilibrium helper."""
 import os
 import warnings
 
@@ -24,8 +24,13 @@ def text(a15=0, b15=0, a14=0, b14=0, l1=0, bcc=0):
     return "\n".join(out)
 
 
+def base():
+    """RHEA9 without the Cr,V:Nb interactions, which were adopted from this fit."""
+    return "\n".join(l for l in open(TDB).read().split("\n") if not l.startswith(("PARAMETER L(C15_LAVES,CR,V:NB;", "PARAMETER L(C14_LAVES,CR,V:NB;")))
+
+
 def database(**k):
-    return Database(open(TDB).read() + "\n" + text(**k) + "\n")
+    return Database(base() + "\n" + text(**k) + "\n")
 
 
 def eq(db, x, T, phases=SOLIDS):

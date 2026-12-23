@@ -19,12 +19,12 @@ above the elements. This test rebuilds the final database with other values and 
 |---|---|---|---|
 | 33 as-cast Cr/V/W alloys: largest change of solidus / solvus | 19 / 34 K | – | 19 / 25 K |
 | as cast: class changed | 0 | – | 0 |
-| 92 heat-treated entries: class right | 83 | 81 | 81 |
-| 92 heat-treated entries: phase type right (of 41) | 19 | 17 | 17 |
-| heat-treated: largest solvus change | 33 K | – | 34 K |
+| 92 heat-treated entries: class right | 83 | 82 | 82 |
+| 92 heat-treated entries: phase type right (of 41) | 19 | 18 | 18 |
+| heat-treated: largest solvus change | 44 K | – | 38 K |
 
-- **The choice matters little.** No boundary moves by more than 34 K, so only alloys close to their solvus are affected.
-- **45000 scores slightly better** because CrNbTiW (1673 K) and Ti20.2V19.0Cr20.2Nb19.9Ta20.8 (1473 K), both about 22 K above their solvus, get the reported Laves phase. RHEA9 is not changed for that: the value is set by the binaries, not by the benchmark.
+- **The choice matters little.** No boundary moves by more than 44 K, so only alloys close to their solvus are affected.
+- **45000 scores slightly better** because CrNbTiW (1673 K), 22 K above its solvus, gets the reported Laves phase. RHEA9 is not changed for that: the value is set by the binaries, not by the benchmark.
 
 ## Run
 

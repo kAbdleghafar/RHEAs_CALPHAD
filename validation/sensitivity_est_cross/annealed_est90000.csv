@@ -5,7 +5,7 @@ CrNbTaTi,1673,anneal,BCC+Sec.,1789.1,1789.1,C15_LAVES,BCC_A2+C15_LAVES,0.8734,0.
 CrNbTiW,1673,anneal,BCC+Sec.,1867.2,1626.6,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
 Cr3NbTiZr,1473,anneal,BCC+Laves,1642.2,1642.2,C15_LAVES,BCC_A2+C15_LAVES,0.1756,0.8244,0.0,ok,False,
 CrNbTiZr,1473,anneal,BCC+Sec.,1639.1,1639.1,C15_LAVES,BCC_A2+C15_LAVES,0.6069,0.3931,0.0,ok,False,
-CrNbTiVZr,1473,anneal,BCC+Sec.,1592.2,1592.2,C15_LAVES,BCC_A2+C15_LAVES,0.6722,0.3278,0.0,ok,False,
+CrNbTiVZr,1473,anneal,BCC+Sec.,1601.6,1601.6,C15_LAVES,BCC_A2+C15_LAVES,0.6231,0.3769,0.0,ok,False,
 NbTiVZr,1473,anneal,BCC+Sec.,1739.1,1164.1,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,True,fine intragranular precipitates in an essentially single bcc; likely formed on cooling (King et al. Data Brief 24 (2019) 103921: bcc + hcp after 2 K/min cooling)
 NbTiV2Zr,1473,anneal,2BCC+Sec.,1667.2,1298.4,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,
 CrHfNbTiZr,1173,anneal,BCC+Laves,1660.9,1660.9,C15_LAVES,BCC_A2+C15_LAVES,0.6817,0.3183,0.0,ok,False,600 s; Laves already present as cast
@@ -32,8 +32,8 @@ NbTiVZr,1073,anneal,BCC+HCP+Sec.,1739.1,1164.1,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,
 NbTiVZr,1273,anneal,BCC+HCP+Sec.,1739.1,1164.1,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"100 h after 24 h at 1473 K, air cooled (full text): Nb-V-rich bcc + Zr-rich hcp + a Ti-rich fcc phase. The paper calls the last one C15 Laves, but its composition Ti77Nb9V9Zr5 is not that of a Laves phase, so it is scored as Sec."
 NbTiVZr,1473,anneal,BCC,1739.1,1164.1,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"24 h (full text): single bcc, with a very thin grain-boundary layer and split bcc XRD peaks"
 CrNbTaTi,1473,anneal,BCC+Laves,1789.1,1789.1,C15_LAVES,BCC_A2+C15_LAVES,0.7557,0.2443,0.0,ok,False,"96 h, water quenched (full text): bcc1 + bcc2 + Cr2Ta Laves; still dendritic, so the second bcc is probably remaining segregation"
-V10Ti35Cr5Nb35Mo15,1473,anneal,BCC+Sec.,2145.3,1020.3,C15_LAVES,BCC_A2,1.0,0.0,0.0,ok,False,"8 h, water quenched (full text): reported bcc + hcp + C14 Laves; scored as BCC+Sec. because an hcp phase at 1473 K in this alloy (Mo-equivalent above 40 wt.%) is doubtful"
-V15Ti30Cr5Nb35Mo15,1473,anneal,BCC+Sec.,2151.6,989.1,C15_LAVES,BCC_A2,1.0,0.0,0.0,ok,False,"8 h, water quenched: reported bcc + hcp + C14 Laves; scored as BCC+Sec. (hcp identity doubtful)"
+V10Ti35Cr5Nb35Mo15,1473,anneal,BCC+Sec.,2145.3,1023.4,C15_LAVES,BCC_A2,1.0,0.0,0.0,ok,False,"8 h, water quenched (full text): reported bcc + hcp + C14 Laves; scored as BCC+Sec. because an hcp phase at 1473 K in this alloy (Mo-equivalent above 40 wt.%) is doubtful"
+V15Ti30Cr5Nb35Mo15,1473,anneal,BCC+Sec.,2151.6,1010.9,C15_LAVES,BCC_A2,1.0,0.0,0.0,ok,False,"8 h, water quenched: reported bcc + hcp + C14 Laves; scored as BCC+Sec. (hcp identity doubtful)"
 V15Ti35Cr5Nb30Mo15,1473,anneal,BCC+Sec.,2123.4,957.8,C15_LAVES,BCC_A2,1.0,0.0,0.0,ok,False,"8 h, water quenched: reported bcc + hcp + C14 Laves; scored as BCC+Sec. (hcp identity doubtful)"
 V5Ti35Cr5Nb40Mo15,1473,anneal,BCC+Sec.,2173.4,1089.1,C15_LAVES,BCC_A2,1.0,0.0,0.0,ok,False,"8 h, water quenched: reported bcc + hcp; scored as BCC+Sec. (hcp identity doubtful)"
 V5Ti40Cr5Nb35Mo15,1473,anneal,BCC,2139.1,1054.7,C15_LAVES,BCC_A2,1.0,0.0,0.0,ok,False,"8 h, water quenched: single bcc"
@@ -89,12 +89,12 @@ HfNbTaTiZr,1173,anneal,BCC+BCC,2126.6,1207.8,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,Tr
 HfNbTaTiZr,973,anneal,2BCC+HCP,2126.6,1207.8,BCC_A2#2,BCC_A2#2+HCP_A3,0.8379,0.0,0.1621,ok,False,"96 h and 192 h; synchrotron XRD, TEM, APT; oxygen content not given"
 HfNbTaTiZr,823,anneal,2BCC+HCP,2126.6,1207.8,BCC_A2#2,BCC_A2+HCP_A3,0.4623,0.0,0.5377,ok,False,96 h; synchrotron XRD; oxygen content not given
 W52.3Ta42.7V5.0,2073,anneal,BCC,3279.7,700.0,none above 700 K,BCC_A2,1.0,0.0,0.0,ok,False,24 h; measured composition; XRD; V segregation removed
-Ti23.6V24.0Cr4.7Nb20.6Ta27.0,1473,anneal,BCC,2135.9,926.6,C15_LAVES,BCC_A2,1.0,0.0,0.0,ok,False,"48 h, water; measured composition; homogeneous by EDX, EBSD"
-Ti20.2V19.0Cr20.2Nb19.9Ta20.8,1473,anneal,BCC+Laves,1926.6,1417.2,C15_LAVES,BCC_A2,1.0,0.0,0.0,ok,False,"48 h, water; measured composition; about 34 % C15 (EBSD), dendrites removed"
+Ti23.6V24.0Cr4.7Nb20.6Ta27.0,1473,anneal,BCC,2135.9,1029.7,C15_LAVES,BCC_A2,1.0,0.0,0.0,ok,False,"48 h, water; measured composition; homogeneous by EDX, EBSD"
+Ti20.2V19.0Cr20.2Nb19.9Ta20.8,1473,anneal,BCC+Laves,1926.6,1520.3,C15_LAVES,BCC_A2+C15_LAVES,0.9426,0.0574,0.0,ok,False,"48 h, water; measured composition; about 34 % C15 (EBSD), dendrites removed"
 CrMoNbV,1373,anneal,BCC+Laves,2210.9,1507.8,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,"7 days, water; C15 (Cr43.8Mo5.6Nb33.2V17.4)"
 CrMoNbV,1473,anneal,BCC+Laves,2210.9,1507.8,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,False,"7 days, water; C15 (Cr45.5Mo6.8Nb31.0V16.7)"
 CrMoNbV,1673,anneal,BCC,2210.9,1507.8,BCC_A2#2,BCC_A2,1.0,0.0,0.0,ok,False,"12 h after 7 days at 1473 K, water; the C15 dissolved and the grains recrystallised"
-CrMoNbV,1000,anneal,BCC,2210.9,1507.8,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,True,"7 days; dendritic segregation remains: the paper calls it a supersaturated solid solution, not equilibrium"
+CrMoNbV,1000,anneal,BCC,2210.9,1507.8,BCC_A2#2,BCC_A2#2,0.9991,0.0,0.0,ok,True,"7 days; dendritic segregation remains: the paper calls it a supersaturated solid solution, not equilibrium"
 CrMoNbV,1100,anneal,BCC,2210.9,1507.8,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,True,"7 days; dendritic segregation remains: the paper calls it a supersaturated solid solution, not equilibrium"
 CrMoNbV,1273,anneal,BCC,2210.9,1507.8,BCC_A2#2,BCC_A2#2,1.0,0.0,0.0,ok,True,"21 days; dendritic segregation remains: the paper calls it a supersaturated solid solution, not equilibrium"
 CrNbTaTi,1473,anneal,BCC+Laves,1789.1,1789.1,C15_LAVES,BCC_A2+C15_LAVES,0.7557,0.2443,0.0,ok,True,96 h; duplicate of the other CrNbTaTi 1473 K entry (same paper: Gupta et al.)

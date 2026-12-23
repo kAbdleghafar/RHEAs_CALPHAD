@@ -1,29 +1,24 @@
 Cr-Nb-Ta: ternary 15/15; Laves 9/9; bcc 1/1; eutectic 5/5; without U 15/15; binary 3/4
-Cr-Nb-V: ternary 16/23; Laves 3/9; bcc 12/12; eutectic 1/2; without U 16/20; binary 4/4
-both: ternary 31/38; Laves 12/18; bcc 13/13; eutectic 6/7; without U 31/35; binary 7/8
-Laves type right: {'Cr-Nb-Ta': '9/9', 'Cr-Nb-V': '3/3'}
+Cr-Nb-V: ternary 16/23; Laves 5/9; bcc 11/12; eutectic 0/2; without U 16/20; binary 4/4
+both: ternary 31/38; Laves 14/18; bcc 12/13; eutectic 5/7; without U 31/35; binary 7/8
+Laves type right: {'Cr-Nb-Ta': '9/9', 'Cr-Nb-V': '5/5'}
 
 Wrong:
   system  alloy   Cr   Nb  Ta    V  primary type first_solid  T_liquidus_K  T_second_K  solid_before_second
 Cr-Nb-Ta     11 48.0  0.0  52  0.0 eutectic  C14      BCC_A2        2286.1      2223.6                0.105
- Cr-Nb-V      4 45.9 44.6   0  9.5    Laves  C15      BCC_A2        1951.8      1850.2                0.304
- Cr-Nb-V      7 39.8 33.4   0 26.8    Laves    U      BCC_A2        1945.9      1515.0                1.000
- Cr-Nb-V     12 44.5 34.1   0 21.4    Laves  C15      BCC_A2        1906.8      1692.4                1.000
- Cr-Nb-V     13 34.5 33.3   0 32.2    Laves    U      BCC_A2        1984.2         NaN                  NaN
- Cr-Nb-V     14 43.9 47.3   0  8.8 eutectic  C15      BCC_A2        1999.0      1854.9                0.393
- Cr-Nb-V     15 31.7 33.7   0 34.6    Laves    U      BCC_A2        2003.3         NaN                  NaN
- Cr-Nb-V     19 49.8 36.4   0 13.8    Laves  C15      BCC_A2        1854.9      1827.9                0.313
+ Cr-Nb-V      1 69.8 20.2   0 10.0      bcc    -   C15_LAVES        1911.5      1907.7                0.024
+ Cr-Nb-V      4 45.9 44.6   0  9.5    Laves  C15      BCC_A2        1951.8      1950.7                0.002
+ Cr-Nb-V      7 39.8 33.4   0 26.8    Laves    U      BCC_A2        1945.9      1932.1                0.275
+ Cr-Nb-V     11 64.8 25.3   0  9.9 eutectic  C15   C15_LAVES        1956.4      1909.6                0.428
+ Cr-Nb-V     13 34.5 33.3   0 32.2    Laves    U      BCC_A2        1984.2      1884.6                1.000
+ Cr-Nb-V     14 43.9 47.3   0  8.8 eutectic  C15      BCC_A2        1999.0      1950.2                0.111
+ Cr-Nb-V     15 31.7 33.7   0 34.6    Laves    U      BCC_A2        2003.3      1818.6                1.000
 
 Cast alloys, single bcc or not (46 alloys, 8 binary)
 highest T0: 300.0
 Cr-Nb-Ta ternary: right 15/15 (window rule alone 15); single bcc kept 0/0; multiphase found 15/15
-Cr-Nb-V ternary: right 16/23 (window rule alone 16); single bcc kept 6/6; multiphase found 10/17
-ternary: right 31/38 (window rule alone 31); single bcc kept 6/6; multiphase found 25/32
+Cr-Nb-V ternary: right 21/23 (window rule alone 21); single bcc kept 5/6; multiphase found 16/17
+ternary: right 36/38 (window rule alone 36); single bcc kept 5/6; multiphase found 31/32
  system  alloy  single_bcc  T_solidus_K  T_solvus_K  bcc_window_K first_second_phase
-Cr-Nb-V      7           0       1901.6      1514.1         387.5          C15_LAVES
-Cr-Nb-V     12           0       1857.8      1692.2         165.6          C15_LAVES
-Cr-Nb-V     13           0       1945.3      1342.2         603.1          C15_LAVES
-Cr-Nb-V     15           0       1964.1      1288.2         675.9           BCC_A2#2
-Cr-Nb-V     17           0       1898.4      1529.7         368.7          C15_LAVES
-Cr-Nb-V     18           0       1873.4      1645.3         228.1          C15_LAVES
-Cr-Nb-V     27           0       1892.2      1570.3         321.9          C15_LAVES
+Cr-Nb-V     15           0       1964.1      1817.2         146.9          C15_LAVES
+Cr-Nb-V     26           1       1939.1      1939.1           0.0          C15_LAVES

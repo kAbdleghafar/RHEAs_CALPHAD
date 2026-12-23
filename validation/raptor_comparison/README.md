@@ -8,16 +8,16 @@ Both were run on `../annealed/annealed_benchmark.csv` with the same solver and t
 
 | | RHEA9 | RAPTOR |
 |---|---|---|
-| all scored entries (92) | **81** (0.88) | 73 (0.79) |
+| all scored entries (92) | **82** (0.89) | 73 (0.79) |
 | first 45 (42 scored) | 33 (0.79) | **35** (0.83) |
-| later 58 (50 scored) | **48** (0.96) | 38 (0.76) |
+| later 58 (50 scored) | **49** (0.98) | 38 (0.76) |
 | single bcc kept | **49/51** | 35/51 |
-| multiphase found | 32/41 | **38/41** |
+| multiphase found | 33/41 | **38/41** |
 
-- **RHEA9 is right more often, but not significantly:** right alone in 19 entries, RAPTOR in 11 (exact McNemar test, p = 0.20). 8 of the 19 are Nb–Ti–Zr alloys.
+- **RHEA9 is right more often, but not significantly:** right alone in 19 entries, RAPTOR in 10 (exact McNemar test, p = 0.14). 8 of the 19 are Nb–Ti–Zr alloys.
 - **They fail in different places.** RAPTOR predicts a second phase too often, RHEA9 misses V-containing second phases. No entry is wrong with both.
 - **Check of the procedure:** on the 29 alloys of their paper this run gets 24 right, as the authors report, and the main phase fraction agrees within 2 % for the five alloys where they quote it. (HfNbTiVZr is run at the temperatures of the original paper, 100 K above their table.)
-- **Entries are not independent:** resampling the 30 alloy systems gives a difference in accuracy of −0.07 to +0.22.
+- **Entries are not independent:** resampling the 30 alloy systems gives a difference in accuracy of −0.06 to +0.23.
 - **Not compared:** the type of the second phase, because RAPTOR's compounds are defined differently.
 
 ```

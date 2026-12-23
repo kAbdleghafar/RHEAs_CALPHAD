@@ -44,6 +44,8 @@ def variant(tdb, size):
     crv, crw, vx = size
     terms = [("CR,V", "NB", crv), ("CR,V", "TA", crv), ("CR,W", "NB", crw), ("CR,W", "TA", crw),
              ("V", "NB,ZR", vx), ("V", "TI,ZR", vx), ("V", "HF,NB", vx), ("V", "HF,TI", vx)]
+    # Cr,V:Nb has been in RHEA9 (-60000) since build/crnbv_ternary/; the variants replace it
+    tdb = "\n".join(l for l in tdb.split("\n") if not l.startswith("PARAMETER L(C15_LAVES,CR,V:NB;0)"))
     return tdb + "\n" + "".join(f"PARAMETER L(C15_LAVES,{a}:{b};0) 298.15 {-x}; 6000 N !\n" for a, b, x in terms)
 
 
