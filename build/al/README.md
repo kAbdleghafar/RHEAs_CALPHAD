@@ -27,3 +27,19 @@ binary phase diagram hardly tests this number, but it matters in alloys that con
 5. **Test:** the Al alloys of Borg et al. in heat-treated and as-cast states, with the class rule used for RHEA9 (single bcc or more than one phase); B2 is scored on its own. An alloy that is
    only B2 counts as single-phase. No parameter is fitted to these alloys.
 6. Ternary interactions with Al are not included at first. If the test shows that they are needed, this is reported, and parameters are taken only from ternary measurements.
+
+## Ternary systems with Al: sources
+
+| system | paper | status |
+|---|---|---|
+| Al–Cr–Ti | V.T. Witusiewicz et al., J. Alloys Compd. 644 (2015) 939, doi:10.1016/j.jallcom.2015.04.231 | paper read; the parameters are only in its supplementary file, not yet available |
+| Al–Nb–Ti | V.T. Witusiewicz et al., J. Alloys Compd. 472 (2009) 133 (part IV of the series Al–B–Nb–Ti) | not yet available |
+| Al–Ta–Ti | V.T. Witusiewicz et al., Intermetallics 19 (2011) 234 | not yet available |
+
+From the Al–Cr–Ti paper:
+
+- The authors use one Al–Ti description (AlTi-08Wit) in Al–Cr–Ti, Al–Nb–Ti, Al–Ta–Ti, Al–B–Ti and Al–C–Ti, and say so. This is a reason, on binary evidence and model compatibility, to
+  take their binaries for Al–Cr, Al–Nb, Al–Ta and Al–Ti together.
+- **B2 is a large field in the ternary** (for example at 1473 K from about 15 to 40 at.% Al, Fig. 10c, calculated), although it is nearly absent in binary Al–Cr.
+- **The Laves phase C14 dissolves up to about 40 at.% Al** (text and Fig. 10). RHEA9's Laves phases have no Al. Without it, alloys with Cr and Al cannot be right.
+- The measured tie-lines between B2/A2 and C14 at 1073–1473 K (Fig. 10) can serve as ternary evidence.
