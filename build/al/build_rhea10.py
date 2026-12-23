@@ -24,12 +24,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
 from build_rhea9 import EST_CROSS, ghser, header_reference, same_but_range, same_expr, span  # noqa: E402
 
-SELECTION = {"Al-Cr": "AlCr-15Wit", "Al-Hf": "AlHf-02Wan", "Al-Mo": "AlMo-10Cup", "Al-Nb": "AlNb-09Wit", "Al-Ta": "AlTa-90Kat",
+SELECTION = {"Al-Cr": "AlCr-15Wit", "Al-Hf": "AlHf-02Wan", "Al-Mo": "AlMo-10Cup", "Al-Nb": "AlNb-09Wit", "Al-Ta": "AlTa-10Wit",
              "Al-Ti": "AlTi-08Wit", "Al-V": "AlV-18Ber", "Al-W": "AlW-17Wan", "Al-Zr": "AlZr-20Lon"}
 TERNARY_CSV = os.path.join(HERE, "al_ternary_parameters.csv")
 B2_CSV = os.path.join(HERE, "b2_parameters.csv")
 SHARED = {"LIQUID", "BCC_A2", "FCC_A1", "HCP_A3"}
 SKIP = {"A2_BCC", "B2_BCC"}
+# Parameters changed against the source dataset (build/al/README.md, "Al-Ta"): (dataset, phase, constituents, order): new expression
+CHANGED = {("AlTa-10Wit", "BCC_A2", "AL,TA:VA", 0): -60000 + 26 * v.T}
 # new name: site ratio, source phases. A source phase may have its sublattices in another order and be written for another number of atoms.
 MERGE = {
     "AL3M_D022": ((3, 1), ["AL3NB_D022", "AL3TI_D022", "AL3TA_D022", "AL3M_D022", "AL3HF_D022"]),
@@ -114,7 +116,7 @@ def main(base_path, sgte, out):
     db = Database(base_path)
     params = {key(r): dict(r) for r in db._parameters.all()}
     base_keys = set(params)
-    source, refs, notes, a15 = {}, {}, [], []
+    source, refs, notes, a15, n_changed = {}, {}, [], [], 0
     r = Database(os.path.join(sgte, A15_REFERENCE + ".tdb"))
     a15_ref = next(simple(q["parameter"]) for q in r._parameters.all() if NEW.get(q["phase_name"]) == "ALM3_A15"
                    and all({s.name for s in c} == {"AL"} for c in q["constituent_array"]))
@@ -144,6 +146,11 @@ def main(base_path, sgte, out):
                 q.name, q.constituents, q.sublattices, q.model_hints = new, cons, sites, dict(ph.model_hints)
                 db.phases[new] = q
         records = [dict(r) for r in src._parameters.all()]
+        for r in records:
+            c = ":".join(",".join(sorted(s.name for s in q)) for q in r["constituent_array"])
+            if r["parameter_type"] == "L" and (name, r["phase_name"], c, r["parameter_order"]) in CHANGED:
+                r["parameter"] = symengine.Piecewise((CHANGED[name, r["phase_name"], c, r["parameter_order"]], RNG), (0, True))
+                n_changed += 1
         pa, recs, d = harmonise_a15(src, name, a15_ref)
         if pa and abs(float(d.subs({v.T: 1000}))) > 1e-9:
             records = [r for r in records if r["phase_name"] != pa] + recs
@@ -169,6 +176,7 @@ def main(base_path, sgte, out):
             params[k] = r
             source[k] = name
 
+    assert n_changed == len(CHANGED)
     sp = {s.name: s for s in db.species}
 
     def add(phase, arr, value, src_name, ptype="G", order=0):
@@ -248,6 +256,7 @@ def main(base_path, sgte, out):
            "$  Licence: CC BY 4.0 (as the source). Cite Hallstedt (2025) and every binary",
            "$  assessment listed below and in the header of RHEA9-SGTE.tdb.", "$", "$  All parameters of RHEA9-SGTE are kept unchanged. Added:"]
     hdr += [f"$    {s:6s} {n:12s} {r}" for s, (n, r) in refs.items()]
+    hdr += ["$  Changed against the dataset (this work, build/al/README.md): L0(BCC_A2,AL,TA:VA) = -60000+26*T, was -578.9 (DFT)"]
     hdr += ["$  Merged compounds (new name = source phases):"] + [f"$    {n} = {', '.join(o)}" for n, (_, o) in MERGE.items()]
     hdr += [f"$  Estimated endmembers: {', '.join(f'{p} {n}' for p, n in n_est.items() if n)}",
             f"$    Laves: 3*GHSER_i+15000 and 2*GHSER_i+GHSER_j+{EST_CROSS}; others: +{EST_IM:.0f} J per mole of atoms",

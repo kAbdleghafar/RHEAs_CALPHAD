@@ -1,0 +1,7 @@
+Al-Ta: AlTa-10Wit with L0(BCC_A2,AL,TA:VA) changed from -578.9 to H + S*T. Sigma stable up to; at.% Al in bcc (Ta) in equilibrium with sigma or liquid.
+
+H       S     sigma    1200K 1473K 1673K 1900K 2100K 2300K 2500K 2700K 2900K
+0(old)  0     2346 K   0.2   0.6   1.4   2.6   4.2   6.4   5.7   4.0   2.4
+-60000  26    2349 K   2.6   3.6   4.3   5.1   5.7   6.2   4.3   2.4   1.2    <- adopted
+-68000  29.5  2349 K   3.6   4.5   5.1   5.6   5.9   6.2   4.1   2.2   1.0
+-60000  20    2307 K   4.9   7.0   8.7   10.7  12.5  14.3  9.2   5.2   2.5
