@@ -43,3 +43,15 @@ From the Al–Cr–Ti paper:
 - **B2 is a large field in the ternary** (for example at 1473 K from about 15 to 40 at.% Al, Fig. 10c, calculated), although it is nearly absent in binary Al–Cr.
 - **The Laves phase C14 dissolves up to about 40 at.% Al** (text and Fig. 10). RHEA9's Laves phases have no Al. Without it, alloys with Cr and Al cannot be right.
 - The measured tie-lines between B2/A2 and C14 at 1073–1473 K (Fig. 10) can serve as ternary evidence.
+
+## DFT cells (`dft/`), interim: B2 only
+
+Energy of B2 XAl relative to the bcc elements, kJ/mol of atoms (`dft/results.csv`):
+
+| Zr | Ti | Hf | Nb | V | Ta | Mo | Cr | W |
+|---|---|---|---|---|---|---|---|---|
+| −37.2 | −35.7 | −32.9 | −7.4 | −3.2 | +3.5 | +5.1 | +13.8 | +28.6 |
+
+- Al–Ti agrees with the assessed B2 (AlTi-08Wit: −38.2).
+- For Al–Nb, Al–Cr and Al–Mo the assessed B2 is much more stable than the DFT value (−39.0, −17.4 and −25.3 kJ/mol in the 09Wit, 15Wit and 16Pen datasets).
+- Whether B2 is favoured against the disordered solution, and whether the Al–Ta interaction is right, can only be said when the X3Al and B32 cells are done.
