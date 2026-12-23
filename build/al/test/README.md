@@ -110,3 +110,5 @@ Composition of Al3Zr5 (`al3zr5_kozlik.py`), 8 of 12 alloys predicted, none wrong
 
 **B2:** at 1673 K no alloy is ordered; on cooling the bcc phase splits into ordered and disordered bcc at 900–1300 K in the Zr-rich alloys (`kozlik_trial3_ordering.txt`), the structure of the refractory
 superalloys. XRD was done after cooling, so this agrees with the B2 + bcc seen there, but ordering is also predicted at 900–1100 K for alloys where XRD shows only bcc; these data cannot separate the two cases.
+
+**Freeze for the blind tests C and D:** `database/RHEA10-SGTE_trial.tdb` of this commit (1069 parameters). Checks: binaries (1 point of 1944 differs, as before), 90 random alloys without Al identical to RHEA9.
