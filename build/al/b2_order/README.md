@@ -224,3 +224,14 @@ Difference D between -830 and +930 J/mol (Al-Nb-Ti) and down to -1500 J/mol (Al-
   the change is at most 15-20 K.
 - Al-Cr-Ti: the straight line leaves up to 370 J/mol at 1273 K, the temperature of the seven alloys.
 - By rule 3 there is no second attempt with another form within version 9. Regression checks and old test alloys were not calculated.
+
+# Version 10: last attempt (rules written before the first calculation)
+
+This is a second try at the limits that version 9 missed, and its results are known. The paper has to say so.
+
+1. B2 terms: as in version 9, unchanged.
+2. Disordered bcc: the ternary term with three orders as in version 9, each a + b T + c f(T), fitted (unweighted least squares) to the same difference D(x, T), at the same compositions, but from 1173 to 2600 K.
+3. f(T) is T^2, T ln T or 1/T: the one with the smallest rms of what is left of D, the same f for both systems (sum of the two mean squares). This choice uses D only and is made before any condition is calculated.
+4. The conditions and limits are those of version 9, rule 4, without any change; each system on its own. The changes are measured against version 8.
+5. A system that fails keeps its version 8 terms. If at least one passes: regression checks, then the version is written and committed, and only then compared with the old test alloys. If both fail, version 8 is the final Al version.
+6. **There is no version 11 for this correction**, whatever the result. The weakness is then reported as a limit of the database.
