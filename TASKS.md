@@ -127,4 +127,5 @@ compensate for binary errors.
     - B2 ordering temperatures of ternary alloys compared (`build/al/b2_order/`): too high in Ti-rich alloys, too low in Nb-rich alloys with 11-18 % Al.
     - B2 ordering: DFT cells with little Al done (too weak against the measurements, not used). Correction of B2 together with disordered bcc: adopted in Al-Nb-Ti (error of the ordering temperature 133 -> 26 K, version 10), failed in Al-Cr-Ti (B2 there about 280 K too stable, stays a known limit). No further attempt (`build/al/b2_order/README.md`).
     - Old test alloys with version 10: superalloys as before (B2 4 of 7), third test 4 instead of 2 of 9, ordering temperature worse by 22 K because of the alloys with Mo (`build/al/test/README.md`).
-    - Next: blind test of version 10 with alloys never calculated before (`build/al/test4/`; the Al-Ti-Nb-Zr-Ta study of 2026 planned for this is test A and was already used); then Al in the paper.
+    - Blind test of version 10 (`build/al/test4/`): whole phase set right in 2 of 14 new alloy states; without Zr 4 of 5 (all rows), with Zr 0 of 14. The Laves phase of Al-V-Zr and Al-Mo-Zr is missing (1 to 5 kJ/mol short of stable).
+    - Next: Laves phase of Al-V-Zr and Al-Mo-Zr from published ternary phase diagrams (then test4 is no longer blind); then Al in the paper.

@@ -1,0 +1,68 @@
+                  id  T_K  whole                   measured                              calculated
+        Al0.5NbTiVZr 1473  False         bcc + AlZr + Laves                               100 % bcc
+        Al0.5NbTiVZr 1273  False         bcc + AlZr + Laves                               100 % bcc
+        Al0.5NbTiVZr 1073  False                bcc + Laves               85 % bcc + 15 % AL3M5_D88
+           AlNbTiVZr 1473  False         bcc + AlZr + Laves                                99 % bcc
+           AlNbTiVZr 1273  False         bcc + AlZr + Laves               72 % bcc + 28 % AL3M5_D88
+           AlNbTiVZr 1073  False         bcc + AlZr + Laves               62 % bcc + 38 % AL3M5_D88
+        Al1.5NbTiVZr 1473  False         bcc + AlZr + Laves               83 % bcc + 17 % AL3M5_D88
+        Al1.5NbTiVZr 1273  False bcc + AlZr + sigma + Laves               65 % bcc + 35 % AL3M5_D88
+        Al1.5NbTiVZr 1073  False bcc + AlZr + sigma + Laves 52 % B2 + 41 % AL3M5_D88 + 6 % ALM3_A15
+20Al20Mo10Nb20Ti30Zr 1473  False         bcc + AlZr + Laves                91 % bcc + 9 % AL3M5_D88
+20Al15Mo15Nb25Ti25Zr 1473  False         bcc + AlZr + Laves                93 % bcc + 7 % AL3M5_D88
+20Al10Mo20Nb30Ti20Zr 1473  False                 bcc + AlZr                               100 % bcc
+10Al15Mo10Nb35Ti30Zr 1473  False                   bcc (B2)                               100 % bcc
+           AlMoNbTiV 1673   True                        bcc                               100 % bcc
+          AlNbTaTiZr 1673  False                 bcc + AlZr                               100 % bcc
+          AlCrMoNbTi 1673   True                   bcc (B2)                               100 % bcc
+   Al0.25CrMoTa0.8Ti 1573   True                bcc + Laves               90 % bcc + 10 % C14_LAVES
+   Al0.75CrMoTa0.8Ti 1573   True                bcc + Laves               80 % bcc + 20 % C14_LAVES
+  Al0.75CrMoTa0.45Ti 1573  False                        bcc                99 % bcc + 1 % C14_LAVES
+
+new alloys (the blind test), 14 rows: single 9 of 14; B2 0 of 1; AlZr 6 of 11; sigma 12 of 14; Laves 5 of 14; A15 13 of 14; whole 2 of 14
+
+related, 4 rows: single 4 of 4; B2 0 of 1; AlZr 2 of 2; sigma 4 of 4; Laves 2 of 4; A15 4 of 4; whole 2 of 4
+
+seen, 1 rows: single 0 of 1; AlZr 0 of 1; sigma 1 of 1; Laves 0 of 1; A15 1 of 1; whole 0 of 1
+
+always the most frequent answer (new alloys): single 12 of 14; B2 1 of 1; AlZr 9 of 11; sigma 12 of 14; Laves 10 of 14; A15 14 of 14
+
+phase compositions, mean absolute difference per element, at.%:
+       mean  max  count  size
+phase                        
+AlZr    5.3  6.0      6    10
+Laves   NaN  NaN      0     9
+bcc     4.0  6.5     10    10
+sigma   NaN  NaN      0     2
+                  id  T_K phase  diff  measured_percent  calculated_percent
+        Al0.5NbTiVZr 1473   bcc   2.8              83.0               100.0
+        Al0.5NbTiVZr 1473 Laves   NaN              14.0                 NaN
+        Al0.5NbTiVZr 1473  AlZr   NaN               3.0                 NaN
+        Al0.5NbTiVZr 1273   bcc   6.4              48.0               100.0
+        Al0.5NbTiVZr 1273 Laves   NaN              39.0                 NaN
+        Al0.5NbTiVZr 1273  AlZr   NaN              13.0                 NaN
+           AlNbTiVZr 1473   bcc   4.2              67.0                99.4
+           AlNbTiVZr 1473 Laves   NaN              21.0                 NaN
+           AlNbTiVZr 1273   bcc   3.4              52.0                71.9
+           AlNbTiVZr 1273 Laves   NaN              26.0                 NaN
+           AlNbTiVZr 1273  AlZr   5.2              22.0                28.1
+           AlNbTiVZr 1073   bcc   5.0              54.0                61.9
+           AlNbTiVZr 1073 Laves   NaN              16.0                 NaN
+           AlNbTiVZr 1073  AlZr   5.1              30.0                38.1
+        Al1.5NbTiVZr 1273 Laves   NaN              28.0                 NaN
+        Al1.5NbTiVZr 1273  AlZr   5.1              16.0                35.5
+        Al1.5NbTiVZr 1273 sigma   NaN              20.0                 NaN
+        Al1.5NbTiVZr 1073   bcc   6.5              46.0                52.4
+        Al1.5NbTiVZr 1073 Laves   NaN              29.0                 NaN
+        Al1.5NbTiVZr 1073  AlZr   6.0              18.0                41.4
+        Al1.5NbTiVZr 1073 sigma   NaN               7.0                 NaN
+20Al20Mo10Nb20Ti30Zr 1473   bcc   5.7               NaN                90.8
+20Al20Mo10Nb20Ti30Zr 1473  AlZr   5.2               NaN                 9.2
+20Al20Mo10Nb20Ti30Zr 1473 Laves   NaN               NaN                 NaN
+20Al15Mo15Nb25Ti25Zr 1473   bcc   2.1               NaN                93.1
+20Al15Mo15Nb25Ti25Zr 1473  AlZr   5.1               NaN                 6.9
+20Al15Mo15Nb25Ti25Zr 1473 Laves   NaN               NaN                 NaN
+20Al10Mo20Nb30Ti20Zr 1473   bcc   1.2               NaN               100.0
+20Al10Mo20Nb30Ti20Zr 1473  AlZr   NaN               NaN                 NaN
+          AlNbTaTiZr 1673   bcc   3.0               NaN               100.0
+          AlNbTaTiZr 1673  AlZr   NaN               NaN                 NaN

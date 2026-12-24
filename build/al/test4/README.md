@@ -39,3 +39,33 @@ Details fixed before the run, where the rules above leave room: phases that the 
 left empty for alloys without Zr; the Al-Nb-Zr phase tau1 counts as AlZr; B2 is scored in only two rows, because the other authors did not examine order; bcc_pair is empty in all rows.
 
 The blindness is that of the database (frozen before the search) and of the alloys (never calculated). The measured phases were read when the table was made, before the run.
+
+# Result (one run, database of 5bcc7c7, nothing adjusted)
+
+`v10_result.csv`, `v10_score.txt`, `v10_result_compositions.csv`.
+
+| | single | B2 | AlZr | sigma | Laves | A15 | **whole** |
+|---|---|---|---|---|---|---|---|
+| **new alloys (the blind test), 14** | 9 of 14 | 0 of 1 | 6 of 11 | 12 of 14 | 5 of 14 | 13 of 14 | **2 of 14** |
+| always the most frequent answer | 12 of 14 | 1 of 1 | 9 of 11 | 12 of 14 | 10 of 14 | 14 of 14 | |
+| related, 4 | 4 of 4 | 0 of 1 | 2 of 2 | 4 of 4 | 2 of 4 | 4 of 4 | 2 of 4 |
+| seen, 1 | 0 of 1 | | 0 of 1 | 1 of 1 | 0 of 1 | 1 of 1 | 0 of 1 |
+
+- **The blind test is not passed.** For no question is version 10 better than always giving the most frequent answer.
+- **By alloy family (all 19 rows):** without Zr 4 of 5 whole phase sets right (Al-Mo-Nb-Ti-V, Al-Cr-Mo-Nb-Ti, two of three Al-Cr-Mo-Ta-Ti); with Zr 0 of 14.
+- **Main error:** the Laves phase in alloys with Al, Zr and V or Mo, measured in 11 rows and calculated in none.
+- The phases that are found have the right kind of composition: bcc 4.0 at.% (10 of 10), Al-Zr phase 5.3 at.% (6 of 10), mean absolute difference per element.
+- One B2 question for quenched material: 10Al15Mo10Nb35Ti30Zr is B2 at 1473 K by TEM, calculated as disordered. One row says little; the test does not answer how good B2 is.
+
+Diagnosis after the scores (`gap4.py`, `v10_gap.txt`; nothing was changed): distance of the missing phases from stability, J/mol of atoms.
+
+| Phase | Distance |
+|---|---|
+| Laves, Al-Nb-Ti-V-Zr (9 rows) | 1000 to 3900 |
+| Laves, Al-Mo-Nb-Ti-Zr (2 rows) | 3900 and 4700; there is no parameter for Al and Mo together on the Laves sites next to Zr |
+| Al-Zr phase | 0, 90, 170, 580 and 4000 |
+| sigma, Al1.5NbTiVZr | 820 and 850 |
+
+So the misses are gaps of the database, not of the search for the equilibrium. The Laves phase of Al-V-Zr was already listed as a known gap (`../test/README.md`); the one of Al-Mo-Zr is new. Any later version that changes them makes this test not blind.
+
+Limits: 9 of the 19 rows are one alloy series of one paper, so the rows are not independent; the four papers are those with full text that could be reached; oxygen (0.03-1.4 at.%) helps the Al-Zr phase and is not in the database.
