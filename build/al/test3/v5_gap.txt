@@ -1,0 +1,12 @@
+A AlNbTa0.5TiZr0.5         1273 K AL3M5_D88  measured 6 %                      gap     582 J/mol  at {'Al': 38, 'Nb': 12, 'Ta': 7, 'Ti': 6, 'Zr': 38}
+A AlNbTa0.5TiZr0.5         1473 K AL3M5_D88  measured 16 %                     gap   -1221 J/mol  at {'Al': 38, 'Nb': 12, 'Ta': 7, 'Ti': 6, 'Zr': 38}
+A AlNbTa0.5TiZr0.5         1473 K SIGMA_D8B  measured present (orthorhombic)   gap   -2403 J/mol  at {'Al': 19, 'Nb': 41, 'Ta': 24, 'Ti': 17, 'Zr': 0}
+A AlNbTa0.5TiZr0.5         1673 K AL3M5_D88  measured below 1 %                gap   -3265 J/mol  at {'Al': 38, 'Nb': 11, 'Ta': 6, 'Ti': 9, 'Zr': 36}
+B AlMo0.5NbTa0.5TiZr0.5    1273 K AL3M5_D88  measured 13 %                     gap    1095 J/mol  at {'Al': 38, 'Mo': 0, 'Nb': 12, 'Ta': 7, 'Ti': 6, 'Zr': 38}
+B AlMo0.5NbTa0.5TiZr0.5    1473 K AL3M5_D88  measured 24 %                     gap    -933 J/mol  at {'Al': 38, 'Mo': 0, 'Nb': 12, 'Ta': 7, 'Ti': 6, 'Zr': 38}
+B AlMo0.5NbTa0.5TiZr0.5    1673 K AL3M5_D88  measured 8 %                      gap   -3278 J/mol  at {'Al': 38, 'Mo': 0, 'Nb': 11, 'Ta': 6, 'Ti': 9, 'Zr': 36}
+C AlMo0.5NbTa0.5TiZr       1473 K AL3M5_D88  measured 50 %                     gap   -1145 J/mol  at {'Al': 38, 'Mo': 0, 'Nb': 12, 'Ta': 7, 'Ti': 6, 'Zr': 38}
+C AlMo0.5NbTa0.5TiZr       1673 K AL3M5_D88  measured 13 %                     gap   -3243 J/mol  at {'Al': 38, 'Mo': 0, 'Nb': 12, 'Ta': 4, 'Ti': 6, 'Zr': 40}
+D Al10Nb15Ta5Ti30Zr40      1023 K AL3M5_D88  measured Al2Zr3-like weak lines   gap   -3603 J/mol  at {'Al': 38, 'Nb': 13, 'Ta': 3, 'Ti': 1, 'Zr': 46}
+D Al10Nb15Ta5Ti30Zr40      1023 K ALZR2_B82  measured 2 %                      gap   -1412 J/mol  at {'Al': 33, 'Nb': 0, 'Ta': 0, 'Ti': 0, 'Zr': 67}
+D Al10Nb15Ta5Ti30Zr40      1373 K ALZR2_B82  measured none                     gap   -7214 J/mol  at {'Al': 33, 'Nb': 0, 'Ta': 0, 'Ti': 0, 'Zr': 67}

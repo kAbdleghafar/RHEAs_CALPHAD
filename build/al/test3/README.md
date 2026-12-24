@@ -62,3 +62,25 @@ At 1273 K the sigma phase in AlNbTa0.5TiZr0.5 is calculated with 0.5 %, below th
 - No melting up to 1753 K in Al10Nb15Ta5Ti30Zr40: calculated solidus 1890 K, consistent.
 - Possible causes, not tested: bcc with Al slightly too stable (there is no ternary description of Al–Nb–Zr, Al–Ta–Zr and Al–Ti–Zr in the database), metals other than Zr in the Al–Zr phase are estimated, and O and N in the
   real alloys, which stabilise the Al–Zr phase. The measured data must not be used to fit this; these alloys are no longer blind for later versions.
+
+## Diagnosis (after the scores; `gap.py`, `v5_gap.txt`; nothing changed in the database)
+
+Energy distance of the Al–Zr phase (D8_8) from stability against bcc, kJ/mol of atoms (negative: not stable):
+
+| | 1273 K | 1473 K | 1673 K |
+|---|---|---|---|
+| AlNbTa0.5TiZr0.5 | +0.6 (measured 6 %) | −1.2 (16 %) | −3.3 (below 1 %) |
+| AlMo0.5NbTa0.5TiZr0.5 | +1.1 (13 %) | −0.9 (24 %) | −3.3 (8 %) |
+| AlMo0.5NbTa0.5TiZr | not calculated | −1.1 (50 %) | −3.2 (13 %) |
+
+The gap is almost the same in the three alloys, so it is one common error of 2 to 3 kJ/mol of atoms, not a scatter. AlZr2 in Al10Nb15Ta5Ti30Zr40 at 1023 K: −1.4 kJ/mol. The energies of the D8_8 endmembers with Nb, Ta, Ti and Hf are from
+DFT at 0 K without an entropy term; bcc has no ternary term for Al–Nb–Zr, Al–Ta–Zr and Al–Ti–Zr; O and N are missing. Which of these is responsible has to be decided on the ternary diagrams, **not on these alloys**.
+
+Literature found on 2026-12-24 (none could be downloaded here):
+
+| system | source |
+|---|---|
+| Al–Nb–Zr | L. Ye et al., J. Alloys Compd. 1080 (2026) 190801, doi:10.1016/j.jallcom.2026.190801: phase equilibria and thermodynamic model |
+| Al–Ti–Zr | J. Min. Metall. B (2019), doi:10.2298/JMMB181022039D (open access): assessment; J. Wang et al., Calphad 70 (2020) 101801, doi:10.1016/j.calphad.2020.101801: assessment |
+| | Crystals 12 (2022) 1184, doi:10.3390/cryst12091184 (open access): measured sections at 1273–1573 K |
+| Al–Ta–Zr | nothing found except handbook data of 1976 |

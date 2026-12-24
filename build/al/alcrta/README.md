@@ -25,3 +25,6 @@ Unchanged: nine Al binaries, B2 in the binaries, 100 random alloys without Al (d
 At 1273 K version 4 (interaction +56 kJ/mol, a mean over other metals) dissolved 1.5 at.% Al in Cr2Ta; measured are almost 50. The DFT value for C15 has the right sign (−24 kJ/mol). The assessed value for C14 is −202 kJ/mol,
 much more negative. The two numbers are not directly comparable: the assessed Cr2Ta is less stable (−9.8 kJ/mol of formula plus entropy) than the DFT one (−38.9), and the fitted parameter has to make up for it.
 Energy of the half-filled phase at 0 K, kJ/mol of atoms: DFT C15 −17.1, assessment C14 −26.4.
+
+C14 cells (`../dft/make_laves_c14.py`, comparison only): Al2Ta −19.1 kJ/mol of atoms (assessment −16 at 0 K); L from the cell with Al on 2a −91 kJ/mol of formula. The sign and the strong preference of Al for a part of the
+small sites agree with the assessment (−202 kJ/mol); the cell with Al on 6h is in `../dft/laves_al.csv` once it has finished.
