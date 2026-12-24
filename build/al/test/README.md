@@ -133,3 +133,10 @@ The values are used as they come out. Tests A, C and D are no longer blind for t
 
 **C, as-cast alloys** (blind, same frozen database; `blind_ascast.csv`, `blind_ascast_score.txt`): see the last line of the score file. Only one of the 22 entries is not single-phase, so this part can only show
 that the database does not invent second phases.
+
+## Version 2 (relaxed Al3M5, Al in Laves phases from DFT), written before the recalculation
+
+- Relaxation lowers Al3M5 by 0.2 (Zr), 0.6 (Nb), 0.8 (Ta), 0.3 (Ti) and 0.1 (Hf) kJ/mol, the reference Al3Zr5 (D8_m) by 0.4.
+- Al2X as Laves phase: Nb −26.3, Ta −17.1, Ti −31.6, V +1.3 kJ/mol of atoms (convention before: +20). With these 0 K values alone, Laves phases appear in Al–Nb (18 points) and Al–Ti (104 points), which is wrong.
+  The assessed Al compounds have an entropy term; Al2X gets that of Al3X with the same X (Nb 9.0, Ta 6.6, Ti 8.8, V 5.2 J/mol/K). Then all binaries are unchanged.
+- Interactions on the small site (J/mol of formula): Cr–Al with Nb +3600, Ti +82500, Zr +82200; V–Al with Nb −36900, Zr −28700.

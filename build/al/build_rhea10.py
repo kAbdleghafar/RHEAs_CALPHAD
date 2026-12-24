@@ -233,11 +233,17 @@ def main(base_path, sgte, out):
             n_sigma += add("SIGMA_D8B", tuple((q,) for q in c), sum(n * ghser(q) for n, q in zip(sites, c)) + e, "estimate (sigma, mean of Nb and Ta or Al-Nb-Ti)")
     n_est["SIGMA_D8B from Al-Nb, Al-Ta, Al-Nb-Ti"] = n_sigma
     # Al on the small site of the Laves phases from DFT (dft/laves_al.csv, C15, used for C14, C15 and C36): endmembers Al2X and the regular interactions Cr-Al and V-Al.
+    # Entropy: per mole of atoms that of the assessed Al3X (D0_22) with the same X; without it Al2Nb and Al2Ti would appear in the binaries.
     # Al2Zr and Al2Hf: the assessed C14 value, +3000 J/mol of formula in C15 and C36 (C14 is the measured form). X without a half-filled cell: mean of the calculated ones.
     n_lav = 0
     if os.path.exists(LAVES_CSV):
         rl = {r["cell"]: r for r in csv.DictReader(open(LAVES_CSV))}
         c14 = {x: params[("C14_LAVES", ((sp["AL"],), (sp[x],)), "G", 0, NONE)]["parameter"].args[0] for x in ("ZR", "HF")}
+        ts = {}
+        for x in ("NB", "TA", "TI", "V"):
+            k = ("AL3M_D022", ((sp["AL"],), (sp[x],)), "G", 0, NONE)
+            ts[x] = float(symengine.expand(params[k]["parameter"].args[0] - 3 * ghser("AL") - ghser(x)).diff(v.T)) / 4
+        print("entropy term of Al3X, J/mol of atoms/K:", {x: round(q, 2) for x, q in ts.items()})
         ints = {}
         for c, r in rl.items():
             if r["L_J_per_formula"]:
@@ -247,7 +253,7 @@ def main(base_path, sgte, out):
             for x in ("NB", "TA", "TI", "V", "ZR", "HF"):
                 if x not in has:
                     continue
-                val = c14[x] + 3000 if x in c14 else 2 * ghser("AL") + ghser(x) + round(3000 * float(rl[f"Al2{x.capitalize()}_C15"]["E_f"]))
+                val = c14[x] + 3000 if x in c14 else 2 * ghser("AL") + ghser(x) + round(3000 * float(rl[f"Al2{x.capitalize()}_C15"]["E_f"])) + round(3 * ts[x], 3) * v.T
                 n_lav += add(p, (("AL",), (x,)), val, "DFT (this work)" if x not in c14 else "assessed C14 + 3000")
                 for m, w in ints.items():
                     if x != m and m in has:
