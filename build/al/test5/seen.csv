@@ -1,0 +1,26 @@
+id,T_K,seen,related,where
+5Al-43Ti-26Ta-26Zr,1473,0,0,
+5Al-43Ti-26Ta-26Zr,1373,0,0,
+5Al-43Ti-26Ta-26Zr,1173,0,0,
+10Al-41Ti-25Ta-25Zr,1473,0,0,
+10Al-41Ti-25Ta-25Zr,1373,0,0,
+10Al-41Ti-25Ta-25Zr,1173,0,0,
+15Al-38Ti-23Ta-23Zr,1473,0,0,
+15Al-38Ti-23Ta-23Zr,1373,0,0,
+15Al-38Ti-23Ta-23Zr,1173,0,0,
+AlNbZrTi,1473,1,0,borg annealed 1473; borg ascast nan
+AlNbZrTi1.5,1473,0,0,
+AlNbZrTi2,1473,0,0,
+AlNbZrTi3,1473,0,0,
+TiNbTa0.5ZrAl0.2,1673,0,0,
+TiNbTa0.5ZrAl0.2,1473,0,0,
+TiNbTa0.5ZrAl0.2,1273,0,0,
+TiNbTa0.5ZrAl0.2,1073,0,0,
+TiNbTa0.5ZrAl0.5,1673,0,1,borg unscored nan; borg unscored nan
+TiNbTa0.5ZrAl0.5,1473,0,1,borg unscored nan; borg unscored nan
+TiNbTa0.5ZrAl0.5,1273,0,1,borg unscored nan; borg unscored nan
+TiNbTa0.5ZrAl0.5,1073,0,1,borg unscored nan; borg unscored nan
+TiNbTa0.5ZrAl,1673,0,0,
+TiNbTa0.5ZrAl,1473,0,0,
+TiNbTa0.5ZrAl,1273,0,0,
+TiNbTa0.5ZrAl,1073,0,0,

@@ -1,0 +1,6 @@
+alloy,source,reason
+"45Ti-27.5Ta-27.5Zr (alloy 0), all temperatures",10.1016/j.mtla.2020.100858,no Al (rule 1)
+"alloys 5, 10 and 15 at 973 K",10.1016/j.mtla.2020.100858,below 1073 K (rule 2)
+"TiNbTa0.5Zr, all states",10.3390/met11030514,no Al (rule 1)
+TiNbTa0.5ZrAlx at 873 K,10.3390/met11030514,below 1073 K (rule 2)
+"TiNbTa0.5ZrAlx, sintered, and 2 h at 1073, 1273 and 1473 K",10.3390/met11030514,"less than 5 h or sintered powder (rule 2): in the table as extra = 1, not counted"
