@@ -16,3 +16,33 @@ Reason: the blind test of version 10 (`../test4/README.md`). The Laves phase of 
 5. Mo in C14 needs endmembers with every other element of the phase. Those without data get the usual positive value (+5 kJ/mol of atoms or more), checked so that C14 with Mo does not appear in any system without Al and Zr.
 6. Then the version is committed (frozen). Only after that: the old tests and `../test4` (not blind), and a **new blind test** (`../test5`) with the rules of `../test4` and three papers supplied by the user, which are not opened before the freeze:
    doi:10.3390/met11030514, doi:10.3390/met12060932, doi:10.1016/j.mtla.2020.100858 (only their abstracts are known).
+
+# Al-V-Zr
+
+## Sources
+
+| Source | Use |
+|---|---|
+| Giesselmann et al. 2025, doi:10.1002/chem.202404248 (open), Tables 1, 2 and 4: 16 annealed ternary alloys (1123-1423 K, 4-12 days, furnace cooled), X-ray phases, Al content of C14 from the site occupancies | **fit**, `alvzr_alloys.csv` |
+| Barros 2018 and 2023 (theses, University of Sao Paulo, 1200 C section and liquidus) and Calphad 84 (2024) 102663; Zhu et al. 2018, doi:10.1007/s11661-018-4532-4 (800 C section) | not reachable for now; used as a check if they become available |
+
+No published thermodynamic assessment of Al-V-Zr was found.
+
+## Scoring (written before the first calculation)
+
+- `line` alloys (Zr one third): right if the measured Laves type is the main phase with at least 90 %. The alloys were X-ray pure or had below 3 % of other phases, and weighing errors of 1-2 at.% Zr give a few per cent of a second phase.
+- `side` alloys: right if the set of phases above 2 % is the measured one. The Ti2Ni type phase is an oxygen phase (Zr3V3O) according to the source and is left out; so Zr2VAl and Zr2V2Al are read with care.
+- x = Al/(Al+V) of C14 is compared where C14 is calculated. The spread of the source (refined against weighed) is up to 0.13.
+- The as-cast alloy Zr2VAl2 and binary ZrAl2 are not used.
+
+## Fit
+
+- Version 10: 6 of 16 right (`v10_alvzr.txt`). C14 is right at the Al-rich end and splits into Zr-Al compounds and bcc between x = 0.25 and 0.67.
+- One term, L0(Al,V:Zr) of C14: from about -49 kJ on 14 of 16. The alloy with x = 0.125 (measured C15) then becomes C14, so a second term is needed (rule 2): that of C15. The same change in both phases is wrong (C15 up to x = 0.5, 8 of 16).
+- The change from C15 to C14 between x = 0.125 and 0.25 puts the C15 term 9 to 22 kJ above the C14 term. Used: 13 kJ (change at x = 0.19).
+- With this link every C14 value from **-48 to -80 kJ** gives 15 of 16 (`scan_v.csv`). The miss is Zr2VAl, in which 38 % is the Ti2Ni type phase that is left out.
+
+**Selection inside this range, written before the DFT cells were calculated:** the alloys do not decide, and the alloys of `../test4` must not. L0 of C14 = mean of the two DFT values of the C14 cells with Al on 2a (Al2V6Zr4) and on 6h (Al6V2Zr4), evaluated as for Al-Cr-Ta
+(`../dft/laves_al_eval.py`: against C14 V2Zr and C14 Al2Zr). If the mean is outside -48 to -80 kJ, the nearest end of the range is taken. The C15 term is 13 kJ above.
+
+The same cells with Mo (Mo8Zr4, Al2Mo6Zr4, Al6Mo2Zr4) are calculated as start values for Al-Mo-Zr.

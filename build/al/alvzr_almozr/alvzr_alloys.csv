@@ -1,0 +1,17 @@
+alloy,Al,V,Zr,T_K,kind,phases,x_C14,note
+Zr(V0.125Al0.875)2,58.3,8.3,33.3,1273,line,C14,0.88,single crystal 0.88; powder 0.92
+Zr(V0.25Al0.75)2,50.0,16.7,33.3,1273,line,C14,0.75,
+Zr(V0.334Al0.667)2,44.4,22.2,33.3,1123,line,C14,0.76,
+Zr(V0.417Al0.583)2,38.9,27.8,33.3,1123,line,C14,0.675,
+Zr(V0.5Al0.5)2,33.3,33.3,33.3,1123,line,C14,0.63,
+Zr(V0.583Al0.417)2,27.8,38.9,33.3,1123,line,C14,0.43,
+Zr(V0.625Al0.375)2,25.0,41.7,33.3,1273,line,C14,0.39,single crystal 0.39; powder 0.36; Ti2Ni type and bcc below 3 mass%
+Zr(V0.667Al0.334)2,22.2,44.4,33.3,1273,line,C14,0.39,Ti2Ni type and bcc below 3 mass%
+Zr(V0.75Al0.25)2,16.7,50.0,33.3,1273,line,C14,0.28,Ti2Ni type and bcc below 3 mass%
+Zr(V0.875Al0.125)2,8.3,58.3,33.3,1273,line,C15,,C15 with 0.21; Ti2Ni type and bcc below 3 mass%
+ZrVAl6,75.0,12.5,12.5,1273,side,D023+D022,,no Laves phase; 59 and 41 mass%
+ZrVAl2,50.0,25.0,25.0,1273,side,C14+BCC,0.88,77 and 23 mass%
+ZrV2Al,25.0,50.0,25.0,1273,side,C14+BCC,0.59,72 and 24 mass%; 4 % Ti2Ni type left out
+Zr2VAl,25.0,25.0,50.0,1423,side,C14+D88,0.51,42 and 20 mass%; 38 % Ti2Ni type left out (binds V and Zr)
+Zr2V2Al,20.0,40.0,40.0,1273,side,C14+B82,0.28,77 and 11 mass%; 12 % Ti2Ni type left out
+ZrV2Al2,40.0,40.0,20.0,1423,side,C14+BCC,0.76,59 and 41 mass%
