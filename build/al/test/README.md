@@ -171,3 +171,8 @@ Test C as cast, blind database: 18 of 22, unchanged.
   keep binary Al–Nb right) and 6.2 the ideal mixing entropy, larger in bcc.
 - Trials: without the entropy terms C15 dissolves 5 at.% Al at 1573 K; a C14 interaction of −60 or −110 kJ/mol of formula gives 7 and at least 12 at.%. NbCrAl stays bcc in all of them, and so do AlCrNbTiV and AlCrMoNbTi.
 - The assessed bcc Al–Cr is another suspect: −14 kJ/mol at x = 1/2 against +1 to −2 in DFT. It cannot be changed without damaging binary Al–Cr, so a correction has to be ternary.
+
+## Version 3 (Al–Cr–Nb and Al–Cr–Ti added), written before the recalculation
+
+Published ternary assessments of Al–Cr–Nb and Al–Cr–Ti, with calculated corrections for the different binaries (`../alcrnb/README.md`, `../alcrti/README.md`). No test alloy was calculated while they were chosen.
+All nine Al binaries, 50 random alloys without Al and 45 Cr–Nb alloys without Al are unchanged. Tests A, C and D are no longer blind for this version. Expected: a change only in alloys with Al and Cr.

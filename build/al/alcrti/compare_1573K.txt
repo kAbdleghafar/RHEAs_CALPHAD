@@ -1,0 +1,6 @@
+  Al 5 Cr 70 Ti 25: RHEA10 {'BCC_A2': 0.88, 'C14_LAVES': 0.12} authors {'BCC_A2': 1.0}
+  Al 5 Cr 60 Ti 35: RHEA10 {'C14_LAVES': 1.0} authors {'BCC_A2': 0.8, 'C14_LAVES': 0.2}
+  Al 5 Cr 50 Ti 45: RHEA10 {'BCC_A2': 0.94, 'C14_LAVES': 0.06} authors {'BCC_A2': 1.0}
+  Al 55 Cr 20 Ti 25: RHEA10 {'TAU_L12': 0.27, 'LIQUID': 0.73} authors {'LIQUID': 0.98}
+  Al 55 Cr 10 Ti 35: RHEA10 {'TAU_L12': 0.86, 'HCP_A3': 0.14} authors {'TAU_L12': 0.3, 'ALTI_L10': 0.5, 'LIQUID': 0.21}
+1573 K: same phases in 39 of 44 compositions; phase amounts agree by 94 % on average

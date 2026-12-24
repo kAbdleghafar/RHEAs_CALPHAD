@@ -11,3 +11,6 @@ AL:NB,G,0,-15164+6.694*T,09Wit,adopted,
 AL:CR,G,0,-8800-1.42*T,15Wit,adopted,
 AL:HF,G,0,-18000,this work,adopted,"largest value that leaves the binary unchanged (check_b2_limit.py); DFT alone would give -20000, which displaces measured compounds"
 AL:ZR,G,0,-18000,this work,adopted,"largest value that leaves the binary unchanged (check_b2_limit.py); DFT alone would give -25000, which displaces measured compounds"
+"AL,TI:CR",L,0,23400-12.5*T,15Wit,adopted,ternary
+"AL,CR:TI",L,0,-72300+35*T,15Wit,adopted,ternary
+"CR,TI:AL",L,0,-10900+12.5*T,15Wit,adopted,ternary

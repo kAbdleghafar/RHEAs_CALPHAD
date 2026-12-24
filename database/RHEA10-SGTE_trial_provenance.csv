@@ -819,6 +819,141 @@ ALTI3_D019,"AL:NB,TI",L,0,09Wit
 ALTI3_D019,"AL:NB,TI",L,1,09Wit
 ALTI3_D019,"AL:AL,NB,TI",L,1,09Wit
 ALTI3_D019,"AL:AL,NB,TI",L,2,09Wit
+LIQUID,"AL,CR,NB",L,0,10He + this work
+C15_LAVES,"CR:AL",G,0,10He
+C15_LAVES,"NB:AL",G,0,10He
+C15_LAVES,"AL:CR",G,0,10He
+C15_LAVES,"AL:NB",G,0,10He
+C15_LAVES,"AL,CR:NB",L,0,10He
+C14_LAVES,"CR:AL",G,0,10He
+C14_LAVES,"NB:AL",G,0,10He
+C14_LAVES,"AL:CR",G,0,10He
+C14_LAVES,"AL:NB",G,0,10He
+C14_LAVES,"AL,CR:NB",L,0,10He
+C14_LAVES,"AL,NB:NB",L,0,10He
+ALM3_A15,"CR:AL",G,0,10He
+ALM3_A15,"CR:NB",G,0,10He
+ALM3_A15,"AL,CR:NB",L,0,10He
+SIGMA_D8B,"CR:NB:AL",G,0,10He
+SIGMA_D8B,"AL:NB:CR",G,0,10He
+SIGMA_D8B,"CR:NB:CR",G,0,10He
+SIGMA_D8B,"NB:NB:CR",G,0,10He
+SIGMA_D8B,"CR:NB:NB",G,0,10He
+SIGMA_D8B,"AL:NB:CR,NB",L,0,10He
+SIGMA_D8B,"AL,CR:NB:AL",L,0,10He
+SIGMA_D8B,"AL,CR:NB:CR",L,0,10He
+SIGMA_D8B,"AL,CR:NB:NB",L,0,10He
+SIGMA_D8B,"AL:NB:AL,CR",L,0,10He
+AL3M_D022,"NB:CR",G,0,10He
+AL3M_D022,"AL:CR,NB",L,0,10He + this work
+BCC_A2,"AL,CR,NB:VA",L,0,10He + this work
+BCC_A2,"AL,CR,NB:VA",L,1,10He + this work
+BCC_A2,"AL,CR,NB:VA",L,2,10He + this work
+LIQUID,"AL,CR,TI",L,0,15Wit + this work
+LIQUID,"AL,CR,TI",L,1,15Wit + this work
+LIQUID,"AL,CR,TI",L,2,15Wit + this work
+BCC_A2,"AL,CR,TI:VA",L,0,15Wit + this work
+BCC_A2,"AL,CR,TI:VA",L,1,15Wit + this work
+BCC_A2,"AL,CR,TI:VA",L,2,15Wit + this work
+HCP_A3,"AL,CR,TI:VA",L,0,15Wit + this work
+HCP_A3,"AL,CR,TI:VA",L,1,15Wit + this work
+HCP_A3,"AL,CR,TI:VA",L,2,15Wit + this work
+AL5CR,"AL:TI",G,0,15Wit
+AL5CR,"AL:CR,TI",L,0,15Wit
+AL5CR,"AL:AL,CR,TI",L,0,15Wit
+AL11CR4,"AL:TI",G,0,15Wit
+AL2TI,"CR:AL",G,0,15Wit
+AL2TI,"CR:TI",G,0,15Wit
+AL2TI,"AL,CR:TI",L,0,15Wit
+AL2TI,"AL,CR:TI",L,1,15Wit
+AL3M_D022,"TI:CR",G,0,15Wit
+AL3M_D022,"AL:CR",G,0,15Wit
+AL3M_D022,"AL:CR,TI",L,0,15Wit
+AL3TI_LT,"AL:CR",G,0,15Wit
+AL3TI_LT,"AL:CR,TI",L,0,15Wit
+AL4CR,"AL:TI",G,0,15Wit
+AL4CR,"AL:CR,TI",L,0,15Wit
+AL4CR,"AL:AL,CR,TI",L,0,15Wit
+AL5TI2,"AL:CR",G,0,15Wit
+AL5TI2,"CR:CR",G,0,15Wit
+AL5TI2,"TI:CR",G,0,15Wit
+AL5TI2,"CR:TI",G,0,15Wit
+AL5TI2,"CR:AL",G,0,15Wit
+AL5TI2,"AL:CR,TI",L,0,15Wit
+AL5TI3,"AL:CR",G,0,15Wit
+AL7CR,"AL:TI",G,0,15Wit
+AL7CR,"AL:CR,TI",L,0,15Wit
+AL7CR,"AL:AL,CR,TI",L,0,15Wit
+AL8CR5_D810,"AL:CR:TI",G,0,15Wit
+AL8CR5_D810,"AL:CR:AL,CR,TI",L,0,15Wit
+AL8CR5_D810,"AL:CR:AL,TI",L,0,15Wit
+AL8CR5_D82,"TI:AL:CR:AL",G,0,15Wit
+AL8CR5_D82,"TI:CR:CR:AL",G,0,15Wit
+AL8CR5_D82,"TI:TI:CR:AL",G,0,15Wit
+AL8CR5_D82,"AL:TI:CR:AL",G,0,15Wit
+AL8CR5_D82,"CR:TI:CR:AL",G,0,15Wit
+AL8CR5_D82,"AL:AL,TI:CR:AL",L,0,15Wit
+AL8CR5_D82,"AL:AL,TI:CR:AL",L,1,15Wit
+AL8CR5_D82,"AL,CR:TI:CR:AL",L,0,15Wit
+AL8CR5_GAMMA,"TI:TI:CR:AL",G,0,15Wit
+AL8CR5_GAMMA,"TI:AL:CR:AL",G,0,15Wit
+AL8CR5_GAMMA,"TI:CR:CR:AL",G,0,15Wit
+AL8CR5_GAMMA,"AL:TI:CR:AL",G,0,15Wit
+AL8CR5_GAMMA,"CR:TI:CR:AL",G,0,15Wit
+ALCR2_C11B,"AL:TI",G,0,15Wit
+ALCR2_C11B,"CR:TI",G,0,15Wit
+ALTI3_D019,"AL:CR,TI",L,0,15Wit
+ALTI3_D019,"AL:CR,TI",L,1,15Wit
+ALTI3_D019,"AL:AL,CR,TI",L,0,15Wit
+ALTI3_D019,"AL,CR:TI",L,0,15Wit
+ALTI3_D019,"AL:CR",G,0,15Wit
+ALTI3_D019,"CR:AL",G,0,15Wit
+ALTI3_D019,"CR:CR",G,0,15Wit
+ALTI3_D019,"CR:TI",G,0,15Wit
+ALTI3_D019,"TI:CR",G,0,15Wit
+ALTI_L10,"CR:CR",G,0,15Wit
+ALTI_L10,"TI:CR",G,0,15Wit
+ALTI_L10,"CR:TI",G,0,15Wit
+ALTI_L10,"AL,CR,TI:AL",L,0,15Wit
+ALTI_L10,"AL:AL,CR,TI",L,0,15Wit
+ALTI_L10,"AL:CR",G,0,15Wit
+ALTI_L10,"CR:AL",G,0,15Wit
+ALTI_L10,"CR,TI:AL",L,0,15Wit
+ALTI_L10,"AL:CR,TI",L,0,15Wit
+ALTI_L10,"AL,CR:TI",L,0,15Wit
+ALTI_L10,"TI:AL,CR",L,0,15Wit
+ALTI_L10,"CR:AL,TI",L,0,15Wit
+ALTI_L10,"AL,TI:CR",L,0,15Wit
+C14_LAVES,"AL,CR:TI",L,0,15Wit + this work
+C15_LAVES,"AL,CR:TI",L,0,15Wit + this work
+C15_LAVES,"AL,CR,TI:TI",L,0,15Wit
+C36_LAVES,"AL,CR:TI",L,0,15Wit + this work
+TAU_L12,"AL:AL:AL",G,0,15Wit
+TAU_L12,"CR:AL:AL",G,0,15Wit
+TAU_L12,"TI:AL:AL",G,0,15Wit
+TAU_L12,"AL:CR:AL",G,0,15Wit
+TAU_L12,"CR:CR:AL",G,0,15Wit
+TAU_L12,"AL:AL:CR",G,0,15Wit
+TAU_L12,"CR:AL:CR",G,0,15Wit
+TAU_L12,"TI:AL:CR",G,0,15Wit
+TAU_L12,"AL:CR:CR",G,0,15Wit
+TAU_L12,"CR:CR:CR",G,0,15Wit
+TAU_L12,"TI:CR:CR",G,0,15Wit
+TAU_L12,"AL:AL:TI",G,0,15Wit
+TAU_L12,"CR:AL:TI",G,0,15Wit
+TAU_L12,"TI:AL:TI",G,0,15Wit
+TAU_L12,"AL:CR:TI",G,0,15Wit
+TAU_L12,"CR:CR:TI",G,0,15Wit
+TAU_L12,"TI:CR:TI",G,0,15Wit
+TAU_L12,"TI:CR:AL",G,0,15Wit
+TAU_L12,"TI:CR:AL,TI",L,0,15Wit
+TAU_L12,"CR,TI:CR:AL",L,0,15Wit
+TAU_L12,"TI:AL,CR:AL",L,0,15Wit
+ALCR_X,"TI:CR",G,0,15Wit
+ALCR_X,"AL,TI:CR",L,0,15Wit
+C14_LAVES,"AL:TI",G,0,15Wit
+C15_LAVES,"AL:TI",G,0,15Wit
+C36_LAVES,"AL:TI",G,0,15Wit
 SIGMA_D8B,"AL:NB:TA",G,0,estimate (sigma, mean of Nb and Ta or Al-Nb-Ti)
 SIGMA_D8B,"AL:TA:NB",G,0,estimate (sigma, mean of Nb and Ta or Al-Nb-Ti)
 SIGMA_D8B,"AL:TA:TI",G,0,estimate (sigma, mean of Nb and Ta or Al-Nb-Ti)
@@ -845,14 +980,10 @@ SIGMA_D8B,"TI:TA:NB",G,0,estimate (sigma, mean of Nb and Ta or Al-Nb-Ti)
 SIGMA_D8B,"TI:TA:TA",G,0,estimate (sigma, mean of Nb and Ta or Al-Nb-Ti)
 SIGMA_D8B,"TI:TA:TI",G,0,estimate (sigma, mean of Nb and Ta or Al-Nb-Ti)
 SIGMA_D8B,"TI:TI:TA",G,0,estimate (sigma, mean of Nb and Ta or Al-Nb-Ti)
-C14_LAVES,"AL:NB",G,0,DFT (this work)
-C14_LAVES,"AL,CR:NB",L,0,DFT (this work)
 C14_LAVES,"AL,V:NB",L,0,DFT (this work)
 C14_LAVES,"AL:TA",G,0,DFT (this work)
 C14_LAVES,"AL,CR:TA",L,0,DFT (this work)
 C14_LAVES,"AL,V:TA",L,0,DFT (this work)
-C14_LAVES,"AL:TI",G,0,DFT (this work)
-C14_LAVES,"AL,CR:TI",L,0,DFT (this work)
 C14_LAVES,"AL,V:TI",L,0,DFT (this work)
 C14_LAVES,"AL:V",G,0,DFT (this work)
 C14_LAVES,"AL,CR:V",L,0,DFT (this work)
@@ -860,14 +991,10 @@ C14_LAVES,"AL,CR:ZR",L,0,DFT (this work)
 C14_LAVES,"AL,V:ZR",L,0,DFT (this work)
 C14_LAVES,"AL,CR:HF",L,0,DFT (this work)
 C14_LAVES,"AL,V:HF",L,0,DFT (this work)
-C15_LAVES,"AL:NB",G,0,DFT (this work)
-C15_LAVES,"AL,CR:NB",L,0,DFT (this work)
 C15_LAVES,"AL,V:NB",L,0,DFT (this work)
 C15_LAVES,"AL:TA",G,0,DFT (this work)
 C15_LAVES,"AL,CR:TA",L,0,DFT (this work)
 C15_LAVES,"AL,V:TA",L,0,DFT (this work)
-C15_LAVES,"AL:TI",G,0,DFT (this work)
-C15_LAVES,"AL,CR:TI",L,0,DFT (this work)
 C15_LAVES,"AL,V:TI",L,0,DFT (this work)
 C15_LAVES,"AL:V",G,0,DFT (this work)
 C15_LAVES,"AL,CR:V",L,0,DFT (this work)
@@ -877,29 +1004,21 @@ C15_LAVES,"AL,V:ZR",L,0,DFT (this work)
 C15_LAVES,"AL:HF",G,0,assessed C14 + 3000
 C15_LAVES,"AL,CR:HF",L,0,DFT (this work)
 C15_LAVES,"AL,V:HF",L,0,DFT (this work)
-C36_LAVES,"AL:TI",G,0,DFT (this work)
-C36_LAVES,"AL,CR:TI",L,0,DFT (this work)
 C36_LAVES,"AL:ZR",G,0,assessed C14 + 3000
 C36_LAVES,"AL,CR:ZR",L,0,DFT (this work)
 C36_LAVES,"AL:HF",G,0,assessed C14 + 3000
 C36_LAVES,"AL,CR:HF",L,0,DFT (this work)
 C14_LAVES,"AL:AL",G,0,estimate (convention)
-C14_LAVES,"AL:CR",G,0,estimate (convention)
-C14_LAVES,"CR:AL",G,0,estimate (convention)
 C14_LAVES,"HF:AL",G,0,estimate (convention)
-C14_LAVES,"NB:AL",G,0,estimate (convention)
 C14_LAVES,"TA:AL",G,0,estimate (convention)
 C14_LAVES,"TI:AL",G,0,estimate (convention)
 C14_LAVES,"V:AL",G,0,estimate (convention)
 C14_LAVES,"ZR:AL",G,0,estimate (convention)
 C15_LAVES,"AL:AL",G,0,estimate (convention)
-C15_LAVES,"AL:CR",G,0,estimate (convention)
 C15_LAVES,"AL:MO",G,0,estimate (convention)
 C15_LAVES,"AL:W",G,0,estimate (convention)
-C15_LAVES,"CR:AL",G,0,estimate (convention)
 C15_LAVES,"HF:AL",G,0,estimate (convention)
 C15_LAVES,"MO:AL",G,0,estimate (convention)
-C15_LAVES,"NB:AL",G,0,estimate (convention)
 C15_LAVES,"TA:AL",G,0,estimate (convention)
 C15_LAVES,"TI:AL",G,0,estimate (convention)
 C15_LAVES,"V:AL",G,0,estimate (convention)
@@ -921,6 +1040,9 @@ AL3M_D022,"TI:HF",G,0,estimate (compound)
 AL3M_D022,"TI:NB",G,0,estimate (compound)
 AL3M_D022,"TI:TA",G,0,estimate (compound)
 AL3M_D022,"TI:V",G,0,estimate (compound)
+ALM3_A15,"CR:MO",G,0,estimate (compound)
+ALM3_A15,"CR:TI",G,0,estimate (compound)
+ALM3_A15,"CR:V",G,0,estimate (compound)
 ALM3_A15,"MO:NB",G,0,estimate (compound)
 ALM3_A15,"MO:TI",G,0,estimate (compound)
 ALM3_A15,"MO:V",G,0,estimate (compound)
@@ -931,6 +1053,28 @@ ALM3_A15,"TI:V",G,0,estimate (compound)
 ALM3_A15,"V:MO",G,0,estimate (compound)
 ALM3_A15,"V:NB",G,0,estimate (compound)
 ALM3_A15,"V:TI",G,0,estimate (compound)
+SIGMA_D8B,"AL:TA:CR",G,0,estimate (compound)
+SIGMA_D8B,"AL:TI:CR",G,0,estimate (compound)
+SIGMA_D8B,"CR:NB:TA",G,0,estimate (compound)
+SIGMA_D8B,"CR:NB:TI",G,0,estimate (compound)
+SIGMA_D8B,"CR:TA:AL",G,0,estimate (compound)
+SIGMA_D8B,"CR:TA:CR",G,0,estimate (compound)
+SIGMA_D8B,"CR:TA:NB",G,0,estimate (compound)
+SIGMA_D8B,"CR:TA:TA",G,0,estimate (compound)
+SIGMA_D8B,"CR:TA:TI",G,0,estimate (compound)
+SIGMA_D8B,"CR:TI:AL",G,0,estimate (compound)
+SIGMA_D8B,"CR:TI:CR",G,0,estimate (compound)
+SIGMA_D8B,"CR:TI:NB",G,0,estimate (compound)
+SIGMA_D8B,"CR:TI:TA",G,0,estimate (compound)
+SIGMA_D8B,"CR:TI:TI",G,0,estimate (compound)
+SIGMA_D8B,"NB:TA:CR",G,0,estimate (compound)
+SIGMA_D8B,"NB:TI:CR",G,0,estimate (compound)
+SIGMA_D8B,"TA:NB:CR",G,0,estimate (compound)
+SIGMA_D8B,"TA:TA:CR",G,0,estimate (compound)
+SIGMA_D8B,"TA:TI:CR",G,0,estimate (compound)
+SIGMA_D8B,"TI:NB:CR",G,0,estimate (compound)
+SIGMA_D8B,"TI:TA:CR",G,0,estimate (compound)
+SIGMA_D8B,"TI:TI:CR",G,0,estimate (compound)
 AL3M5_D88,"AL:HF:HF",G,0,DFT (this work)
 AL3M5_D88,"AL:HF:NB",G,0,DFT, additive (this work)
 AL3M5_D88,"AL:HF:TA",G,0,DFT, additive (this work)
@@ -1069,27 +1213,39 @@ A2_BCC,"AL,ZR:VA",L,2,AlZr-20Lon
 A2_BCC,"AL,NB,TI:VA",L,0,09Wit
 A2_BCC,"AL,NB,TI:VA",L,1,09Wit
 A2_BCC,"AL,NB,TI:VA",L,2,09Wit
+A2_BCC,"AL,CR,NB:VA",L,0,10He + this work
+A2_BCC,"AL,CR,NB:VA",L,1,10He + this work
+A2_BCC,"AL,CR,NB:VA",L,2,10He + this work
+A2_BCC,"AL,CR,TI:VA",L,0,15Wit + this work
+A2_BCC,"AL,CR,TI:VA",L,1,15Wit + this work
+A2_BCC,"AL,CR,TI:VA",L,2,15Wit + this work
 B2_BCC,"TI:AL:VA",G,0,08Wit
 B2_BCC,"AL:TI:VA",G,0,08Wit
-B2_BCC,"AL,TI:AL:VA",L,0,08Wit
 B2_BCC,"AL:AL,TI:VA",L,0,08Wit
-B2_BCC,"AL,TI:AL:VA",L,1,08Wit
+B2_BCC,"AL,TI:AL:VA",L,0,08Wit
 B2_BCC,"AL:AL,TI:VA",L,1,08Wit
-B2_BCC,"TI:AL,TI:VA",L,0,08Wit
+B2_BCC,"AL,TI:AL:VA",L,1,08Wit
 B2_BCC,"AL,TI:TI:VA",L,0,08Wit
-B2_BCC,"TI:AL,TI:VA",L,1,08Wit
+B2_BCC,"TI:AL,TI:VA",L,0,08Wit
 B2_BCC,"AL,TI:TI:VA",L,1,08Wit
+B2_BCC,"TI:AL,TI:VA",L,1,08Wit
 B2_BCC,"AL:NB:VA",G,0,09Wit
 B2_BCC,"NB:AL:VA",G,0,09Wit
-B2_BCC,"AL:AL,NB:VA",L,0,09Wit
 B2_BCC,"AL,NB:AL:VA",L,0,09Wit
-B2_BCC,"AL,NB:NB:VA",L,0,09Wit
+B2_BCC,"AL:AL,NB:VA",L,0,09Wit
 B2_BCC,"NB:AL,NB:VA",L,0,09Wit
-B2_BCC,"AL,NB:TI:VA",L,0,09Wit
+B2_BCC,"AL,NB:NB:VA",L,0,09Wit
 B2_BCC,"TI:AL,NB:VA",L,0,09Wit
-B2_BCC,"AL:CR:VA",G,0,15Wit
+B2_BCC,"AL,NB:TI:VA",L,0,09Wit
 B2_BCC,"CR:AL:VA",G,0,15Wit
+B2_BCC,"AL:CR:VA",G,0,15Wit
 B2_BCC,"AL:HF:VA",G,0,this work
 B2_BCC,"HF:AL:VA",G,0,this work
 B2_BCC,"AL:ZR:VA",G,0,this work
 B2_BCC,"ZR:AL:VA",G,0,this work
+B2_BCC,"CR:AL,TI:VA",L,0,15Wit
+B2_BCC,"AL,TI:CR:VA",L,0,15Wit
+B2_BCC,"AL,CR:TI:VA",L,0,15Wit
+B2_BCC,"TI:AL,CR:VA",L,0,15Wit
+B2_BCC,"AL:CR,TI:VA",L,0,15Wit
+B2_BCC,"CR,TI:AL:VA",L,0,15Wit

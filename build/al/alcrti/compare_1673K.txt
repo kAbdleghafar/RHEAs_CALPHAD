@@ -1,0 +1,4 @@
+  Al 5 Cr 50 Ti 45: RHEA10 {'BCC_A2': 1.0} authors {'LIQUID': 0.33, 'BCC_A2': 0.67}
+  Al 5 Cr 40 Ti 55: RHEA10 {'BCC_A2': 0.58, 'LIQUID': 0.42} authors {'LIQUID': 1.0}
+  Al 55 Cr 10 Ti 35: RHEA10 {'LIQUID': 0.88, 'TAU_L12': 0.12} authors {'LIQUID': 1.0}
+1673 K: same phases in 41 of 44 compositions; phase amounts agree by 96 % on average
