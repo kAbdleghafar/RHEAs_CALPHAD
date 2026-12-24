@@ -205,3 +205,22 @@ ordering part loses, so that the total stays as it was.
    - binaries and Al-free alloys unchanged; Al-Cr-Nb not below 24 of 26; ternaries without the pair Al-Nb-Ti or Al-Cr-Ti cannot change.
 5. A system that fails keeps its version 8 terms. If at least one passes: version 9 is written, committed and only then compared with the old test alloys. If both fail, version 8 stays.
 6. After that the study of the Al-Ti-Nb-Zr-Ta system of 2026 (not looked at so far) is the blind test.
+
+## Result of version 9: both systems fail one or two conditions, version 8 stays
+
+Difference D between -830 and +930 J/mol (Al-Nb-Ti) and down to -1500 J/mol (Al-Cr-Ti); the term a + b T leaves 127 and 166 J/mol (rms). The full Gibbs energy of bcc agrees with the intended one within 1 J/mol at 18 points
+(`compensate_v9.py`, `compensation_v9.csv`, `apply_v9.py`; the tables of the database are not changed).
+
+| Condition | Al-Nb-Ti | Al-Cr-Ti |
+|---|---|---|
+| Mean absolute error of the ordering temperature (version 8 -> trial) | 133 -> 26 K: met | 279 -> 38 K: met |
+| Annealed alloys, right phase sets (`annealed_v9_trial.csv`) | 32 -> 32 of 52: met | 5 -> 5 of 7: met |
+| Al in bcc, mean absolute error, at.% | 1.75 -> 1.04: met | 0.53 -> 0.80, limit +0.2: **not met** |
+| Solidus / liquidus, largest change (`melting_v9_trial.txt`) | 44 / 38 K, limit 20: **not met** | 18 / 13 K: met |
+| Reactions with liquid | L + A15 = bcc + sigma: bcc too stable, **not met**; the other two within 10 K | (not applicable) |
+
+- The idea works: with the compensation the phases stay as good as in version 8 (without it 26 of 52 and 4 of 7) and the ordering temperatures are right.
+- Reason for the failure in Al-Nb-Ti: the fit ends at 1973 K. The Nb-rich alloys melt at 2300-2550 K, where D is zero, but the straight line in T goes on and makes bcc too stable. For Ti-rich alloys (up to about 45 % Nb with 30-40 % Al)
+  the change is at most 15-20 K.
+- Al-Cr-Ti: the straight line leaves up to 370 J/mol at 1273 K, the temperature of the seven alloys.
+- By rule 3 there is no second attempt with another form within version 9. Regression checks and old test alloys were not calculated.
