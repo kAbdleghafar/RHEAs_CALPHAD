@@ -1,0 +1,15 @@
+alloy,source,Ta,Nb,Mo,Cr,Ti,Al,Tord_K,certain,other_database_K,note
+MoCrTiAl,Che19,0,0,24.8,24.9,24.9,25.4,1263,1,1383,other database: FactSage with the authors' own data
+MoCrTi-15Al,Lau20,0,0,29.5,27.7,27.8,15.0,1238,1,,
+MoCrTi-10Al,Lau20,0,0,29.9,29.9,29.6,10.6,1133,1,,
+MoCrTi-5Al,Lau20,0,0,32.4,31.3,31.1,5.2,,1,,no transition found
+MoCrTi-3Al,Lau20,0,0,32.0,32.7,32.1,3.2,,1,,no transition found
+NbMoCrTiAl,Mue20,0,21.0,20.5,19.1,20.1,19.3,1303,1,1333,
+NbMoTiAl,Che19,0,25.5,25.3,0,24.9,24.3,1537,1,,
+TaMoCrTiAl,Che19,20.1,0,19.5,19.8,20.4,20.2,1382,1,1333,1109 C (value quoted in later papers of the group)
+77TMT-8Cr-15Al,Lau21,26.4,0,27.0,7.1,26.3,13.2,1428,1,1023,second peak
+82TMT-5Cr-13Al,Kha25,26.16,0,26.41,6.72,26.55,14.16,1457,1,,second peak
+16Ta-33Mo-33Ti-5Cr-13Al,Kha25,15.23,0,32.09,6.19,34.04,12.44,1445,1,,second peak
+40Ti-20Mo-15Ta-15Cr-10Al,Rad26,15,0,20,15,40,10,1238,1,,extrapolated to 0 K/min
+20Ta-33Mo-29Ti-5Cr-13Al,Kha25,18.77,0,32.94,6.33,29.45,12.51,1383,0,,single peak; not assigned
+25Ta-17Mo-42Ti-5Cr-11Al,Kha25,24.34,0,16.84,6.16,42.03,10.63,1173,0,,single weak peak; not assigned

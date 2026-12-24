@@ -1,0 +1,31 @@
+alloy,source,T_K,hours,Ta,Nb,Mo,Cr,Ti,Al,two_bcc,B2,laves,a15,B2_percent,seen,note
+82TMT-8Cr-10Al,Lau22,1073,1000,28.1,0,28.3,7.2,27.7,8.7,1,1,,0,,0,A2 + B2; two further phases at grain boundaries (TiN and Laves) without amount
+82TMT-8Cr-10Al,Lau22,1173,1000,28.1,0,28.3,7.2,27.7,8.7,1,1,,0,,0,as above
+82TMT-8Cr-10Al,Lau22,1273,1000,28.1,0,28.3,7.2,27.7,8.7,1,1,,0,,0,as above
+82TMT-8Cr-10Al,KIT26,1313,95,26.0,0,29.8,7.3,27.4,9.4,1,,,0,14,0,near the ordering temperature of the precipitates (1323 K)
+82TMT-8Cr-10Al,KIT26,1323,95,26.0,0,29.8,7.3,27.4,9.4,1,,,0,12,0,
+82TMT-8Cr-10Al,KIT26,1343,95,26.0,0,29.8,7.3,27.4,9.4,0,,,0,0,0,precipitates dissolved; solvus 1338 +- 5 K
+82TMT-8Cr-10Al,Lau21,1473,0.5,27.3,0,26.6,7.1,28.8,10.1,0,,,0,,0,quenched; single bcc
+77TMT-8Cr-15Al,Lau21,1273,0.5,26.4,0,27.0,7.1,26.3,13.2,1,1,,0,55,0,B2 matrix with A2 precipitates (about 45 %)
+77TMT-8Cr-15Al,Lau21,1473,0.5,26.4,0,27.0,7.1,26.3,13.2,0,,,0,,0,quenched; no precipitates; APDB
+44Ti-20Mo-15Ta-15Cr-6Al,Rad26,1073,1000,15,0,20,15,44,6,0,0,0,0,0,0,nominal composition; Laves < 1 vol.%
+44Ti-20Mo-15Ta-15Cr-6Al,Rad26,1273,1000,15,0,20,15,44,6,0,0,0,0,0,0,nominal composition; Laves < 1 vol.%
+42Ti-20Mo-15Ta-15Cr-8Al,Rad26,1073,1000,14.5,0,19.7,14.1,43.8,7.7,1,1,0,0,21,0,atom-probe composition of the tip
+42Ti-20Mo-15Ta-15Cr-8Al,Rad26,1273,1000,15,0,20,15,42,8,0,0,0,0,0,0,nominal composition
+40Ti-20Mo-15Ta-15Cr-10Al,Rad26,1073,1000,14.6,0,19.9,14.8,40.9,9.3,1,1,0,0,49,0,atom-probe composition of the tip
+40Ti-20Mo-15Ta-15Cr-10Al,Rad26,1273,1000,15,0,20,15,40,10,0,,0,0,0,0,nominal composition; ordering temperature 1238 K
+TaMoCrTiAl,Mue20,1073,300,20.1,0,19.5,19.8,20.4,20.2,,1,1,0,,0,B2 + Laves (C14 C15 C36)
+TaMoCrTiAl,Mue20,1273,100,20.1,0,19.5,19.8,20.4,20.2,,1,1,0,,0,B2 + Laves (C14 C15 C36)
+NbMoCrTiAl,Mue20,1073,300,0,21.0,20.5,19.1,20.1,19.3,,1,1,1,,1,B2 + A15 + Laves
+NbMoCrTiAl,Mue20,1273,100,0,21.0,20.5,19.1,20.1,19.3,,1,1,1,,1,B2 + 27 % A15 + 22 % Laves (area)
+AlCrMoTaTi,Man22,1573,24,18.4,0,19.9,21.1,21.4,19.3,,,1,0,,0,blocky Laves inside the grains and at grain boundaries (C14 C36); cooled at 30 K/min
+Al0.75CrMoTaTi,Man22,1573,24,20.7,0,21.3,20.9,22.7,14.5,,,1,0,,0,as above
+AlCrMoTa0.75Ti,Man22,1573,24,14.6,0,20.8,21.4,22.5,20.8,,,1,0,,0,as above
+MoCrTi-15Al,Lau20,1473,20,0,0,29.5,27.7,27.8,15.0,0,,0,0,,0,single bcc after furnace cooling
+MoCrTi-10Al,Lau20,1473,20,0,0,29.9,29.9,29.6,10.6,0,,0,0,,0,single bcc after furnace cooling
+MoCrTi-5Al,Lau20,1773,20,0,0,32.4,31.3,31.1,5.2,0,,0,0,,0,single bcc after furnace cooling
+MoCrTi-3Al,Lau20,1773,20,0,0,32.0,32.7,32.1,3.2,0,,0,0,,0,single bcc after furnace cooling
+82TMT-5Cr-13Al,Kha25,1773,20,26.16,0,26.41,6.72,26.55,14.16,0,,0,0,,0,single bcc after cooling
+20Ta-33Mo-29Ti-5Cr-13Al,Kha25,1773,20,18.77,0,32.94,6.33,29.45,12.51,0,,0,0,,0,single bcc after cooling
+16Ta-33Mo-33Ti-5Cr-13Al,Kha25,1773,20,15.23,0,32.09,6.19,34.04,12.44,0,,0,0,,0,single bcc after cooling
+25Ta-17Mo-42Ti-5Cr-11Al,Kha25,1773,20,24.34,0,16.84,6.16,42.03,10.63,0,,0,0,,0,single bcc after cooling
