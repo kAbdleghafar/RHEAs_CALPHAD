@@ -161,3 +161,13 @@ no Gibbs energy changed by more than 1 J/mol, so the table above is final. In ev
 
 Test A with version 2 (`kozlik_v2_robust*`, not blind): single bcc or not 17 of 19 (S1) and 5 of 7 (S2), whole phase set 14 and 2, the same as trial 3; no liquid is predicted any more.
 Test C as cast, blind database: 18 of 22, unchanged.
+
+## Why the Laves phase is missed (diagnosis after the tests, nothing adopted)
+
+- The gap grows with Al: C14 in CrNbTiV misses stability at 1473 K by 1.5 kJ/mol of atoms, with one part of Al by 6.4.
+- The error is already present in the ternary Al–Cr–Nb. Measured: C14 Nb(Cr,Al)2 dissolves up to 45 at.% Al, with sections at 1423, 1573 and 1723 K (Prymak and Stein, MRS Proc.; He and Stein, doi:10.3139/146.110420;
+  read as abstracts only). Calculated: about 1 at.% Al at 1573 K, and NbCrAl is a single bcc phase.
+- `laves_gap.py`: NbCrAl as Laves phase is 3–4 kJ/mol more stable than bcc at 300 K, but 9 kJ/mol less stable at 1473 K. Of this change, 5.3 is the assumed entropy term of Al2Nb (half of 9.0 J/mol/K; needed to
+  keep binary Al–Nb right) and 6.2 the ideal mixing entropy, larger in bcc.
+- Trials: without the entropy terms C15 dissolves 5 at.% Al at 1573 K; a C14 interaction of −60 or −110 kJ/mol of formula gives 7 and at least 12 at.%. NbCrAl stays bcc in all of them, and so do AlCrNbTiV and AlCrMoNbTi.
+- The assessed bcc Al–Cr is another suspect: −14 kJ/mol at x = 1/2 against +1 to −2 in DFT. It cannot be changed without damaging binary Al–Cr, so a correction has to be ternary.
