@@ -8,6 +8,8 @@ AL:NB,G,0,-15164+6.694*T,09Wit,adopted,
 "AL,NB:AL",L,0,15164-6.694*T,09Wit,adopted,
 "AL,NB:NB",L,0,15164-6.694*T,09Wit,adopted,
 "AL,NB:TI",L,0,15164-6.694*T,09Wit,adopted,ternary
+"AL,TI:NB",L,0,-26800,this work,adopted,"ternary; version 10 (b2_order/README.md): fitted to 18 measured ordering temperatures"
+"NB,TI:AL",L,0,6900,this work,adopted,"ternary; version 10 (b2_order/README.md): as above"
 AL:CR,G,0,-8800-1.42*T,15Wit,adopted,
 AL:HF,G,0,-18000,this work,adopted,"largest value that leaves the binary unchanged (check_b2_limit.py); DFT alone would give -20000, which displaces measured compounds"
 AL:ZR,G,0,-18000,this work,adopted,"largest value that leaves the binary unchanged (check_b2_limit.py); DFT alone would give -25000, which displaces measured compounds"

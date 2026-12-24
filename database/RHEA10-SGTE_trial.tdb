@@ -34,7 +34,7 @@ $  Estimated endmembers: SIGMA_D8B from Al-Nb, Al-Ta, Al-Nb-Ti 32, Laves with Al
 $    Laves: 3*GHSER_i+15000 and 2*GHSER_i+GHSER_j+60000; others: +10000 J per mole of atoms
 $  AL3M5_D88 (Al3Zr5 with Hf, Nb, Ta, Ti): 27 endmembers from DFT (build/al/dft/al3m5.csv, this work)
 $  Pure-Al endmember of ALM3_A15 from AlNb-09Wit; difference moved into L0(AL:AL,M) for AlMo-10Cup: 20000.0; AlV-18Ber: 10000.0 + 8.0*T
-$  B2 ordering parameters: 58 (build/al/b2_parameters.csv)
+$  B2 ordering parameters: 62 (build/al/b2_parameters.csv)
 $  Parameters of Al-Nb-Ti, Al-Cr-Nb, Al-Cr-Ti, Al-Cr-Ta, Al-Mo-Ti, Al-Ta-Ti, Al-Nb-Zr and Al-Ti-Zr: 564 (V.T. Witusiewicz et al., J. Alloys Compd. 472 (2009) 133-161;
 $    Al-Cr-Ti: V.T. Witusiewicz et al., J. Alloys Compd. 644 (2015) 939-958, adapted to this Cr-Ti;
 $    C. He, F. Stein, Int. J. Mat. Res. 101 (2010) 1369-1375, bcc and liquid adapted to this Al-Cr;
@@ -47,7 +47,7 @@ $    Al-Ta-Zr: no data, estimated from Al-Nb-Zr (build/al/alnbzr_altizr);
 $    build/al/al_ternary_parameters.csv). All other ternaries with Al: Muggianu extrapolation only
 $ ======================================================================
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
-$ Date: 2026-12-24 19:10
+$ Date: 2026-12-24 21:08
 $ Components: AL, CR, HF, MO, NB, TA, TI, V, VA, W, ZR
 $ Phases: A2_BCC, AL11CR4, AL12M, AL17MO4, AL21V2, AL22MO5, AL23V4, AL2M3,
 $  AL2TI, AL2W_C40, AL38TA48, AL3M2, AL3M4, AL3M5_D88, AL3MO, AL3M_D022,
@@ -2788,8 +2788,8 @@ PARAMETER G(AL3M5_D88,AL:TA:NB;0) 298.15 -86344+3*GHSERNB+2*GHSERTA
   +3*GHSERAL; 6000 N !
 PARAMETER L(B2_BCC,AL,TA:NB:VA;0) 298.15 8656.0-1.5*T; 6000 N !
 PARAMETER L(B2_BCC,NB:AL,TA:VA;0) 298.15 8656.0-1.5*T; 6000 N !
-PARAMETER G(SIGMA_D8B,AL:NB:TA;0) 298.15 1/20*(4*(-835125.0+80.37*T)
-  +16*(-661440.0+91.953*T))+16*GHSERTA+4*GHSERNB+10*GHSERAL; 6000 N !
+PARAMETER G(SIGMA_D8B,AL:NB:TA;0) 298.15 1/20*(16*(-661440.0+91.953*T)
+  +4*(-835125.0+80.37*T))+16*GHSERTA+4*GHSERNB+10*GHSERAL; 6000 N !
 PARAMETER G(SIGMA_D8B,AL:TA:NB;0) 298.15 16*GHSERNB+1/20*(16*(-835125.0
   +80.37*T)+4*(-661440.0+91.953*T))+4*GHSERTA+10*GHSERAL; 6000 N !
 PARAMETER G(SIGMA_D8B,NB:TA:AL;0) 298.15 5/7*(925125.0-80.37*T)+16*GHSERAL
@@ -2802,9 +2802,12 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 $                                  AL-NB-TI                                  $
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-PARAMETER L(A2_BCC,AL,NB,TI:VA;0) 298.15 -27604.3-70.31*T; 6000 N !
-PARAMETER L(A2_BCC,AL,NB,TI:VA;1) 298.15 81312.8-34.381*T; 6000 N !
-PARAMETER L(A2_BCC,AL,NB,TI:VA;2) 298.15 -137580.2+32.097*T; 6000 N !
+PARAMETER L(A2_BCC,AL,NB,TI:VA;0) 298.15 201602.32-124.177059*T
+  -238239770*T**(-1); 6000 N !
+PARAMETER L(A2_BCC,AL,NB,TI:VA;1) 298.15 -281263.71+52.591139*T
+  +367432630*T**(-1); 6000 N !
+PARAMETER L(A2_BCC,AL,NB,TI:VA;2) 298.15 -48195.19+10.672356*T
+  -90648498*T**(-1); 6000 N !
 PARAMETER L(AL2TI,AL:NB,TI;0) 298.15 -103385+33.784*T; 6000 N !
 PARAMETER G(AL3M5_D88,AL:NB:TI;0) 298.15 -122808+3*GHSERTI+2*GHSERNB
   +3*GHSERAL; 6000 N !
@@ -2829,11 +2832,18 @@ PARAMETER L(ALTI_L10,AL:AL,NB,TI;2) 298.15 -177314+98.024*T; 6000 N !
 PARAMETER L(ALTI_L10,AL,NB,TI:AL;0) 298.15 -250887; 6000 N !
 PARAMETER L(ALTI_L10,AL,NB,TI:AL;1) 298.15 -290000+38.399*T; 6000 N !
 PARAMETER L(ALTI_L10,AL,NB,TI:AL;2) 298.15 -177314+98.024*T; 6000 N !
+PARAMETER L(B2_BCC,AL:NB,TI:VA;0) 298.15 6900; 6000 N !
 PARAMETER L(B2_BCC,AL,NB:TI:VA;0) 298.15 15164-6.694*T; 6000 N !
+PARAMETER L(B2_BCC,AL,TI:NB:VA;0) 298.15 -26800; 6000 N !
+PARAMETER L(B2_BCC,NB:AL,TI:VA;0) 298.15 -26800; 6000 N !
+PARAMETER L(B2_BCC,NB,TI:AL:VA;0) 298.15 6900; 6000 N !
 PARAMETER L(B2_BCC,TI:AL,NB:VA;0) 298.15 15164-6.694*T; 6000 N !
-PARAMETER L(BCC_A2,AL,NB,TI:VA;0) 298.15 -27604.3-70.31*T; 6000 N !
-PARAMETER L(BCC_A2,AL,NB,TI:VA;1) 298.15 81312.8-34.381*T; 6000 N !
-PARAMETER L(BCC_A2,AL,NB,TI:VA;2) 298.15 -137580.2+32.097*T; 6000 N !
+PARAMETER L(BCC_A2,AL,NB,TI:VA;0) 298.15 201602.32-124.177059*T
+  -238239770*T**(-1); 6000 N !
+PARAMETER L(BCC_A2,AL,NB,TI:VA;1) 298.15 -281263.71+52.591139*T
+  +367432630*T**(-1); 6000 N !
+PARAMETER L(BCC_A2,AL,NB,TI:VA;2) 298.15 -48195.19+10.672356*T
+  -90648498*T**(-1); 6000 N !
 PARAMETER L(HCP_A3,AL,NB,TI:VA;0) 298.15 -99192.4-63.442*T; 6000 N !
 PARAMETER L(HCP_A3,AL,NB,TI:VA;1) 298.15 -25453.6-55.794*T; 6000 N !
 PARAMETER L(HCP_A3,AL,NB,TI:VA;2) 298.15 36024.4-73.0*T; 6000 N !

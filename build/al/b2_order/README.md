@@ -235,3 +235,24 @@ This is a second try at the limits that version 9 missed, and its results are kn
 4. The conditions and limits are those of version 9, rule 4, without any change; each system on its own. The changes are measured against version 8.
 5. A system that fails keeps its version 8 terms. If at least one passes: regression checks, then the version is written and committed, and only then compared with the old test alloys. If both fail, version 8 is the final Al version.
 6. **There is no version 11 for this correction**, whatever the result. The weakness is then reported as a limit of the database.
+
+## Result of version 10: Al-Nb-Ti passes and is adopted, Al-Cr-Ti fails and keeps its version 8 terms
+
+What is left of D (rms, J/mol, Al-Nb-Ti / Al-Cr-Ti): T^2 92 / 111, T ln T 91 / 105, **1/T 89 / 92** (chosen by rule 3). Parameters: `apply_v10.py`; fit: `compensate_v10.py`, `compensation_v10.csv`.
+
+| Condition | Al-Nb-Ti | Al-Cr-Ti |
+|---|---|---|
+| Mean absolute error of the ordering temperature (version 8 -> trial) | 133 -> 26 K: met | 279 -> 38 K: met |
+| Annealed alloys, right phase sets (`annealed_v10.csv`) | 32 -> 32 of 52: met | 5 -> 4 of 7: **not met** |
+| Al in bcc, mean absolute error, at.% | 1.75 -> 0.96: met | 0.53 -> 0.80, limit +0.2: **not met** |
+| Solidus / liquidus, largest change (`melting_v10.txt`) | 6 / 6 K: met | 6 / 3 K: met |
+| Reactions with liquid, solved exactly (`reactions_v10.py`, `.txt`) | L + A15 = bcc + sigma +4.8 K; L + bcc + sigma = gamma **-9.7 K**; L = gamma + Al3M + sigma 0.0 K; limit 10: met | (not applicable) |
+
+- The second reaction passes with only 0.3 K to spare (9.67 K with three random starts). The first check used steps of 10 K and could not decide it, so the reactions were solved exactly; this was done after the other results were known.
+  The temperature moves away from the paper: 2012 K in 09Wit, 1974 K in version 8, 1964 K in version 10. The offset of 38 K was already in version 8 and had not been seen with the steps of `../check_alnbti.py`.
+- For the version 9 trial the exact values are +14.9, -10.7 and 0.0 K: two reactions outside the limit, not one as written above.
+- Same number of right phase sets, but not the same alloys: 4 gained, 4 lost. The disordered alloys that are calculated as disordered: 13 instead of 8 of 14.
+- **Range:** fitted from 1173 to 2600 K. Below, the 1/T term is an extrapolation; the total energy of bcc differs from version 8 by up to 0.54 kJ/mol at 1173 K and 1.0 kJ/mol at 873 K (10-40 % Al).
+- Regression checks: only bcc L(Al,Nb,Ti) and the two B2 terms differ from version 8 (all parameters compared numerically at three temperatures); nine binaries as before; 300 alloys without Al difference 0; Al-Cr-Nb 24 of 26; Al-Nb-Zr 33 of 46
+  and Al-Ti-Zr 7 of 18, identical results.
+- Al-Cr-Ti stays with B2 too stable by about 280 K at 17-22 % Al. By rule 6 this correction ends here.

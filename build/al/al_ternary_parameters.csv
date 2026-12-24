@@ -1,7 +1,7 @@
 phase,constituents,type,order,value,factor,source,status,note
-BCC_A2,"AL,NB,TI:VA",L,0,-23459-70.310*T-4145.3,1,09Wit + this work,adopted,4 or 1*(difference of the binary L0) added
-BCC_A2,"AL,NB,TI:VA",L,1,97894-34.381*T-16581.2,1,09Wit + this work,adopted,4 or 1*(difference of the binary L0) added
-BCC_A2,"AL,NB,TI:VA",L,2,-120999+32.097*T-16581.2,1,09Wit + this work,adopted,4 or 1*(difference of the binary L0) added
+BCC_A2,"AL,NB,TI:VA",L,0,-23459-70.310*T-4145.3+229206.62-53.867059*T-238239770*T**(-1),1,09Wit + this work,adopted,4 or 1*(difference of the binary L0) added; version 10 (b2_order/README.md)
+BCC_A2,"AL,NB,TI:VA",L,1,97894-34.381*T-16581.2-362576.51+86.972139*T+367432630*T**(-1),1,09Wit + this work,adopted,4 or 1*(difference of the binary L0) added; version 10 (b2_order/README.md)
+BCC_A2,"AL,NB,TI:VA",L,2,-120999+32.097*T-16581.2+89385.01-21.424644*T-90648498*T**(-1),1,09Wit + this work,adopted,4 or 1*(difference of the binary L0) added; version 10 (b2_order/README.md)
 LIQUID,"AL,NB,TI",L,0,-23459-70.310*T-4406.1,1,09Wit + this work,adopted,4 or 1*(difference of the binary L0) added
 LIQUID,"AL,NB,TI",L,1,97894-34.381*T-17624.4,1,09Wit + this work,adopted,4 or 1*(difference of the binary L0) added
 LIQUID,"AL,NB,TI",L,2,-120999+32.097*T-17624.4,1,09Wit + this work,adopted,4 or 1*(difference of the binary L0) added
