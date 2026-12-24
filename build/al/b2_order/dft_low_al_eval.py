@@ -45,7 +45,7 @@ def main(d, tdb, out=None):
             if r["X"] == x:
                 r["K_model_298"], r["K_model_1273"] = model(db, x, r["Al"], 298.15), model(db, x, r["Al"], 1273.)
                 r["T_BW_DFT"] = max(0, -2 * r["K_DFT"] * 1000 * r["Al"] * (1 - r["Al"]) / 8.314462618)
-    t = pd.DataFrame(rows).round(1)
+    t = pd.DataFrame(rows).round({"Al": 3}).round({c: 1 for c in rows[0] if c not in ("X", "Al")} | {k: 1 for k in ("K_DFT", "same_minus_diff_per_pair", "K_model_298", "K_model_1273", "T_BW_DFT")})
     print(t.to_string(index=False))
     if out:
         t.to_csv(out, index=False)
