@@ -5,9 +5,6 @@ database             group  n  single bcc right  sigma right  Al-Zr right  whole
   TCHEA8 S1 Al-Ti-Nb-Zr-Ta 19                18           15           14                     14                 0
   TCHEA8    S2 Al-Nb-Zr-Ta  7                 7            5            7                      1                 0
   TCHEA8          S3 no Al 16                16           16           16                     16                 0
-  trial3 S1 Al-Ti-Nb-Zr-Ta 19                17           16           16                     14                 0
-  trial3    S2 Al-Nb-Zr-Ta  7                 5            2            5                      2                 1
-  trial3          S3 no Al 16                16           16           16                     16                 0
       v2 S1 Al-Ti-Nb-Zr-Ta 19                17           16           16                     14                 0
       v2    S2 Al-Nb-Zr-Ta  7                 5            2            5                      2                 0
       v2          S3 no Al 16                16           16           16                     16                 0

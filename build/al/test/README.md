@@ -156,5 +156,8 @@ AlMo0.5NbTa0.5TiZr has the measured three phases at 1273 and 1073 K; B2 at 1273 
 and 1673 K; sigma (10 %) in AlMo0.5NbTa0.5TiZr0.5 at 1073 K; AlZr2 (15 %) in Al0.5NbTa0.8Ti1.5V0.2Zr at 873 K.
 Test C, annealed: 9 of 18, unchanged (all runs agree; these errors are real). Version 2 gives the same scores as the blind version in D and in C (annealed).
 
-**Note:** the phase test of `robust.py` was too loose at first (20 J/mol; it missed hcp in HfNbTaTiZr by 17 J/mol). It now adds every phase within 200 J/mol of stability, and all Al tests are being repeated.
-The `_robust` files and the table above are from the first setting until this note is replaced.
+**Stricter phase test:** the phase test of `robust.py` was too loose at first (20 J/mol; it missed hcp in HfNbTaTiZr by 17 J/mol). It now adds every phase within 200 J/mol of stability. All Al tests were repeated:
+no Gibbs energy changed by more than 1 J/mol, so the table above is final. In every calculation at least three independent runs reach the lowest energy.
+
+Test A with version 2 (`kozlik_v2_robust*`, not blind): single bcc or not 17 of 19 (S1) and 5 of 7 (S2), whole phase set 14 and 2, the same as trial 3; no liquid is predicted any more.
+Test C as cast, blind database: 18 of 22, unchanged.
