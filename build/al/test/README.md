@@ -230,3 +230,19 @@ Frozen before the runs (12f0b65, 7a5d93b). Version 6 contained an error in Al–
 - Worse in S1: three Zr-rich alloys (35 to 50 % Zr) contain some liquid, measured solid. Likely cause, not tested: the liquid and bcc terms of Al–Ti–Zr were fitted at 20–47 % Al and 5–17 % Zr, and are extrapolated here.
 - Version 6 has the better score for the annealed alloys, but it rests on a wrongly rebuilt source. It is not chosen for that.
 - B2: see `../test3/README.md`.
+
+## Version 8 (2026-12-24, not blind; frozen in 23fb7b6 before these calculations; `v8_*`, `kozlik_v8*`, `../test2/v8_*`, `../test3/v8_*`)
+
+Version 8 completes Al–Nb–Ti (`../b2_order/README.md`). `robust.py` was repaired before (it could miss a stable ordered phase). Scores against version 7:
+
+| Test | Version 7 | Version 8 |
+|---|---|---|
+| Superalloys: Al–Zr / B2 / bcc / whole | 6 of 8 / 4 of 7 / 7 of 7 / 3 of 7 | the same |
+| Annealed | 11 of 18 | 10 of 18 (Al0.667CrNb0.667Ti0.667V0.667 at 1473 K: 0.7 % instead of 1.7 % Laves phase, limit 1 %) |
+| As cast | 21 of 22 | 21 of 22 |
+| Kozlík | S1 10 of 19, S2 7 of 7, S3 16 of 16 single bcc or not | the same |
+| Second test, whole | 15 of 28 (new alloys) | the same |
+| Ordering temperature | mean −132 K, absolute 170 K | the same |
+| Third test: Al–Zr / B2 / bcc / whole | 9 of 9 / 2 of 7 / 3 of 7 / 2 of 9 | the same |
+
+The completed terms matter above about 30 at.% Al; these alloys have less. The version 7 numbers are from the old `robust.py`.
