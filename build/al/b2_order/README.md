@@ -185,3 +185,6 @@ Annealed alloys with B2 allowed (`check_annealed.py`; `annealed_v7.csv`, `anneal
 - Reason: the authors fitted the Gibbs energy of bcc *including* an ordering energy that is too large. Weaker order makes bcc less stable than alpha, alpha2 and gamma. The disordered part would have to take over the lost energy at the same time. Rule 2
   forbids that, so it needs new rules and is a separate step. Another Cr term (`L(Al,Cr:Ti)`) gives the same result (4 of 7).
 - Version 8 = version 7 + 36 published terms of 09Wit (Nb in gamma, Al2Ti, Al5Ti2, Al5Ti3, Al3Ti, D0_22) + the adjustment of the ternary terms to our Nb-Ti. Ordering temperatures as in version 7. The low-temperature phases O1, O2 and Al3NbTi4 are still missing.
+
+**Regression checks of version 8 (before any test alloy):** nine binaries as before; 300 random alloys without Al: difference 0; Al-Cr-Nb 24 of 26; Al-Nb-Zr 33 of 46 with both versions (same phases at every point); reactions of 09Wit:
+L = gamma + Al3M + sigma at 1831 K within 0.2 at.% except Nb-Ti in Al3M and sigma. All changed terms contain Nb, so Al-Cr-Ti, Al-Mo-Ti, Al-Ta-Ti and Al-Ti-Zr cannot change. With the repaired `robust.py`, Al-Ti-Zr is 7 of 18 (before: 8).
