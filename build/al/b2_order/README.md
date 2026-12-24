@@ -119,7 +119,7 @@ At 12.5 % Al the value is a small mean of large numbers: for Nb the energy of an
 | Al-Mo-Ti | 22-26 | -38 | -37 | +18 |
 | Al-Mo-Ti | 30-40 | -28 | -30 | -7 |
 
-- Direction: DFT and the measurements both say that order is stronger at low Al. Level: DFT is too weak by about 15 kJ/mol in all Al-Nb-Ti alloys, that is 400-900 K in the ordering temperature. For Al-Mo-Ti it gives no order at all at 25 % Al, against
+- Direction: DFT and the measurements both say that order is stronger at low Al. Level: DFT is too weak by about 15 kJ/mol in all Al-Nb-Ti alloys, that is 350-1100 K in the ordering temperature. For Al-Mo-Ti it gives no order at all at 25 % Al, against
   three measured temperatures near 1690 K (the simple weighting of two metals is doubtful there). Relaxation, vibrations and the interaction between the two metals are missing in the DFT numbers.
 - The rule gave no number for "disagree". An error of 15 on a measured value of 26-51 kJ/mol is taken as disagreement. **Therefore no B2 parameter is taken from DFT**, neither for Nb nor for Mo, Ta and Zr.
 - By-product of the comparison: the measured K of Al-Nb-Ti and Al-Cr-Ti lies near one curve, from -51 at 11 % Al over -38 at 17 % and -31 at 25 % to -26 at 38 %. Version 7 is flatter in Al-Nb-Ti (-38 to -29) and too strong in Al-Cr-Ti. The
