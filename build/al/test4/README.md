@@ -69,3 +69,17 @@ Diagnosis after the scores (`gap4.py`, `v10_gap.txt`; nothing was changed): dist
 So the misses are gaps of the database, not of the search for the equilibrium. The Laves phase of Al-V-Zr was already listed as a known gap (`../test/README.md`); the one of Al-Mo-Zr is new. Any later version that changes them makes this test not blind.
 
 Limits: 9 of the 19 rows are one alloy series of one paper, so the rows are not independent; the four papers are those with full text that could be reached; oxygen (0.8 to 1.4 at.% in the alloys of Cas25) helps the Al-Zr phase and is not in the database.
+
+# Version 11 on the same alloys (not blind; run after the freeze, commit 29c6dbd)
+
+`v11_result.csv`, `v11_score.txt`, `v11_gap.txt`. **All scores are the same as with version 10: 2 of 14.** The Laves phase is closer to stability in all 11 rows, but in none stable. Distance, J/mol of atoms:
+
+| Alloy | version 10 | version 11 |
+|---|---|---|
+| Al0.5NbTiVZr, 1073 / 1273 / 1473 K | 985 / 1794 / 3891 | 439 / 1195 / 2976 |
+| AlNbTiVZr | 2786 / 2220 / 1767 | 2177 / 1584 / 1165 |
+| Al1.5NbTiVZr | 1614 / 1452 / 1293 | 1299 / 724 / 453 |
+| 20Al15Mo15Nb25Ti25Zr, 1473 K | 3946 | 2524 |
+| 20Al20Mo10Nb20Ti30Zr, 1473 K | 4733 | 1824 |
+
+The ternary terms were a part of the gap and not all of it. What is left comes from the phases with Nb and Ti (bcc against Laves) and is not fitted to these alloys.

@@ -1,0 +1,11 @@
+20Al15Mo15Nb25Ti25Zr   1473 K Laves  C14_LAVES    -2524 J/mol  at {'Al': 38, 'Mo': 9, 'Nb': 12, 'Ti': 6, 'Zr': 35}
+20Al20Mo10Nb20Ti30Zr   1473 K Laves  C14_LAVES    -1824 J/mol  at {'Al': 39, 'Mo': 15, 'Nb': 6, 'Ti': 4, 'Zr': 35}
+Al0.5NbTiVZr           1073 K Laves  C14_LAVES     -439 J/mol  at {'Al': 14, 'Nb': 20, 'Ti': 1, 'V': 30, 'Zr': 34}
+Al0.5NbTiVZr           1273 K Laves  C14_LAVES    -1195 J/mol  at {'Al': 19, 'Nb': 20, 'Ti': 1, 'V': 25, 'Zr': 35}
+Al0.5NbTiVZr           1473 K Laves  C14_LAVES    -2976 J/mol  at {'Al': 15, 'Nb': 20, 'Ti': 2, 'V': 29, 'Zr': 34}
+Al1.5NbTiVZr           1073 K Laves  C14_LAVES    -1299 J/mol  at {'Al': 45, 'Nb': 13, 'Ti': 4, 'V': 5, 'Zr': 33}
+Al1.5NbTiVZr           1273 K Laves  C14_LAVES     -724 J/mol  at {'Al': 43, 'Nb': 12, 'Ti': 4, 'V': 9, 'Zr': 33}
+Al1.5NbTiVZr           1473 K Laves  C14_LAVES     -453 J/mol  at {'Al': 42, 'Nb': 12, 'Ti': 4, 'V': 9, 'Zr': 33}
+AlNbTiVZr              1073 K Laves  C14_LAVES    -2177 J/mol  at {'Al': 28, 'Nb': 20, 'Ti': 2, 'V': 18, 'Zr': 33}
+AlNbTiVZr              1273 K Laves  C14_LAVES    -1584 J/mol  at {'Al': 30, 'Nb': 17, 'Ti': 3, 'V': 17, 'Zr': 33}
+AlNbTiVZr              1473 K Laves  C14_LAVES    -1165 J/mol  at {'Al': 33, 'Nb': 15, 'Ti': 4, 'V': 14, 'Zr': 34}

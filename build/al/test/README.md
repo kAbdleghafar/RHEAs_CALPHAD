@@ -261,3 +261,8 @@ The completed terms matter above about 30 at.% Al; these alloys have less. Versi
 - The ordering temperature gets worse in NbMoTiAl (−262 to −339 K) and NbMoCrTiAl (−84 to −225 K). Al–Nb–Ti was too strongly ordered in version 8 and hid a part of an order that is too weak in these alloys; the correction of the ternary removes this
   compensation. What is missing is order in the Mo-rich and Ta-rich alloys, not in Al–Nb–Ti.
 - Version 10 was adopted on Al–Nb–Ti data by rules written before, not on these scores, and stays.
+
+## Version 11 (Laves phases of Al-Mo-Zr and Al-V-Zr; frozen 29c6dbd, then calculated)
+
+Every score is the same as with version 10: heat-treated 10 of 18, as cast 21 of 22, superalloys B2 4 of 7, Al-Zr phase 6 of 8, whole 3 of 7, test A 10, 2 and 16 right, second test 15 of 28, third test and ordering temperatures unchanged.
+So the change does no harm and brings nothing for these alloys. Its gain is in the ternary systems (`../alvzr_almozr/README.md`). Blind test of version 11: `../test5/README.md` (7 of 12, not passed).
