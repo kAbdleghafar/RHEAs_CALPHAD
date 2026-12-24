@@ -1,0 +1,32 @@
+system,alloy,Al,X,Xel,Ti,kind,T_K,T_low,T_high,composition,method,source,note,T_calc,diff,range
+Al-Mo-Ti,TAM8,37.3,8.1,Mo,54.8,exact,1551.0,1551,1551.0,measured,DTA,Dis22,,1752,201.0,30-40 Al
+Al-Mo-Ti,TAM9,38.3,11.2,Mo,50.5,exact,1560.0,1560,1560.0,measured,DTA,Dis22,,1716,156.0,30-40 Al
+Al-Mo-Ti,TAM10,39.8,13.0,Mo,47.2,exact,1558.0,1558,1558.0,measured,DTA,Dis22,,1666,108.0,30-40 Al
+Al-Mo-Ti,TAM13,25.0,25.0,Mo,50.0,exact,1693.0,1693,1693.0,nominal,DTA,Dis22,,1673,-20.0,22-26 Al
+Al-Mo-Ti,Ti-25Al-25Mo,25.0,25.0,Mo,50.0,exact,1691.0,1691,1691.0,nominal,DTA,Das03,abstract; quoted in Dis22,1673,-18.0,22-26 Al
+Al-Mo-Ti,no. 16,25.0,25.0,Mo,50.0,exact,1700.0,1700,1700.0,nominal,DTA/DSC,18Wit,heating 1420 1435 1425 C; EDS gives 26.9Mo-22.8Al,1673,-27.0,22-26 Al
+Al-Mo-Ti,no. 17,37.5,12.5,Mo,50.0,exact,1674.0,1674,1674.0,nominal,DTA/DSC,18Wit,heating 1380 1414 1400 1410 C; EDS gives 13.5Mo-36.7Al; 110 K above TAM9/TAM10,1716,42.0,30-40 Al
+Al-Nb-Ti,TAN4,25.2,13.9,Nb,60.9,exact,1377.0,1377,1377.0,measured,DTA,Dis22,,1484,107.0,22-26 Al
+Al-Nb-Ti,TAN5,24.1,25.2,Nb,50.7,exact,1442.0,1442,1442.0,measured,DTA,Dis22,,1431,-11.0,22-26 Al
+Al-Nb-Ti,TAN6,30.7,23.9,Nb,45.4,exact,1516.0,1516,1516.0,measured,DTA,Dis22,,1564,48.0,30-40 Al
+Al-Nb-Ti,TAN7,32.7,11.6,Nb,55.6,exact,1510.0,1510,1510.0,measured,DTA,Dis22,,1636,126.0,30-40 Al
+Al-Nb-Ti,TAN8,32.8,16.8,Nb,50.4,exact,1521.0,1521,1521.0,measured,DTA,Dis22,,1620,99.0,30-40 Al
+Al-Nb-Ti,TAN9,35.8,9.8,Nb,54.4,exact,1495.0,1495,1495.0,measured,DTA,Dis22,,1675,180.0,30-40 Al
+Al-Nb-Ti,TAN10,36.5,12.8,Nb,50.7,exact,1498.0,1498,1498.0,measured,DTA,Dis22,,1672,174.0,30-40 Al
+Al-Nb-Ti,TAN11,37.4,10.4,Nb,52.3,exact,1474.0,1474,1474.0,measured,DTA,Dis22,,1686,212.0,30-40 Al
+Al-Nb-Ti,TAN12,38.1,19.0,Nb,42.9,exact,1472.0,1472,1472.0,measured,DTA,Dis22,,1659,187.0,30-40 Al
+Al-Nb-Ti,TAN15,35.0,15.2,Nb,49.8,exact,1477.0,1477,1477.0,measured,DTA,Dis22,,1650,173.0,30-40 Al
+Al-Nb-Ti,TAN16,34.6,6.5,Nb,58.9,exact,1487.0,1487,1487.0,measured,DTA,Dis22,,1670,183.0,30-40 Al
+Al-Nb-Ti,TAN17,37.0,6.5,Nb,56.5,exact,1482.0,1482,1482.0,measured,DTA,Dis22,,1692,210.0,30-40 Al
+Al-Nb-Ti,Ti-25Al-25Nb,25.0,25.0,Nb,50.0,exact,1414.0,1414,1414.0,nominal,DTA,Das03,value quoted in Dis22,1453,39.0,22-26 Al
+Al-Nb-Ti,Ti-33Al-17Nb,33.0,17.0,Nb,50.0,exact,1515.0,1515,1515.0,nominal,DTA,Das03,value quoted in Dis22,1622,107.0,30-40 Al
+Al-Nb-Ti,Ti-24Al-15Nb,24.0,15.0,Nb,61.0,exact,1403.0,1403,1403.0,nominal,not stated,Mur92,value quoted in Dis22,1450,47.0,22-26 Al
+Al-Nb-Ti,Nb-15Al-40Ti,17.1,43.4,Nb,39.5,range,1333.0,1293,1373.0,measured,domain size after quenching (TEM),Hou94,chapter 1; the summary of chapter 2 gives 1283 K as lower limit,1183,-110.0,"Nb-rich, 11-18 Al"
+Al-Nb-Ti,Nb-15Al-25Ti,17.5,54.3,Nb,28.2,range,1323.0,1273,1373.0,measured,quoted,Ban02,table 3.1 of Ban02 with Yang 1996 as source,1173,-100.0,"Nb-rich, 11-18 Al"
+Al-Nb-Ti,Nb-15Al-10Ti,11.3,78.5,Nb,10.2,range,1223.0,1173,1273.0,measured,domain size after quenching (TEM),Hou94,Al lost in melting: 11.3 instead of 15,905,-268.0,"Nb-rich, 11-18 Al"
+Al-Ta-Ti,no. 23,22.2,28.0,Ta,49.8,exact,1424.0,1424,1424.0,measured,DTA,11Wit,1410 1437; cooling 1411,1408,-16.0,22-26 Al
+Al-Ta-Ti,no. 24,38.0,11.9,Ta,50.1,exact,1793.0,1793,1793.0,measured,DTA,11Wit,,1791,-2.0,30-40 Al
+Al-Ta-Ti,no. 25,24.7,24.3,Ta,51.0,exact,1518.0,1518,1518.0,measured,DTA,11Wit,1515 1518 1522; cooling 1505 1477,1503,-15.0,22-26 Al
+Al-Ta-Ti,no. 26,23.7,21.8,Ta,54.5,exact,1536.0,1536,1536.0,measured,DTA,11Wit,,1472,-64.0,22-26 Al
+Al-Ta-Ti,Ti-33Al-17Ta,33.0,17.0,Ta,50.0,exact,1478.0,1478,1478.0,nominal,DTA,Das03,abstract,1723,245.0,30-40 Al
+Al-Ti-Zr,Ti-25Al-25Zr,25.0,25.0,Zr,50.0,lower bound,1473.0,1473,,nominal,single-phase B2 after quenching from 1473 K,Kah22,quoted there; lower bound,1703,0.0,22-26 Al
