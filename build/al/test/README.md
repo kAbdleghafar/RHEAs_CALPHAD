@@ -188,3 +188,23 @@ Distance of the Laves phase from stability at 1473 K (kJ/mol of atoms, `driving_
 AlNbTiVZr 6.5, unchanged, because nothing was added for Al–V–Zr. No parameter was changed after seeing these numbers.
 
 Tests A and C as cast with version 3: A 17 of 19 and 5 of 7 (single bcc or not), whole phase set 14 and 2, the same as before; C as cast 18 of 22, the same (`kozlik_v3*`, `v3_ascast*`).
+
+## Version 4 (Al–Mo–Ti and Al–Ta–Ti added), not blind
+
+Frozen and committed (0278bdf) before the recalculation; published parameters only (`../almoti_altati/README.md`). Files `v4_*`, `kozlik_v4*`.
+
+| | version 3 | version 4 |
+|---|---|---|
+| D, superalloys: B2 / Al–Zr / whole phase set | 7 of 7 / 4 of 8 / 3 of 7 | 6 of 7 / 4 of 8 / 3 of 7 |
+| C, annealed | 10 of 18 | 10 of 18 |
+| C, as cast | 18 of 22 | **21 of 22** |
+| A, S1 (Al–Ti–Nb–Zr–Ta): single bcc or not / whole | 17 / 14 of 19 | **13 / 13 of 19** |
+| A, S2 (Al–Nb–Zr–Ta): single bcc or not / whole | 5 / 2 of 7 | 5 / 2 of 7 |
+| A, S3 without Al | 16 of 16 | 16 of 16 |
+
+- Better: sigma no longer appears in three as-cast alloys, and sigma (10 %) is gone in AlMo0.5NbTa0.5TiZr0.5 at 1073 K, which now has the three measured phases.
+- Worse: B2 in AlMo0.5NbTa0.5TiZr at 1273 K (bcc is there twice, but not ordered). In S1 small amounts of a second phase are lost.
+- Cause in S1 (`../almoti_altati/bcc_term_kozlik.txt`): bcc is about 1 kJ/mol more stable than before in Ta-rich alloys. The published ternary bcc term belongs to an Al–Ta interaction near zero; ours is −60 kJ/mol
+  (DFT), and the correction for it is exact only at the equimolar composition and near Ti. With the published bcc values S1 has 15, without the ternary bcc term 16 of 19.
+- The term is **not** removed for that reason: the measured ternary Al–Ta–Ti alloys need it (12 of 32 states right with it, 6 without; without it five alloys measured as solid bcc at 1873–2073 K come out as liquid,
+  `../almoti_altati/measured_ta_no_bcc_term.txt`). Ternary measurements decide, not these test alloys.

@@ -45,3 +45,5 @@ calculation does not give at the annealing temperature either; it probably forme
 Weights 3, 3 and 1 instead of 4, 4 and 1 for Ti as the third element (exact at 50 at.% Ti) were tried: the same total on the measured alloys (9 + 10 against 7 + 12), but less agreement with the authors at 1573 K. 4, 4, 1 stays.
 
 **Unchanged:** nine Al binaries (Al–Zr one point at 3 J/mol, as before), B2 in the binaries, 100 random alloys without Al (difference 0), Al–Nb–Ti, Al–Cr–Nb (24 of 26), Al–Cr–Ti (40, 40, 39 and 41 of 44).
+
+Diagnosis after the tests (nothing adopted): without the bcc term of Al–Ta–Ti only 6 of the 32 measured Al–Ta–Ti states are right instead of 12 (`measured_ta_no_bcc_term.txt`), so the term stays.

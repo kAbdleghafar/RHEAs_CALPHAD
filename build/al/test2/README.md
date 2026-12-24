@@ -83,3 +83,26 @@ and above all with Ta the values are 100 to 550 K too low.** E3 cannot be evalua
 3. **A15** in NbMoCrTiAl (27 % at 1273 K) is missing; Al–Mo–Nb has no ternary term.
 
 This test is now used: a later version that corrects these points needs other alloys for a blind score.
+
+# Version 4 (Al–Mo–Ti and Al–Ta–Ti with their ordering terms), **not blind**
+
+Database of commit 0278bdf, frozen before the recalculation; parameters are published values (`../almoti_altati/README.md`), nothing was adjusted to these alloys. Files `v4_*`.
+
+| Ordering temperature, 10 alloys | version 3 | version 4 |
+|---|---|---|
+| mean difference | −233 K | −132 K |
+| mean absolute difference | 250 K | 170 K |
+| within 100 K | 3 | 6 |
+| rank correlation | −0.36 | −0.21 |
+
+| Phases, 30 rows | version 3 | version 4 |
+|---|---|---|
+| one or two bcc phases | 16 of 23 | 15 of 23 |
+| B2 | 5 of 13 | 6 of 13 |
+| Laves | 11 of 21 | 11 of 21 |
+| A15 | 28 of 30 | 28 of 30 |
+| whole phase set | 12 of 30 | 12 of 30 |
+
+- Ta now orders on the Ti side instead of only diluting: TaMoCrTiAl 1130 → 1286 K (measured 1382), 40Ti-20Mo-15Ta-15Cr-10Al 1094 → 1183 K (1238).
+- The (TaMoTi)-rich alloys with 5–8 % Cr stay about 340 K too low, and NbMoTiAl 262 K. The order of the alloys is still not right. The two alloys without a transition (3 and 5 % Al) are now both calculated above 873 K.
+- Phases do not improve: cause 2 (Laves phases with Ta, no Al–Cr–Ta term) is untouched and now the main error at 1073 K.
