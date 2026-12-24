@@ -1,7 +1,7 @@
 """
 Without Al, RHEA10 must give the results of RHEA9. Random alloys of 2 to 9 elements (fixed seed), 900-2700 K; all phases of each file.
 
-    python check_without_al.py RHEA9.tdb RHEA10.tdb SEED N
+    python check_without_al.py RHEA9.tdb RHEA10.tdb SEED N [ELEMENT]      # with ELEMENT: only alloys that contain it, with 30-95 % of it
 """
 import sys
 import warnings
@@ -17,6 +17,11 @@ worst, bad, n = 0.0, 0, 0
 for _ in range(int(sys.argv[4])):
     els = sorted(rng.choice(EL, rng.integers(2, 6), replace=False))
     x = rng.dirichlet(np.ones(len(els)))
+    if len(sys.argv) > 5:                                       # element that is always there
+        els = sorted(set(rng.choice([e for e in EL if e != sys.argv[5]], rng.integers(1, 4), replace=False).tolist()) | {sys.argv[5]})
+        z = rng.uniform(.3, .95)
+        r = iter(rng.dirichlet(np.ones(len(els) - 1)) * (1 - z))
+        x = np.array([z if e == sys.argv[5] else next(r) for e in els])
     x = np.clip(x, .02, 1) / np.clip(x, .02, 1).sum()
     T = float(rng.integers(9, 28) * 100)
     cond = {**{v.X(e): q for e, q in zip(els[1:], x[1:])}, v.T: T, v.P: 101325, v.N: 1}

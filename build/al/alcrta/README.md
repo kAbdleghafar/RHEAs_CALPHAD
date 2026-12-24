@@ -27,4 +27,4 @@ much more negative. The two numbers are not directly comparable: the assessed Cr
 Energy of the half-filled phase at 0 K, kJ/mol of atoms: DFT C15 −17.1, assessment C14 −26.4.
 
 C14 cells (`../dft/make_laves_c14.py`, comparison only): Al2Ta −19.1 kJ/mol of atoms (assessment −16 at 0 K); L from the cell with Al on 2a −91 kJ/mol of formula. The sign and the strong preference of Al for a part of the
-small sites agree with the assessment (−202 kJ/mol); the cell with Al on 6h is in `../dft/laves_al.csv` once it has finished.
+small sites agree with the assessment (−202 kJ/mol); the cell with Al on 6h gives only −30 kJ/mol.

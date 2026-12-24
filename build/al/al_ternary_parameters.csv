@@ -441,3 +441,89 @@ SIGMA_D8B,TA:CR:AL,G,0,1800000.0+16.0*GHSERAL+4.0*GHSERCR+10.0*GHSERTA,1,24Xia,a
 SIGMA_D8B,TA:CR:CR,G,0,20.0*GHSERCR+10.0*GHSERTA,1,24Xia,adopted,
 SIGMA_D8B,TA:CR:TA,G,0,1800000.0+4.0*GHSERCR+26.0*GHSERTA,1,24Xia,adopted,
 SIGMA_D8B,TA:TA:CR,G,0,1800000.0+16.0*GHSERCR+14.0*GHSERTA,1,24Xia,adopted,
+AL3M_D022,"AL:AL,ZR",L,0,-45851.0,1,26Ye,adopted,
+AL3M_D022,"AL:NB,ZR",L,0,-248476.0+123.91*T,1,26Ye,adopted,
+AL3M_D022,AL:ZR,G,0,-170244.1373+3.0*GHSERAL+1.0*GHSERZR+31.9177*T,1,26Ye + this work,adopted,shifted with Al-Zr
+AL3M_D022,NB:ZR,G,0,199022.892+3.0*GHSERNB+1.0*GHSERZR,1,26Ye,adopted,
+AL3M_D023,AL:NB,G,0,-152144.432+3.0*GHSERAL+1.0*GHSERNB+140.0*T,1,26Ye,adopted,
+AL3M_D023,"AL:NB,ZR",L,0,-190320.2-195.3326*T+31.152*T*log(T),1,26Ye + this work,adopted,2*(difference of the endmembers) added
+ALM3_A15,"AL,ZR:NB",L,0,-148140.0+40.0*T,1,26Ye,adopted,
+ALM3_A15,"AL:NB,ZR",L,0,-110480.0,1,26Ye,adopted,
+ALM3_A15,AL:ZR,G,0,-12329.8771+1.0*GHSERAL+3.0*GHSERZR+16.008*T,1,26Ye + this work,adopted,shifted with Al-Zr
+ALM3_A15,NB:ZR,G,0,160704.7009+1.0*GHSERNB+3.0*GHSERZR,1,26Ye,adopted,
+ALM3_A15,ZR:AL,G,0,-72782.6344+3.0*GHSERAL+1.0*GHSERZR+16.9177*T,1,26Ye + this work,adopted,shifted with Al-Zr
+ALM3_A15,ZR:NB,G,0,38891.5114+3.0*GHSERNB+1.0*GHSERZR,1,26Ye,adopted,
+ALM3_A15,ZR:ZR,G,0,221651.2409+4.0*GHSERZR,1,26Ye,adopted,
+ALM_B33,AL:NB,G,0,-41322.671+1.0*GHSERAL+1.0*GHSERNB,1,26Ye,adopted,
+ALM_B33,"AL:NB,ZR",L,0,-43490.0+28.6*T,1,26Ye,adopted,
+BCC_A2,"AL,NB,ZR:VA",L,0,10287.0,1,26Ye,adopted,
+BCC_A2,"AL,NB,ZR:VA",L,1,83715.7+57.9*T,1,26Ye,adopted,
+BCC_A2,"AL,NB,ZR:VA",L,2,114124.1-101.7*T,1,26Ye,adopted,
+C14_LAVES,"AL,NB:ZR",L,0,-87977.2945-203.0584*T+26.502*T*log(T),1,26Ye + this work,adopted,2*(difference of the endmembers) added
+C14_LAVES,"AL:NB,ZR",L,0,-219952.3808+28.569*T+26.502*T*log(T),1,26Ye + this work,adopted,2*(difference of the endmembers) added
+LIQUID,"AL,NB,ZR",L,0,-122860.0+12.7*T,1,26Ye,adopted,
+LIQUID,"AL,NB,ZR",L,1,64940.0-8.3*T,1,26Ye,adopted,
+LIQUID,"AL,NB,ZR",L,2,-146080.0+25.6*T,1,26Ye,adopted,
+SIGMA_D8B,"AL,ZR:NB:NB",L,0,-1005150.0,1,26Ye,adopted,
+SIGMA_D8B,"AL:NB:NB,ZR",L,0,-1845675.0+555.0*T,1,26Ye,adopted,
+SIGMA_D8B,AL:NB:ZR,G,0,-471251.1063+10.0*GHSERAL+4.0*GHSERNB+16.0*GHSERZR+38.9791*T,1,26Ye + this work,adopted,shifted with Al-Zr
+SIGMA_D8B,AL:ZR:AL,G,0,-620128.8783+26.0*GHSERAL+4.0*GHSERZR+78.1973*T,1,26Ye + this work,adopted,shifted with Al-Zr
+SIGMA_D8B,AL:ZR:NB,G,0,-1298546.5756+10.0*GHSERAL+16.0*GHSERNB+4.0*GHSERZR+631.0092*T,1,26Ye + this work,adopted,shifted with Al-Zr
+SIGMA_D8B,AL:ZR:ZR,G,0,-441749.8215+10.0*GHSERAL+20.0*GHSERZR+86.7*T,1,26Ye + this work,adopted,shifted with Al-Zr
+SIGMA_D8B,NB:NB:ZR,G,0,795019.4148+14.0*GHSERNB+16.0*GHSERZR,1,26Ye,adopted,
+SIGMA_D8B,NB:ZR:AL,G,0,-825319.4297+16.0*GHSERAL+10.0*GHSERNB+4.0*GHSERZR+48.1214*T,1,26Ye + this work,adopted,shifted with Al-Zr
+SIGMA_D8B,NB:ZR:NB,G,0,50188.0048+26.0*GHSERNB+4.0*GHSERZR,1,26Ye,adopted,
+SIGMA_D8B,NB:ZR:ZR,G,0,967020.1266+10.0*GHSERNB+20.0*GHSERZR,1,26Ye,adopted,
+SIGMA_D8B,ZR:NB:AL,G,0,-477073.1749+16.0*GHSERAL+4.0*GHSERNB+10.0*GHSERZR+85.3683*T,1,26Ye + this work,adopted,shifted with Al-Zr
+SIGMA_D8B,ZR:NB:NB,G,0,653023.0746+20.0*GHSERNB+10.0*GHSERZR,1,26Ye,adopted,
+SIGMA_D8B,ZR:NB:ZR,G,0,1572183.4056+4.0*GHSERNB+26.0*GHSERZR,1,26Ye,adopted,
+SIGMA_D8B,ZR:ZR:AL,G,0,-265883.8925+16.0*GHSERAL+14.0*GHSERZR+11.9254*T,1,26Ye + this work,adopted,shifted with Al-Zr
+SIGMA_D8B,ZR:ZR:NB,G,0,781678.3815+16.0*GHSERNB+14.0*GHSERZR,1,26Ye,adopted,
+SIGMA_D8B,ZR:ZR:ZR,G,0,1832221.8735+30.0*GHSERZR,1,26Ye,adopted,
+TAU1,NB:ZR:AL,G,0,-495296.9026+7.0*GHSERAL+4.0*GHSERNB+2.0*GHSERZR+120.2921*T,1,26Ye + this work,adopted,shifted with Al-Zr
+TAU1,"ZR:NB,ZR:AL",L,0,-117462.0-12.0*T,1,26Ye,adopted,
+TAU1,ZR:NB:AL,G,0,-713001.3227+7.0*GHSERAL+2.0*GHSERNB+4.0*GHSERZR+125.6864*T,1,26Ye + this work,adopted,shifted with Al-Zr
+AL2M3,AL:TI,G,0,-100000.0+2.0*GHSERAL+3.0*GHSERTI+25.0*T,1,20Wan,adopted,
+AL2M3,"AL:TI,ZR",L,0,-229914.3-183.3794*T+44.0*T*log(T),1,20Wan + this work,adopted,2*(difference of the endmembers) added
+AL2TI,"AL:TI,ZR",L,0,-25000.0,1,20Wan,adopted,
+AL2TI,AL:ZR,G,0,-137324.0+2.0*GHSERAL+1.0*GHSERZR+20.7077*T,1,20Wan + this work,adopted,shifted with Al-Zr
+AL2TI,TI:ZR,G,0,10000.0+2.0*GHSERTI+1.0*GHSERZR,1,20Wan,adopted,
+AL3M4,AL:TI,G,0,-232400.0+3.0*GHSERAL+4.0*GHSERTI+70.0*T,1,20Wan,adopted,
+AL3M4,"AL:TI,ZR",L,0,-118089.1-380.2813*T+61.6*T*log(T),1,20Wan + this work,adopted,2*(difference of the endmembers) added
+AL3M_D022,"AL:TI,ZR",L,0,-50631.5254+13.5904*T,1,20Wan + this work,adopted,2*(difference of the endmembers) added
+AL3M_D022,TI:ZR,G,0,13122.0+3.0*GHSERTI+1.0*GHSERZR,1,20Wan,adopted,
+AL3M_D023,AL:TI,G,0,-141280.0+3.0*GHSERAL+1.0*GHSERTI+36.4*T,1,20Wan,adopted,
+AL3M_D023,"AL:TI,ZR",L,0,13400.6-233.7327*T+31.152*T*log(T),1,20Wan + this work,adopted,2*(difference of the endmembers) added
+AL3TI_LT,AL:ZR,G,0,-171244.1373+3.0*GHSERAL+1.0*GHSERZR+31.9177*T,1,20Wan + this work,adopted,D0_22 form - 1000 J (the published difference)
+AL3TI_LT,TI:ZR,G,0,10000.0+3.0*GHSERTI+1.0*GHSERZR,1,20Wan,adopted,
+AL3ZR5_D8M,AL:TI,G,0,-201360.0+3.0*GHSERAL+5.0*GHSERTI+34.64*T,1,20Wan,adopted,
+AL5TI2,"AL:TI,ZR",L,0,-14730.0-20.0*T,1,20Wan,adopted,
+AL5TI2,AL:ZR,G,0,-325071.6+5.0*GHSERAL+2.0*GHSERZR+54.7252*T,1,20Wan + this work,adopted,shifted with Al-Zr
+AL5TI2,TI:ZR,G,0,10000.0+5.0*GHSERTI+2.0*GHSERZR,1,20Wan,adopted,
+ALTI3_D019,"AL:AL,TI,ZR",L,0,-100000.0,1,20Wan,adopted,
+ALTI3_D019,"AL:TI,ZR",L,0,-11800.0-15.0*T,1,20Wan,adopted,
+ALTI3_D019,AL:ZR,G,0,-120029.7+1.0*GHSERAL+3.0*GHSERZR+26.5108*T,1,20Wan + this work,adopted,shifted with Al-Zr
+ALTI3_D019,TI:ZR,G,0,12000.0+1.0*GHSERTI+3.0*GHSERZR+5.0*T,1,20Wan,adopted,
+ALTI3_D019,ZR:AL,G,0,-161565.9+3.0*GHSERAL+1.0*GHSERZR+23.7129*T,1,20Wan + this work,adopted,shifted with Al-Zr
+ALTI3_D019,ZR:TI,G,0,12000.0+3.0*GHSERTI+1.0*GHSERZR+5.0*T,1,20Wan,adopted,
+ALTI3_D019,ZR:ZR,G,0,100.0+4.0*GHSERZR,1,20Wan,adopted,
+ALTI_L10,"AL,TI,ZR:AL",L,0,-200000.0,1,20Wan,adopted,
+ALTI_L10,"AL:AL,TI,ZR",L,0,-200000.0,1,20Wan,adopted,
+ALTI_L10,AL:ZR,G,0,-96466.6+1.0*GHSERAL+1.0*GHSERZR+17.3402*T,1,20Wan + this work,adopted,shifted with Al-Zr
+ALTI_L10,TI:ZR,G,0,11578.0+1.0*GHSERTI+1.0*GHSERZR,1,20Wan,adopted,
+ALTI_L10,ZR:AL,G,0,-96466.6+1.0*GHSERAL+1.0*GHSERZR+17.3402*T,1,20Wan + this work,adopted,shifted with Al-Zr
+ALTI_L10,ZR:TI,G,0,11578.0+1.0*GHSERTI+1.0*GHSERZR,1,20Wan,adopted,
+ALTI_L10,ZR:ZR,G,0,7473.0+2.0*GHSERZR,1,20Wan,adopted,
+ALZR2_B82,AL:TI,G,0,-74100.0+1.0*GHSERAL+2.0*GHSERTI+6.0*T,1,20Wan,adopted,
+ALZR2_B82,"AL:TI,ZR",L,0,76851.4-257.0277*T+26.4*T*log(T),1,20Wan + this work,adopted,2*(difference of the endmembers) added
+ALZR3_L12,AL:TI,G,0,-102496.0+1.0*GHSERAL+3.0*GHSERTI+32.0*T,1,20Wan,adopted,
+BCC_A2,"AL,TI,ZR:VA",L,0,29100.0+0.0021*T,1,20Wan + this work,adopted,4 or 1*(difference of the binary L0) added; +27100 fitted to 22Kah
+BCC_A2,"AL,TI,ZR:VA",L,1,30100.0+0.0005*T,1,20Wan + this work,adopted,4 or 1*(difference of the binary L0) added; +27100 fitted to 22Kah
+BCC_A2,"AL,TI,ZR:VA",L,2,39100.0+0.0021*T,1,20Wan + this work,adopted,4 or 1*(difference of the binary L0) added; +27100 fitted to 22Kah
+C14_LAVES,"AL,TI:ZR",L,0,-143800,1,20Wan + this work,adopted,"fitted to 22Kah in place of -242340+129*T of 20Wan, whose slope belongs to bcc + Zr5Al3"
+HCP_A3,"AL,TI,ZR:VA",L,0,6489.24+44.0772*T,1,20Wan + this work,adopted,4 or 1*(difference of the binary L0) added
+HCP_A3,"AL,TI,ZR:VA",L,1,128477.31-123.9807*T,1,20Wan + this work,adopted,4 or 1*(difference of the binary L0) added
+HCP_A3,"AL,TI,ZR:VA",L,2,46489.24+44.0772*T,1,20Wan + this work,adopted,4 or 1*(difference of the binary L0) added
+LIQUID,"AL,TI,ZR",L,0,-12000.0+0.6981*T,1,20Wan + this work,adopted,4 or 1*(difference of the binary L0) added
+LIQUID,"AL,TI,ZR",L,1,-18000.0+0.1745*T,1,20Wan + this work,adopted,4 or 1*(difference of the binary L0) added
+LIQUID,"AL,TI,ZR",L,2,-12000.0+0.6981*T,1,20Wan + this work,adopted,4 or 1*(difference of the binary L0) added
