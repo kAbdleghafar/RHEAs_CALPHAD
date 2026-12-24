@@ -8,7 +8,8 @@ RHEA9-SGTE.tdb is read as it is; nothing in it is changed, parameters are only a
   * endmembers that no binary describes are estimated: Laves phases by the convention of build_rhea9.py; sigma with several metals from the binaries and Al-Nb-Ti;
     other merged compounds +EST_IM J per mole of atoms above the pure elements in their reference states;
   * B2 ordering of bcc (phase B2_BCC with the disordered part A2_BCC, a copy of BCC_A2), from B2_CSV. Use B2_BCC in place of BCC_A2 when ordering is wanted.
-Ternary parameters of Al-Nb-Ti (Witusiewicz et al. 2009, Appendix A) Al-Cr-Nb (He and Stein 2010, alcrnb/README.md) and Al-Cr-Ti (Witusiewicz et al. 2015, alcrti/README.md) from TERNARY_CSV; no other ternary with Al.
+Ternary parameters of Al-Nb-Ti (Witusiewicz et al. 2009, Appendix A) Al-Cr-Nb (He and Stein 2010, alcrnb/README.md), Al-Cr-Ti (Witusiewicz et al. 2015, alcrti/README.md),
+Al-Mo-Ti and Al-Ta-Ti (Witusiewicz et al. 2018 and 2011, almoti_altati/README.md) from TERNARY_CSV; no other ternary with Al.
 """
 import csv
 import datetime
@@ -34,7 +35,10 @@ AL3M5_CSV = os.path.join(HERE, "dft", "al3m5.csv")
 SHARED = {"LIQUID", "BCC_A2", "FCC_A1", "HCP_A3"}
 SKIP = {"A2_BCC", "B2_BCC"}
 # Parameters changed against the source dataset (build/al/README.md, "Al-Ta"): (dataset, phase, constituents, order): new expression
-CHANGED = {("AlTa-10Wit", "BCC_A2", "AL,TA:VA", 0): -60000 + 26 * v.T}
+# bcc: DFT; hcp (metastable): the value of the ternary assessment Al-Ta-Ti of the same authors (almoti_altati/README.md)
+CHANGED = {("AlTa-10Wit", "BCC_A2", "AL,TA:VA", 0): -60000 + 26 * v.T, ("AlTa-10Wit", "HCP_A3", "AL,TA:VA", 0): -111000 + 36.6 * v.T}
+# ternary phases: site ratio
+TERNARY_PHASES = {"TAU_L12": (0.25, 0.08, 0.67), "AL6MOTI3": (3.0, 1.0, 6.0), "ALTATI2_O": (0.75, 0.25), "TI3TAAL2_B82": (3.0, 1.0, 2.0)}
 # new name: site ratio, source phases. A source phase may have its sublattices in another order and be written for another number of atoms.
 MERGE = {
     "AL3M_D022": ((3, 1), ["AL3NB_D022", "AL3TI_D022", "AL3TA_D022", "AL3M_D022", "AL3HF_D022"]),
@@ -191,13 +195,13 @@ def main(base_path, sgte, out):
         source[k] = src_name
         return 1
 
-    fun = {n: symengine.Symbol(n) for n in ("GHSERAL", "GHSERNB", "GHSERTI", "GBCCTI", "GHCPAL", "GHSERCR", "GHSERTA", "GHSERV", "GFCCTI")}
+    fun = {n: symengine.Symbol(n) for n in ("GHSERAL", "GHSERNB", "GHSERTI", "GBCCTI", "GHCPAL", "GHSERCR", "GHSERTA", "GHSERV", "GFCCTI", "GHSERMO")}
     fun["GHCPCR"], fun["GFCCCR"] = fun["GHSERCR"] + 4438, fun["GHSERCR"] + 7284 + 0.163 * v.T
     fun["GHCPNB"] = 10000 + 2.4 * v.T + fun["GHSERNB"]
-    q = Phase()                                           # ternary phase of Al-Cr-Ti near Al67Cr8Ti25
-    q.name, q.sublattices, q.model_hints = "TAU_L12", (0.25, 0.08, 0.67), {}
-    q.constituents = tuple(frozenset({sp["AL"], sp["CR"], sp["TI"]}) for _ in range(3))
-    db.phases[q.name] = q
+    for p, sites in TERNARY_PHASES.items():
+        q = Phase()
+        q.name, q.sublattices, q.model_hints, q.constituents = p, sites, {}, tuple(frozenset() for _ in sites)
+        db.phases[p] = q
     n_tern = 0
     for row in csv.DictReader(open(TERNARY_CSV)):
         if row["status"] != "adopted" or os.environ.get("RHEA10_NO_TERNARY"):
@@ -273,12 +277,12 @@ def main(base_path, sgte, out):
             ph.constituents = tuple(frozenset(sp[e] for e in els) for _ in ph.constituents)
             n_est[p] = sum(add(p, ((i,), (j,)), 3 * ghser(i) + 15000 if i == j else 2 * ghser(i) + ghser(j) + EST_CROSS, "estimate (convention)")
                            for i in els for j in els)
-    for p in list(MERGE) + ["SIGMA_D8B"]:                 # other merged compounds
+    for p in list(MERGE) + ["SIGMA_D8B", "AL2TI", "AL3TI_LT", "AL5TI2", "AL5TI3", "ALTI3_D019", "ALTI_L10", *TERNARY_PHASES]:      # other compounds of several systems
         if "LAVES" in p:
             continue
         ph = db.phases[p]
         combos = itertools.product(*[sorted(s.name for s in c) for c in ph.constituents])
-        n_est[p] = sum(add(p, tuple((e,) for e in c), sum(int(s) * ghser(e) for s, e in zip(ph.sublattices, c)) + EST_IM * int(sum(ph.sublattices)), "estimate (compound)")
+        n_est[p] = sum(add(p, tuple((e,) for e in c), sum((int(s) if s == int(s) else s) * ghser(e) for s, e in zip(ph.sublattices, c)) + EST_IM * round(sum(ph.sublattices)), "estimate (compound)")
                        for c in combos)
 
     # Al3M5, D8_8: (Al)3(M)2(M)3 with M = Hf, Nb, Ta, Ti, Zr, from DFT (dft/al3m5.csv). The difference between the assessed and the DFT energy of Al3Zr5 (D8_m) and the
@@ -341,14 +345,16 @@ def main(base_path, sgte, out):
            "$  Licence: CC BY 4.0 (as the source). Cite Hallstedt (2025) and every binary",
            "$  assessment listed below and in the header of RHEA9-SGTE.tdb.", "$", "$  All parameters of RHEA9-SGTE are kept unchanged. Added:"]
     hdr += [f"$    {s:6s} {n:12s} {r}" for s, (n, r) in refs.items()]
-    hdr += ["$  Changed against the dataset (this work, build/al/README.md): L0(BCC_A2,AL,TA:VA) = -60000+26*T, was -578.9 (DFT)"]
+    hdr += ["$  Changed against the dataset (this work, build/al/README.md): L0(BCC_A2,AL,TA:VA) = -60000+26*T, was -578.9 (DFT);","$    L0(HCP_A3,AL,TA:VA) = -111000+36.6*T, was -578.9 (metastable; Al-Ta-Ti of the same authors)"]
     hdr += ["$  Merged compounds (new name = source phases):"] + [f"$    {n} = {', '.join(o)}" for n, (_, o) in MERGE.items()]
     hdr += [f"$  Estimated endmembers: {', '.join(f'{p} {n}' for p, n in n_est.items() if n)}",
             f"$    Laves: 3*GHSER_i+15000 and 2*GHSER_i+GHSER_j+{EST_CROSS}; others: +{EST_IM:.0f} J per mole of atoms",
             f"$  AL3M5_D88 (Al3Zr5 with Hf, Nb, Ta, Ti): {n_m5} endmembers from DFT (build/al/dft/al3m5.csv, this work)",
             f"$  Pure-Al endmember of ALM3_A15 from {A15_REFERENCE}; difference moved into L0(AL:AL,M) for {'; '.join(a15)}",
-            f"$  B2 ordering parameters: {n_b2} (build/al/b2_parameters.csv)", f"$  Parameters of Al-Nb-Ti, Al-Cr-Nb and Al-Cr-Ti: {n_tern} (V.T. Witusiewicz et al., J. Alloys Compd. 472 (2009) 133-161;",
+            f"$  B2 ordering parameters: {n_b2} (build/al/b2_parameters.csv)", f"$  Parameters of Al-Nb-Ti, Al-Cr-Nb, Al-Cr-Ti, Al-Mo-Ti and Al-Ta-Ti: {n_tern} (V.T. Witusiewicz et al., J. Alloys Compd. 472 (2009) 133-161;",
             "$    Al-Cr-Ti: V.T. Witusiewicz et al., J. Alloys Compd. 644 (2015) 939-958, adapted to this Cr-Ti;", "$    C. He, F. Stein, Int. J. Mat. Res. 101 (2010) 1369-1375, bcc and liquid adapted to this Al-Cr;",
+            "$    Al-Mo-Ti: V.T. Witusiewicz et al., J. Alloys Compd. 749 (2018) 1071-1091, adapted to this Al-Mo and Mo-Ti;",
+            "$    Al-Ta-Ti: V.T. Witusiewicz et al., Intermetallics 19 (2011) 234-259, adapted to this Al-Ta;",
             "$    build/al/al_ternary_parameters.csv). All other ternaries with Al: Muggianu extrapolation only", "$ " + "=" * 70]
     open(out, "w").write("\n".join(hdr) + "\n" + body)
     with open(os.path.splitext(out)[0] + "_provenance.csv", "w") as f:

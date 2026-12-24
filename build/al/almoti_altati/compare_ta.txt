@@ -1,0 +1,27 @@
+  Al 5 Ta 90 Ti 5: RHEA10 {'BCC_A2': 1.0} authors {'SIGMA_D8B': 0.23, 'BCC_A2': 0.77}
+  Al 15 Ta 60 Ti 25: RHEA10 {'BCC_A2': 0.98} authors {'SIGMA_D8B': 0.21, 'BCC_A2': 0.79}
+  Al 15 Ta 10 Ti 75: RHEA10 {'BCC_A2': 0.84, 'ALTI3_D019': 0.16} authors {'BCC_A2': 0.98}
+  Al 25 Ta 60 Ti 15: RHEA10 {'SIGMA_D8B': 0.93, 'BCC_A2': 0.07} authors {'SIGMA_D8B': 1.0}
+  Al 25 Ta 30 Ti 45: RHEA10 {'SIGMA_D8B': 0.32, 'BCC_A2': 0.49, 'ALTI3_D019': 0.19} authors {'SIGMA_D8B': 0.32, 'BCC_A2': 0.66}
+  Al 25 Ta 10 Ti 65: RHEA10 {'ALTI3_D019': 1.0} authors {'BCC_A2': 0.04, 'ALTI3_D019': 0.96}
+1173 K, all: same phases in 38 of 44 compositions; phase amounts agree by 96 % on average
+1173 K, Al <= 45, Ti >= 25: same phases in 21 of 25 compositions; phase amounts agree by 97 % on average
+  Al 5 Ta 90 Ti 5: RHEA10 {'BCC_A2': 1.0} authors {'SIGMA_D8B': 0.19, 'BCC_A2': 0.81}
+  Al 15 Ta 60 Ti 25: RHEA10 {'BCC_A2': 1.0} authors {'BCC_A2': 0.98, 'SIGMA_D8B': 0.02}
+  Al 35 Ta 20 Ti 45: RHEA10 {'HCP_A3': 0.42, 'SIGMA_D8B': 0.58} authors {'HCP_A3': 0.13, 'SIGMA_D8B': 0.09, 'BCC_A2': 0.78}
+  Al 35 Ta 10 Ti 55: RHEA10 {'HCP_A3': 1.0} authors {'BCC_A2': 0.34, 'HCP_A3': 0.66}
+1373 K, all: same phases in 40 of 44 compositions; phase amounts agree by 93 % on average
+1373 K, Al <= 45, Ti >= 25: same phases in 22 of 25 compositions; phase amounts agree by 93 % on average
+  Al 5 Ta 90 Ti 5: RHEA10 {'BCC_A2': 1.0} authors {'BCC_A2': 0.88, 'SIGMA_D8B': 0.12}
+  Al 15 Ta 70 Ti 15: RHEA10 {'BCC_A2': 1.0} authors {'SIGMA_D8B': 0.25, 'BCC_A2': 0.75}
+1573 K, all: same phases in 42 of 44 compositions; phase amounts agree by 97 % on average
+1573 K, Al <= 45, Ti >= 25: same phases in 25 of 25 compositions; phase amounts agree by 98 % on average
+  Al 15 Ta 70 Ti 15: RHEA10 {'BCC_A2': 1.0} authors {'BCC_A2': 0.92, 'SIGMA_D8B': 0.08}
+  Al 25 Ta 70 Ti 5: RHEA10 {'SIGMA_D8B': 0.9, 'BCC_A2': 0.1} authors {'SIGMA_D8B': 1.0}
+  Al 35 Ta 40 Ti 25: RHEA10 {'BCC_A2': 1.0} authors {'AL38TA48': 0.04, 'BCC_A2': 0.96}
+  Al 45 Ta 40 Ti 15: RHEA10 {'BCC_A2': 0.53, 'SIGMA_D8B': 0.47} authors {'LIQUID': 0.06, 'BCC_A2': 0.39, 'SIGMA_D8B': 0.55}
+  Al 45 Ta 30 Ti 25: RHEA10 {'BCC_A2': 1.0} authors {'BCC_A2': 0.88, 'LIQUID': 0.07, 'SIGMA_D8B': 0.05}
+  Al 55 Ta 40 Ti 5: RHEA10 {'AL69TA39': 0.68, 'SIGMA_D8B': 0.32} authors {'AL69TA39': 0.71, 'AL38TA48': 0.29}
+  Al 55 Ta 30 Ti 15: RHEA10 {'LIQUID': 0.7, 'BCC_A2': 0.12, 'SIGMA_D8B': 0.17} authors {'LIQUID': 0.79, 'SIGMA_D8B': 0.21}
+1773 K, all: same phases in 37 of 44 compositions; phase amounts agree by 96 % on average
+1773 K, Al <= 45, Ti >= 25: same phases in 23 of 25 compositions; phase amounts agree by 98 % on average

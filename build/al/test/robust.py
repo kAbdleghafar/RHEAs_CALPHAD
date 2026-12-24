@@ -63,4 +63,4 @@ def robust_eq(db, x, T, bcc="B2_BCC", pdens=PDENS):
             o = float(max(abs(Y[k][:c] - Y[k][c:2 * c]))) if p == "B2_BCC" else 0.
             out.append((str(p), float(N[k]), {e: round(100 * float(X[k][names.index(e.upper())]), 2) for e in x}, round(o, 3)))
     gs = sorted(q[0] for q in runs)
-    return out, dict(G=round(g, 1), runs=len(runs), at_minimum=sum(q < g + 2 for q in gs), worst=round(max(q for q in gs if np.isfinite(q)) - g, 1), added=core[n0:])
+    return out, dict(G=round(g, 1), runs=len(runs), mu=mu, at_minimum=sum(q < g + 2 for q in gs), worst=round(max(q for q in gs if np.isfinite(q)) - g, 1), added=core[n0:])

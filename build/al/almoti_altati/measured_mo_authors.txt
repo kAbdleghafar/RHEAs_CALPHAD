@@ -1,0 +1,22 @@
+MO  1 Al44.5 Mo2.0 1673 K  measured g+a+b  |     b71+a29 [g 431]
+MO  2 Al46.3 Mo2.1 1673 K  measured g+a+b  |     a77+b23 [g 465]
+MO  3 Al47.9 Mo1.9 1673 K  measured g+a+b  |     a100 [g 397, b 99]
+MO  4 Al50.3 Mo1.8 1673 K  measured g+a+b  |     a100 [g 94, b 256]
+MO  5 Al50.1 Mo2.9 1673 K  measured g+a+b  |     a100 [g 218, b 157]
+MO  6 Al50.7 Mo6.6 1623 K  measured g+a+b  |     a100 [g 390, b 177]
+MO  7 Al49.7 Mo14.2 1673 K  measured g+a+b  |     b75+a25 [g 474]
+MO  8 Al60.1 Mo2.8 1623 K  measured g      | ok  g100
+MO  9 Al60.1 Mo6.4 1623 K  measured g      | ok  g100
+MO 10 Al60.0 Mo8.5 1623 K  measured g+e+b  |     m74+e14+a12 [g 148, b 206]
+MO 11 Al67.1 Mo1.9 1623 K  measured z      | ok  z100
+MO 12 Al67.3 Mo6.5 1623 K  measured g+e    | ok  e70+g30
+MO 13 Al67.2 Mo11.3 1623 K  measured e      | ok  e100
+MO 14 Al60.3 Mo11.3 1623 K  measured g+e+b  |     e52+a48 [g 152, b 193]
+MO 15 Al53.7 Mo10.4 1623 K  measured g+b    |     a93+m7 [g 162, b 210]
+MO 16 Al22.8 Mo26.9 1923 K  measured b      | ok  b100
+MO 16 Al22.8 Mo26.9 1073 K  measured b      |     b91+d9
+MO 17 Al36.7 Mo13.5 1823 K  measured b      | ok  b100
+MO 17 Al36.7 Mo13.5 1073 K  measured b+g    | ok  b93+g7
+MO 18 Al37.3 Mo35.1 1923 K  measured b      | ok  b100
+MO 18 Al37.3 Mo35.1 1073 K  measured s+b+d  |     s96+d4 [b 1092]
+MO: same phases in 9 of 21 (src.tdb)

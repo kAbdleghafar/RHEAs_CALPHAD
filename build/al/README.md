@@ -35,9 +35,10 @@ binary phase diagram hardly tests this number, but it matters in alloys that con
 
 | system | paper | status |
 |---|---|---|
-| Al–Cr–Ti | V.T. Witusiewicz et al., J. Alloys Compd. 644 (2015) 939, doi:10.1016/j.jallcom.2015.04.231 | paper read; the parameters are only in its supplementary file, not yet available |
+| Al–Cr–Ti | V.T. Witusiewicz et al., J. Alloys Compd. 644 (2015) 939, doi:10.1016/j.jallcom.2015.04.231 | parameters from its supplementary file; used from version 3 on (`alcrti/`) |
 | Al–Nb–Ti | V.T. Witusiewicz et al., J. Alloys Compd. 472 (2009) 133 (part IV of the series Al–B–Nb–Ti) | parameters printed in Appendix A; used |
-| Al–Ta–Ti | V.T. Witusiewicz et al., Intermetallics 19 (2011) 234, doi:10.1016/j.intermet.2010.10.002 | paper read; the parameters are only in its supplementary file |
+| Al–Ta–Ti | V.T. Witusiewicz et al., Intermetallics 19 (2011) 234, doi:10.1016/j.intermet.2010.10.002 | parameters from its supplementary file; used from version 4 on (`almoti_altati/`) |
+| Al–Mo–Ti | V.T. Witusiewicz et al., J. Alloys Compd. 749 (2018) 1071, doi:10.1016/j.jallcom.2018.03.283 | parameters from its supplementary file; used from version 4 on (`almoti_altati/`) |
 
 From the Al–Cr–Ti paper:
 
@@ -124,7 +125,7 @@ Enthalpies of formation, kJ/mol of atoms (DFT: `dft/compounds.csv`, `dft/sqs.csv
   smaller Nb–Ti interaction (bcc 8.9 against 13.0 kJ/mol, liquid 3.0 against 7.4); RHEA9 is not changed for this.
 - `check_alnbti.py`: four-phase points of the paper. L + A15 = bcc + sigma: phase compositions within 0.6 at.%; the points at 40-55 at.% Al suffer from the missing Nb in gamma, as expected.
 - **B2** (`b2_parameters.csv`): Al–Ti, Al–Nb (with the Al–Nb–Ti terms) and Al–Cr from the same authors. Al–Hf and Al–Zr from DFT were tried and **rejected**: in Al–Zr the ordered phase replaces measured
-  compounds (`check_b2.py`), because the bcc phase of the assessments already has the DFT energy of B2. V, Mo, Ta, W: B2 is not favoured in DFT, no parameter. So B2 can only be predicted for alloys in which Al–Ti, Al–Nb or Al–Cr order. **This was too narrow: see `test2/README.md` (B2 of the type Ti(Al,Mo)).**
+  compounds (`check_b2.py`), because the bcc phase of the assessments already has the DFT energy of B2. V, Mo, Ta, W: B2 is not favoured in DFT, no parameter. So B2 can only be predicted for alloys in which Al–Ti, Al–Nb or Al–Cr order. **This was too narrow: see `test2/README.md` (B2 of the type Ti(Al,Mo)). Terms with Mo and Ta: `almoti_altati/`.**
 - `check_binaries10.py` (216 points for each pair, 700-2300 K): same phases as the source datasets except one point of Al–Zr at a liquidus (3 J/mol); Gibbs energies within 58 J/mol
   (`check_binaries10.csv`).
 - `check_without_al.py`: 130 random alloys without Al give exactly the RHEA9 results.

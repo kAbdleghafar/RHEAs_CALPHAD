@@ -1,0 +1,33 @@
+TA  1 Al64.8 Ta32.4 1773 K  measured e+k    | ok  k81+e19
+TA  2 Al59.2 Ta36.4 1773 K  measured k+s    | ok  k95+s5
+TA  3 Al63.8 Ta25.7 1713 K  measured g+e+k  | ok  k42+e37+g20
+TA  5 Al38.3 Ta45.7 1773 K  measured b+s    | ok  s63+b37
+TA  7 Al50.3 Ta29.6 1833 K  measured a+s    |     L63+b37 [s 1012, a 627]
+TA  8 Al48.6 Ta30.0 1833 K  measured a+b+s  |     L50+b50 [s 1073, a 617]
+TA  9 Al58.9 Ta18.7 1713 K  measured g+k    |     g100 [k 655]
+TA 10 Al57.2 Ta19.1 1713 K  measured a+g+s  |     g100 [s 1946, a 81]
+TA 11 Al68.1 Ta3.4 1663 K  measured g      |     z100 [g 359]
+TA 12 Al52.7 Ta19.1 1773 K  measured a      | ok  a100
+TA 13 Al35.1 Ta32.1 2073 K  measured b      | ok  b100
+TA 14 Al46.9 Ta11.8 1703 K  measured g+b    |     a81+b19 [g 380]
+TA 15 Al44.8 Ta11.8 1703 K  measured a+g+b  |     b59+a41 [g 401]
+TA 16 Al47.4 Ta7.7 1703 K  measured a+g    |     a100 [g 342]
+TA 17 Al45.8 Ta7.7 1703 K  measured a+g    |     a100 [g 423]
+TA 17 Al45.8 Ta7.7 1373 K  measured a+g    |     g88+b10+a2
+TA 17 Al45.8 Ta7.7 1023 K  measured a+g+t  |     g72+t28 [a 939]
+TA 18 Al45.4 Ta7.7 1703 K  measured a+g    |     a92+b8 [g 431]
+TA 19 Al47.4 Ta3.9 1703 K  measured a+g    |     a100 [g 358]
+TA 20 Al45.3 Ta3.9 1703 K  measured a+g    |     a100 [g 405]
+TA 23 Al22.2 Ta28.0 1973 K  measured b      | ok  b100
+TA 23 Al22.2 Ta28.0 1123 K  measured a+b+o  |     b70+o30 [a 471]
+TA 23 Al22.2 Ta28.0 1023 K  measured a+b+o  |     o76+b24 [a 1120]
+TA 24 Al38.0 Ta11.9 1873 K  measured b      | ok  b100
+TA 24 Al38.0 Ta11.9 1123 K  measured a+g+t  |     t83+g17 [a 303]
+TA 24 Al38.0 Ta11.9 1023 K  measured a+g+t  | ok  t81+g17+a3
+TA 25 Al24.7 Ta24.3 1973 K  measured b      | ok  b100
+TA 25 Al24.7 Ta24.3 1123 K  measured a+b+o  |     b57+a40+s3 [o 43]
+TA 25 Al24.7 Ta24.3 1023 K  measured a+b+o  |     o95+s3+b2 [a 1292]
+TA 26 Al23.7 Ta21.8 2023 K  measured b      | ok  b100
+TA 26 Al23.7 Ta21.8 1123 K  measured a+b+o  |     o85+b15 [a 295]
+TA 26 Al23.7 Ta21.8 1023 K  measured a+o    |     o96+b4 [a 511]
+TA: same phases in 11 of 32 (src.tdb)

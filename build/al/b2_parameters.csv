@@ -14,3 +14,17 @@ AL:ZR,G,0,-18000,this work,adopted,"largest value that leaves the binary unchang
 "AL,TI:CR",L,0,23400-12.5*T,15Wit,adopted,ternary
 "AL,CR:TI",L,0,-72300+35*T,15Wit,adopted,ternary
 "CR,TI:AL",L,0,-10900+12.5*T,15Wit,adopted,ternary
+"AL,MO,TI:TI",L,0,-54700.0,18Wit,adopted,ternary
+"AL,MO,TI:TI",L,1,22510.0,18Wit,adopted,ternary
+"AL,MO,TI:TI",L,2,22510.0,18Wit,adopted,ternary
+"AL,TA:AL",L,0,8656.0-1.5*T,11Wit,adopted,
+"AL,TA:TA",L,0,8656.0-1.5*T,11Wit,adopted,
+"AL,TA:TI",L,0,8656.0-1.5*T,11Wit,adopted,ternary
+AL:TA,G,0,-8656.0+1.5*T,11Wit,adopted,
+"AL,TA:CR",L,0,8656.0-1.5*T,11Wit,adopted,"pair energy, as for the other X"
+"AL,TA:HF",L,0,8656.0-1.5*T,11Wit,adopted,"pair energy, as for the other X"
+"AL,TA:MO",L,0,8656.0-1.5*T,11Wit,adopted,"pair energy, as for the other X"
+"AL,TA:NB",L,0,8656.0-1.5*T,11Wit,adopted,"pair energy, as for the other X"
+"AL,TA:V",L,0,8656.0-1.5*T,11Wit,adopted,"pair energy, as for the other X"
+"AL,TA:W",L,0,8656.0-1.5*T,11Wit,adopted,"pair energy, as for the other X"
+"AL,TA:ZR",L,0,8656.0-1.5*T,11Wit,adopted,"pair energy, as for the other X"

@@ -1,0 +1,58 @@
+  Al 5 Mo 80 Ti 15: RHEA10 {'BCC_A2': 1.0} authors {'ALM3_A15': 0.04, 'BCC_A2': 0.96}
+  Al 15 Mo 50 Ti 35: RHEA10 {'BCC_A2': 1.0} authors {'ALM3_A15': 0.17, 'BCC_A2': 0.83}
+  Al 25 Mo 40 Ti 35: RHEA10 {'BCC_A2': 0.8, 'SIGMA_D8B': 0.2} authors {'BCC_A2': 0.44, 'ALM3_A15': 0.56}
+  Al 25 Mo 30 Ti 45: RHEA10 {'BCC_A2': 1.0} authors {'ALM3_A15': 0.19, 'BCC_A2': 0.81}
+  Al 35 Mo 20 Ti 45: RHEA10 {'BCC_A2': 0.89, 'AL3M_D022': 0.11} authors {'BCC_A2': 1.0}
+  Al 35 Mo 10 Ti 55: RHEA10 {'ALTI_L10': 0.07, 'BCC_A2': 0.84, 'ALTI3_D019': 0.09} authors {'BCC_A2': 0.92, 'ALTI3_D019': 0.08}
+  Al 45 Mo 50 Ti 5: RHEA10 {'ALM3_A15': 0.58, 'AL3M_D022': 0.42} authors {'ALM3_A15': 0.54, 'AL8MO3': 0.24, 'AL3M_D022': 0.22}
+  Al 45 Mo 40 Ti 15: RHEA10 {'AL3M_D022': 0.48, 'ALM3_A15': 0.48, 'SIGMA_D8B': 0.04} authors {'ALM3_A15': 0.46, 'AL3M_D022': 0.54}
+  Al 45 Mo 30 Ti 25: RHEA10 {'AL3M_D022': 0.26, 'SIGMA_D8B': 0.74} authors {'AL3M_D022': 0.35, 'SIGMA_D8B': 0.56, 'ALM3_A15': 0.1}
+  Al 45 Mo 10 Ti 45: RHEA10 {'ALTI_L10': 0.24, 'BCC_A2': 0.35, 'AL3M_D022': 0.41} authors {'ALTI_L10': 0.65, 'BCC_A2': 0.35}
+  Al 55 Mo 20 Ti 25: RHEA10 {'AL3M_D022': 0.73, 'SIGMA_D8B': 0.27} authors {'AL3M_D022': 0.78, 'SIGMA_D8B': 0.17, 'ALM3_A15': 0.05}
+1173 K, all: same phases in 33 of 44 compositions; phase amounts agree by 91 % on average
+1173 K, Al <= 45, Ti >= 25: same phases in 18 of 25 compositions; phase amounts agree by 91 % on average
+  Al 5 Mo 90 Ti 5: RHEA10 {'BCC_A2': 1.0} authors {'ALM3_A15': 0.03, 'BCC_A2': 0.97}
+  Al 15 Mo 60 Ti 25: RHEA10 {'BCC_A2': 1.0} authors {'ALM3_A15': 0.27, 'BCC_A2': 0.73}
+  Al 15 Mo 50 Ti 35: RHEA10 {'BCC_A2': 1.0} authors {'ALM3_A15': 0.06, 'BCC_A2': 0.94}
+  Al 25 Mo 60 Ti 15: RHEA10 {'ALM3_A15': 0.98, 'BCC_A2': 0.02} authors {'ALM3_A15': 1.0}
+  Al 25 Mo 40 Ti 35: RHEA10 {'BCC_A2': 1.0} authors {'ALM3_A15': 0.45, 'BCC_A2': 0.55}
+  Al 35 Mo 30 Ti 35: RHEA10 {'SIGMA_D8B': 0.35, 'BCC_A2': 0.65} authors {'ALM3_A15': 0.06, 'BCC_A2': 0.94}
+  Al 45 Mo 50 Ti 5: RHEA10 {'AL3M_D022': 0.41, 'ALM3_A15': 0.59} authors {'AL8MO3': 0.23, 'ALM3_A15': 0.56, 'AL3M_D022': 0.22}
+  Al 45 Mo 40 Ti 15: RHEA10 {'AL3M_D022': 0.43, 'ALM3_A15': 0.48, 'SIGMA_D8B': 0.09} authors {'ALM3_A15': 0.49, 'AL3M_D022': 0.51}
+  Al 45 Mo 30 Ti 25: RHEA10 {'AL3M_D022': 0.24, 'SIGMA_D8B': 0.76} authors {'AL3M_D022': 0.26, 'SIGMA_D8B': 0.7, 'ALM3_A15': 0.04}
+  Al 45 Mo 10 Ti 45: RHEA10 {'AL6MOTI3': 0.23, 'BCC_A2': 0.77} authors {'BCC_A2': 0.59, 'ALTI_L10': 0.41}
+  Al 55 Mo 10 Ti 35: RHEA10 {'AL3M_D022': 0.87, 'ALTI_L10': 0.13} authors {'BCC_A2': 0.03, 'AL3M_D022': 0.49, 'ALTI_L10': 0.49}
+1373 K, all: same phases in 33 of 44 compositions; phase amounts agree by 91 % on average
+1373 K, Al <= 45, Ti >= 25: same phases in 19 of 25 compositions; phase amounts agree by 91 % on average
+  Al 15 Mo 60 Ti 25: RHEA10 {'BCC_A2': 1.0} authors {'ALM3_A15': 0.17, 'BCC_A2': 0.83}
+  Al 25 Mo 60 Ti 15: RHEA10 {'ALM3_A15': 0.91, 'BCC_A2': 0.09} authors {'ALM3_A15': 1.0}
+  Al 25 Mo 50 Ti 25: RHEA10 {'BCC_A2': 1.0} authors {'ALM3_A15': 0.78, 'BCC_A2': 0.22}
+  Al 25 Mo 40 Ti 35: RHEA10 {'BCC_A2': 1.0} authors {'ALM3_A15': 0.25, 'BCC_A2': 0.75}
+  Al 35 Mo 60 Ti 5: RHEA10 {'ALM3_A15': 0.84, 'AL3M_D022': 0.16} authors {'AL8MO3': 0.1, 'ALM3_A15': 0.71, 'BCC_A2': 0.19}
+  Al 35 Mo 40 Ti 25: RHEA10 {'SIGMA_D8B': 0.26, 'BCC_A2': 0.74} authors {'BCC_A2': 0.75, 'ALM3_A15': 0.25}
+  Al 45 Mo 50 Ti 5: RHEA10 {'ALM3_A15': 0.61, 'AL3M_D022': 0.39} authors {'AL8MO3': 0.31, 'ALM3_A15': 0.47, 'BCC_A2': 0.22}
+  Al 45 Mo 40 Ti 15: RHEA10 {'BCC_A2': 0.98, 'AL3M_D022': 0.02} authors {'BCC_A2': 0.92, 'ALM3_A15': 0.08}
+  Al 45 Mo 30 Ti 25: RHEA10 {'BCC_A2': 0.97, 'AL3M_D022': 0.03} authors {'BCC_A2': 1.0}
+  Al 45 Mo 20 Ti 35: RHEA10 {'BCC_A2': 0.97, 'AL3M_D022': 0.03} authors {'BCC_A2': 1.0}
+  Al 45 Mo 10 Ti 45: RHEA10 {'BCC_A2': 0.95, 'ALTI_L10': 0.05} authors {'BCC_A2': 0.99}
+  Al 55 Mo 40 Ti 5: RHEA10 {'ALM3_A15': 0.4, 'AL3M_D022': 0.6} authors {'AL8MO3': 0.52, 'ALM3_A15': 0.23, 'BCC_A2': 0.25}
+  Al 55 Mo 30 Ti 15: RHEA10 {'BCC_A2': 0.46, 'AL63MO37': 0.54} authors {'BCC_A2': 0.73, 'AL3M_D022': 0.27}
+  Al 55 Mo 10 Ti 35: RHEA10 {'AL3M_D022': 0.35, 'BCC_A2': 0.29, 'ALTI_L10': 0.37} authors {'ALTI_L10': 0.82, 'BCC_A2': 0.18}
+  Al 65 Mo 30 Ti 5: RHEA10 {'AL8MO3': 0.13, 'ALM3_A15': 0.17, 'AL3M_D022': 0.7} authors {'AL8MO3': 0.75, 'BCC_A2': 0.25}
+  Al 65 Mo 10 Ti 25: RHEA10 {'AL3M_D022': 1.0} authors {'AL3M_D022': 0.84, 'ALTI_L10': 0.16}
+1573 K, all: same phases in 28 of 44 compositions; phase amounts agree by 86 % on average
+1573 K, Al <= 45, Ti >= 25: same phases in 18 of 25 compositions; phase amounts agree by 94 % on average
+  Al 15 Mo 70 Ti 15: RHEA10 {'BCC_A2': 1.0} authors {'ALM3_A15': 0.25, 'BCC_A2': 0.75}
+  Al 25 Mo 60 Ti 15: RHEA10 {'ALM3_A15': 0.42, 'BCC_A2': 0.58} authors {'ALM3_A15': 1.0}
+  Al 25 Mo 50 Ti 25: RHEA10 {'BCC_A2': 1.0} authors {'BCC_A2': 0.43, 'ALM3_A15': 0.57}
+  Al 35 Mo 50 Ti 15: RHEA10 {'BCC_A2': 0.98} authors {'BCC_A2': 0.6, 'ALM3_A15': 0.4}
+  Al 35 Mo 40 Ti 25: RHEA10 {'BCC_A2': 1.0} authors {'BCC_A2': 0.93, 'ALM3_A15': 0.07}
+  Al 55 Mo 20 Ti 25: RHEA10 {'AL63MO37': 0.31, 'BCC_A2': 0.69} authors {'LIQUID': 0.39, 'BCC_A2': 0.61}
+  Al 55 Mo 10 Ti 35: RHEA10 {'BCC_A2': 0.56, 'LIQUID': 0.43} authors {'LIQUID': 1.0}
+  Al 65 Mo 30 Ti 5: RHEA10 {'AL63MO37': 0.82, 'AL3M_D022': 0.17} authors {'AL8MO3': 0.21, 'AL63MO37': 0.79}
+  Al 65 Mo 20 Ti 15: RHEA10 {'AL3M_D022': 0.27, 'AL63MO37': 0.73} authors {'LIQUID': 1.0}
+  Al 65 Mo 10 Ti 25: RHEA10 {'AL3M_D022': 0.37, 'AL63MO37': 0.63} authors {'LIQUID': 1.0}
+  Al 75 Mo 20 Ti 5: RHEA10 {'LIQUID': 0.04, 'AL3M_D022': 0.96} authors {'LIQUID': 1.0}
+  Al 75 Mo 10 Ti 15: RHEA10 {'LIQUID': 0.06, 'AL3M_D022': 0.94} authors {'LIQUID': 1.0}
+1773 K, all: same phases in 32 of 44 compositions; phase amounts agree by 83 % on average
+1773 K, Al <= 45, Ti >= 25: same phases in 23 of 25 compositions; phase amounts agree by 97 % on average
