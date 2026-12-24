@@ -2,7 +2,7 @@
 Equilibrium with a check for the global minimum.
 
 pycalphad starts from sampled points; with six elements and an ordered bcc phase one run can end in a local minimum (energy too high, phases missing). robust_eq solves with several samplings, keeps the
-lowest Gibbs energy, and then tests every phase against the chemical potentials: a phase that could still lower the energy by more than TOL is added and the search is repeated.
+lowest Gibbs energy, and then tests every phase against the chemical potentials: every phase that comes within 200 J/mol of stability is added and the search is repeated.
 """
 import warnings
 
@@ -10,10 +10,10 @@ import numpy as np
 from pycalphad import calculate, equilibrium, variables as v
 
 warnings.filterwarnings("ignore")
-CORE = ["B2_BCC", "AL3M5_D88", "SIGMA_D8B", "C14_LAVES", "C15_LAVES", "LIQUID"]
+CORE = ["B2_BCC", "HCP_A3", "AL3M5_D88", "SIGMA_D8B", "C14_LAVES", "C15_LAVES", "LIQUID"]
 PDENS = (50, 80, 100, 150, 200, 300, 500, 1000)
 EXTRA = (60, 120, 250, 400, 700, 2000)
-TOL = 20.                                                        # J per mole of atoms
+TOL = -200.      # J per mole of atoms; negative on purpose: the sampled driving force is too small, and a phase that is only nearly stable on the sample may be stable
 
 
 def _solve(db, comps, phases, cond, pd):
@@ -43,7 +43,7 @@ def robust_eq(db, x, T, bcc="B2_BCC", pdens=PDENS):
         for p in allp:
             if p in core:
                 continue
-            c = calculate(db, comps, p, T=float(T), P=101325, N=1, pdens=200, output="GM")
+            c = calculate(db, comps, p, T=float(T), P=101325, N=1, pdens=400, output="GM")
             n = [str(q) for q in c.component.values]
             if np.nanmax(c.X.values.reshape(-1, len(n)) @ np.array([mu[q] for q in n]) - c.GM.values.ravel()) > TOL:
                 new.append(p)

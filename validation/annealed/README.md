@@ -117,3 +117,6 @@ Details for the first 45 entries:
 - The labels of the compiled entries were not rechecked against every primary paper.
 - The solvus values are read out to a few K, and to about 20 K where the alloy is close to the top of a bcc gap (HfMoNbTiZr: 1177 or 1198 K). The predicted phases do not change.
 - There is still little annealed data with Mo + V, with W, or with Hf + V. Not reachable here: HfₓTi₁₋ₓNbVZr after a month at 873 K (Metals 13 (2023) 343) and HfNbTiZr after 100 h at 673–1173 K (Cao et al.).
+
+**Check for local minima (2026-12-24, `check_minimum.py`):** every third alloy (35) was recalculated with an independent procedure (several samplings, lowest Gibbs energy). 34 phase sets agree. For HfNbTaTiZr at
+973 K the stored result (2 bcc + hcp) has the lower energy by 17 J/mol, so it stands; the new procedure had missed hcp and was tightened. No stored result had to be changed.

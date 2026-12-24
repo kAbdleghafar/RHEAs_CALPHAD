@@ -155,3 +155,6 @@ against the chemical potentials. No parameter was changed. The old files stay in
 AlMo0.5NbTa0.5TiZr has the measured three phases at 1273 and 1073 K; B2 at 1273 K differs from the measured composition by 2.9 at.% on average, the Al–Zr phase by 4.2, bcc by 5.4. Still wrong: no Al–Zr phase at 1473
 and 1673 K; sigma (10 %) in AlMo0.5NbTa0.5TiZr0.5 at 1073 K; AlZr2 (15 %) in Al0.5NbTa0.8Ti1.5V0.2Zr at 873 K.
 Test C, annealed: 9 of 18, unchanged (all runs agree; these errors are real). Version 2 gives the same scores as the blind version in D and in C (annealed).
+
+**Note:** the phase test of `robust.py` was too loose at first (20 J/mol; it missed hcp in HfNbTaTiZr by 17 J/mol). It now adds every phase within 200 J/mol of stability, and all Al tests are being repeated.
+The `_robust` files and the table above are from the first setting until this note is replaced.
