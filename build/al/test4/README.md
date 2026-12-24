@@ -68,4 +68,4 @@ Diagnosis after the scores (`gap4.py`, `v10_gap.txt`; nothing was changed): dist
 
 So the misses are gaps of the database, not of the search for the equilibrium. The Laves phase of Al-V-Zr was already listed as a known gap (`../test/README.md`); the one of Al-Mo-Zr is new. Any later version that changes them makes this test not blind.
 
-Limits: 9 of the 19 rows are one alloy series of one paper, so the rows are not independent; the four papers are those with full text that could be reached; oxygen (0.03-1.4 at.%) helps the Al-Zr phase and is not in the database.
+Limits: 9 of the 19 rows are one alloy series of one paper, so the rows are not independent; the four papers are those with full text that could be reached; oxygen (0.8 to 1.4 at.% in the alloys of Cas25) helps the Al-Zr phase and is not in the database.
