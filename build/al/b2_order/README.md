@@ -12,7 +12,7 @@ Why: the bcc phase of version 7 orders at too low temperatures (`../test3/README
 5. Published assessments with B2 fitted to such data have precedence over own fits.
 6. The alloys of `../test`, `../test2`, `../test3` play no part. A new version is frozen before they are calculated again.
 
-# Data (`ordering_ternary.csv`, 31 rows)
+# Data (`ordering_ternary.csv`, 36 rows)
 
 | Key | Source | Read from |
 |---|---|---|
@@ -24,36 +24,66 @@ Why: the bcc phase of version 7 orders at too low temperatures (`../test3/README
 | 18Wit | V.T. Witusiewicz et al., J. Alloys Compd. 749 (2018) 1071, supplement | peak labels in the DTA/DSC figures; only the two single-phase bcc alloys |
 | 11Wit | V.T. Witusiewicz et al., Intermetallics 19 (2011) 234 | table 7 |
 | Kah22 | Z. Kahrobaee et al., Crystals 12 (2022) 1184 | text, quoted there |
+| Kai00 | R. Kainuma et al., Intermetallics 8 (2000) 869, doi:10.1016/S0966-9795(00)00016-9 | table 3: compositions with a transition at 1273 K |
+| Vas96 | V.K. Vasudevan et al., Scr. Mater. 35 (1996) 1033, doi:10.1016/1359-6462(96)00269-2 | text |
 
 Notes
 - The Nb-rich values are indirect: size of the ordered domains after quenching from different temperatures. They are ranges of 80-100 K.
 - Contradictions between sources: (a) 18Wit no. 17 (1674 K) against TAM9 and TAM10 of Dis22 (1560, 1558 K) with nearly the same composition; (b) 11Wit no. 24 (Ti-38Al-12Ta, 1793 K) against Das03 (Ti-33Al-17Ta,
   1478 K). (c) About 1670 K was assumed for Ti-25Al-25Nb in older work (no domains after slow cooling from 1673 K); two DTA studies give 1414 and 1442 K. 09Wit fitted to the older statement (Dis22, section 4.3.1.1).
-- Not evaluated: Kainuma et al., Intermetallics 8 (2000) 869 (boundary in Al-Cr-Ti at 1273 K; abstract: extrapolated to about 23.5 % Al in Al-Ti; version 7 gives 1445 K there), Vasudevan et al., Scr. Mater. 35 (1996) 1033,
-  and neutron data for Ti-44Al-3Mo and -7Mo (bcc composition not known). No measured ordering temperature was found for Al with V, W, Hf or Zr without Ti.
+- (d) Vas96 concludes from domain sizes that Ti-22Al-26Nb is ordered up to 1873 K; two DTA studies give 1414 and 1442 K for nearly the same alloy. Kept in the table as disputed, not counted. The Nb-rich values of Hou94 rest on
+  the same kind of experiment, but there the domain size drops abruptly at a certain temperature, which Vas96 did not see. They are the weakest values that are counted.
+- Not evaluated: neutron data for Ti-44Al-3Mo and -7Mo (bcc composition not known). No measured ordering temperature was found for Al with V, W, Hf or Zr without Ti.
 - No ordering was seen in Ti-(40-41)Al-(1.5-1.8)W (Dis22).
 
 # Result for version 7 (`v7.csv`, `v7.txt`)
 
 Difference = calculated - measured, K (to the nearest limit for ranges).
 
-| Al content | Al-Nb-Ti | Al-Mo-Ti | Al-Ta-Ti |
-|---|---|---|---|
-| 30-40 % | **+154** (11) | **+127** (4) | +122 (2; +245 and -2) |
-| 22-26 % | +46 (4) | -22 (3) | -32 (3) |
-| 11-18 %, Nb-rich | **-159** (3) | no data | no data |
+| Al content | Al-Nb-Ti | Al-Mo-Ti | Al-Ta-Ti | Al-Cr-Ti |
+|---|---|---|---|---|
+| 30-40 % | **+154** (11) | **+127** (4) | +122 (2; +245 and -2) | |
+| 22-26 % | +46 (4) | -22 (3) | -32 (3) | **+293** (1) |
+| 17-20 %, Ti-rich | | | | **+270** (2) |
+| 11-18 %, Nb-rich | **-159** (3) | | | |
 
-**The B2 order of version 7 is not too weak in general. Its dependence on the Al content is too steep: too strong above 30 % Al, right at about 25 %, too weak below about 18 %.** Between Nb-15Al-10Ti (11 % Al)
-and the maximum near 33 % Al the measured temperature rises by about 300 K, the calculated one by about 700 K. The superalloys have 5-20 % Al,
-so they lie on the weak side: a likely reason for the missing B2 there, found without any use of the test alloys.
+**The B2 order of version 7 is not too weak in general. In Ti-rich alloys it is too strong (Al-Cr-Ti at 17-22 % Al, Al-Nb-Ti and Al-Mo-Ti at 30-40 % Al, and the extrapolated Al-Ti point of Kai00, +172 K). It is too weak only in the
+Nb-rich alloys with 11-18 % Al.**
+
+Correction: the first version of this section, written before Kai00 was available, said that the error depends on the Al content alone (too weak below about 18 %). The Al-Cr-Ti data contradict this. The error depends on the other metals:
+too strong with much Ti, too weak with much Nb.
 
 - The models of 08Wit, 09Wit and 11Wit were made for TiAl alloys with 35-50 % Al. The Al-poor side is an extrapolation.
-- A higher B2 energy for every pair would be the wrong correction: it would make the Al-rich side worse. What is missing is a term that acts on the Al-poor side (order between a sublattice of Nb/Ti and one with a
-  little Al), `L(Al,X:X)` and `L(Al,X:Y)`.
+- A higher B2 energy for every pair would be the wrong correction: it would make the Ti-rich alloys worse.
 - In Al-Nb the Al-poor side of the B2 model is a pure assumption (a regular pair energy), and A15 replaces ordered bcc in the binary, so there is room to change it without changing the binary diagram.
-- Limits of the evidence: at low Al there are only three alloys, all Nb-rich and measured indirectly. For Mo and Ta there is nothing below 22 % Al. DFT cells with little Al can fill this gap.
+- Limits of the evidence: below 17 % Al there are only Nb-rich alloys, measured indirectly. For Mo and Ta there is nothing below 22 % Al. DFT cells with little Al can fill this gap.
 
-Rule 4 is met for Al-Nb-Ti (clear error, with opposite signs at low and high Al, so a mean over the whole system would hide it). Nothing has been changed in the database yet.
+Rule 4 is met for Al-Cr-Ti and Al-Nb-Ti (clear error, with opposite signs at low and high Al, so a mean over the whole system would hide it). Nothing has been changed in the database yet.
 
     python compare.py DB.tdb [OUT.csv]
     python trend.py DB.tdb
+
+# DFT cells with little Al (rules written before the first calculation)
+
+Question: how large is the energy gain of B2 order at 12.5 and 25 % Al, compared with 50 % Al, for Al in Nb, Ti, Mo, Ta and Zr? The models take it from alloys with much Al.
+
+**Cells** (`dft_low_al.py`). Settings as in `../dft/make_inputs.py` (PBE, same PAW files, ideal bcc positions, no relaxation: bcc Ti and Zr would collapse). Volume at each composition from the parabola through
+the calculated volumes of X, X3Al and XAl; the same volume for all arrangements of one composition.
+
+| Name | Atoms | Al | Arrangement |
+|---|---|---|---|
+| `c16_1` | 16 | 1 | reference |
+| `c16_100`, `c16_110`, `c16_111` | 16 | 2 | both on the same simple cubic sublattice (weights 3, 3, 1): ordered |
+| `c16_o` | 16 | 2 | on different sublattices (all 8 positions are equivalent): not ordered |
+| `c8_1` | 8 | 1 | reference |
+| `c8_s` | 8 | 2 | same sublattice (all 3 positions are equivalent) |
+| `c8_o` | 8 | 2 | different sublattices (all 4 positions are equivalent) |
+
+**Evaluation.** With E_ref = 2 E(1 Al) - E(0 Al), S = n_s (<E_same> - E_ref) and O = n_o (E_diff - E_ref) (n_s, n_o = 7, 8 or 3, 4), the energy per atom at site fractions x + d and x - d is
+E(x) + (S - O) d^2 / 2. The factor K(x) = (S - O)/2 is compared with the same second derivative of H in the database. K < 0: order is favoured.
+
+**Use**
+1. DFT is used for the *change* of K with the Al content and for systems without measurements, not for the absolute ordering temperature.
+2. The measured temperatures of `ordering_ternary.csv` decide. If DFT and measurements disagree for Al-Nb-Ti, the measurements win and DFT is not used for Mo, Ta and Zr either.
+3. Only ordered (B2) terms are changed. Disordered bcc and with it all compounds and the liquid stay. Binary diagrams must stay as they are (`../check_binaries10.py`), ternary scores must not get worse.
+4. No alloy with more than two metals besides Al is looked at for the choice.

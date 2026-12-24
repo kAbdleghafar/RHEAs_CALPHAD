@@ -124,5 +124,5 @@ compensate for binary errors.
 16. **Al as a tenth element (in work, for the paper; `build/al/`).**
     - All nine Al binaries are in the SGTE collection and use RHEA9's element functions. RAPTOR has no Al.
     - Done: binaries, build, ternary terms, tests; the trial database is at version 7 (`build/al/README.md`).
-    - B2 ordering temperatures of ternary alloys compared (`build/al/b2_order/`): too high above 30 % Al, right near 25 %, too low below about 18 %, where the superalloys lie.
-    - Next: correct the Al-poor side of B2 on these data and on DFT cells with little Al (version 8), rerun the checks, then the Al–Ti–Nb–Zr–Ta study of 2026 as a new blind test, then the paper section.
+    - B2 ordering temperatures of ternary alloys compared (`build/al/b2_order/`): too high in Ti-rich alloys, too low in Nb-rich alloys with 11-18 % Al.
+    - Next: DFT cells with little Al (running), then a correction of B2 on these data and DFT (version 8), rerun the checks, then the Al–Ti–Nb–Zr–Ta study of 2026 as a new blind test, then the paper section.
