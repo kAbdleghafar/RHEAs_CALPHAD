@@ -1,0 +1,27 @@
+Al0.2Mo1Ta1Ti1V1  | measured BCC | calculated [(2165, [('B2_BCC', 100.0, 0.0)]), (2215, [('B2_BCC', 100.0, 0.0)]), (2255, [('B2_BCC', 100.0, 0.0)])]
+Al0.25Cr0.5Nb0.5Ti1V0.25  | measured BCC | calculated [(1687, [('B2_BCC', 100.0, 0.0)]), (1737, [('B2_BCC', 100.0, 0.0)]), (1777, [('B2_BCC', 100.0, 0.0)])]
+Al0.25Mo1Nb1Ti1V1  | measured BCC | calculated [(2170, [('B2_BCC', 100.0, 0.0)]), (2220, [('B2_BCC', 100.0, 0.0)]), (2260, [('B2_BCC', 100.0, 0.0)])]
+Al0.25Nb1Ta1Ti1V1  | measured BCC | calculated [(2057, [('B2_BCC', 100.0, 0.0)]), (2107, [('B2_BCC', 100.0, 0.0)]), (2147, [('B2_BCC', 100.0, 0.0)])]
+Al0.3Hf1Nb1Ta1Ti1Zr1  | measured BCC | calculated [(1982, [('B2_BCC', 100.0, 0.0)]), (2032, [('B2_BCC', 100.0, 0.0)]), (2072, [('B2_BCC', 100.0, 0.0)])]
+Al0.5Hf1Nb1Ta1Ti1Zr1  | measured BCC | calculated [(1964, [('B2_BCC', 100.0, 0.0)]), (2014, [('B2_BCC', 100.0, 0.0)]), (2054, [('B2_BCC', 100.0, 0.0)])]
+Al0.5Mo1Nb1Ti1V1  | measured BCC | calculated [(2165, [('B2_BCC', 100.0, 0.0)]), (2215, [('B2_BCC', 100.0, 0.0)]), (2255, [('B2_BCC', 100.0, 0.0)])]
+Al0.5Nb1Ta1Ti1V1  | measured BCC | calculated [(2015, [('B2_BCC', 100.0, 0.0)]), (2065, [('B2_BCC', 100.0, 0.0)]), (2105, [('B2_BCC', 100.0, 0.0)])]
+Al0.6Mo1Ta1Ti1V1  | measured BCC | calculated [(2100, [('B2_BCC', 100.0, 0.0)]), (2150, [('B2_BCC', 100.0, 0.0)]), (2190, [('B2_BCC', 100.0, 0.0)])]
+Al0.75Hf1Nb1Ta1Ti1Zr1  | measured BCC | calculated [(1945, [('B2_BCC', 100.0, 0.0)]), (1995, [('B2_BCC', 100.0, 0.0)]), (2035, [('B2_BCC', 100.0, 0.0)])]
+Al0.75Mo1Nb1Ti1V1  | measured BCC | calculated [(2160, [('B2_BCC', 100.0, 0.0)]), (2210, [('B2_BCC', 100.0, 0.0)]), (2250, [('B2_BCC', 100.0, 0.0)])]
+Al1Cr1Mo1Nb1Ti1  | measured BCC | calculated [(1800, [('B2_BCC', 100.0, 0.0)]), (1850, [('B2_BCC', 100.0, 0.0)]), (1890, [('B2_BCC', 100.0, 0.0)])]
+Al1Hf1Nb1Ta1Ti1Zr1  | measured BCC+Sec. | calculated [(1931, [('B2_BCC', 100.0, 0.0)]), (1981, [('B2_BCC', 100.0, 0.0)]), (2021, [('B2_BCC', 100.0, 0.0)])]
+Al1Hf1Nb1Ti1  | measured B2 | calculated [(1982, [('B2_BCC', 100.0, 0.0)]), (2032, [('B2_BCC', 100.0, 0.0)]), (2072, [('B2_BCC', 100.0, 0.0)])]
+Al1Hf1Ta1Ti1  | measured B2 | calculated [(1706, [('B2_BCC', 12.99, 0.0), ('B2_BCC', 86.72, 0.0)]), (1756, [('B2_BCC', 88.66, 0.0), ('B2_BCC', 11.34, 0.0)]), (1796, [('B2_BCC', 90.4, 0.0), ('B2_BCC', 9.6, 0.0)])]
+Al1Mo1Nb1Ti1  | measured BCC | calculated [(2235, [('B2_BCC', 100.0, 0.0)]), (2285, [('B2_BCC', 100.0, 0.0)]), (2325, [('B2_BCC', 100.0, 0.0)])]
+Al1Mo1Nb1Ti1V1  | measured BCC | calculated [(2151, [('B2_BCC', 100.0, 0.0)]), (2201, [('B2_BCC', 100.0, 0.0)]), (2241, [('B2_BCC', 100.0, 0.0)])]
+Al1Mo1Ta1Ti1V1  | measured BCC | calculated [(2039, [('B2_BCC', 100.0, 0.0)]), (2089, [('B2_BCC', 100.0, 0.0)]), (2129, [('B2_BCC', 100.0, 0.0)])]
+Al1Nb1Ta1Ti1  | measured BCC | calculated [(1912, [('B2_BCC', 7.27, 0.0), ('SIGMA_D8B', 92.73, 0.0)]), (1962, [('B2_BCC', 7.58, 0.0), ('SIGMA_D8B', 92.42, 0.0)]), (2002, [('SIGMA_D8B', 92.15, 0.0), ('B2_BCC', 7.85, 0.0)])]
+Al1Nb1Ta1Ti1  | measured BCC | calculated [(1912, [('B2_BCC', 7.27, 0.0), ('SIGMA_D8B', 92.73, 0.0)]), (1962, [('B2_BCC', 7.58, 0.0), ('SIGMA_D8B', 92.42, 0.0)]), (2002, [('SIGMA_D8B', 92.15, 0.0), ('B2_BCC', 7.85, 0.0)])]
+Al1Nb1Ta1Ti1V1  | measured BCC | calculated [(1940, [('B2_BCC', 100.0, 0.0)]), (1990, [('B2_BCC', 100.0, 0.0)]), (2030, [('B2_BCC', 100.0, 0.0)])]
+Al1Nb1Ti1Zr1  | measured B2 | calculated [(1860, [('B2_BCC', 100.0, 0.0)]), (1910, [('B2_BCC', 100.0, 0.0)]), (1950, [('B2_BCC', 100.0, 0.0)])]
+calculated_single  False  True 
+measured_single                
+False                  0      1
+True                   3     18 
+correct: 18 of 22

@@ -186,3 +186,5 @@ All nine Al binaries, 50 random alloys without Al and 45 Cr–Nb alloys without 
 
 Distance of the Laves phase from stability at 1473 K (kJ/mol of atoms, `driving_forces.py`): AlCrNbTiV 6.4 before, 1.7 now; Al0.25CrNbTiV and Al0.5CrNbTiV 1.8 and 2.5; CrNbTiV without Al 1.5 (RHEA9, unchanged);
 AlNbTiVZr 6.5, unchanged, because nothing was added for Al–V–Zr. No parameter was changed after seeing these numbers.
+
+Tests A and C as cast with version 3: A 17 of 19 and 5 of 7 (single bcc or not), whole phase set 14 and 2, the same as before; C as cast 18 of 22, the same (`kozlik_v3*`, `v3_ascast*`).
