@@ -46,3 +46,10 @@ No published thermodynamic assessment of Al-V-Zr was found.
 (`../dft/laves_al_eval.py`: against C14 V2Zr and C14 Al2Zr). If the mean is outside -48 to -80 kJ, the nearest end of the range is taken. The C15 term is 13 kJ above.
 
 The same cells with Mo (Mo8Zr4, Al2Mo6Zr4, Al6Mo2Zr4) are calculated as start values for Al-Mo-Zr.
+
+# Al-Mo-Zr
+
+Source found: X. Chen, J. Sun, C. Guo, Z. Du, *Experimental determination and thermodynamic modeling of the Al-Mo-Zr system*, J. Alloys Compd. 1076 (2026) 189395, doi:10.1016/j.jallcom.2026.189395 (preprint doi:10.2139/ssrn.6631511). It has isothermal sections at 1373 and 1473 K,
+the liquidus projection and a set of parameters, so it is the first choice of rule 1. Not reachable from here; asked for.
+
+From the abstract: up to 26.6 at.% Mo in Al2Zr (C14) at 1373 K and 30.5 at.% at 1473 K; ternary compounds Al6MoZr and AlMo4Zr9.
