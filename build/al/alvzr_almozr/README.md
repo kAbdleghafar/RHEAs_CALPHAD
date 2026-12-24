@@ -84,4 +84,26 @@ Rule 1 says that a published assessment comes first; it is taken as a whole, wit
   The order was C15 first and not C14, against rule 6, because C15 was the phase that was wrong.
 - Left: at the Mo-rich side bcc with 5 at.% Al in place of A15 (a2, b2); AlMo4Zr9 in place of C15 at 1373 K (a1); compounds of binary Al-Zr (a10, a14, a15, b15). The terms of bcc and liquid of the paper are not used.
 
-State: the Al-Mo-Zr rows are in `../al_ternary_parameters.csv`, but `database/RHEA10-SGTE_trial.tdb` is still version 10. It is rebuilt when the V terms are chosen and the checks of rule 4 are done.
+# Al-V-Zr: DFT cells and the value used
+
+| C14 cell (12 atoms) | Energy of formation, kJ/mol of atoms |
+|---|---|
+| V2Zr | 2.7 |
+| Al2V6Zr4, Al on 2a | -11.4 |
+| Al6V2Zr4, Al on 6h | -36.8 |
+| Al2Zr | -51.9 |
+
+L0 from the two mixed cells (`eval_dft.py`): -4.6 and +23.7, mean **+9.5 kJ per formula**. This is outside the range -48 to -80 kJ that reproduces the measured alloys, so the selection rule gives its nearest end:
+**C14 -48 kJ, C15 -35 kJ** (both -28.7 up to version 10).
+
+DFT does not support this value, it has the other sign. The term is a fit to 16 measured alloys, not a DFT value. It also takes up what is wrong elsewhere: V2Zr is above the elements in DFT at 0 K, Al2Zr of the database is about
+6 kJ/mol of atoms less stable than in the Al-Mo-Zr paper, and the alloys contain oxygen. Its use far from the Al-V-Zr side is therefore less safe than that of the Al-Mo-Zr terms.
+
+Result (`v11_alvzr.txt`): **15 of 16** alloys, version 10: 6. Left: Zr2VAl, whose measured phase probably contains oxygen.
+
+# Version 11: checks before the freeze (rule 4)
+
+- Only new parameters with Al, Mo and Zr, and the two Al-V-Zr terms, differ from version 10 (1950 -> 1992 parameters, 59 -> 60 phases).
+- Laves phase where it was measured: C14 15 of 15 (Al-Mo-Zr) and 15 of 15 (Al-V-Zr), C15 3 of 4 and 1 of 1 (rule: at least three quarters). Where none was measured: 3 alloys, version 10 also 3.
+- Without Al: 300 random alloys and 54 alloys with Mo and Zr next to the Laves composition: identical to RHEA9.
+- Al-Mo, Al-Zr, Al-V as before; Al-Cr-Nb 24 of 26, Al-Nb-Zr 33 of 46, Al-Ti-Zr 7 of 18, all as before.

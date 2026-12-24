@@ -581,3 +581,5 @@ AL3ZR5_D8M,MO:TI,G,0,3*GHSERMO+5*GHSERTI+80000,1,26Chen + this work,adopted,esti
 AL3M_D022,"AL:MO,ZR",L,0,-73657.5+21.8264*T+8000,1,26Chen + this work,adopted,Al6MoZr; moved with Al3Zr and Al3Mo; +8 kJ fitted to the measured alloys
 C15_LAVES,"AL,MO:ZR",L,0,-152984.1+75.0611*T+70000,1,26Chen + this work,adopted,published slope at Mo2Zr kept; +70 kJ fitted to the measured alloys
 ALMO4ZR9,AL:MO:ZR,G,0,GHSERAL+4*GHSERMO+9*GHSERZR+-691013.5+266.8340*T+30000,1,26Chen + this work,adopted,"new phase, moved by the mean difference of Al3Zr5, bcc and Mo2Zr; +30 kJ fitted to the measured alloys"
+C14_LAVES,"AL,V:ZR",L,0,-48000,1,this work,adopted,"fitted to the alloys of Giesselmann et al. 2025 (alvzr_almozr/README.md); DFT value of a C15 cell, -28747, up to version 10"
+C15_LAVES,"AL,V:ZR",L,0,-35000,1,this work,adopted,as above
