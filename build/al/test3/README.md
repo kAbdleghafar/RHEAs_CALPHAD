@@ -1,0 +1,39 @@
+# Third test: Whitfield et al. (2021) and Soni et al. (2020)
+
+Rules, measured values and scripts were written before any calculation of these alloys with version 5, and before version 5 exists. No parameter is fitted to them.
+
+## Sources
+
+- T.E. Whitfield et al., J. Alloys Compd. 857 (2021) 157583, doi:10.1016/j.jallcom.2020.157583. AlNbTa0.5TiZr0.5 and AlMo0.5NbTa0.5TiZr0.5, 1000 h at 1473, 1273 and 1073 K, ice-water quench, phases by TEM diffraction, compositions by EDX.
+- V. Soni et al., Materialia 9 (2020) 100569, doi:10.1016/j.mtla.2019.100569. Al10Nb15Ta5Ti30Zr40, 24 h at 1373 K (water quench), then 24 h at 1023 K or 72 h at 873 K; phases by XRD, TEM and SEM.
+
+`alloys.csv`: composition, temperature and the measured answer to each question (empty = not scored). `phases.csv`: measured phase compositions, at.%.
+
+**Seen before (`seen` = 1):** AlMo0.5NbTa0.5TiZr0.5 was calculated in test D at 1473 and 1073 K with a nominal composition; all three of its rows are marked. AlNbTa0.5TiZr0.5 and Al10Nb15Ta5Ti30Zr40 were
+never calculated with RHEA10. The new test is these two alloys, six rows. The scores are given with and without the seen alloy.
+
+## Overall compositions
+
+The papers do not give a measured overall composition for the first two alloys. AlNbTa0.5TiZr0.5: the grains of the annealed alloy (Al–Zr phase below 1 %). AlMo0.5NbTa0.5TiZr0.5: 92 % grains + 8 % Al–Zr phase
+(measured amount and compositions of the annealed alloy). Al10Nb15Ta5Ti30Zr40: EPMA of the annealed alloy.
+
+## Questions, for each alloy and temperature (a phase counts from 1 mol% on)
+
+1. **AlZr**: a compound with Al and Zr as main elements present or not (same phase list as test D plus AlZr2).
+2. **B2**: a bcc phase with site-fraction difference > 0.05 present or not.
+3. **bcc**: a disordered bcc phase present or not.
+4. **NbTa_bcc** (alloy of Soni et al.): a second bcc phase rich in Nb + Ta (at least 10 at.% more Nb + Ta than the other bcc phase) present or not.
+5. **sigma_like**: sigma phase present or not. The measured phase is orthorhombic with a = 9.96, b = 10.01, c = 5.14 Å, unknown structure; the authors see it as probably related to tetragonal Nb2Al / Ta2Al (sigma).
+   RHEA10 has no orthorhombic phase of this kind, so sigma is the closest answer it can give. This assignment is an assumption and is reported as such.
+6. **whole**: questions 1–5 all right and no other phase. At 1073 K the authors find a fifth phase in AlNbTa0.5TiZr0.5, hexagonal and rich in Ti and Al, not identified: Ti3Al (D0_19) or Ti3TaAl2 (B8_2)
+   is allowed there but not required.
+
+For the alloy of Soni et al. at 1373 and 1023 K the fine mixture of bcc and B2 is not scored (questions 2, 3): whether it exists at temperature or forms on cooling is not known. At 873 K the authors regard the B2
+found next to AlZr2 as metastable, so B2 = no.
+
+Also reported: mean absolute difference of the phase compositions (nearest calculated phase of the same kind; for B2/bcc any bcc phase, nearest composition), and the solidus of Al10Nb15Ta5Ti30Zr40, for which no melting
+was seen on heating up to 1753 K.
+
+Limits known in advance: 72 h at 873 K is short; the alloys take up O and N, which help the Al–Zr phase and are not in the database.
+
+Scripts: `python run3.py DB.tdb OUT.csv [PART N_PARTS]`, `python score3.py OUT.csv`.

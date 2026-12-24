@@ -130,3 +130,14 @@ Enthalpies of formation, kJ/mol of atoms (DFT: `dft/compounds.csv`, `dft/sqs.csv
   (`check_binaries10.csv`).
 - `check_without_al.py`: 130 random alloys without Al give exactly the RHEA9 results.
 - Known weakness: Al in the Laves phases is an estimate (+60 kJ/mol of formula units) except Al2Hf and Al2Zr, so Al will hardly dissolve in Laves phases, although up to about 40 at.% is measured in C14 of Al–Cr–Ti.
+
+## Al in the Laves phase Cr2Ta: DFT and rule (written before the first result)
+
+Until version 4 the interaction Cr–Al on the small site of (Cr,Al)2Ta was the mean of the Nb, Ti and Zr cells (+56 kJ/mol), and C14 used the C15 energies. New cells: C15 Cr2Al2Ta2, Cr3AlTa2, CrAl3Ta2
+(`dft/make_laves_al.py`) and C14 Cr2Ta, Al on 2a, Al on 6h, Al2Ta (`dft/make_laves_c14.py`).
+
+1. C15: L0(Cr,Al:Ta) from the half-filled cell by the formula of the other metals. The two quarter cells only show whether one regular interaction is enough.
+2. C14: Al2Ta from its own cell; L0(Cr,Al:Ta) is the mean of the values of the two mixed cells, each L = ΔE/(y(1−y)) against C14 Cr2Ta and Al2Ta. Entropy term of Al2Ta as in C15.
+3. C36 keeps the C15 values. Cr2Ta itself stays as assessed.
+4. The values are used as they come out if all nine Al binaries stay unchanged. If Al2Ta in C14 appears in binary Al–Ta, it is raised until it does not.
+5. Then version 5 is frozen and committed. The new blind test (`test3/`) is calculated only after that.
