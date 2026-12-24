@@ -188,3 +188,20 @@ Annealed alloys with B2 allowed (`check_annealed.py`; `annealed_v7.csv`, `anneal
 
 **Regression checks of version 8 (before any test alloy):** nine binaries as before; 300 random alloys without Al: difference 0; Al-Cr-Nb 24 of 26; Al-Nb-Zr 33 of 46 with both versions (same phases at every point); reactions of 09Wit:
 L = gamma + Al3M + sigma at 1831 K within 0.2 at.% except Nb-Ti in Al3M and sigma. All changed terms contain Nb, so Al-Cr-Ti, Al-Mo-Ti, Al-Ta-Ti and Al-Ti-Zr cannot change. With the repaired `robust.py`, Al-Ti-Zr is 7 of 18 (before: 8).
+
+# Version 9: B2 and disordered bcc changed together (rules written before the first calculation)
+
+Idea: the assessments fitted the *total* Gibbs energy of bcc to the phase diagram, with too much of it in the ordering part. The B2 terms get the values that fit the measured ordering temperatures, and the disordered part takes over what the
+ordering part loses, so that the total stays as it was.
+
+1. **B2 terms:** exactly the values of the trial above, no new fit: `L(Al,Ti:Nb)` -26800, `L(Nb,Ti:Al)` +6900, constant of `L(Al,Ti:Cr)` changed by -34800.
+2. **Disordered bcc:** a ternary term with three orders, each a + b T, is added in Al-Nb-Ti and in Al-Cr-Ti (6 numbers for each system). It is fitted to the calculated difference
+   D(x, T) = G(bcc at its best order, version 8 terms) - G(the same, new terms), at fixed composition, 10-45 % Al, all ratios of the two metals with at least 3 % of each, 1173-1973 K. **No measured phase and no test alloy enters.**
+3. No second attempt with another form of the term after the conditions have been calculated.
+4. **Conditions, for each system on its own:**
+   - ordering temperatures as in the trial (they cannot change by rule 2, checked);
+   - annealed alloys: right phase sets not fewer than version 8 (Al-Nb-Ti 32 of 52, Al-Cr-Ti 5 of 7), mean absolute error of Al in bcc not more than 0.2 at.% larger;
+   - melting: solidus and liquidus of bcc alloys on a grid (10-45 % Al) change by less than 20 K; the reactions of 09Wit with liquid stay within 10 K of version 8;
+   - binaries and Al-free alloys unchanged; Al-Cr-Nb not below 24 of 26; ternaries without the pair Al-Nb-Ti or Al-Cr-Ti cannot change.
+5. A system that fails keeps its version 8 terms. If at least one passes: version 9 is written, committed and only then compared with the old test alloys. If both fail, version 8 stays.
+6. After that the study of the Al-Ti-Nb-Zr-Ta system of 2026 (not looked at so far) is the blind test.
