@@ -8,12 +8,10 @@ AL:NB,G,0,-15164+6.694*T,09Wit,adopted,
 "AL,NB:AL",L,0,15164-6.694*T,09Wit,adopted,
 "AL,NB:NB",L,0,15164-6.694*T,09Wit,adopted,
 "AL,NB:TI",L,0,15164-6.694*T,09Wit,adopted,ternary
-"AL,TI:NB",L,0,-26800,this work,adopted,"ternary; version 8: fitted to 18 measured ordering temperatures (b2_order/README.md)"
-"NB,TI:AL",L,0,6900,this work,adopted,"ternary; version 8: as above"
 AL:CR,G,0,-8800-1.42*T,15Wit,adopted,
 AL:HF,G,0,-18000,this work,adopted,"largest value that leaves the binary unchanged (check_b2_limit.py); DFT alone would give -20000, which displaces measured compounds"
 AL:ZR,G,0,-18000,this work,adopted,"largest value that leaves the binary unchanged (check_b2_limit.py); DFT alone would give -25000, which displaces measured compounds"
-"AL,TI:CR",L,0,-11400-12.5*T,"15Wit, constant changed (this work)",adopted,"ternary; version 8: 23400 in 15Wit; changed by -34800 to fit ordering temperatures measured by Kainuma et al. 2000 (b2_order/README.md)"
+"AL,TI:CR",L,0,23400-12.5*T,15Wit,adopted,ternary
 "AL,CR:TI",L,0,-72300+35*T,15Wit,adopted,ternary
 "CR,TI:AL",L,0,-10900+12.5*T,15Wit,adopted,ternary
 "AL,MO,TI:TI",L,0,-54700.0,18Wit,adopted,ternary

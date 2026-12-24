@@ -11,6 +11,7 @@ from robust import robust_eq
 from ordering import eigen
 
 db = Database(sys.argv[1]); d = pd.read_csv(os.path.join(HERE, "annealed_ternary.csv")).fillna("")
+if os.environ.get("SYSTEM"): d = d[d.Xel == os.environ["SYSTEM"]]                # e.g. SYSTEM=Cr
 i, n = (int(a) for a in sys.argv[3:5]) if len(sys.argv) > 4 else (0, 1)
 out = []
 for r in d.iloc[i::n].itertuples():

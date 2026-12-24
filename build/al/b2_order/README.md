@@ -167,3 +167,21 @@ of bcc than version 7 in either system. The order state of bcc (cI2 or cP2 after
 
 **Extension of version 8, decided after trial calculations of this check and therefore not blind:** the left-out terms are added as printed (`../alnbti/make_rows_gamma.py`), and the ternary terms of bcc, hcp and liquid get the usual adjustment
 (`../alnbti/shift_nbti.py`). Nothing is fitted to the annealed alloys. Neither changes the ordering temperature at a given composition or any binary.
+
+## Outcome: the B2 terms are not adopted, Al-Nb-Ti is completed (version 8)
+
+Annealed alloys with B2 allowed (`check_annealed.py`; `annealed_v7.csv`, `annealed_v8.csv`, `annealed_b2_trial.csv` = version 8 with the fitted B2 terms):
+
+| | Version 7 | version 8: Al-Nb-Ti completed | the same with the fitted B2 terms |
+|---|---|---|---|
+| Al-Nb-Ti, right phase sets of 52 | 9 | **32** | 26 |
+| 1273 / 1373 / 1473 / 1573 K (15, 16, 12, 9) | 2, 3, 2, 2 | 9, 9, 8, 6 | 8, 6, 7, 5 |
+| Al-Nb-Ti, mean absolute error of Al in bcc, at.% (alloys) | 2.6 (3) | 1.75 (15) | 1.1 (8) |
+| bcc measured as not ordered at the annealing temperature, of 14 | 8 | 8 | **13** |
+| Al-Cr-Ti, right phase sets of 7 | 5 | 5 | 4 |
+| Al-Cr-Ti, mean absolute error of Al in bcc, at.% | 0.5 | 0.5 | 1.1 |
+
+- The fitted B2 terms give the right ordering temperatures. The 14 states "not ordered" are no independent proof: 8 belong to alloys whose DTA values are in the fit; for the other 6 (TAN1-TAN3) version 7 and the fit are equally good (5 of 6). But they fail condition 6 in both systems: fewer right phase sets. **They are not in the database.**
+- Reason: the authors fitted the Gibbs energy of bcc *including* an ordering energy that is too large. Weaker order makes bcc less stable than alpha, alpha2 and gamma. The disordered part would have to take over the lost energy at the same time. Rule 2
+  forbids that, so it needs new rules and is a separate step. Another Cr term (`L(Al,Cr:Ti)`) gives the same result (4 of 7).
+- Version 8 = version 7 + 36 published terms of 09Wit (Nb in gamma, Al2Ti, Al5Ti2, Al5Ti3, Al3Ti, D0_22) + the adjustment of the ternary terms to our Nb-Ti. Ordering temperatures as in version 7. The low-temperature phases O1, O2 and Al3NbTi4 are still missing.
