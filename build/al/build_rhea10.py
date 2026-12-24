@@ -243,7 +243,8 @@ def main(base_path, sgte, out):
     n_est["SIGMA_D8B from Al-Nb, Al-Ta, Al-Nb-Ti"] = n_sigma
     # Al on the small site of the Laves phases from DFT (dft/laves_al.csv, C15, used for C14, C15 and C36): endmembers Al2X and the regular interactions Cr-Al and V-Al.
     # Entropy: per mole of atoms that of the assessed Al3X (D0_22) with the same X; without it Al2Nb and Al2Ti would appear in the binaries.
-    # Al2Zr and Al2Hf: the assessed C14 value, +3000 J/mol of formula in C15 and C36 (C14 is the measured form). X without a half-filled cell: mean of the calculated ones.
+    # Al2Zr and Al2Hf: the assessed C14 value, +3000 J/mol of formula in C15 and C36 (C14 is the measured form). X without a half-filled cell: mean of the
+    # calculated ones of the same group. (Cr,Al)2Ta in C14: own cells, mean of Al on 2a and Al on 6h.
     n_lav = 0
     if os.path.exists(LAVES_CSV):
         rl = {r["cell"]: r for r in csv.DictReader(open(LAVES_CSV))}
@@ -257,19 +258,24 @@ def main(base_path, sgte, out):
         for c, r in rl.items():
             if r["L_J_per_formula"]:
                 ints.setdefault(c.split("2")[0].upper(), {})[c.split("2")[2].split("_")[0].upper()] = float(r["L_J_per_formula"])
+        group = {"TI": "TI ZR HF", "ZR": "TI ZR HF", "HF": "TI ZR HF", "V": "V NB TA", "NB": "V NB TA", "TA": "V NB TA"}
+        def laves_int(w, x):                              # own cell, else the mean of the cells of the same group, else of all
+            g = [w[q] for q in group[x].split() if q in w] or list(w.values())
+            return w.get(x, sum(g) / len(g))
+        c14_ta = [float(rl[q]["L_check"]) for q in ("Al2Cr6Ta4_C14", "Al6Cr2Ta4_C14")]
         for p in ("C14_LAVES", "C15_LAVES", "C36_LAVES"):
             has = {q.name for c in db.phases[p].constituents for q in c}
             for x in ("NB", "TA", "TI", "V", "ZR", "HF"):
                 if x not in has:
                     continue
                 k = (p, ((sp["AL"],), (sp[x],)), "G", 0, NONE)
-                val = c14[x] + 3000 if x in c14 else 2 * ghser("AL") + ghser(x) + round(3000 * float(rl[f"Al2{x.capitalize()}_C15"]["E_f"])) + round(3 * ts[x], 3) * v.T
+                val = c14[x] + 3000 if x in c14 else 2 * ghser("AL") + ghser(x) + round(3000 * float(rl["Al8Ta4_C14" if (p, x) == ("C14_LAVES", "TA") else f"Al2{x.capitalize()}_C15"]["E_f"])) + round(3 * ts[x], 3) * v.T
                 # an endmember from a ternary assessment (Al2Nb, Al2Ti) stays; the interaction is then changed by 2*(DFT - assessed), so that the half-filled cell keeps its DFT energy
                 shift = 2 * symengine.expand(val - params[k]["parameter"].args[0]) if k in params and x not in c14 else 0
                 n_lav += add(p, (("AL",), (x,)), val, "DFT (this work)" if x not in c14 else "assessed C14 + 3000")
                 for m, w in ints.items():
                     if x != m and m in has:
-                        n_lav += add(p, (tuple(sorted(("AL", m))), (x,)), round(w.get(x, sum(w.values()) / len(w))) + shift, "DFT (this work)", "L", 0)
+                        n_lav += add(p, (tuple(sorted(("AL", m))), (x,)), round(sum(c14_ta) / 2 if (p, m, x) == ("C14_LAVES", "CR", "TA") else laves_int(w, x)) + shift, "DFT (this work)", "L", 0)
     n_est["Laves with Al from DFT"] = n_lav
     for p, ph in db.phases.items():                       # Laves: all metals and Al on both sublattices
         if "LAVES" in p:

@@ -141,3 +141,10 @@ Until version 4 the interaction Cr–Al on the small site of (Cr,Al)2Ta was the 
 3. C36 keeps the C15 values. Cr2Ta itself stays as assessed.
 4. The values are used as they come out if all nine Al binaries stay unchanged. If Al2Ta in C14 appears in binary Al–Ta, it is raised until it does not.
 5. Then version 5 is frozen and committed. The new blind test (`test3/`) is calculated only after that.
+
+**First results (C15), 2026-12-24:** L(Cr,Al:Ta) = −24 kJ/mol from the half-filled cell (−33 and −66 from the quarter and three-quarter cells), instead of the +56 kJ/mol estimated before. The sign agrees with
+the abstract of Wang et al., J. Phase Equilib. Diffus. 42 (2021) 107, doi:10.1007/s11669-021-00862-4 (found after the C15 results): the hexagonal Cr2Ta phase has a large composition range at 1273 and 1473 K, and there is no
+ternary compound. Their data are a check of version 5, no fit.
+
+Added before any calculation with version 5: with a Ta cell in the list, the mean over all metals would also change (Cr,Al)2Hf. A metal without its own cell therefore gets the mean of its own group
+(Ti, Zr for Hf; Nb for V–Al with Ta; Zr for V–Al with Ti and Hf).
