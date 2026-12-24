@@ -1,13 +1,13 @@
 phase,constituents,type,order,value,factor,source,status,note
-BCC_A2,"AL,NB,TI:VA",L,0,-23459-70.310*T,1,09Wit,adopted,
-BCC_A2,"AL,NB,TI:VA",L,1,97894-34.381*T,1,09Wit,adopted,
-BCC_A2,"AL,NB,TI:VA",L,2,-120999+32.097*T,1,09Wit,adopted,
-LIQUID,"AL,NB,TI",L,0,-23459-70.310*T,1,09Wit,adopted,
-LIQUID,"AL,NB,TI",L,1,97894-34.381*T,1,09Wit,adopted,
-LIQUID,"AL,NB,TI",L,2,-120999+32.097*T,1,09Wit,adopted,
-HCP_A3,"AL,NB,TI:VA",L,0,-100600-63.442*T,1,09Wit,adopted,
-HCP_A3,"AL,NB,TI:VA",L,1,-31084-55.794*T,1,09Wit,adopted,
-HCP_A3,"AL,NB,TI:VA",L,2,30394-73.00*T,1,09Wit,adopted,
+BCC_A2,"AL,NB,TI:VA",L,0,-23459-70.310*T-4145.3,1,09Wit + this work,adopted,4 or 1*(difference of the binary L0) added
+BCC_A2,"AL,NB,TI:VA",L,1,97894-34.381*T-16581.2,1,09Wit + this work,adopted,4 or 1*(difference of the binary L0) added
+BCC_A2,"AL,NB,TI:VA",L,2,-120999+32.097*T-16581.2,1,09Wit + this work,adopted,4 or 1*(difference of the binary L0) added
+LIQUID,"AL,NB,TI",L,0,-23459-70.310*T-4406.1,1,09Wit + this work,adopted,4 or 1*(difference of the binary L0) added
+LIQUID,"AL,NB,TI",L,1,97894-34.381*T-17624.4,1,09Wit + this work,adopted,4 or 1*(difference of the binary L0) added
+LIQUID,"AL,NB,TI",L,2,-120999+32.097*T-17624.4,1,09Wit + this work,adopted,4 or 1*(difference of the binary L0) added
+HCP_A3,"AL,NB,TI:VA",L,0,-100600-63.442*T+1407.6,1,09Wit + this work,adopted,4 or 1*(difference of the binary L0) added
+HCP_A3,"AL,NB,TI:VA",L,1,-31084-55.794*T+5630.4,1,09Wit + this work,adopted,4 or 1*(difference of the binary L0) added
+HCP_A3,"AL,NB,TI:VA",L,2,30394-73.00*T+5630.4,1,09Wit + this work,adopted,4 or 1*(difference of the binary L0) added
 ALM3_A15,AL:TI,G,0,.75*GBCCTI+.25*GHSERAL-18000,4,09Wit,adopted,sublattices exchanged against the paper
 ALM3_A15,NB:TI,G,0,10000+.75*GBCCTI+.25*GHSERNB,4,09Wit,adopted,sublattices exchanged against the paper
 ALM3_A15,TI:AL,G,0,.75*GHSERAL+.25*GBCCTI,4,09Wit,adopted,sublattices exchanged against the paper
@@ -527,3 +527,39 @@ HCP_A3,"AL,TI,ZR:VA",L,2,46489.24+44.0772*T,1,20Wan + this work,adopted,4 or 1*(
 LIQUID,"AL,TI,ZR",L,0,-32000.0+0.6981*T,1,20Wan + this work,adopted,4 or 1*(difference of the binary L0) added; -20000 fitted to 22Kah
 LIQUID,"AL,TI,ZR",L,1,-38000.0+0.1745*T,1,20Wan + this work,adopted,4 or 1*(difference of the binary L0) added; -20000 fitted to 22Kah
 LIQUID,"AL,TI,ZR",L,2,-32000.0+0.6981*T,1,20Wan + this work,adopted,4 or 1*(difference of the binary L0) added; -20000 fitted to 22Kah
+ALTI_L10,NB:NB,G,0,2*(GHSERNB+13500+1.7*T),1,09Wit,adopted,left out up to version 7
+ALTI_L10,TI:NB,G,0,GHSERNB+GHSERTI+500,1,09Wit,adopted,left out up to version 7
+ALTI_L10,NB:TI,G,0,GHSERNB+GHSERTI+500,1,09Wit,adopted,left out up to version 7
+ALTI_L10,AL:NB,G,0,GHSERAL+GHSERNB-45865-0.77*T,1,09Wit,adopted,left out up to version 7
+ALTI_L10,NB:AL,G,0,GHSERAL+GHSERNB-45865-0.77*T,1,09Wit,adopted,left out up to version 7
+ALTI_L10,"AL,TI:NB",L,0,85251-69.277*T,1,09Wit,adopted,left out up to version 7
+ALTI_L10,"NB:AL,TI",L,0,85251-69.277*T,1,09Wit,adopted,left out up to version 7
+ALTI_L10,"NB,TI:AL",L,0,-38768+14.647*T,1,09Wit,adopted,left out up to version 7
+ALTI_L10,"AL:NB,TI",L,0,-38768+14.647*T,1,09Wit,adopted,left out up to version 7
+ALTI_L10,"AL,NB,TI:AL",L,0,-250887,1,09Wit,adopted,left out up to version 7
+ALTI_L10,"AL:AL,NB,TI",L,0,-250887,1,09Wit,adopted,left out up to version 7
+ALTI_L10,"AL,NB,TI:AL",L,1,-290000+38.399*T,1,09Wit,adopted,left out up to version 7
+ALTI_L10,"AL:AL,NB,TI",L,1,-290000+38.399*T,1,09Wit,adopted,left out up to version 7
+ALTI_L10,"AL,NB,TI:AL",L,2,-177314+98.024*T,1,09Wit,adopted,left out up to version 7
+ALTI_L10,"AL:AL,NB,TI",L,2,-177314+98.024*T,1,09Wit,adopted,left out up to version 7
+AL3M_D022,"AL,TI:NB",L,0,-50000,1,09Wit,adopted,left out up to version 7
+AL3M_D022,"AL:NB,TI",L,0,-5000,1,09Wit,adopted,left out up to version 7
+AL3TI_LT,AL:NB,G,0,3*GHSERAL+GHSERNB,1,09Wit,adopted,left out up to version 7
+AL3TI_LT,NB:AL,G,0,20000+GHSERAL+3*GHSERNB,1,09Wit,adopted,left out up to version 7
+AL3TI_LT,NB:NB,G,0,80000+4*GHSERNB,1,09Wit,adopted,left out up to version 7
+AL3TI_LT,TI:NB,G,0,20000+3*GHSERTI+GHSERNB,1,09Wit,adopted,left out up to version 7
+AL3TI_LT,NB:TI,G,0,20000+3*GHSERNB+GHSERTI,1,09Wit,adopted,left out up to version 7
+AL2TI,AL:NB,G,0,2*GHSERAL+GHSERNB-37000,1,09Wit,adopted,left out up to version 7
+AL2TI,NB:AL,G,0,GHSERAL+2*GHSERNB,1,09Wit,adopted,left out up to version 7
+AL2TI,NB:NB,G,0,3*GHSERNB+26000,1,09Wit,adopted,left out up to version 7
+AL2TI,TI:NB,G,0,300+GHSERNB+2*GHSERTI,1,09Wit,adopted,left out up to version 7
+AL2TI,NB:TI,G,0,26000+2*GHSERNB+GHSERTI,1,09Wit,adopted,left out up to version 7
+AL2TI,"AL:NB,TI",L,0,-103385+33.784*T,1,09Wit,adopted,left out up to version 7
+AL5TI2,AL:NB,G,0,5*GHSERAL+2*(GHSERNB+13500+1.7*T),1,09Wit,adopted,left out up to version 7
+AL5TI2,NB:AL,G,0,2*GHSERAL+5*(GHSERNB+13500+1.7*T),1,09Wit,adopted,left out up to version 7
+AL5TI2,NB:NB,G,0,35000+7*(GHSERNB+13500+1.7*T),1,09Wit,adopted,left out up to version 7
+AL5TI2,TI:NB,G,0,2*(GHSERNB+13500+1.7*T)+5*GFCCTI,1,09Wit,adopted,left out up to version 7
+AL5TI2,NB:TI,G,0,5*(GHSERNB+13500+1.7*T)+2*GFCCTI,1,09Wit,adopted,left out up to version 7
+AL5TI2,"AL:NB,TI",L,0,-408974+38*T,1,09Wit,adopted,left out up to version 7
+AL5TI2,"AL:NB,TI",L,1,-124000,1,09Wit,adopted,left out up to version 7
+AL5TI3,AL:NB,G,0,5000+5*GHSERAL+3*GHSERNB,1,09Wit,adopted,left out up to version 7

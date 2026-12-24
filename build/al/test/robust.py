@@ -3,6 +3,9 @@ Equilibrium with a check for the global minimum.
 
 pycalphad starts from sampled points; with six elements and an ordered bcc phase one run can end in a local minimum (energy too high, phases missing). robust_eq solves with several samplings, keeps the
 lowest Gibbs energy, and then tests every phase against the chemical potentials: every phase that comes within 200 J/mol of stability is added and the search is repeated.
+
+2026-12-24: the driving force used to be the best value of a coarse sample. For ordered phases (Al3M type D0_19: one site almost pure Al) the sample missed the minimum by up to 1100 J/mol, so that stable alpha2-Ti3Al was never tried.
+Now the best points of the sample are refined (driving()). Results before this date were calculated with the old screening.
 """
 import warnings
 
@@ -20,6 +23,34 @@ def _solve(db, comps, phases, cond, pd):
     r = equilibrium(db, comps, phases, cond, calc_opts={"pdens": pd})
     g = float(r.GM.values.squeeze())
     return (g if np.isfinite(g) else np.inf), r
+
+
+def driving(db, comps, p, T, mu, rounds=9, n_new=120, keep=4):
+    """largest driving force (J/mol of atoms) of phase p against the chemical potentials mu: coarse sample, then random steps of shrinking size (in the logarithm of the site fractions) from the best points"""
+    rng = np.random.default_rng(1)
+    size = [len({q.name for q in c} & set(comps)) for c in db.phases[p].constituents]
+    cut = np.cumsum(size)[:-1]
+    kw = dict(T=float(T), P=101325, N=1, output="GM")
+
+    def value(c):
+        n = [str(q) for q in c.component.values]
+        d = c.X.values.reshape(-1, len(n)) @ np.array([mu.get(q, 0.) for q in n]) - c.GM.values.ravel()
+        return np.where(np.isfinite(d), d, -np.inf), c.Y.values.reshape(len(d), -1)[:, :sum(size)]
+
+    d, y = value(calculate(db, comps, p, pdens=400, **kw))
+    if max(size) == 1 or d.max() < -5000:                            # far away: the sample misses at most about 1000 J/mol
+        return d.max()
+    i = np.argsort(-d)[:keep]
+    d, y = d[i], y[i]
+    for k in range(rounds):
+        z = np.repeat(np.clip(y, 1e-5, 1), n_new, axis=0)
+        z = z * np.exp(rng.normal(0, 1.5 * .6**k, z.shape))
+        z = np.column_stack([a / a.sum(1, keepdims=True) for a in np.split(z, cut, axis=1)])
+        d2, y2 = value(calculate(db, comps, p, points=z, **kw))
+        d, y = np.r_[d, d2], np.r_[y, y2]
+        i = np.argsort(-d)[:keep]
+        d, y = d[i], y[i]
+    return d[0]
 
 
 def robust_eq(db, x, T, bcc="B2_BCC", pdens=PDENS):
@@ -43,9 +74,7 @@ def robust_eq(db, x, T, bcc="B2_BCC", pdens=PDENS):
         for p in allp:
             if p in core:
                 continue
-            c = calculate(db, comps, p, T=float(T), P=101325, N=1, pdens=400, output="GM")
-            n = [str(q) for q in c.component.values]
-            if np.nanmax(c.X.values.reshape(-1, len(n)) @ np.array([mu[q] for q in n]) - c.GM.values.ravel()) > TOL:
+            if driving(db, comps, p, T, mu) > TOL:
                 new.append(p)
         if new:
             core += new

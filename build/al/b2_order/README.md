@@ -143,3 +143,27 @@ At 12.5 % Al the value is a small mean of large numbers: for Nb the energy of an
    - leave-one-out error of Al-Nb-Ti below the error of version 7;
    - extrapolation: nowhere in the two ternaries (Al up to 50 %) an ordering temperature more than 100 K above the maximum of version 7.
 7. If the conditions fail, version 7 stays and the failure is reported. If they hold: version 8 is written, committed and only then compared with the old test alloys. Nothing is tuned after that.
+
+**Addition to condition 6, after the first fit and before the calculation it describes.** The old ternary scores are calculated without ordering, so no B2 term can change them: the condition on them is empty. In its place, with B2 allowed:
+the annealed alloys of `annealed_ternary.csv` (Al-Nb-Ti: Dis22, tables 11-14, 1273-1573 K, EPMA and X-ray diffraction; Al-Cr-Ti: Kai00, table 1, 1273 K). Version 8 must not have fewer right phase sets and no larger mean error of the Al content
+of bcc than version 7 in either system. The order state of bcc (cI2 or cP2 after quenching) is reported, and counts as evidence only as "not ordered at the annealing temperature" where cI2 is given.
+
+**Fit** (`fit_v8.py`; second derivative of G against order, linear in the B2 terms, checked within 2 K against `../test2/ordering.py`)
+
+| System | Change (J/mol) | Mean absolute error before | after | leave one out |
+|---|---|---|---|---|
+| Al-Nb-Ti (18) | `L(Al,Ti:Nb)` = -26800, `L(Nb,Ti:Al)` = +6900 | 133 K | 26 K | 30 K |
+| Al-Cr-Ti (3) | `L(Al,Ti:Cr)`: 23400 -> -11400 (-12.5 T kept) | 279 K | 38 K | 48 K |
+
+- By group (Al-Nb-Ti, mean absolute): Nb-rich 159 -> 27 K, 22-26 % Al 52 -> 19 K, 30-40 % Al 155 -> 29 K. With all Nb-rich alloys left out, the fit to the others predicts them within 29 K; the terms hardly change (-27.0, +6.8 kJ/mol).
+- Step (b) was not needed: Al-Nb is untouched. A third term lowers the weighted error from 29 to 20 K only at the allowed limit of 60 kJ/mol, all others by less than 25 %: not used.
+- Wang's set (Birmingham 2012): +73 and +172 K in Al-Cr-Ti, -201 K for the Nb-rich alloys: not used.
+- Extrapolation: maximum in Al-Nb-Ti 1608 K (version 7: 1717 K), in Al-Cr-Ti 1584 K (1685 K).
+
+**What the check of the annealed alloys showed (2026-12-24)**
+1. `../test/robust.py` could miss a stable ordered phase: the coarse sample underestimates the driving force of alpha2-Ti3Al by up to 1100 J/mol, the tolerance was 200. Repaired (`driving()`); all results with it before this date need a repeat.
+2. Version 7 describes Al-Nb-Ti badly above 30 % Al, whatever B2 does. Two known gaps of the first build (`../README.md`) are the reason: the Nb terms of gamma-TiAl, Al2Ti, Al5Ti2 and Al5Ti3 were left out, and the ternary terms were not
+   adjusted to our Nb-Ti interaction, as it was done later in all other ternaries.
+
+**Extension of version 8, decided after trial calculations of this check and therefore not blind:** the left-out terms are added as printed (`../alnbti/make_rows_gamma.py`), and the ternary terms of bcc, hcp and liquid get the usual adjustment
+(`../alnbti/shift_nbti.py`). Nothing is fitted to the annealed alloys. Neither changes the ordering temperature at a given composition or any binary.
