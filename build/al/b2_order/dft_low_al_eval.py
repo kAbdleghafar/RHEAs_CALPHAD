@@ -29,7 +29,7 @@ def main(d, tdb, out=None):
     sqs = pd.read_csv(os.path.join(HERE, "..", "dft", "sqs.csv")).set_index("cell")
     rows = []
     for x in ("Nb", "Ti", "Mo", "Ta", "Zr"):
-        e0 = find(os.path.join(HERE, "..", "dft", "outputs"), x + "_bcc")[0]
+        e0 = (find(d, x + "_bcc") or find(os.path.join(HERE, "..", "dft", "outputs"), x + "_bcc"))[0]      # same cutoff as the cells, if it is there
         E = lambda n: (lambda r: None if r is None else r[0])(find(d, f"{x}_{n}"))
         for al, c, m in ((.125, "c16", 16), (.25, "c8", 8)):
             one, o = E(c + "_1"), E(c + "_o")

@@ -87,3 +87,7 @@ E(x) + (S - O) d^2 / 2. The factor K(x) = (S - O)/2 is compared with the same se
 2. The measured temperatures of `ordering_ternary.csv` decide. If DFT and measurements disagree for Al-Nb-Ti, the measurements win and DFT is not used for Mo, Ta and Zr either.
 3. Only ordered (B2) terms are changed. Disordered bcc and with it all compounds and the liquid stay. Binary diagrams must stay as they are (`../check_binaries10.py`), ternary scores must not get worse.
 4. No alloy with more than two metals besides Al is looked at for the choice.
+
+**Settings after a test on Nb with 25 % Al** (departure from the settings above, decided on accuracy and time before the other metals were calculated): 45/360 Ry in place of 60/650 Ry and a 7 x 7 x 7 mesh for the 8-atom cells (9 x 9 x 9
+before). Same minus different sublattice: 6.8 kJ per cell against 7.3; K = 2.6 against 4.1 kJ/mol. All cells and the one-atom references then use the cheap settings
+(`sed` of the inputs: k-mesh, mixing 0.7, convergence 1e-6 Ry).
