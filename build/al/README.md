@@ -40,8 +40,8 @@ binary phase diagram hardly tests this number, but it matters in alloys that con
 | Al–Cr–Ta | X. Xia et al., J. Alloys Compd. 980 (2024) 173607, doi:10.1016/j.jallcom.2024.173607 | parameters from its Table 2; used from version 5 on (`alcrta/README.md`) |
 | Al–Ta–Ti | V.T. Witusiewicz et al., Intermetallics 19 (2011) 234, doi:10.1016/j.intermet.2010.10.002 | parameters from its supplementary file; used from version 4 on (`almoti_altati/`) |
 | Al–Mo–Ti | V.T. Witusiewicz et al., J. Alloys Compd. 749 (2018) 1071, doi:10.1016/j.jallcom.2018.03.283 | parameters from its supplementary file; used from version 4 on (`almoti_altati/`) |
-| Al–Nb–Zr | L. Ye et al., J. Alloys Compd. 1080 (2026) 190801, doi:10.1016/j.jallcom.2026.190801 | parameters from its Table 6, two terms fitted to its measured tie-lines; used from version 6 on (`alnbzr_altizr/README.md`) |
-| Al–Ti–Zr | J. Wang et al., Calphad 70 (2020) 101801, doi:10.1016/j.calphad.2020.101801; Z. Kahrobaee et al., Crystals 12 (2022) 1184, doi:10.3390/cryst12091184 | parameters of the first, two terms fitted to the tie-lines of the second; used from version 6 on (`alnbzr_altizr/README.md`) |
+| Al–Nb–Zr | L. Ye et al., J. Alloys Compd. 1080 (2026) 190801, doi:10.1016/j.jallcom.2026.190801 | parameters from its Table 6, two terms fitted to its measured tie-lines and primary phases; version 6 had an error, used from version 7 on (`alnbzr_altizr/README.md`) |
+| Al–Ti–Zr | J. Wang et al., Calphad 70 (2020) 101801, doi:10.1016/j.calphad.2020.101801; Z. Kahrobaee et al., Crystals 12 (2022) 1184, doi:10.3390/cryst12091184 | parameters of the first, three terms fitted to the tie-lines and DTA of the second; used from version 6 on (`alnbzr_altizr/README.md`) |
 
 From the Al–Cr–Ti paper:
 

@@ -1,5 +1,5 @@
 constituents,order,value,source,note
-AL:NB:ZR,0,-18.93*T,fit to 26Ye (this work),added to the DFT endmember
-"AL:NB,ZR:ZR",0,-52900,fit to 26Ye (this work),
-AL:TA:ZR,0,-18.93*T,"estimate: Ta as Nb (alnbzr_altizr)",added to the DFT endmember; no measurement of Al-Ta-Zr
-"AL:TA,ZR:ZR",0,-52900,"estimate: Ta as Nb (alnbzr_altizr)",no measurement of Al-Ta-Zr
+AL:NB:ZR,0,-75000+42.8*T,fit to 26Ye (this work),added to the DFT endmember
+"AL:NB,ZR:ZR",0,-65200,fit to 26Ye (this work),
+AL:TA:ZR,0,-75000+42.8*T,"estimate: Ta as Nb (alnbzr_altizr)",added to the DFT endmember; no measurement of Al-Ta-Zr
+"AL:TA,ZR:ZR",0,-65200,"estimate: Ta as Nb (alnbzr_altizr)",no measurement of Al-Ta-Zr

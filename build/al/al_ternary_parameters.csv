@@ -457,13 +457,13 @@ ALM3_A15,ZR:ZR,G,0,221651.2409+4.0*GHSERZR,1,26Ye,adopted,
 ALM_B33,AL:NB,G,0,-41322.671+1.0*GHSERAL+1.0*GHSERNB,1,26Ye,adopted,
 ALM_B33,"AL:NB,ZR",L,0,-43490.0+28.6*T,1,26Ye,adopted,
 BCC_A2,"AL,NB,ZR:VA",L,0,10287.0,1,26Ye,adopted,
-BCC_A2,"AL,NB,ZR:VA",L,1,83715.7+57.9*T,1,26Ye,adopted,
-BCC_A2,"AL,NB,ZR:VA",L,2,114124.1-101.7*T,1,26Ye,adopted,
+BCC_A2,"AL,NB,ZR:VA",L,1,114124.1-101.7*T,1,26Ye,adopted,
+BCC_A2,"AL,NB,ZR:VA",L,2,83715.7-57.9*T,1,26Ye,adopted,
 C14_LAVES,"AL,NB:ZR",L,0,-87977.2945-203.0584*T+26.502*T*log(T),1,26Ye + this work,adopted,2*(difference of the endmembers) added
 C14_LAVES,"AL:NB,ZR",L,0,-219952.3808+28.569*T+26.502*T*log(T),1,26Ye + this work,adopted,2*(difference of the endmembers) added
 LIQUID,"AL,NB,ZR",L,0,-122860.0+12.7*T,1,26Ye,adopted,
-LIQUID,"AL,NB,ZR",L,1,64940.0-8.3*T,1,26Ye,adopted,
-LIQUID,"AL,NB,ZR",L,2,-146080.0+25.6*T,1,26Ye,adopted,
+LIQUID,"AL,NB,ZR",L,1,-146080.0+25.6*T,1,26Ye,adopted,
+LIQUID,"AL,NB,ZR",L,2,64940.0-8.3*T,1,26Ye,adopted,
 SIGMA_D8B,"AL,ZR:NB:NB",L,0,-1005150.0,1,26Ye,adopted,
 SIGMA_D8B,"AL:NB:NB,ZR",L,0,-1845675.0+555.0*T,1,26Ye,adopted,
 SIGMA_D8B,AL:NB:ZR,G,0,-471251.1063+10.0*GHSERAL+4.0*GHSERNB+16.0*GHSERZR+38.9791*T,1,26Ye + this work,adopted,shifted with Al-Zr
@@ -524,6 +524,6 @@ C14_LAVES,"AL,TI:ZR",L,0,-143800,1,20Wan + this work,adopted,"fitted to 22Kah in
 HCP_A3,"AL,TI,ZR:VA",L,0,6489.24+44.0772*T,1,20Wan + this work,adopted,4 or 1*(difference of the binary L0) added
 HCP_A3,"AL,TI,ZR:VA",L,1,128477.31-123.9807*T,1,20Wan + this work,adopted,4 or 1*(difference of the binary L0) added
 HCP_A3,"AL,TI,ZR:VA",L,2,46489.24+44.0772*T,1,20Wan + this work,adopted,4 or 1*(difference of the binary L0) added
-LIQUID,"AL,TI,ZR",L,0,-12000.0+0.6981*T,1,20Wan + this work,adopted,4 or 1*(difference of the binary L0) added
-LIQUID,"AL,TI,ZR",L,1,-18000.0+0.1745*T,1,20Wan + this work,adopted,4 or 1*(difference of the binary L0) added
-LIQUID,"AL,TI,ZR",L,2,-12000.0+0.6981*T,1,20Wan + this work,adopted,4 or 1*(difference of the binary L0) added
+LIQUID,"AL,TI,ZR",L,0,-32000.0+0.6981*T,1,20Wan + this work,adopted,4 or 1*(difference of the binary L0) added; -20000 fitted to 22Kah
+LIQUID,"AL,TI,ZR",L,1,-38000.0+0.1745*T,1,20Wan + this work,adopted,4 or 1*(difference of the binary L0) added; -20000 fitted to 22Kah
+LIQUID,"AL,TI,ZR",L,2,-32000.0+0.6981*T,1,20Wan + this work,adopted,4 or 1*(difference of the binary L0) added; -20000 fitted to 22Kah

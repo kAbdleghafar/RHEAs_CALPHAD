@@ -1,0 +1,19 @@
+6 (34, 58, 8) measured b | liquidus 2166 {'LIQUID': 0.99, 'BCC_A2': 0.01} solidus 1859
+9 (41, 28, 31) measured s | liquidus 1844 {'SIGMA_D8B': 0.0, 'LIQUID': 1.0} solidus 1755
+12 (20, 60, 20) measured b | liquidus 2308 {'LIQUID': 0.99, 'BCC_A2': 0.01} solidus 1803
+14 (34, 31, 35) measured b | liquidus 1827 {'SIGMA_D8B': 0.0, 'LIQUID': 1.0} solidus 1805
+16 (33, 22, 45) measured b | liquidus 1831 {'TAU2': 0.1, 'LIQUID': 0.9} solidus 1580
+18 (20, 40, 40) measured b | liquidus 2016 {'LIQUID': 1.0, 'BCC_A2': 0.0} solidus 1602
+20 (20, 15, 65) measured b | liquidus 1608 {'LIQUID': 1.0, 'BCC_A2': 0.0} solidus 1547
+22 (7, 30, 63) measured b | liquidus 1960 {'LIQUID': 0.99, 'BCC_A2': 0.01} solidus 1612
+E2 1751 (45.6, 21.9, 32.5) measured t1,s,t2 | liquidus 1758 {'LIQUID': 1.0, 'SIGMA_D8B': 0.0} solidus 1754
+E4 1696 (49.4, 4.8, 45.800000000000004) measured t1,Zr5Al4 | liquidus 1698 {'AL3M2': 0.09, 'TAU1': 0.39, 'AL4ZR5': 0.51} solidus 1694
+8 (42, 40, 18) measured s | liquidus 1982 {'LIQUID': 1.0, 'SIGMA_D8B': 0.0} solidus 1753
+11 (33, 45, 22) measured b | liquidus 1999 {'BCC_A2': 0.0, 'LIQUID': 0.99, 'SIGMA_D8B': 0.01} solidus 1823
+13 (20, 70, 10) measured b | liquidus 2398 {'LIQUID': 0.97, 'BCC_A2': 0.03} solidus 2096
+15 (20, 50, 30) measured b | liquidus 2179 {'LIQUID': 1.0, 'BCC_A2': 0.0} solidus 1714
+17 (6, 61, 33) measured b | liquidus 2377 {'LIQUID': 0.99, 'BCC_A2': 0.01} solidus 1850
+19 (20, 30, 50) measured b | liquidus 1831 {'LIQUID': 1.0, 'BCC_A2': 0.0} solidus 1558
+21 (30, 10, 60) measured b | liquidus 1724 {'LIQUID': 1.0, 'TAU2': 0.0} solidus 1560
+U1 2167 (35.5, 59.6, 4.899999999999999) measured b/s | liquidus 2171 {'LIQUID': 0.97, 'SIGMA_D8B': 0.03} solidus 1800
+E3 1699 (54.9, 27.6, 17.5) measured a,t1 | liquidus 1702 {'TAU1': 0.46, 'AL3M_D022': 0.29, 'SIGMA_D8B': 0.25} solidus 1698

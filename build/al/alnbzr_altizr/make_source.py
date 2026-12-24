@@ -4,7 +4,7 @@ The databases of 26Ye (Al-Nb-Zr) and 20Wan (Al-Ti-Zr), rebuilt from their tables
     python make_source.py nb|ti RHEA10.tdb SGTE_DATASETS_DIR OUT.tdb [TAU2L1]
 
 Binaries: nb = Al-Zr 01Wan, Al-Nb 09Wit, Nb-Zr 91Fer; ti = Al-Zr 15Fis (fcc 18Khv), Al-Ti 08Wit, Ti-Zr 08Tur (all in the SGTE collection). G values of the tables are the excess over the elements (GHSER) per formula.
-The number of each ternary order is that of the element in alphabetical order (26Ye numbers Al, Zr, Nb: orders 1 and 2 are exchanged here).
+The number of each ternary order is that of the element in alphabetical order, in both papers (checked for 26Ye with primary.py). 26Ye prints +57.9*T in the bcc term 2L; -57.9*T is used (README.md, correction).
 26Ye prints 1L(Zr,Nb:Al) of tau2 as "-346624*T"; -346624 without T is used, with the sign changed for the order Nb,Zr (TAU2L1). 20Wan gives Al:Zr of Al3Ti_LT without entropy, which makes it
 stable up to melting in place of TiAl and ZrAl2, unlike the figures of the paper: the value of 19Den is used. B2 is left out (26Ye has none; 20Wan takes it from 19Den).
 """

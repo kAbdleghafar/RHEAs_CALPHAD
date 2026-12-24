@@ -53,7 +53,7 @@ One value that is not a fit: Al3Zr in the low-temperature Al3Ti form (AL3TI_LT) 
 **D0_19 with Zr:** Zr3Zr is hcp Zr + 25 J/mol of atoms in 20Wan. With the general estimate for pairs without data (40 kJ per formula) D0_19 became stable in alloys **without Al**. The check against RHEA9 found it
 (3 of 100 alloys). These pairs now cost 48 kJ per mole of the other metal, as in hcp Zr. 300 alloys without Al, 120 of them with 30–95 % Zr, are now identical to RHEA9.
 
-## Result (version 6)
+## Result (version 6, replaced by version 7 below)
 
 | | version 5 | version 6 | rebuilt database of the authors |
 |---|---|---|---|
@@ -63,3 +63,49 @@ One value that is not a fit: Al3Zr in the low-temperature Al3Ti form (AL3TI_LT) 
 These are the data of the fit, so this is a description, not a test. What is still wrong:
 - Al–Nb–Zr: C14 next to Al3Nb and tau1 takes 5–8 % Nb, measured up to 12 %; Al3Zr (L1_2) appears at 1073 K below 25 % Al; bcc splits into two phases at 1273 K for 30–60 % Zr, where one was measured.
 - Al–Ti–Zr: at 1273 K the third phase is Ti3Al or hcp where bcc/B2 was measured; TiAl takes up to 4 at.% less Zr than measured.
+
+## Correction (version 7): two errors in version 6, and rule 7
+
+The rerun of the old tests with version 6 gave liquid in the alloys of Kozlík et al. (S1, S2) at temperatures where they are solid. The cause was then looked for **in the two ternary systems only**:
+
+1. **26Ye was rebuilt wrongly.** The orders of its ternary terms had been exchanged (order 1 as Zr, order 2 as Nb), and the printed bcc term 83715.7 **+** 57.9·T is a misprint for **−** 57.9·T. Decided with the paper's own results
+   (`primary.py`, `source_melting_*.txt`), not with other alloys:
+
+   | reading of Table 6 | primary phase right (15 as-cast alloys, Table 4) | invariants E2, E3 (paper: 1751, 1699 K) | phase sets |
+   |---|---|---|---|
+   | orders exchanged, + (version 6) | 10 of 15 | 1866, 1857 K | 33 of 46 |
+   | orders exchanged, − | 13 of 15 | 1866, 1857 K | 37 of 46 |
+   | orders as printed, + | 12 of 15 | 1758, 1702 K | 38 of 46 |
+   | orders as printed, − (**used**) | **15 of 15** | 1758, 1702 K | **39 of 46** |
+
+   With + the alloy Al6Nb61Zr33 would start to melt at 1565 to 1850 K, with − at 2221 K.
+2. **Melting of Al–Ti–Zr had not been checked.** The bcc correction of +27100 J/mol, fitted at 1273–1573 K, lowers the solidus of bcc by 65 to 210 K against 20Wan. (That is bcc against liquid alone. With all phases, version 6
+   begins to melt at 1691–1711 K in Z4, Z6 and Z7, about 100 K **above** the measurement, and 20Wan at 1670–1736 K. So this was not the cause of the false liquid; error 1 was.)
+
+**Rule 7 (written before any calculation with new parameters).** Melting in the ternary system is part of the check. Measured: Table 7 of 22Kah (DTA, `kahrobaee22_dta.csv`): Z1, Z2, Z5 do not melt up to 1673 K; Z4, Z6, Z7 begin to melt
+at 1589, 1587 and 1585 K and are liquid from 1626 K (Z6) and 1640 K (Z7) on. If bcc is corrected, the liquid gets one correction, the same for all three orders, fitted to these temperatures. For Al–Nb–Zr the primary phases of Table 4 are the check.
+The fits of rule 4 are repeated with the corrected source. Version 7 is frozen before the old tests are run again. The old tests are not blind, and no value is chosen by them.
+
+### Result of the repeated fit
+
+| parameter | version 6 (withdrawn) | version 7 |
+|---|---|---|
+| Al3M5_D88, Al:Nb:Zr, J per formula of 8 atoms | −18.93·T | −75000 + 42.8·T |
+| Al3M5_D88, L(Al:Nb,Zr:Zr) | −52900 | −65200 |
+| bcc and liquid, Al,Nb,Zr | published terms, orders exchanged, wrong sign | published terms, no correction |
+| bcc, Al,Ti,Zr, all three orders | +27100 | +27100 (same result) |
+| C14, L(Al,Ti:Zr) | −143800 | −143800 (same result) |
+| liquid, Al,Ti,Zr, all three orders | no correction | −20000 (−40000 would melt Z2 at 1543 K, measured above 1673 K) |
+
+**Departure from rule 4: the D8_8 term is an enthalpy and an entropy.** The tie-lines (1073, 1273 K) give only its value near 1173 K, −25 kJ. With an entropy term alone the phase melts 300 K too high (eutectic tau1 + sigma + tau2 at 2046 K, 26Ye: 1751 K) and
+appears before bcc or sigma in 4 as-cast alloys. Four slopes with the same value at 1173 K were compared (−21.2, 0, +21.5, +42.8 J/K): 31, 31, 31, 33 phase sets and 11, 11, 13, 13 of 15 primary phases. The DFT energy of this endmember is
+therefore changed by −9.4 kJ/mol of atoms at 0 K. The assessed Al3Zr5 differs from DFT by a similar term (−11.9 kJ/mol of atoms + 7.7 J/mol/K·T). Nothing is known below 1073 K. The estimate for Ta follows Nb.
+
+| | version 5 | version 6 | **version 7** | authors, rebuilt |
+|---|---|---|---|---|
+| Al–Nb–Zr: phase sets (`v7_nb.txt`) | 11 of 46 | 28 | **33 of 46** | 39 (26Ye) |
+| Al–Nb–Zr: primary phase of as-cast alloys (`v7_melting_nb.txt`) | – | – | **13 of 15** | 15 |
+| Al–Ti–Zr: phase sets (`v7_ti.txt`) | 0 of 18 | 8 | **8 of 18** | 7 (20Wan) |
+| Al–Ti–Zr: begin of melting of Z4, Z6, Z7 (measured 1589, 1587, 1585 K; `v7_melting_ti.txt`) | 1894, 1863, 1884 | 1691, 1711, 1691 | **1599, 1635, 1599 K** | 1670, 1736, 1670 |
+
+These are the data of the fit, not a test.

@@ -1,0 +1,23 @@
+Al0.667Cr1Nb0.667Ti0.667V0.667 1473 | measured BCC+Laves | calculated [(1473, [('B2_BCC', 98.26, 0.0), ('C14_LAVES', 1.74, 0.0)])]
+Al0.667Nb0.667Ti0.667V0.667Zr1 1473 | measured B2+Laves+Sec. | calculated [(1473, [('AL3M5_D88', 11.9, 0.0), ('B2_BCC', 88.1, 0.0)])]
+Al1Cr0.5Nb1Ti1V1 1473 | measured BCC | calculated [(1473, [('B2_BCC', 100.0, 0.0)])]
+Al1Cr1Mo1Nb1Ti1 1573 | measured BCC | calculated [(1573, [('B2_BCC', 100.0, 0.0)])]
+Al1Cr1Mo1Nb1Ti1 1573 | measured BCC+Laves | calculated [(1573, [('B2_BCC', 100.0, 0.0)])]
+Al1Cr1Mo1Ti1 1473 | measured BCC | calculated [(1473, [('B2_BCC', 100.0, 0.0)])]
+Al1Cr1Mo1Ti1 1473 | measured BCC | calculated [(1473, [('B2_BCC', 100.0, 0.0)])]
+Al1Cr1Nb1Ti1V1 1473 | measured BCC+Laves | calculated [(1473, [('B2_BCC', 100.0, 0.0)])]
+Al1Mo1Nb1Ti1 1773 | measured BCC | calculated [(1773, [('B2_BCC', 100.0, 0.0)])]
+Al1Mo1Nb1Ti1 1773 | measured BCC | calculated [(1773, [('B2_BCC', 100.0, 0.0)])]
+Al1Nb1Ti1V1 1473 | measured B2 | calculated [(1473, [('B2_BCC', 100.0, 0.0)])]
+Al1Nb1Ti1V1 1473 | measured BCC | calculated [(1473, [('B2_BCC', 100.0, 0.0)])]
+Al1Nb1Ti1V1 1473 | measured BCC | calculated [(1473, [('B2_BCC', 100.0, 0.0)])]
+Al1Nb1Ti1V1Zr0.1 1473 | measured B2+Sec. | calculated [(1473, [('B2_BCC', 100.0, 0.0)])]
+Al1Nb1Ti1V1Zr0.25 1473 | measured B2+Sec. | calculated [(1473, [('B2_BCC', 99.46, 0.0)])]
+Al1Nb1Ti1V1Zr0.5 1473 | measured B2+Laves+Sec. | calculated [(1473, [('B2_BCC', 89.1, 0.0), ('AL3M5_D88', 10.9, 0.0)])]
+Al1Nb1Ti1V1Zr1 1473 | measured B2+Laves+Sec. | calculated [(1473, [('B2_BCC', 82.35, 0.0), ('AL3M5_D88', 17.65, 0.0)])]
+Al1Nb1Ti1Zr1 1473 | measured B2+Sec. | calculated [(1473, [('B2_BCC', 61.94, 0.0), ('AL3M5_D88', 38.06, 0.0)])]
+calculated_single  False  True 
+measured_single                
+False                  5      4
+True                   0      9 
+correct: 14 of 18

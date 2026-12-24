@@ -20,8 +20,11 @@ S = {e: symengine.Symbol("GHSER" + e) for e in ("AL", "NB", "TI", "ZR")}
 SOL = ("LIQUID", "BCC_A2", "HCP_A3", "FCC_A1")
 ONLY_AL = ("AL3M_D022", "AL3TI_LT", "AL2TI", "AL5TI2")
 T1, T2 = 1073., 1473.
-FIT = {("BCC_A2", "AL,TI,ZR:VA", o): 27100 for o in range(3)} if TAG == "20Wan" else {}      # added; fit.py, fit_ti.txt
+FIT = {("BCC_A2", "AL,TI,ZR:VA", o): 27100 for o in range(3)} | {("LIQUID", "AL,TI,ZR", o): -20000 for o in range(3)} if TAG == "20Wan" else {}      # added; fit.py, fit_ti.txt
 SET = {("C14_LAVES", "AL,TI:ZR", 0): (symengine.Integer(-143800), "fitted to 22Kah in place of -242340+129*T of 20Wan, whose slope belongs to bcc + Zr5Al3")} if TAG == "20Wan" else {}
+
+if os.environ.get("NOFIT"):
+    FIT, SET = {}, {}
 
 
 def con(q):
