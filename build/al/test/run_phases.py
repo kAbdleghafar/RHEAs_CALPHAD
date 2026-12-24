@@ -1,7 +1,7 @@
 """
 Equilibria with RHEA10 for a list of alloys and temperatures (tests C and D).
 
-    python run_phases.py DATABASE.tdb superalloys|annealed|ascast OUT.csv [PART N_PARTS]
+    python run_phases.py DATABASE.tdb superalloys|annealed|ascast OUT.csv [PART N_PARTS [EARLIER_ASCAST.csv]]
 """
 import os
 import sys
@@ -10,6 +10,8 @@ import warnings
 import numpy as np
 import pandas as pd
 from pycalphad import Database, equilibrium, variables as v
+
+from robust import robust_eq
 
 warnings.filterwarnings("ignore")
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -58,12 +60,19 @@ if __name__ == "__main__":
     else:
         d = pd.read_csv(os.path.join(HERE, "borg_al.csv"))
         d = d[d.state == kind]
+    SOL = pd.read_csv(sys.argv[6]) if len(sys.argv) > 6 else None
     rows = []
+    d = d.drop_duplicates(["alloy", "T_K"])
     for _, r in d.iloc[i::n].iterrows():
         x = {e: float(r[e]) for e in E if e in r and pd.notna(r[e]) and r[e] > 0}
-        ts = None if kind != "ascast" else solidus(db, x)
+        if kind == "ascast" and SOL is not None:                                 # solidus of an earlier run with the same database
+            q = SOL[SOL.alloy == r.alloy].solidus_K
+            ts = None if q.empty else float(q.iloc[0])
+        else:
+            ts = None if kind != "ascast" else solidus(db, x)
         for T in ([r.T_K] if kind != "ascast" else [] if ts is None else [ts - 10, ts - 50, ts - 100]):
-            for p, f, c, o in eq(db, x, T):
-                rows.append(dict(alloy=r.alloy, T_K=T, solidus_K=ts, phase=p, mole_percent=round(100 * f, 2), order=o, **{e: c.get(e) for e in E}))
-            print(r.alloy, T, [(q["phase"], q["mole_percent"], q["order"]) for q in rows if q["alloy"] == r.alloy and q["T_K"] == T], flush=True)
+            res, info = robust_eq(db, x, T)
+            for p, f, c, o in res:
+                rows.append(dict(alloy=r.alloy, T_K=T, solidus_K=ts, G=info["G"], phase=p, mole_percent=round(100 * f, 2), order=o, **{e: c.get(e) for e in E}))
+            print(r.alloy, T, [(q["phase"], q["mole_percent"], q["order"]) for q in rows if q["alloy"] == r.alloy and q["T_K"] == T], info, flush=True)
         pd.DataFrame(rows).to_csv(out, index=False)

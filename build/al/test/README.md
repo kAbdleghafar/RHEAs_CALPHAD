@@ -140,3 +140,18 @@ that the database does not invent second phases.
 - Al2X as Laves phase: Nb −26.3, Ta −17.1, Ti −31.6, V +1.3 kJ/mol of atoms (convention before: +20). With these 0 K values alone, Laves phases appear in Al–Nb (18 points) and Al–Ti (104 points), which is wrong.
   The assessed Al compounds have an entropy term; Al2X gets that of Al3X with the same X (Nb 9.0, Ta 6.6, Ti 8.8, V 5.2 J/mol/K). Then all binaries are unchanged.
 - Interactions on the small site (J/mol of formula): Cr–Al with Nb +3600, Ti +82500, Zr +82200; V–Al with Nb −36900, Zr −28700.
+
+## Correction of the calculations (2026-12-24): local minima
+
+The first scores above used one equilibrium calculation per alloy (`pdens` 200). For alloys with an ordered bcc phase and six elements this often ends in a local minimum: for AlMo0.5NbTa0.5TiZr at 1273 K the result was
+126 J/mol above the true minimum of **the same frozen database**. `robust.py` now solves with 8–14 samplings, keeps the lowest Gibbs energy (a criterion that does not use any measurement) and tests all other phases
+against the chemical potentials. No parameter was changed. The old files stay in the repository; the corrected ones end in `_robust`.
+
+| Test D (superalloys), blind database 49f0fac | Al–Zr phase | B2 | disordered bcc | whole phase set |
+|---|---|---|---|---|
+| first calculation, local minima | 4 of 8 | 4 of 7 | 7 of 7 | 1 of 7 |
+| **corrected** | **4 of 8** | **7 of 7** | **7 of 7** | **3 of 7** |
+
+AlMo0.5NbTa0.5TiZr has the measured three phases at 1273 and 1073 K; B2 at 1273 K differs from the measured composition by 2.9 at.% on average, the Al–Zr phase by 4.2, bcc by 5.4. Still wrong: no Al–Zr phase at 1473
+and 1673 K; sigma (10 %) in AlMo0.5NbTa0.5TiZr0.5 at 1073 K; AlZr2 (15 %) in Al0.5NbTa0.8Ti1.5V0.2Zr at 873 K.
+Test C, annealed: 9 of 18, unchanged (all runs agree; these errors are real). Version 2 gives the same scores as the blind version in D and in C (annealed).

@@ -1,0 +1,66 @@
+"""
+Equilibrium with a check for the global minimum.
+
+pycalphad starts from sampled points; with six elements and an ordered bcc phase one run can end in a local minimum (energy too high, phases missing). robust_eq solves with several samplings, keeps the
+lowest Gibbs energy, and then tests every phase against the chemical potentials: a phase that could still lower the energy by more than TOL is added and the search is repeated.
+"""
+import warnings
+
+import numpy as np
+from pycalphad import calculate, equilibrium, variables as v
+
+warnings.filterwarnings("ignore")
+CORE = ["B2_BCC", "AL3M5_D88", "SIGMA_D8B", "C14_LAVES", "C15_LAVES", "LIQUID"]
+PDENS = (50, 80, 100, 150, 200, 300, 500, 1000)
+EXTRA = (60, 120, 250, 400, 700, 2000)
+TOL = 20.                                                        # J per mole of atoms
+
+
+def _solve(db, comps, phases, cond, pd):
+    r = equilibrium(db, comps, phases, cond, calc_opts={"pdens": pd})
+    g = float(r.GM.values.squeeze())
+    return (g if np.isfinite(g) else np.inf), r
+
+
+def robust_eq(db, x, T, bcc="B2_BCC", pdens=PDENS):
+    """x: {element: amount}. Returns ([(phase, mole fraction, {element: at.%}, order)], info)"""
+    x = {e: q for e, q in x.items() if q > 0}
+    s = sum(x.values())
+    comps = sorted(e.upper() for e in x) + ["VA"]
+    allp = [p for p in db.phases if p not in {"A2_BCC", "BCC_A2", "B2_BCC"} - {bcc} and all({q.name for q in c} & set(comps) for c in db.phases[p].constituents)]
+    dep = max(x, key=x.get)
+    cond = {**{v.X(e.upper()): q / s for e, q in x.items() if e != dep}, v.T: float(T), v.P: 101325, v.N: 1}
+    core = [p for p in dict.fromkeys([bcc] + CORE) if p in allp]
+    n0 = len(core)
+    runs = []
+    for _ in range(4):
+        runs += [_solve(db, comps, core, cond, pd) for pd in pdens]
+        g, r = min(runs, key=lambda q: q[0])
+        if not np.isfinite(g):
+            return [], dict(G=None)
+        mu = dict(zip([str(q) for q in r.component.values], r.MU.values.squeeze()))
+        new = []
+        for p in allp:
+            if p in core:
+                continue
+            c = calculate(db, comps, p, T=float(T), P=101325, N=1, pdens=200, output="GM")
+            n = [str(q) for q in c.component.values]
+            if np.nanmax(c.X.values.reshape(-1, len(n)) @ np.array([mu[q] for q in n]) - c.GM.values.ravel()) > TOL:
+                new.append(p)
+        if new:
+            core += new
+            pdens = (100, 200, 500)
+        elif sum(q[0] < g + 2 for q in runs) < 3 and pdens != EXTRA:      # few runs agree: search on
+            pdens = EXTRA
+        else:
+            break
+    P, N, X, Y = (np.atleast_1d(a.values.squeeze()) for a in (r.Phase, r.NP, r.X, r.Y))
+    names = [str(q) for q in r.component.values]
+    out = []
+    for k, p in enumerate(P):
+        if p and N[k] > 1e-4:
+            c = len(comps) - 1
+            o = float(max(abs(Y[k][:c] - Y[k][c:2 * c]))) if p == "B2_BCC" else 0.
+            out.append((str(p), float(N[k]), {e: round(100 * float(X[k][names.index(e.upper())]), 2) for e in x}, round(o, 3)))
+    gs = sorted(q[0] for q in runs)
+    return out, dict(G=round(g, 1), runs=len(runs), at_minimum=sum(q < g + 2 for q in gs), worst=round(max(q for q in gs if np.isfinite(q)) - g, 1), added=core[n0:])

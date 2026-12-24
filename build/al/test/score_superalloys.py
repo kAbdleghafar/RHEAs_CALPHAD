@@ -36,5 +36,5 @@ for (a, T), g in m.groupby(["alloy", "T_K"], sort=False):
             x = k[E].fillna(0).values
             y = np.nan_to_num(np.array([getattr(r, e) for e in E], float))
             d = x[np.argmin(abs(x - y).sum(1))] - y
-            print(f"    {r.phase}: calculated - measured", dict(zip(E, d.round(1))), "mean absolute %.1f at.%%" % abs(d[[0, 1, 2, 3, 4, 6]]).mean())
+            print(f"    {r.phase}: calculated - measured", {e: round(float(q), 1) for e, q in zip(E, d) if q}, "mean absolute %.1f at.%%" % abs(d[[0, 1, 2, 3, 4, 6]]).mean())
 print("correct:", {k: f"{n[k]} of {t[k]}" for k in n})

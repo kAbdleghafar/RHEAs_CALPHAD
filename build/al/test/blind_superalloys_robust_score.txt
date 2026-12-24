@@ -1,0 +1,14 @@
+AlMo0.5NbTa0.5TiZr 1673 K: measured ['AlZr', 'bcc'], calculated [('bcc', 100.0)]
+    bcc: calculated - measured {'Al': 1.2, 'Mo': -0.1, 'Nb': 0.0, 'Ta': 0.4, 'Ti': -1.0, 'Zr': -0.6} mean absolute 0.6 at.%
+AlMo0.5NbTa0.5TiZr 1473 K: measured ['AlZr', 'bcc'], calculated [('bcc', 84.43), ('bcc', 15.57)]
+    bcc: calculated - measured {'Al': 0.2, 'Mo': 3.3, 'Nb': -0.9, 'Ta': 8.8, 'Ti': -13.2, 'Zr': 1.7} mean absolute 4.7 at.%
+AlMo0.5NbTa0.5TiZr 1273 K: measured ['AlZr', 'B2', 'bcc'], calculated [('AlZr', 14.23), ('bcc', 31.68), ('B2', 54.09)]
+    B2: calculated - measured {'Al': 0.5, 'Mo': -2.4, 'Nb': -2.9, 'Ta': -3.5, 'Ti': 4.6, 'Zr': 3.7} mean absolute 2.9 at.%
+    AlZr: calculated - measured {'Al': 6.7, 'Mo': -2.6, 'Nb': -3.0, 'Ta': -0.6, 'Ti': -6.2, 'Zr': 5.8} mean absolute 4.2 at.%
+    bcc: calculated - measured {'Al': -3.4, 'Mo': 4.9, 'Nb': 3.8, 'Ta': 7.4, 'Ti': -6.8, 'Zr': -5.9} mean absolute 5.4 at.%
+AlMo0.5NbTa0.5TiZr 1073 K: measured ['AlZr', 'B2', 'bcc'], calculated [('AlZr', 28.41), ('bcc', 35.63), ('B2', 35.96)]
+AlMo0.5NbTa0.5TiZr0.5 1473 K: measured ['AlZr'] (order not known), calculated [('bcc', 100.0)]
+AlMo0.5NbTa0.5TiZr0.5 1073 K: measured ['AlZr', 'B2', 'bcc'], calculated [('SIGMA_D8B', 9.76), ('AlZr', 22.4), ('B2', 26.15), ('bcc', 41.69)]
+Al0.5NbTa0.8Ti1.5V0.2Zr 1673 K: measured ['bcc'], calculated [('bcc', 100.0)]
+Al0.5NbTa0.8Ti1.5V0.2Zr 873 K: measured ['B2', 'bcc'], calculated [('AlZr', 14.8), ('bcc', 35.91), ('B2', 49.29)]
+correct: {'AlZr': '4 of 8', 'B2': '7 of 7', 'bcc': '7 of 7', 'whole': '3 of 7'}
