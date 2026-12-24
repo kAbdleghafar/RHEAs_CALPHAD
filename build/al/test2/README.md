@@ -41,3 +41,45 @@ MoCrTiAl, NbMoCrTiAl and NbMoTiAl were calculated before at one other temperatur
 ## E3. Compositions of bcc and B2 (`phases_measured.csv`, atom probe, 1073 K, 1000 h)
 
 - 8Al and 10Al of Rad26: mean absolute difference of the compositions of A2 and B2, if both are found.
+
+# Results (blind; database version 3, commit 29ce4e3; rules commit d619da7)
+
+`phases_result.csv`, `phases_score.txt`, `ordering_result.csv`, `ordering_result.txt`. Nothing was changed after the first run.
+
+| E1, 30 rows | right | answer "always one disordered bcc phase" |
+|---|---|---|
+| one or two bcc phases | 16 of 23 | 15 of 23 |
+| B2 present or not | 5 of 13 | 3 of 13 |
+| Laves phase present or not | 11 of 21 | 14 of 21 |
+| A15 present or not | 28 of 30 | 28 of 30 |
+| no other phase | 30 of 30 | 30 of 30 |
+| **whole phase set** | **12 of 30** | **15 of 30** |
+
+Without the alloys seen before: 12 of 28. 11 of the 12 correct rows are single-phase bcc at 1343 K and above. **For this alloy family the database is not better than the trivial answer.**
+
+| E2, ordering temperature | measured, K | calculated, K |
+|---|---|---|
+| MoCrTiAl | 1263 | 1322 |
+| MoCrTi-15Al | 1238 | 1227 |
+| MoCrTi-10Al | 1133 | 1161 |
+| NbMoCrTiAl | 1303 | 1202 |
+| NbMoTiAl | 1537 | 1222 |
+| TaMoCrTiAl | 1382 | 1130 |
+| 40Ti-20Mo-15Ta-15Cr-10Al | 1238 | 1094 |
+| 16Ta-33Mo-33Ti-5Cr-13Al | 1445 | 947 |
+| 82TMT-5Cr-13Al | 1457 | 908 |
+| 77TMT-8Cr-15Al | 1428 | 888 |
+
+Mean difference −233 K, mean absolute 250 K, 3 of 10 within 100 K, rank correlation −0.36; 1 of 2 alloys without a transition right. **The three Mo–Cr–Ti–Al alloys without Nb and Ta are within 60 K; with Nb
+and above all with Ta the values are 100 to 550 K too low.** E3 cannot be evaluated: at 1073 K the calculation gives Laves phase in place of B2 in both alloys.
+
+## Causes (found afterwards, by calculation only)
+
+1. **Order.** In 77TMT-8Cr-15Al the replacement of Ta by Mo leaves the calculated ordering temperature unchanged (888 K); replacing Ta by Cr or Ti gives 1216 and 1178 K. Mo and Ta only dilute the order.
+   Measured B2 is Ti(Al,Cr,Mo): Mo shares the site of Al (Rad26). The terms for this, L(B2; Al,Mo:Ti) and L(B2; Al,Ta:Ti), are missing. The same term for Cr exists (Al–Cr–Ti, 2015), and there the values are right.
+   Our earlier conclusion "Mo, Ta: B2 is not favoured in DFT, no parameter" looked only at the pairs Al–Mo and Al–Ta and missed the ternary B2.
+2. **Laves phase with Ta.** Missing at 1573 K (AlCrMoTaTi and variants), too much at 1073 K in the Ti-rich alloys (18 to 20 % against below 1 %). Al–Cr–Ta has no ternary term; the same gap in Al–Cr–Nb was closed in
+   version 3. The alloys with little Al show that a part of the excess at 1073 K does not come from Al.
+3. **A15** in NbMoCrTiAl (27 % at 1273 K) is missing; Al–Mo–Nb has no ternary term.
+
+This test is now used: a later version that corrects these points needs other alloys for a blind score.
