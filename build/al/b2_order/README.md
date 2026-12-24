@@ -124,3 +124,22 @@ At 12.5 % Al the value is a small mean of large numbers: for Nb the energy of an
 - The rule gave no number for "disagree". An error of 15 on a measured value of 26-51 kJ/mol is taken as disagreement. **Therefore no B2 parameter is taken from DFT**, neither for Nb nor for Mo, Ta and Zr.
 - By-product of the comparison: the measured K of Al-Nb-Ti and Al-Cr-Ti lies near one curve, from -51 at 11 % Al over -38 at 17 % and -31 at 25 % to -26 at 38 %. Version 7 is flatter in Al-Nb-Ti (-38 to -29) and too strong in Al-Cr-Ti. The
   correction can be made from measurements alone in these two systems. For Al with Ta and Mo there are measurements only above 22 % Al, for Al-Zr only a lower bound: there, little Al stays an extrapolation.
+
+# Version 8: correction of B2 in Al-Nb-Ti and Al-Cr-Ti (rules written before the first fit)
+
+1. **Data:** only `ordering_ternary.csv`, kinds "exact" and "range", systems Al-Nb-Ti (18) and Al-Cr-Ti (3). The disputed and the extrapolated values are not counted. No DFT value, no alloy with more than two metals besides Al.
+2. **What may change, in this order:**
+   (a) ternary B2 terms of the two systems (one sublattice with two elements and the other with the third; three elements on one sublattice);
+   (b) only if (a) cannot bring a group of `compare.py` below 50 K mean error: the terms `L(Al,Nb:Al)` and `L(Al,Nb:Nb)`, because B2 in Al-Nb is metastable and its values are an assumption of 09Wit.
+   Al-Ti, Al-Cr and all other binary B2 terms, disordered bcc, compounds and liquid stay.
+3. **Number of parameters:** at most 3 changes in Al-Nb-Ti and 1 in Al-Cr-Ti (three points at one temperature carry no more); no new temperature dependence. One more parameter only if it lowers the weighted error by at least 25 %.
+   No change larger than 60 kJ/mol.
+4. **Weights:** the groups of `compare.py` (Nb-rich 11-18 %, 22-26 %, 30-40 % Al) count equally. The error is the distance to the nearest limit of the measured range.
+5. **Al-Cr-Ti:** the published B2 set of Wang (Birmingham 2012, Ti-Al-Cr-V) is compared too. It replaces Al-Ti as a whole, so it can be used only if it describes Al-Nb-Ti as well.
+6. **Conditions for adoption, all needed:**
+   - nine Al binaries unchanged, without B2 (`../check_binaries10.py`) and with B2 allowed (Al-Nb, Al-Ti, Al-Cr: phase sets and Gibbs energy);
+   - ternary phase sets: sum over the four temperatures not lower than in version 7 for Al-Nb-Ti, Al-Cr-Ti, Al-Cr-Nb, Al-Mo-Ti, Al-Ta-Ti, Al-Nb-Zr and Al-Ti-Zr;
+   - mean absolute error of the ordering temperature lower in both systems, no group worse;
+   - leave-one-out error of Al-Nb-Ti below the error of version 7;
+   - extrapolation: nowhere in the two ternaries (Al up to 50 %) an ordering temperature more than 100 K above the maximum of version 7.
+7. If the conditions fail, version 7 stays and the failure is reported. If they hold: version 8 is written, committed and only then compared with the old test alloys. Nothing is tuned after that.
