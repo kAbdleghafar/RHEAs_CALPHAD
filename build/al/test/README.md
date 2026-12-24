@@ -246,3 +246,18 @@ Version 8 completes Al–Nb–Ti (`../b2_order/README.md`). `robust.py` was repa
 | Third test: Al–Zr / B2 / bcc / whole | 9 of 9 / 2 of 7 / 3 of 7 / 2 of 9 | the same |
 
 The completed terms matter above about 30 at.% Al; these alloys have less. Version 7 was calculated again with the repaired `robust.py`: every score and every listed phase set is the same as before, so the error of the tool did not affect these tests.
+
+## Version 10 (2026-12-24, not blind; frozen in 5bcc7c7 before these calculations; `v10_*`, `kozlik_v10*`, `../test2/v10_*`, `../test3/v10_*`)
+
+| Test | Version 8 | Version 10 |
+|---|---|---|
+| Superalloys: Al–Zr / B2 / bcc / whole | 6 of 8 / 4 of 7 / 7 of 7 / 3 of 7 | the same |
+| Annealed; as cast; Kozlík | 10 of 18; 21 of 22; S1 10 of 19, S2 7 of 7, S3 16 of 16 | the same |
+| Second test, all rows: B2 / whole | 5 of 13 / 15 of 30 | **4** of 13 / 15 of 30 |
+| Ordering temperature: mean / absolute / within 100 K | −132 K / 170 K / 6 of 10 | **−153 K / 192 K / 5 of 10** |
+| Third test: Al–Zr / B2 / bcc / whole | 9 of 9 / 2 of 7 / 3 of 7 / 2 of 9 | 9 of 9 / **3** of 7 / 3 of 7 / **4** of 9 |
+
+- The two alloys gained in the third test are small amounts of a second bcc phase (12 % B2 at 1073 K, 5 % at 873 K; both temperatures are below the range of the fit, 1173 K).
+- The ordering temperature gets worse in NbMoTiAl (−262 to −339 K) and NbMoCrTiAl (−84 to −225 K). Al–Nb–Ti was too strongly ordered in version 8 and hid a part of an order that is too weak in these alloys; the correction of the ternary removes this
+  compensation. What is missing is order in the Mo-rich and Ta-rich alloys, not in Al–Nb–Ti.
+- Version 10 was adopted on Al–Nb–Ti data by rules written before, not on these scores, and stays.
