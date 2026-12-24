@@ -1,0 +1,20 @@
+id,source,T_K,hours,cooled,Al,Cr,Mo,Nb,Ta,Ti,V,Zr,composition,single,B2,AlZr,sigma,Laves,A15,bcc_pair,note
+Al0.5NbTiVZr,Yur16,1473,24,0,11.4,0,0,21.6,0,21.9,22.3,22.8,measured,0,,1,0,1,0,,Zr2Al type 3 % and C14 14 %
+Al0.5NbTiVZr,Yur16,1273,100,0,11.4,0,0,21.6,0,21.9,22.3,22.8,measured,0,,1,0,1,0,,
+Al0.5NbTiVZr,Yur16,1073,100,0,11.4,0,0,21.6,0,21.9,22.3,22.8,measured,0,,0,0,1,0,,
+AlNbTiVZr,Yur16,1473,24,0,21.9,0,0,20.0,0,19.8,20.3,18.0,measured,0,,1,0,1,0,,
+AlNbTiVZr,Yur16,1273,100,0,21.9,0,0,20.0,0,19.8,20.3,18.0,measured,0,,1,0,1,0,,
+AlNbTiVZr,Yur16,1073,100,0,21.9,0,0,20.0,0,19.8,20.3,18.0,measured,0,,1,0,1,0,,
+Al1.5NbTiVZr,Yur16,1473,24,0,29.5,0,0,18.0,0,18.2,16.9,17.4,measured,0,,1,0,1,0,,
+Al1.5NbTiVZr,Yur16,1273,100,0,29.5,0,0,18.0,0,18.2,16.9,17.4,measured,0,,1,1,1,0,,AlNb2 type = sigma
+Al1.5NbTiVZr,Yur16,1073,100,0,29.5,0,0,18.0,0,18.2,16.9,17.4,measured,0,,1,1,1,0,,AlNb2 type = sigma
+20Al20Mo10Nb20Ti30Zr,Cas25,1473,24,0,20,0,20,10,0,20,0,30,nominal,0,,1,0,1,0,,water quench
+20Al15Mo15Nb25Ti25Zr,Cas25,1473,24,0,20,0,15,15,0,25,0,25,nominal,0,,1,0,1,0,,water quench
+20Al10Mo20Nb30Ti20Zr,Cas25,1473,24,0,20,0,10,20,0,30,0,20,nominal,0,,1,0,0,0,,water quench
+10Al15Mo10Nb35Ti30Zr,Cas25,1473,24,0,10,0,15,10,0,35,0,30,nominal,1,1,0,0,0,0,,water quench; B2 as fine regions in bcc by TEM; the authors call the alloy single-phase
+AlMoNbTiV,Koz24,1673,168,1,20,0,20,20,0,20,20,0,nominal,1,,,0,0,0,,oxide and Ti(C N O) particles ignored as by the authors
+AlNbTaTiZr,Koz24,1673,168,1,20,0,0,20,20,20,0,20,nominal,0,,1,0,0,0,,second bcc phase formed on cooling (authors)
+AlCrMoNbTi,Koz24,1673,168,1,20,20,20,20,0,20,0,0,nominal,1,1,,0,0,0,,small C14 and A15 particles formed on cooling (authors); B2 by TEM
+Al0.25CrMoTa0.8Ti,Man23,1573,24,1,6.0,26.0,24.8,0,15.6,27.6,0,0,measured,0,,,0,1,0,,C15
+Al0.75CrMoTa0.8Ti,Man23,1573,24,1,15.4,24.3,21.6,0,13.8,24.9,0,0,measured,0,,,0,1,0,,C14
+Al0.75CrMoTa0.45Ti,Man23,1573,24,1,15.1,26.4,23.6,0,8.1,26.8,0,0,measured,1,,,0,0,0,,

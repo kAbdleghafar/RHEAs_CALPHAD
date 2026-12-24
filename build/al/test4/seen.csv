@@ -1,0 +1,20 @@
+id,T_K,seen,related,where
+Al0.5NbTiVZr,1473,0,0,
+Al0.5NbTiVZr,1273,0,0,
+Al0.5NbTiVZr,1073,0,0,
+AlNbTiVZr,1473,1,0,borg annealed 1473
+AlNbTiVZr,1273,0,1,borg annealed 1473
+AlNbTiVZr,1073,0,1,borg annealed 1473
+Al1.5NbTiVZr,1473,0,0,
+Al1.5NbTiVZr,1273,0,0,
+Al1.5NbTiVZr,1073,0,0,
+20Al20Mo10Nb20Ti30Zr,1473,0,0,
+20Al15Mo15Nb25Ti25Zr,1473,0,0,
+20Al10Mo20Nb30Ti20Zr,1473,0,0,
+10Al15Mo10Nb35Ti30Zr,1473,0,0,
+AlMoNbTiV,1673,0,1,borg ascast nan
+AlNbTaTiZr,1673,0,0,
+AlCrMoNbTi,1673,0,1,borg annealed 1573; borg annealed 1573; borg ascast nan; test2 1073; test2 1273; ordering nan
+Al0.25CrMoTa0.8Ti,1573,0,0,
+Al0.75CrMoTa0.8Ti,1573,0,0,
+Al0.75CrMoTa0.45Ti,1573,0,0,
