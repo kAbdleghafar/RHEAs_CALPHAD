@@ -104,7 +104,7 @@ K in kJ/mol, negative = order favoured:
 | Ta | -5 | +17 | +70 | -27 |
 | Mo | +143 | +86 | +54 | 0 |
 
-At 12.5 % Al the value is a small mean of large numbers: for Nb the energy of an Al pair on the same sublattice lies between -11 and +26 kJ depending on the distance, and K rests on a difference of 7 kJ. Check with a 9 x 9 x 9 mesh: pending.
+At 12.5 % Al the value is a small mean of large numbers: for Nb the energy of an Al pair on the same sublattice lies between -11 and +26 kJ depending on the distance, and K rests on a difference of 7 kJ. Check for Nb with a 9 x 9 x 9 mesh (`outputs/k9`): K = -34.9 instead of -35.2, every pair energy within 0.4 kJ. The change of sign between 12.5 and 25 % Al is not a numerical error of the mesh.
 
 **Rule 2: comparison with the measurements** (`dft_vs_measured.py`, `dft_vs_measured.csv`). The measured temperature gives an effective K = -R T / (2 x (1 - x)).
 
