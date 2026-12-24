@@ -2,9 +2,10 @@
 Ternary parameters of Al-Mo-Ti and Al-Ta-Ti from the supplementary files of
   V.T. Witusiewicz et al., J. Alloys Compd. 749 (2018) 1071, doi:10.1016/j.jallcom.2018.03.283 (18Wit)
   V.T. Witusiewicz et al., Intermetallics 19 (2011) 234, doi:10.1016/j.intermet.2010.10.002 (11Wit)
+and of Al-Cr-Ta from Table 2 of X. Xia et al., J. Alloys Compd. 980 (2024) 173607, doi:10.1016/j.jallcom.2024.173607 (24Xia; SOURCE.tdb from ../alcrta/make_source.py)
 in the form of ../al_ternary_parameters.csv and ../b2_parameters.csv.
 
-    python make_rows.py 18Wit|11Wit SOURCE.tdb RHEA10_BEFORE.tdb RHEA10_BEFORE_provenance.csv [write]
+    python make_rows.py 18Wit|11Wit|24Xia SOURCE.tdb RHEA10_BEFORE.tdb RHEA10_BEFORE_provenance.csv [write]
 
 Rules (README.md; nothing is fitted):
   * a parameter that RHEA10 already has (from a binary or an earlier ternary) is not replaced; estimates of RHEA10 are;
@@ -34,11 +35,13 @@ MAP = {"AL12MO": ("AL12M", (0, 1)), "AL4MO": ("AL4M", (0, 1)), "AL5MO": ("AL5M",
        "PHI_ALTA": ("AL38TA48", (0, 1)), "GAMMA": ("ALTI_L10", (0, 1)), "O_ALTATI2": ("ALTATI2_O", (0, 1)), "TAU_B82": ("TI3TAAL2_B82", (0, 1, 2))}
 if TAG == "11Wit":
     MAP["SIGMA"] = ("SIGMA_D8B", (1, 2, 0))
+if TAG == "24Xia":
+    MAP = {}                                                   # the source has the phase names of RHEA10 already
 SITES = {"AL6MOTI3": (3, 1, 6), "ALTATI2_O": (.75, .25), "TI3TAAL2_B82": (3, 1, 2)}
 SOLUTION = ("BCC_A2", "LIQUID", "HCP_A3", "FCC_A1")
 src, old = Database(SRC), Database(OLD)
 est = {(r["phase"], r["constituents"], int(r["order"])) for r in csv.DictReader(open(PROV)) if "estimate" in r["source"] or "DFT" in r["source"]}
-S = {e: symengine.Symbol("GHSER" + e) for e in ("AL", "MO", "TA", "TI")}
+S = {e: symengine.Symbol("GHSER" + e) for e in ("AL", "MO", "TA", "TI", "CR")}
 
 
 def flat(db, e, keep=()):
@@ -57,7 +60,7 @@ def con(arr):
 
 def excess(e, sites, arr):
     """expression minus the elements of an endmember; None for interactions"""
-    return symengine.expand(e - sum(n * S[c] for n, c in zip(sites, arr)))
+    return symengine.expand(e - sum(n * S.get(c, 0) for n, c in zip(sites, arr)))
 
 
 ours = {}
@@ -70,6 +73,8 @@ for r in src._parameters.all():
     if r["parameter_type"] not in "GL":
         continue
     name, order = MAP.get(r["phase_name"], (r["phase_name"], None))
+    if TAG == "24Xia" and name not in old.phases:
+        continue
     ph = src.phases[r["phase_name"]]
     order = order or tuple(range(len(ph.sublattices)))
     arr = [tuple(sorted(s.name for s in r["constituent_array"][i])) for i in order]
@@ -79,12 +84,16 @@ for r in src._parameters.all():
     e = flat(src, r["parameter"].args[0], KEEP)
     if all(len(c) == 1 for c in arr) and name not in SOLUTION + ("B2_BCC",):
         els = [c[0] for c in arr]
-        e = f * excess(e, sites, els) + sum(n * S[c] for n, c in zip(target, els))
+        e = f * excess(e, sites, els) + sum(n * S.get(c, 0) for n, c in zip(target, els))
     else:
         e = f * e
     srcp[name, ":".join(",".join(c) for c in arr), r["parameter_order"]] = symengine.expand(e)
 
 
+if TAG == "24Xia":                                            # orders that the paper leaves out are zero there, but they carry a part of the binary correction here
+    for p, c in (("BCC_A2", "AL,CR,TA:VA"), ("LIQUID", "AL,CR,TA")):
+        for o in range(3):
+            srcp.setdefault((p, c, o), symengine.Integer(0))
 if TAG == "18Wit":
     k = "AL3MO", "AL:MO", 0
     d3 = srcp[k] - ours[k]                                     # Al3Mo there minus here
@@ -108,6 +117,8 @@ for (p, c, o), e in sorted(srcp.items()):
     arr = [q.split(",") for q in c.split(":")]
     els = {x for q in arr for x in q} - {"VA"}
     here = val((p, c, o))
+    if TAG == "24Xia" and (len(els) < 2):
+        continue
     note = ""
     if p == "B2_BCC":
         if els != {"AL", "TI"} and num(e) != 0:
@@ -147,7 +158,8 @@ for (p, c, o), e in sorted(srcp.items()):
             e, note = symengine.expand(e + 2 * d), "2*(difference of the endmembers) added"
     if p == "AL3MO" and c == "MO:TI":
         continue                                               # Al sublattice of AL3MO holds only Al here
-    if els <= {"AL", "MO"} and p in ("AL3MO", "ALM3_A15", "AL8MO3") or els <= {"AL", "TA"} and p in ("SIGMA_D8B", "AL69TA39", "AL38TA48") or els <= {"AL", "TI"} and p in ("AL2TI", "AL3TI_LT", "AL5TI2", "ALTI_L10", "ALTI3_D019"):
+    if els <= {"AL", "MO"} and p in ("AL3MO", "ALM3_A15", "AL8MO3") or els <= {"AL", "TA"} and p in ("SIGMA_D8B", "AL69TA39", "AL38TA48") or \
+            TAG == "24Xia" and els <= {"AL", "CR"} and p in ("AL3M_D022", "AL4CR", "AL8CR5_D810", "AL8CR5_D82") or els <= {"AL", "TI"} and p in ("AL2TI", "AL3TI_LT", "AL5TI2", "ALTI_L10", "ALTI3_D019"):
         conflicts.append(f"{p} {c} {o}: binary parameter only in the source, {num(e):.0f}")
         continue
     new[p, c, o] = (e, note)

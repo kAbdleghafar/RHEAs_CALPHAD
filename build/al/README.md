@@ -37,6 +37,7 @@ binary phase diagram hardly tests this number, but it matters in alloys that con
 |---|---|---|
 | Al–Cr–Ti | V.T. Witusiewicz et al., J. Alloys Compd. 644 (2015) 939, doi:10.1016/j.jallcom.2015.04.231 | parameters from its supplementary file; used from version 3 on (`alcrti/`) |
 | Al–Nb–Ti | V.T. Witusiewicz et al., J. Alloys Compd. 472 (2009) 133 (part IV of the series Al–B–Nb–Ti) | parameters printed in Appendix A; used |
+| Al–Cr–Ta | X. Xia et al., J. Alloys Compd. 980 (2024) 173607, doi:10.1016/j.jallcom.2024.173607 | parameters from its Table 2; used from version 5 on (`alcrta/README.md`) |
 | Al–Ta–Ti | V.T. Witusiewicz et al., Intermetallics 19 (2011) 234, doi:10.1016/j.intermet.2010.10.002 | parameters from its supplementary file; used from version 4 on (`almoti_altati/`) |
 | Al–Mo–Ti | V.T. Witusiewicz et al., J. Alloys Compd. 749 (2018) 1071, doi:10.1016/j.jallcom.2018.03.283 | parameters from its supplementary file; used from version 4 on (`almoti_altati/`) |
 
@@ -148,3 +149,7 @@ ternary compound. Their data are a check of version 5, no fit.
 
 Added before any calculation with version 5: with a Ta cell in the list, the mean over all metals would also change (Cr,Al)2Hf. A metal without its own cell therefore gets the mean of its own group
 (Ti, Zr for Hf; Nb for V–Al with Ta; Zr for V–Al with Ti and Hf).
+
+**Change of the rule for C14 (before any calculation with version 5):** the assessment of X. Xia et al., J. Alloys Compd. 980 (2024) 173607, doi:10.1016/j.jallcom.2024.173607 (24Xia) became available. As for the other
+ternaries, an assessment fitted to the measured phase diagram has precedence over DFT: C14 and the other phases of Al–Cr–Ta come from 24Xia by the rules of `almoti_altati/make_rows.py`; C15 and C36, for which
+24Xia has no Al, keep the DFT value. The C14 cells are now only a comparison. Details: `alcrta/README.md`.

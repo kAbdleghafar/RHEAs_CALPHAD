@@ -9,7 +9,7 @@ RHEA9-SGTE.tdb is read as it is; nothing in it is changed, parameters are only a
     other merged compounds +EST_IM J per mole of atoms above the pure elements in their reference states;
   * B2 ordering of bcc (phase B2_BCC with the disordered part A2_BCC, a copy of BCC_A2), from B2_CSV. Use B2_BCC in place of BCC_A2 when ordering is wanted.
 Ternary parameters of Al-Nb-Ti (Witusiewicz et al. 2009, Appendix A) Al-Cr-Nb (He and Stein 2010, alcrnb/README.md), Al-Cr-Ti (Witusiewicz et al. 2015, alcrti/README.md),
-Al-Mo-Ti and Al-Ta-Ti (Witusiewicz et al. 2018 and 2011, almoti_altati/README.md) from TERNARY_CSV; no other ternary with Al.
+Al-Mo-Ti and Al-Ta-Ti (Witusiewicz et al. 2018 and 2011, almoti_altati/README.md), Al-Cr-Ta (Xia et al. 2024, alcrta/README.md) from TERNARY_CSV; no other ternary with Al.
 """
 import csv
 import datetime
@@ -244,7 +244,7 @@ def main(base_path, sgte, out):
     # Al on the small site of the Laves phases from DFT (dft/laves_al.csv, C15, used for C14, C15 and C36): endmembers Al2X and the regular interactions Cr-Al and V-Al.
     # Entropy: per mole of atoms that of the assessed Al3X (D0_22) with the same X; without it Al2Nb and Al2Ti would appear in the binaries.
     # Al2Zr and Al2Hf: the assessed C14 value, +3000 J/mol of formula in C15 and C36 (C14 is the measured form). X without a half-filled cell: mean of the
-    # calculated ones of the same group. (Cr,Al)2Ta in C14: own cells, mean of Al on 2a and Al on 6h.
+    # calculated ones of the same group. (Cr,Al)2Ta in C14: 24Xia (alcrta/README.md).
     n_lav = 0
     if os.path.exists(LAVES_CSV):
         rl = {r["cell"]: r for r in csv.DictReader(open(LAVES_CSV))}
@@ -262,20 +262,19 @@ def main(base_path, sgte, out):
         def laves_int(w, x):                              # own cell, else the mean of the cells of the same group, else of all
             g = [w[q] for q in group[x].split() if q in w] or list(w.values())
             return w.get(x, sum(g) / len(g))
-        c14_ta = [float(rl[q]["L_check"]) for q in ("Al2Cr6Ta4_C14", "Al6Cr2Ta4_C14")]
         for p in ("C14_LAVES", "C15_LAVES", "C36_LAVES"):
             has = {q.name for c in db.phases[p].constituents for q in c}
             for x in ("NB", "TA", "TI", "V", "ZR", "HF"):
                 if x not in has:
                     continue
                 k = (p, ((sp["AL"],), (sp[x],)), "G", 0, NONE)
-                val = c14[x] + 3000 if x in c14 else 2 * ghser("AL") + ghser(x) + round(3000 * float(rl["Al8Ta4_C14" if (p, x) == ("C14_LAVES", "TA") else f"Al2{x.capitalize()}_C15"]["E_f"])) + round(3 * ts[x], 3) * v.T
+                val = c14[x] + 3000 if x in c14 else 2 * ghser("AL") + ghser(x) + round(3000 * float(rl[f"Al2{x.capitalize()}_C15"]["E_f"])) + round(3 * ts[x], 3) * v.T
                 # an endmember from a ternary assessment (Al2Nb, Al2Ti) stays; the interaction is then changed by 2*(DFT - assessed), so that the half-filled cell keeps its DFT energy
                 shift = 2 * symengine.expand(val - params[k]["parameter"].args[0]) if k in params and x not in c14 else 0
                 n_lav += add(p, (("AL",), (x,)), val, "DFT (this work)" if x not in c14 else "assessed C14 + 3000")
                 for m, w in ints.items():
                     if x != m and m in has:
-                        n_lav += add(p, (tuple(sorted(("AL", m))), (x,)), round(sum(c14_ta) / 2 if (p, m, x) == ("C14_LAVES", "CR", "TA") else laves_int(w, x)) + shift, "DFT (this work)", "L", 0)
+                        n_lav += add(p, (tuple(sorted(("AL", m))), (x,)), round(laves_int(w, x)) + shift, "DFT (this work)", "L", 0)
     n_est["Laves with Al from DFT"] = n_lav
     for p, ph in db.phases.items():                       # Laves: all metals and Al on both sublattices
         if "LAVES" in p:
@@ -357,9 +356,10 @@ def main(base_path, sgte, out):
             f"$    Laves: 3*GHSER_i+15000 and 2*GHSER_i+GHSER_j+{EST_CROSS}; others: +{EST_IM:.0f} J per mole of atoms",
             f"$  AL3M5_D88 (Al3Zr5 with Hf, Nb, Ta, Ti): {n_m5} endmembers from DFT (build/al/dft/al3m5.csv, this work)",
             f"$  Pure-Al endmember of ALM3_A15 from {A15_REFERENCE}; difference moved into L0(AL:AL,M) for {'; '.join(a15)}",
-            f"$  B2 ordering parameters: {n_b2} (build/al/b2_parameters.csv)", f"$  Parameters of Al-Nb-Ti, Al-Cr-Nb, Al-Cr-Ti, Al-Mo-Ti and Al-Ta-Ti: {n_tern} (V.T. Witusiewicz et al., J. Alloys Compd. 472 (2009) 133-161;",
+            f"$  B2 ordering parameters: {n_b2} (build/al/b2_parameters.csv)", f"$  Parameters of Al-Nb-Ti, Al-Cr-Nb, Al-Cr-Ti, Al-Cr-Ta, Al-Mo-Ti and Al-Ta-Ti: {n_tern} (V.T. Witusiewicz et al., J. Alloys Compd. 472 (2009) 133-161;",
             "$    Al-Cr-Ti: V.T. Witusiewicz et al., J. Alloys Compd. 644 (2015) 939-958, adapted to this Cr-Ti;", "$    C. He, F. Stein, Int. J. Mat. Res. 101 (2010) 1369-1375, bcc and liquid adapted to this Al-Cr;",
             "$    Al-Mo-Ti: V.T. Witusiewicz et al., J. Alloys Compd. 749 (2018) 1071-1091, adapted to this Al-Mo and Mo-Ti;",
+            "$    Al-Cr-Ta: X. Xia et al., J. Alloys Compd. 980 (2024) 173607, adapted to this bcc Al-Ta and Al-Cr;",
             "$    Al-Ta-Ti: V.T. Witusiewicz et al., Intermetallics 19 (2011) 234-259, adapted to this Al-Ta;",
             "$    build/al/al_ternary_parameters.csv). All other ternaries with Al: Muggianu extrapolation only", "$ " + "=" * 70]
     open(out, "w").write("\n".join(hdr) + "\n" + body)
