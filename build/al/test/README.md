@@ -176,3 +176,13 @@ Test C as cast, blind database: 18 of 22, unchanged.
 
 Published ternary assessments of Al–Cr–Nb and Al–Cr–Ti, with calculated corrections for the different binaries (`../alcrnb/README.md`, `../alcrti/README.md`). No test alloy was calculated while they were chosen.
 All nine Al binaries, 50 random alloys without Al and 45 Cr–Nb alloys without Al are unchanged. Tests A, C and D are no longer blind for this version. Expected: a change only in alloys with Al and Cr.
+
+### Results of version 3 (not blind)
+
+| | blind version (49f0fac) | version 3 |
+|---|---|---|
+| D, superalloys: B2 / Al–Zr / whole phase set | 7 of 7 / 4 of 8 / 3 of 7 | the same |
+| C, annealed: single phase or not | 9 of 18 | 10 of 18 (AlCr1.5NbTiV: C14 now found, 2 %; measured bcc + Laves) |
+
+Distance of the Laves phase from stability at 1473 K (kJ/mol of atoms, `driving_forces.py`): AlCrNbTiV 6.4 before, 1.7 now; Al0.25CrNbTiV and Al0.5CrNbTiV 1.8 and 2.5; CrNbTiV without Al 1.5 (RHEA9, unchanged);
+AlNbTiVZr 6.5, unchanged, because nothing was added for Al–V–Zr. No parameter was changed after seeing these numbers.
