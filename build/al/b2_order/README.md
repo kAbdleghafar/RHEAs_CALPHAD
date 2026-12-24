@@ -91,3 +91,36 @@ E(x) + (S - O) d^2 / 2. The factor K(x) = (S - O)/2 is compared with the same se
 **Settings after a test on Nb with 25 % Al** (departure from the settings above, decided on accuracy and time before the other metals were calculated): 45/360 Ry in place of 60/650 Ry and a 7 x 7 x 7 mesh for the 8-atom cells (9 x 9 x 9
 before). Same minus different sublattice: 6.8 kJ per cell against 7.3; K = 2.6 against 4.1 kJ/mol. All cells and the one-atom references then use the cheap settings
 (`sed` of the inputs: k-mesh, mixing 0.7, convergence 1e-6 Ry).
+
+## Result (40 cells, `dft_low_al.csv`, outputs in `outputs/`)
+
+K in kJ/mol, negative = order favoured:
+
+| Al with | 12.5 % Al | 25 % Al | 50 % Al | version 7 at 1273 K |
+|---|---|---|---|---|
+| Ti | -45 | -17 | -29 | -27 to -36 |
+| Zr | -65 | -18 | -50 | -36 |
+| Nb | -35 | +3 | +47 | -27 |
+| Ta | -5 | +17 | +70 | -27 |
+| Mo | +143 | +86 | +54 | 0 |
+
+At 12.5 % Al the value is a small mean of large numbers: for Nb the energy of an Al pair on the same sublattice lies between -11 and +26 kJ depending on the distance, and K rests on a difference of 7 kJ. Check with a 9 x 9 x 9 mesh: pending.
+
+**Rule 2: comparison with the measurements** (`dft_vs_measured.py`, `dft_vs_measured.csv`). The measured temperature gives an effective K = -R T / (2 x (1 - x)).
+
+| Alloys | Al, % | K measured | K version 7 | K from DFT |
+|---|---|---|---|---|
+| Al-Nb-Ti, Nb-rich | 11-18 | -43 | -35 | -30 |
+| Al-Nb-Ti | 22-26 | -32 | -33 | -13 |
+| Al-Nb-Ti | 30-40 | -28 | -30 | -13 |
+| Al-Cr-Ti | 17-22 | -34 | -41 | (no cells) |
+| Al-Ta-Ti | 22-26 | -35 | -34 | -9 |
+| Al-Ta-Ti | 30-40 | -30 | -32 | -9 |
+| Al-Mo-Ti | 22-26 | -38 | -37 | +18 |
+| Al-Mo-Ti | 30-40 | -28 | -30 | -7 |
+
+- Direction: DFT and the measurements both say that order is stronger at low Al. Level: DFT is too weak by about 15 kJ/mol in all Al-Nb-Ti alloys, that is 400-900 K in the ordering temperature. For Al-Mo-Ti it gives no order at all at 25 % Al, against
+  three measured temperatures near 1690 K (the simple weighting of two metals is doubtful there). Relaxation, vibrations and the interaction between the two metals are missing in the DFT numbers.
+- The rule gave no number for "disagree". An error of 15 on a measured value of 26-51 kJ/mol is taken as disagreement. **Therefore no B2 parameter is taken from DFT**, neither for Nb nor for Mo, Ta and Zr.
+- By-product of the comparison: the measured K of Al-Nb-Ti and Al-Cr-Ti lies near one curve, from -51 at 11 % Al over -38 at 17 % and -31 at 25 % to -26 at 38 %. Version 7 is flatter in Al-Nb-Ti (-38 to -29) and too strong in Al-Cr-Ti. The
+  correction can be made from measurements alone in these two systems. For Al with Ta and Mo there are measurements only above 22 % Al, for Al-Zr only a lower bound: there, little Al stays an extrapolation.
