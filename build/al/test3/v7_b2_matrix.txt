@@ -1,0 +1,18 @@
+AlMo0.5NbTa0.5TiZr0.5 1073 alloy ordered up to 1312 K
+AlMo0.5NbTa0.5TiZr0.5 1073 calculated matrix ordered up to 1062 K
+AlMo0.5NbTa0.5TiZr0.5 1073 measured B2 ordered up to 1488 K
+AlMo0.5NbTa0.5TiZr0.5 1273 alloy ordered up to 1312 K
+AlMo0.5NbTa0.5TiZr0.5 1273 calculated matrix ordered up to 912 K
+AlMo0.5NbTa0.5TiZr0.5 1273 measured B2 ordered up to 888 K
+AlMo0.5NbTa0.5TiZr0.5 1473 alloy ordered up to 1312 K
+AlMo0.5NbTa0.5TiZr0.5 1473 calculated matrix ordered up to 1238 K
+AlMo0.5NbTa0.5TiZr0.5 1473 measured B2 ordered up to 1138 K
+AlNbTa0.5TiZr0.5 1073 alloy ordered up to 1425 K
+AlNbTa0.5TiZr0.5 1073 calculated matrix ordered up to 1125 K
+AlNbTa0.5TiZr0.5 1073 measured B2 ordered up to 1362 K
+AlNbTa0.5TiZr0.5 1273 alloy ordered up to 1425 K
+AlNbTa0.5TiZr0.5 1273 calculated matrix ordered up to 1188 K
+AlNbTa0.5TiZr0.5 1273 measured B2 ordered up to 1200 K
+AlNbTa0.5TiZr0.5 1473 alloy ordered up to 1425 K
+AlNbTa0.5TiZr0.5 1473 calculated matrix ordered up to 1350 K
+AlNbTa0.5TiZr0.5 1473 measured B2 ordered up to 1200 K

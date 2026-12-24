@@ -84,3 +84,21 @@ Literature found on 2026-12-24 (none could be downloaded here):
 | Al–Ti–Zr | J. Min. Metall. B (2019), doi:10.2298/JMMB181022039D (open access): assessment; J. Wang et al., Calphad 70 (2020) 101801, doi:10.1016/j.calphad.2020.101801: assessment |
 | | Crystals 12 (2022) 1184, doi:10.3390/cryst12091184 (open access): measured sections at 1273–1573 K |
 | Al–Ta–Zr | nothing found except handbook data of 1976 |
+
+# Versions 6 and 7 (Al–Nb–Zr and Al–Ti–Zr added; not blind)
+
+Both versions were frozen before these runs (12f0b65, 7a5d93b). Version 6 contained an error in Al–Nb–Zr and is withdrawn (`../alnbzr_altizr/README.md`); its results are kept (`v6_*`). All three alloys, new alloys in brackets:
+
+| | version 5 | version 6 (withdrawn) | version 7 |
+|---|---|---|---|
+| Al–Zr phase | 6 of 9 (4 of 6) | 9 of 9 (6 of 6) | **9 of 9 (6 of 6)** |
+| B2 | 4 of 7 (3 of 4) | 2 of 7 (2 of 4) | **2 of 7 (2 of 4)** |
+| disordered bcc | 4 of 7 (2 of 4) | 3 of 7 (1 of 4) | 3 of 7 (1 of 4) |
+| second bcc | 3 of 3 | 3 of 3 | 2 of 3 |
+| sigma-like | 7 of 9 (4 of 6) | 8 of 9 (5 of 6) | 8 of 9 (5 of 6) |
+| whole | 3 of 9 (2 of 6) | 3 of 9 (3 of 6) | 2 of 9 (2 of 6) |
+
+- **The Al–Zr phase no longer dissolves too early.** The gap at 1473 K went from about −1 to +1.0 to +1.7 kJ/mol (`v7_gap.txt`). At 1673 K the phase is still missing in the two alloys with 8 and 13 %, and at 1273 K there is too much of it (21 to 24 %, measured 6 to 13 %).
+- **B2 became worse, and version 5 was partly right for the wrong reason** (`b2_matrix.py`, `v7_b2_matrix.txt`). The matrix now loses Al and Zr to the Al–Zr phase, as in the real alloys, and orders only up to 912–1350 K (version 5: 1062–1425 K).
+  But at the **measured** B2 compositions of the 1273 and 1473 K states the calculated bcc orders only up to 888–1200 K. So B2 itself is too weak by at least 75 to 385 K, which fits the ordering temperatures of `../test2` (mean −132 K). The missing Al–Zr phase
+  had hidden this. Not known: whether the measured B2 existed at 1473 K or formed during the quench.

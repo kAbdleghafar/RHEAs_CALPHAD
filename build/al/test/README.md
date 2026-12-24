@@ -213,3 +213,20 @@ Frozen and committed (0278bdf) before the recalculation; published parameters on
 
 `kozlik_v5*`, `v5_*`. All scores are those of version 4: Kozlík S1 13 of 19, S2 5 and 2 of 7, S3 16 of 16; superalloys Al–Zr 4 of 8, B2 6 of 7, bcc 7 of 7, whole 3 of 7; annealed 10 of 18; as cast 21 of 22. Expected, because
 none of these alloys has Cr and Ta together with Al. The new blind test of version 5 is `../test3/`.
+
+# Versions 6 and 7 (Al–Nb–Zr and Al–Ti–Zr added; not blind)
+
+Frozen before the runs (12f0b65, 7a5d93b). Version 6 contained an error in Al–Nb–Zr and is withdrawn (`../alnbzr_altizr/README.md`). Files `v6_*`, `v7_*`, `kozlik_v6*`, `kozlik_v7*`.
+
+| | version 5 | version 6 (withdrawn) | version 7 |
+|---|---|---|---|
+| D, superalloys: Al–Zr / B2 / bcc / whole | 4 of 8 / 6 of 7 / 7 of 7 / 3 of 7 | 7 / 4 / 7 / 3 | **6 of 8 / 4 of 7 / 7 of 7 / 3 of 7** |
+| C, annealed | 10 of 18 | 14 of 18 | 11 of 18 |
+| C, as cast | 21 of 22 | 20 of 22 | 21 of 22 |
+| A, S1 (Al–Ti–Nb–Zr–Ta): single bcc or not / whole | 13 / 13 of 19 | 7 / 7 | **10 / 10 of 19** (TCHEA4 11 / 7, TCHEA8 18 / 14) |
+| A, S2 (Al–Nb–Zr–Ta): single bcc or not / whole | 5 / 2 of 7 | 7 / 1 | 7 / 2 of 7 |
+| A, S3 without Al | 16 of 16 | 16 | 16 of 16 |
+
+- Worse in S1: three Zr-rich alloys (35 to 50 % Zr) contain some liquid, measured solid. Likely cause, not tested: the liquid and bcc terms of Al–Ti–Zr were fitted at 20–47 % Al and 5–17 % Zr, and are extrapolated here.
+- Version 6 has the better score for the annealed alloys, but it rests on a wrongly rebuilt source. It is not chosen for that.
+- B2: see `../test3/README.md`.

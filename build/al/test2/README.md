@@ -124,3 +124,7 @@ Database of commit 0278bdf, frozen before the recalculation; parameters are publ
 - **Not visible in the score:** in 82TMT-8Cr-10Al and 77TMT-8Cr-15Al version 5 gives 2 to 13 % Laves at 1073–1473 K (version 4: 0 to 8 %). The source does not say whether a Laves phase was present, so this question is not scored. If there was none,
   the states at 1343 and 1473 K that count as right (three rows) are wrong, and "whole" is 12 of 30, no better than version 4.
 - Still too much Laves phase at 1073 and 1273 K in the alloys with 15 at.% Cr and 15 at.% Ta (six rows), slightly more than in version 4.
+
+# Versions 6 and 7 (not blind)
+
+All scores and ordering temperatures are those of version 5 (`v6_*`, `v7_*`). None of these alloys contains Zr.
