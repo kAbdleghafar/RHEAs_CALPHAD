@@ -10,7 +10,8 @@ RHEA9-SGTE.tdb is read as it is; nothing in it is changed, parameters are only a
   * B2 ordering of bcc (phase B2_BCC with the disordered part A2_BCC, a copy of BCC_A2), from B2_CSV. Use B2_BCC in place of BCC_A2 when ordering is wanted.
 Ternary parameters of Al-Nb-Ti (Witusiewicz et al. 2009, Appendix A) Al-Cr-Nb (He and Stein 2010, alcrnb/README.md), Al-Cr-Ti (Witusiewicz et al. 2015, alcrti/README.md),
 Al-Mo-Ti and Al-Ta-Ti (Witusiewicz et al. 2018 and 2011, almoti_altati/README.md), Al-Cr-Ta (Xia et al. 2024, alcrta/README.md), Al-Nb-Zr (Ye et al. 2026) and Al-Ti-Zr
-(Wang et al. 2020, fitted to Kahrobaee et al. 2022; both alnbzr_altizr/README.md) from TERNARY_CSV; no other ternary with Al.
+(Wang et al. 2020, fitted to Kahrobaee et al. 2022; both alnbzr_altizr/README.md), Al-Mo-Zr (Chen et al. 2026) and Laves phases of Al-V-Zr (fitted to Giesselmann et al. 2025; both
+alvzr_almozr/README.md) from TERNARY_CSV; no other ternary with Al.
 """
 import csv
 import datetime
@@ -40,7 +41,7 @@ SKIP = {"A2_BCC", "B2_BCC"}
 # bcc: DFT; hcp (metastable): the value of the ternary assessment Al-Ta-Ti of the same authors (almoti_altati/README.md)
 CHANGED = {("AlTa-10Wit", "BCC_A2", "AL,TA:VA", 0): -60000 + 26 * v.T, ("AlTa-10Wit", "HCP_A3", "AL,TA:VA", 0): -111000 + 36.6 * v.T}
 # ternary phases: site ratio
-TERNARY_PHASES = {"TAU_L12": (0.25, 0.08, 0.67), "AL6MOTI3": (3.0, 1.0, 6.0), "ALTATI2_O": (0.75, 0.25), "TI3TAAL2_B82": (3.0, 1.0, 2.0), "TAU1": (4.0, 2.0, 7.0)}
+TERNARY_PHASES = {"TAU_L12": (0.25, 0.08, 0.67), "AL6MOTI3": (3.0, 1.0, 6.0), "ALTATI2_O": (0.75, 0.25), "TI3TAAL2_B82": (3.0, 1.0, 2.0), "TAU1": (4.0, 2.0, 7.0), "ALMO4ZR9": (1.0, 4.0, 9.0)}
 # new name: site ratio, source phases. A source phase may have its sublattices in another order and be written for another number of atoms.
 MERGE = {
     "AL3M_D022": ((3, 1), ["AL3NB_D022", "AL3TI_D022", "AL3TA_D022", "AL3M_D022", "AL3HF_D022"]),
@@ -370,13 +371,15 @@ def main(base_path, sgte, out):
             f"$    Laves: 3*GHSER_i+15000 and 2*GHSER_i+GHSER_j+{EST_CROSS}; others: +{EST_IM:.0f} J per mole of atoms",
             f"$  AL3M5_D88 (Al3Zr5 with Hf, Nb, Ta, Ti): {n_m5} endmembers from DFT (build/al/dft/al3m5.csv, this work)",
             f"$  Pure-Al endmember of ALM3_A15 from {A15_REFERENCE}; difference moved into L0(AL:AL,M) for {'; '.join(a15)}",
-            f"$  B2 ordering parameters: {n_b2} (build/al/b2_parameters.csv)", f"$  Parameters of Al-Nb-Ti, Al-Cr-Nb, Al-Cr-Ti, Al-Cr-Ta, Al-Mo-Ti, Al-Ta-Ti, Al-Nb-Zr and Al-Ti-Zr: {n_tern} (V.T. Witusiewicz et al., J. Alloys Compd. 472 (2009) 133-161;",
+            f"$  B2 ordering parameters: {n_b2} (build/al/b2_parameters.csv)", f"$  Parameters of Al-Nb-Ti, Al-Cr-Nb, Al-Cr-Ti, Al-Cr-Ta, Al-Mo-Ti, Al-Ta-Ti, Al-Nb-Zr, Al-Ti-Zr, Al-Mo-Zr and Al-V-Zr: {n_tern} (V.T. Witusiewicz et al., J. Alloys Compd. 472 (2009) 133-161;",
             "$    Al-Cr-Ti: V.T. Witusiewicz et al., J. Alloys Compd. 644 (2015) 939-958, adapted to this Cr-Ti;", "$    C. He, F. Stein, Int. J. Mat. Res. 101 (2010) 1369-1375, bcc and liquid adapted to this Al-Cr;",
             "$    Al-Mo-Ti: V.T. Witusiewicz et al., J. Alloys Compd. 749 (2018) 1071-1091, adapted to this Al-Mo and Mo-Ti;",
             "$    Al-Cr-Ta: X. Xia et al., J. Alloys Compd. 980 (2024) 173607, adapted to this bcc Al-Ta and Al-Cr;",
             "$    Al-Ta-Ti: V.T. Witusiewicz et al., Intermetallics 19 (2011) 234-259, adapted to this Al-Ta;",
             "$    Al-Nb-Zr: L. Ye et al., J. Alloys Compd. 1080 (2026) 190801, adapted to this Al-Zr; AL3M5_D88 partly fitted to its tie-lines;",
             "$    Al-Ti-Zr: J. Wang et al., Calphad 70 (2020) 101801, adapted to this Al-Zr; bcc and C14 partly fitted to Z. Kahrobaee et al., Crystals 12 (2022) 1184;",
+            "$    Al-Mo-Zr: X. Chen et al., J. Alloys Compd. 1076 (2026) 189395, adapted to these binaries, four constants fitted to its alloys (build/al/alvzr_almozr);",
+            "$    Al-V-Zr: only the Laves phases, fitted to E. Giesselmann et al., Chem. Eur. J. 31 (2025) e202404248 (build/al/alvzr_almozr);",
             "$    Al-Ta-Zr: no data, estimated from Al-Nb-Zr (build/al/alnbzr_altizr);",
             "$    build/al/al_ternary_parameters.csv). All other ternaries with Al: Muggianu extrapolation only", "$ " + "=" * 70]
     open(out, "w").write("\n".join(hdr) + "\n" + body)

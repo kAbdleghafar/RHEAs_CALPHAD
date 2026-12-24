@@ -53,3 +53,35 @@ Source found: X. Chen, J. Sun, C. Guo, Z. Du, *Experimental determination and th
 the liquidus projection and a set of parameters, so it is the first choice of rule 1. Not reachable from here; asked for.
 
 From the abstract: up to 26.6 at.% Mo in Al2Zr (C14) at 1373 K and 30.5 at.% at 1473 K; ternary compounds Al6MoZr and AlMo4Zr9.
+
+The paper and its supplement (the authors' database file) were supplied by the user. Neither is stored here; the 30 annealed alloys of Tables 2 and 3 are in `almozr_tielines.csv`. a11 and b8 do not fit their own phases by more than 5 at.% (in a11 the Mo and Zr contents look exchanged) and are
+calculated at the mean of the measured phase compositions.
+
+- Check of the source: the authors' file gives **22 of 30** phase sets here (`chen_own_database.txt`). It writes some compound energies as `L(...)`, which pycalphad ignores without a message; AlMo4Zr9 then never appears (16 of 30). They were read as `G(...)`. No database of this repository has such entries.
+- **Version 10: 5 of 30** (`v10_almozr.txt`). C14 has no Mo; C15 takes its place up to 50 at.% Al.
+
+## Transfer rule (written before the first calculation with it; no fit)
+
+Rule 1 says that a published assessment comes first; it is taken as a whole, with the Mo solubility of the Zr-Al compounds. The binaries of the paper differ from those of RHEA10 (Al-Zr compounds 5 to 8 kJ/mol of atoms more stable in the paper, Al-Mo 3 to 6, Mo2Zr 2). So:
+
+1. (Al,Mo)Zr phases (C14, AlZr, Al3Zr5, Al2Zr3, Al3Zr2, Al3Zr): the published interactions are unchanged and the Mo endmember is moved by the difference of the Al endmember, so the whole line moves by the same amount as its binary compound.
+2. Al6MoZr (Al3Ti type) is the phase AL3M_D022 with Mo and Zr. Interaction = published + 4 (mean difference of its neighbours Al3Zr and Al3Mo - mean difference of its two endmembers).
+3. AlMo4Zr9: new phase; the energy is moved by the mean difference of the three phases around it (Al3Zr5, bcc Zr with 10 % Al, Mo2Zr, weighted by the lever rule).
+4. C15: Al dissolves little, so the published slope at Mo2Zr is kept: L = published + difference of Al2Zr(C15) - difference of Mo2Zr, both paper - RHEA10.
+5. Terms of bcc and liquid: first without; added if the compositions of bcc need them (rule 2 above).
+6. If a refit is still needed after that: one parameter at a time, the C14 interaction first.
+
+## Result
+
+| Database | Phase sets right (30) | C14 found where measured (15) | C14 where not measured |
+|---|---|---|---|
+| the paper's own | 22 | 15 | a6, a7, b7 |
+| version 10 | 5 | 4 | a6, a7, b7 |
+| transferred, no fit | 9 | 12 | a6, a15 |
+| **transferred, four constants refitted** (`v11_almozr.txt`) | **17** | **15** | a6, a7, b7 |
+
+- Refit (`scan_m.py`; rule 6): the C14 interaction keeps its published value, a change of it did not help. Changed are the constants of C15 (+70 kJ per formula: it took up to 38 at.% Al, measured 4 to 5), AlMo4Zr9 (+30, 2 kJ/mol of atoms), AlZr with Mo (-12) and Al6MoZr (+8).
+  The order was C15 first and not C14, against rule 6, because C15 was the phase that was wrong.
+- Left: at the Mo-rich side bcc with 5 at.% Al in place of A15 (a2, b2); AlMo4Zr9 in place of C15 at 1373 K (a1); compounds of binary Al-Zr (a10, a14, a15, b15). The terms of bcc and liquid of the paper are not used.
+
+State: the Al-Mo-Zr rows are in `../al_ternary_parameters.csv`, but `database/RHEA10-SGTE_trial.tdb` is still version 10. It is rebuilt when the V terms are chosen and the checks of rule 4 are done.

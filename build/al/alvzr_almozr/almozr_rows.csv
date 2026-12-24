@@ -1,0 +1,18 @@
+C14_LAVES,MO:ZR,G,0,2*GHSERMO+1*GHSERZR+13292.3+14.2024*T,1,26Chen + this work,adopted,published endmember moved by the difference of the Al endmember (alvzr_almozr/README.md)
+C14_LAVES,"AL,MO:ZR",L,0,-104798.9-9.3300*T,1,26Chen + this work,adopted,
+C14_LAVES,"AL,MO:ZR",L,1,58306.2-59.4000*T,1,26Chen + this work,adopted,
+ALM_B33,MO:ZR,G,0,1*GHSERMO+1*GHSERZR+29099.4-2.1900*T,1,26Chen + this work,adopted,published endmember moved by the difference of the Al endmember (alvzr_almozr/README.md)
+ALM_B33,"AL,MO:ZR",L,0,-92741.3+32.1000*T-12000,1,26Chen + this work,adopted,-12 kJ fitted to the measured alloys
+AL3ZR5_D8M,MO:ZR,G,0,3*GHSERMO+5*GHSERZR+69448.0+15.4080*T,1,26Chen + this work,adopted,published endmember moved by the difference of the Al endmember (alvzr_almozr/README.md)
+AL3ZR5_D8M,"AL,MO:ZR",L,0,-177916.8+41.6000*T,1,26Chen + this work,adopted,
+AL3ZR5_D8M,"AL,MO:ZR",L,1,65380.8-73.6000*T,1,26Chen + this work,adopted,
+AL2M3,MO:ZR,G,0,2*GHSERMO+3*GHSERZR+49480.0+7.0250*T,1,26Chen + this work,adopted,published endmember moved by the difference of the Al endmember (alvzr_almozr/README.md)
+AL2M3,"AL,MO:ZR",L,0,-266270.0+137.5000*T,1,26Chen + this work,adopted,
+AL3M2,MO:ZR,G,0,3*GHSERMO+2*GHSERZR+44861.0+13.1185*T,1,26Chen + this work,adopted,published endmember moved by the difference of the Al endmember (alvzr_almozr/README.md)
+AL3M2,"AL,MO:ZR",L,0,137300.0-110.0000*T,1,26Chen + this work,adopted,
+AL3M_D023,MO:ZR,G,0,3*GHSERMO+1*GHSERZR+20689.0+14.6558*T,1,26Chen + this work,adopted,published endmember moved by the difference of the Al endmember (alvzr_almozr/README.md)
+AL3M_D023,"AL,MO:ZR",L,0,12586.0-82.0000*T,1,26Chen + this work,adopted,
+AL3ZR5_D8M,MO:TI,G,0,3*GHSERMO+5*GHSERTI+80000,1,26Chen + this work,adopted,estimate (compound)
+AL3M_D022,"AL:MO,ZR",L,0,-73657.5+21.8264*T+8000,1,26Chen + this work,adopted,Al6MoZr; moved with Al3Zr and Al3Mo; +8 kJ fitted to the measured alloys
+C15_LAVES,"AL,MO:ZR",L,0,-152984.1+75.0611*T+70000,1,26Chen + this work,adopted,published slope at Mo2Zr kept; +70 kJ fitted to the measured alloys
+ALMO4ZR9,AL:MO:ZR,G,0,GHSERAL+4*GHSERMO+9*GHSERZR+-691013.5+266.8340*T+30000,1,26Chen + this work,adopted,"new phase, moved by the mean difference of Al3Zr5, bcc and Mo2Zr; +30 kJ fitted to the measured alloys"
