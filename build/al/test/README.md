@@ -245,4 +245,4 @@ Version 8 completes Al–Nb–Ti (`../b2_order/README.md`). `robust.py` was repa
 | Ordering temperature | mean −132 K, absolute 170 K | the same |
 | Third test: Al–Zr / B2 / bcc / whole | 9 of 9 / 2 of 7 / 3 of 7 / 2 of 9 | the same |
 
-The completed terms matter above about 30 at.% Al; these alloys have less. The version 7 numbers are from the old `robust.py`.
+The completed terms matter above about 30 at.% Al; these alloys have less. Version 7 was calculated again with the repaired `robust.py`: every score and every listed phase set is the same as before, so the error of the tool did not affect these tests.

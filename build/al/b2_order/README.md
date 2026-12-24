@@ -161,7 +161,7 @@ of bcc than version 7 in either system. The order state of bcc (cI2 or cP2 after
 - Extrapolation: maximum in Al-Nb-Ti 1608 K (version 7: 1717 K), in Al-Cr-Ti 1584 K (1685 K).
 
 **What the check of the annealed alloys showed (2026-12-24)**
-1. `../test/robust.py` could miss a stable ordered phase: the coarse sample underestimates the driving force of alpha2-Ti3Al by up to 1100 J/mol, the tolerance was 200. Repaired (`driving()`); all results with it before this date need a repeat.
+1. `../test/robust.py` could miss a stable ordered phase: the coarse sample underestimates the driving force of alpha2-Ti3Al by up to 1100 J/mol, the tolerance was 200. Repaired (`driving()`). Repeated for version 7: Al-Ti-Zr 7 instead of 8 of 18, Al-Nb-Zr 33 of 46 as before, and no change in the tests of `../test`, `../test2` and `../test3`.
 2. Version 7 describes Al-Nb-Ti badly above 30 % Al, whatever B2 does. Two known gaps of the first build (`../README.md`) are the reason: the Nb terms of gamma-TiAl, Al2Ti, Al5Ti2 and Al5Ti3 were left out, and the ternary terms were not
    adjusted to our Nb-Ti interaction, as it was done later in all other ternaries.
 
