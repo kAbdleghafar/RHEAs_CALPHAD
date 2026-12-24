@@ -208,3 +208,8 @@ Frozen and committed (0278bdf) before the recalculation; published parameters on
   (DFT), and the correction for it is exact only at the equimolar composition and near Ti. With the published bcc values S1 has 15, without the ternary bcc term 16 of 19.
 - The term is **not** removed for that reason: the measured ternary Al–Ta–Ti alloys need it (12 of 32 states right with it, 6 without; without it five alloys measured as solid bcc at 1873–2073 K come out as liquid,
   `../almoti_altati/measured_ta_no_bcc_term.txt`). Ternary measurements decide, not these test alloys.
+
+# Version 5 (Al–Cr–Ta of Xia et al. 2024; not blind)
+
+`kozlik_v5*`, `v5_*`. All scores are those of version 4: Kozlík S1 13 of 19, S2 5 and 2 of 7, S3 16 of 16; superalloys Al–Zr 4 of 8, B2 6 of 7, bcc 7 of 7, whole 3 of 7; annealed 10 of 18; as cast 21 of 22. Expected, because
+none of these alloys has Cr and Ta together with Al. The new blind test of version 5 is `../test3/`.

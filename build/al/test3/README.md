@@ -37,3 +37,28 @@ was seen on heating up to 1753 K.
 Limits known in advance: 72 h at 873 K is short; the alloys take up O and N, which help the Al–Zr phase and are not in the database.
 
 Scripts: `python run3.py DB.tdb OUT.csv [PART N_PARTS]`, `python score3.py OUT.csv`.
+
+# Result, version 5 (first run, database frozen in commit 41184c5, nothing adjusted)
+
+`v5_result.csv`, `v5_score.txt`. Correct answers:
+
+| | Al–Zr phase | B2 | disordered bcc | second bcc (Nb, Ta) | sigma-like | whole |
+|---|---|---|---|---|---|---|
+| **new alloys only (the blind test)** | 4 of 6 | 3 of 4 | 2 of 4 | 3 of 3 | 4 of 6 | **2 of 6** |
+| all three alloys | 6 of 9 | 4 of 7 | 4 of 7 | 3 of 3 | 7 of 9 | 3 of 9 |
+
+- **Compositions are good where the right phase is found:** Al–Zr phase (D8_8) within 1.7 to 4 at.% (mean absolute difference per element), B2 within 1.4 to 4 at.%.
+- **The common error is the temperature:** the phases that should separate from bcc dissolve too early on heating (`solvus3.py`, `v5_solvus.txt`, made after the scores).
+
+| | calculated up to | measured |
+|---|---|---|
+| Al–Zr phase in AlNbTa0.5TiZr0.5 | 1342 K | 16 % at 1473 K |
+| Al–Zr phase in AlMo0.5NbTa0.5TiZr0.5 | 1401 K | 24 % at 1473 K |
+| sigma (measured: orthorhombic phase) in AlNbTa0.5TiZr0.5 | 1272 K | present at 1473 K |
+| AlZr2 in Al10Nb15Ta5Ti30Zr40 | 938 K | 2 % at 1023 K |
+
+At 1273 K the sigma phase in AlNbTa0.5TiZr0.5 is calculated with 0.5 %, below the limit of 1 %; by the rules this counts as wrong.
+
+- No melting up to 1753 K in Al10Nb15Ta5Ti30Zr40: calculated solidus 1890 K, consistent.
+- Possible causes, not tested: bcc with Al slightly too stable (there is no ternary description of Al–Nb–Zr, Al–Ta–Zr and Al–Ti–Zr in the database), metals other than Zr in the Al–Zr phase are estimated, and O and N in the
+  real alloys, which stabilise the Al–Zr phase. The measured data must not be used to fit this; these alloys are no longer blind for later versions.

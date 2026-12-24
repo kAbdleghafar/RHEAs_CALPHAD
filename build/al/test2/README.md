@@ -106,3 +106,21 @@ Database of commit 0278bdf, frozen before the recalculation; parameters are publ
 - Ta now orders on the Ti side instead of only diluting: TaMoCrTiAl 1130 → 1286 K (measured 1382), 40Ti-20Mo-15Ta-15Cr-10Al 1094 → 1183 K (1238).
 - The (TaMoTi)-rich alloys with 5–8 % Cr stay about 340 K too low, and NbMoTiAl 262 K. The order of the alloys is still not right. The two alloys without a transition (3 and 5 % Al) are now both calculated above 873 K.
 - Phases do not improve: cause 2 (Laves phases with Ta, no Al–Cr–Ta term) is untouched and now the main error at 1073 K.
+
+# Version 5 (Al–Cr–Ta of Xia et al. 2024; not blind)
+
+`v5_phases_result.csv`, `v5_phases_score.txt`, `v5_ordering_result.*`.
+
+| | version 4 | version 5 |
+|---|---|---|
+| Laves phase present or not | 11 of 21 | **15 of 21** |
+| two bcc phases | 15 of 23 | 15 of 23 |
+| B2 | 6 of 13 | 5 of 13 |
+| A15 | 28 of 30 | 28 of 30 |
+| whole | 12 of 30 | 15 of 30 |
+| ordering temperature, mean / mean absolute difference | −132 / 170 K | −132 / 170 K (it does not depend on Al–Cr–Ta) |
+
+- Right now: the Laves phase in AlCrMoTaTi, Al0.75CrMoTaTi and AlCrMoTa0.75Ti at 1573 K and in TaMoCrTiAl at 1273 K. The Laves phase is now the measured hexagonal type (C14) in place of C15.
+- **Not visible in the score:** in 82TMT-8Cr-10Al and 77TMT-8Cr-15Al version 5 gives 2 to 13 % Laves at 1073–1473 K (version 4: 0 to 8 %). The source does not say whether a Laves phase was present, so this question is not scored. If there was none,
+  the states at 1343 and 1473 K that count as right (three rows) are wrong, and "whole" is 12 of 30, no better than version 4.
+- Still too much Laves phase at 1073 and 1273 K in the alloys with 15 at.% Cr and 15 at.% Ta (six rows), slightly more than in version 4.
