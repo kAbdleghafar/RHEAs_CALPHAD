@@ -26,3 +26,23 @@ Rules written before version 11 is frozen and before the three papers are opened
 - Whi20 at 1373 K: the 10 to 20 nm structure and the order in the alloys with 10 and 15 % Al are assigned by the authors to the quench (their Table 4: one bcc phase at 1373 K), so B2 = 0, as in `../test4`. Order was not examined at 1473 and 1173 K: empty.
 - There are no as-cast rows, because all three papers have heat-treated states.
 - None of these alloys contains Mo or V. The new terms of version 11 cannot act here: version 10 has to give the same result. This test therefore checks the database as a whole, not the change from version 10 to 11.
+
+# Result (one run, database of commit 29c6dbd, nothing adjusted)
+
+`v11_result.csv`, `v11_score.txt`, `v11_result_compositions.csv`; version 10 gives exactly the same (`v10_score.txt`), as expected.
+
+| | single | B2 | AlZr | sigma | Laves | A15 | bcc_pair | **whole** |
+|---|---|---|---|---|---|---|---|---|
+| **new alloys (the blind test), 12** | 9 of 12 | 3 of 6 | 9 of 12 | 12 of 12 | 12 of 12 | 12 of 12 | 3 of 6 | **7 of 12** |
+| always the most frequent answer | 8 of 12 | 3 of 6 | 10 of 12 | 12 of 12 | 12 of 12 | 12 of 12 | 3 of 6 | |
+| seen, 1 | 1 of 1 | 0 of 1 | 1 of 1 | 1 of 1 | 1 of 1 | 1 of 1 | | 1 of 1 |
+| extra (2 h or sintered), 12 | 9 of 12 | 0 of 1 | 9 of 12 | 12 of 12 | 12 of 12 | 12 of 12 | 2 of 3 | 8 of 12 |
+
+- **Not passed** by rule 6: whole phase sets are right in more than half of the alloys, but the question AlZr is one below the most frequent answer (9 against 10).
+- The three wrong B2 answers are furnace-cooled samples (Tan22; ordered at room temperature, calculated disordered at 1473 K). As in `../test4` they do not count for "whole"; without this rule it would be 4 of 12.
+- sigma, Laves and A15 are easy here: none was measured in any alloy.
+- **Second bcc phase at 1173 K** (Al-Ta-Ti-Zr): missing in all three alloys.
+- **Al-Zr phase:** calculated in the alloy with 15 % Al at 1373 and 1473 K (17 and 10 %), and in the one with 10 % Al at 1173 K (5 %), where none was found. Its solubility in bcc is calculated too low next to Ta.
+
+Diagnosis after the scores (`gap5.py`, `v11_gap.txt`; nothing was changed): without Al the calculated split at 1173 K agrees with the measured one (matrix 47Ti-21Ta-31Zr, measured 46-21-33; Ta-rich phase 33Ti-58Ta-9Zr, measured 37-52-11).
+With 5 % Al the split is found at 1123 K instead of 1173 K, with 10 % Al at 1073 K, because the Al-Zr phase takes the Zr first. So Al widens the gap in the measurement and closes it in the database. Al-Ta-Zr has no measured data and its terms are estimates; these alloys are the first that test them.
