@@ -204,7 +204,7 @@ ordering part loses, so that the total stays as it was.
    - melting: solidus and liquidus of bcc alloys on a grid (10-45 % Al) change by less than 20 K; the reactions of 09Wit with liquid stay within 10 K of version 8;
    - binaries and Al-free alloys unchanged; Al-Cr-Nb not below 24 of 26; ternaries without the pair Al-Nb-Ti or Al-Cr-Ti cannot change.
 5. A system that fails keeps its version 8 terms. If at least one passes: version 9 is written, committed and only then compared with the old test alloys. If both fail, version 8 stays.
-6. After that the study of the Al-Ti-Nb-Zr-Ta system of 2026 (not looked at so far) is the blind test.
+6. After that the study of the Al-Ti-Nb-Zr-Ta system of 2026 (not looked at so far) is the blind test. **Correction (2026-12-24): wrong.** That study is Kozlík et al., test A of `../test`, used since the first version. The blind test is `../test4`, with other alloys.
 
 ## Result of version 9: both systems fail one or two conditions, version 8 stays
 
