@@ -131,4 +131,4 @@ compensate for binary errors.
     - Version 11 (frozen 29c6dbd): Laves phases of Al-Mo-Zr (published assessment, four constants refitted: 17 of 30 measured alloys, was 5) and Al-V-Zr (one fitted value, not supported by DFT: 15 of 16, was 6) (`build/al/alvzr_almozr/`). All old tests unchanged; in the alloys of test 4 the Laves phase is still 0.4 to 3.0 kJ/mol short.
     - Blind test of version 11 (`build/al/test5/`): 7 of 12 new alloy states right, not passed (Al-Zr phase 9 of 12, most frequent answer 10). Al-Ta-Ti-Zr: second bcc phase 50 to 100 K too low; the Al-Ta-Zr terms are estimates.
     - In the paper since 25 December 2026 (sections 2.7, 3.9, 4.5; tables 11 and 12; figure 7). Pooled score over all tests: single-phase bcc or not 79 of 108 states (first calculation 66, fixed answer 69); B2 found in 3 of 22.
-    - Open: merge into `main`; name of the released file; repair the two magnetic terms of AlCr2 at the release (`build/al/README.md`); GUI for Al.
+    - Version 11 and the paper text are in `main` since 25 December 2026. Open: name of the released file; repair the two magnetic terms of AlCr2 at the release (`build/al/README.md`); GUI for Al.
