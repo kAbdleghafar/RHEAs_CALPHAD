@@ -14,6 +14,8 @@ solvus of alloys that contain the pairs (see
 **With aluminium:** `database/RHEA10-SGTE.tdb` is a first extension. It adds Al and B2 order to RHEA9 as a separate file. It is much less reliable than RHEA9: for alloys with four or more
 elements it says correctly in 79 of 108 heat-treated states whether the alloy is a single bcc phase (66 when they were first calculated; always answering no: 69), and it finds B2 in only 3 of 22 states. Use the phase `B2_BCC` in place of `BCC_A2` for alloys with Al. Details: [`build/al/README.md`](build/al/README.md).
 
+**How to cite.** K. Abdelghafar, *RHEA9-SGTE: an open CALPHAD database for refractory high-entropy alloys, with a first extension to Al (RHEA10-SGTE)*, version 1.0.0, Zenodo, doi:10.5281/zenodo.25565130 (active once the Zenodo record is published). Please also cite Hallstedt (2025) and the assessments of the systems you use; the header of each database file names them.
+
 **Open work is pinned in [`TASKS.md`](TASKS.md).**
 
 ## Use it without programming

@@ -110,11 +110,9 @@ compensate for binary errors.
     - First phase to solidify in Cr–Nb–Ta and Cr–Nb–V: tested in `validation/primary_phase/`, Section 3.7. A ternary Laves parameter for Cr–Nb–V, fitted to the 1623 K tie-lines only, was adopted on 23 December 2026 (`build/crnbv_ternary/`).
       Open: Fedotov's 1173 K section conflicts with it and with other data; the original paper (1974) was not seen.
     - Figures exist in each `build/*/` folder.
-13. **Release 1.0.0: prepared, not published.**
-    - Done (25 December 2026): RHEA10 has its final name and the two lost magnetic terms (all tests repeated, results unchanged); its nine Al sources are in the repository, so all databases can be rebuilt from it;
-      licence, citation and Zenodo metadata updated; `make_release.py` makes the archive.
-    - Zenodo: a private draft record exists, reserved DOI 10.5281/zenodo.25565130 (not published, no files yet). A published record cannot be deleted, only followed by a new version.
-    - Next, after the owner's approval: enter the DOI in `CITATION.cff` and the paper, tag v1.0.0, make the archive, upload it to the draft, publish.
+13. **Release 1.0.0** (tag `v1.0.0`, doi:10.5281/zenodo.25565130).
+    - RHEA10 has its final name and the two lost magnetic terms (all tests repeated, results unchanged); all databases can be rebuilt from the repository; `make_release.py` makes the archive from the tagged state.
+    - The Zenodo record is a private draft until the owner approves publishing. A published record cannot be deleted, only followed by a new version.
     - Optional for the paper: a short application section, the 172 front alloys of ML_RHEAs screened with RHEA9 (`results/rhea9_front/`). The other 828 were screened with RHEA6 only.
 14. **GUI: done** (`gui/`). A browser app: one alloy, a list of alloys, binary diagrams, and what was tested. Runs on the user's computer.
     - Optional: host it on Streamlit Community Cloud (needs the owner's GitHub sign-in; steps in `gui/README.md`).
