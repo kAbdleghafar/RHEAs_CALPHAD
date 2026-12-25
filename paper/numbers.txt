@@ -65,3 +65,55 @@ Laves type right: {'Cr-Nb-Ta': '9/9', 'Cr-Nb-V': '5/5'}
 
 ## As-cast classifier, tiers A + C (82 alloys): ml/results/RESULTS.md
 window rule MCC 0.48, with T0 0.61, AUC of T_solvus/T_solidus 0.68
+
+## Alloys with Al (RHEA10, version 11): build/al
+parameters: 1990
+  system  states  without_ternary  version11 authors_database
+Al-Cr-Nb      26                9         24         25 of 26
+ Al-V-Zr      16                6         15              NaN
+Al-Nb-Zr      46               11         33         39 of 46
+Al-Mo-Zr      30                5         17         22 of 30
+Al-Nb-Ti      52               21         32              NaN
+Al-Ta-Ti      32                0         13         11 of 32
+Al-Ti-Zr      18                0          7          7 of 18
+Al-Mo-Ti      21                5          7          9 of 21
+Al-Cr-Ti       7                0          5              NaN
+sum: 248 57 153
+-- class score, first calculation of every set (pooled_first.txt)
+all                          108 states,  84 alloys | right 66 = 0.61 | always the more frequent answer 69 = 0.64 | single found 31 of 39, multiphase 35 of 69 | MCC 0.30
+without Zr                    39 states,  34 alloys | right 24 = 0.62 | always the more frequent answer 20 = 0.51 | single found 14 of 19, multiphase 10 of 20 | MCC 0.24
+with Zr                       69 states,  50 alloys | right 42 = 0.61 | always the more frequent answer 49 = 0.71 | single found 17 of 20, multiphase 25 of 49 | MCC 0.33
+  A                           26 states,  26 alloys | right 14 = 0.54 | always the more frequent answer 16 = 0.62 | single found 9 of 10, multiphase 5 of 16 | MCC 0.25
+  C                           12 states,  12 alloys | right 4 = 0.33 | always the more frequent answer 8 = 0.67 | single found 4 of 4, multiphase 0 of 8 | MCC 0.00
+  D                            8 states,   3 alloys | right 6 = 0.75 | always the more frequent answer 7 = 0.88 | single found 1 of 1, multiphase 5 of 7 | MCC 0.49
+  test2                       26 states,  21 alloys | right 16 = 0.62 | always the more frequent answer 14 = 0.54 | single found 8 of 12, multiphase 8 of 14 | MCC 0.24
+  test3                        6 states,   3 alloys | right 4 = 0.67 | always the more frequent answer 6 = 1.00 | single found 0 of 0, multiphase 4 of 6 | MCC 0.00
+  test4                       18 states,  13 alloys | right 13 = 0.72 | always the more frequent answer 14 = 0.78 | single found 3 of 4, multiphase 10 of 14 | MCC 0.40
+  test5                       12 states,   6 alloys | right 9 = 0.75 | always the more frequent answer 8 = 0.67 | single found 6 of 8, multiphase 3 of 4 | MCC 0.48
+-- class score, version 11 (pooled_v11.txt)
+all                          108 states,  84 alloys | right 79 = 0.73 | always the more frequent answer 69 = 0.64 | single found 27 of 39, multiphase 52 of 69 | MCC 0.44
+without Zr                    39 states,  34 alloys | right 31 = 0.79 | always the more frequent answer 20 = 0.51 | single found 14 of 19, multiphase 17 of 20 | MCC 0.59
+with Zr                       69 states,  50 alloys | right 48 = 0.70 | always the more frequent answer 49 = 0.71 | single found 13 of 20, multiphase 35 of 49 | MCC 0.34
+  A                           26 states,  26 alloys | right 17 = 0.65 | always the more frequent answer 16 = 0.62 | single found 5 of 10, multiphase 12 of 16 | MCC 0.26
+  C                           12 states,  12 alloys | right 5 = 0.42 | always the more frequent answer 8 = 0.67 | single found 4 of 4, multiphase 1 of 8 | MCC 0.21
+  D                            8 states,   3 alloys | right 7 = 0.88 | always the more frequent answer 7 = 0.88 | single found 1 of 1, multiphase 6 of 7 | MCC 0.65
+  test2                       26 states,  21 alloys | right 22 = 0.85 | always the more frequent answer 14 = 0.54 | single found 8 of 12, multiphase 14 of 14 | MCC 0.72
+  test3                        6 states,   3 alloys | right 6 = 1.00 | always the more frequent answer 6 = 1.00 | single found 0 of 0, multiphase 6 of 6 | MCC 0.00
+  test4                       18 states,  13 alloys | right 13 = 0.72 | always the more frequent answer 14 = 0.78 | single found 3 of 4, multiphase 10 of 14 | MCC 0.40
+  test5                       12 states,   6 alloys | right 9 = 0.75 | always the more frequent answer 8 = 0.67 | single found 6 of 8, multiphase 3 of 4 | MCC 0.48
+-- B2 present or not (b2_v11.txt)
+all: right 13 of 32; B2 found in 3 of 22; no B2 in 10 of 10
+without furnace-cooled samples: right 13 of 28; B2 found in 3 of 18; no B2 in 10 of 10
+ordering temperature Al-Cr-Ti: n = 3, mean +278 K, mean absolute 278 K
+ordering temperature Al-Mo-Ti: n = 7, mean +63 K, mean absolute 82 K
+ordering temperature Al-Nb-Ti: n = 18, mean -8 K, mean absolute 27 K
+ordering temperature Al-Ta-Ti: n = 5, mean +30 K, mean absolute 68 K
+ordering temperature, Al and three or four metals: n = 10, mean -153 K, mean absolute 192 K, lowest -345 K, rank correlation -0.38
+-- 26 Al alloys of Kozlik et al. (test/kozlik_v11_score.txt)
+database             group  n  single bcc right  sigma right  Al-Zr right  whole phase set right  liquid predicted
+  TCHEA4 S1 Al-Ti-Nb-Zr-Ta 19                11           15           16                      7                 6
+  TCHEA4    S2 Al-Nb-Zr-Ta  7                 7            5            7                      1                 0
+  TCHEA8 S1 Al-Ti-Nb-Zr-Ta 19                18           15           14                     14                 0
+  TCHEA8    S2 Al-Nb-Zr-Ta  7                 7            5            7                      1                 0
+     v11 S1 Al-Ti-Nb-Zr-Ta 19                10           17           15                     10                 3
+     v11    S2 Al-Nb-Zr-Ta  7                 7            3            6                      2                 0

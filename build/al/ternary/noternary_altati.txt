@@ -1,0 +1,33 @@
+TA  1 Al64.8 Ta32.4 1773 K  measured e+k    |     k67+L20+e12
+TA  2 Al59.2 Ta36.4 1773 K  measured k+s    |     L40+k34+s26
+TA  3 Al63.8 Ta25.7 1713 K  measured g+e+k  |     e47+L32+f21 [k 233, g 3175]
+TA  5 Al38.3 Ta45.7 1773 K  measured b+s    |     s51+L49 [b 268]
+TA  7 Al50.3 Ta29.6 1833 K  measured a+s    |     L99 [a 2550, s 4]
+TA  8 Al48.6 Ta30.0 1833 K  measured a+b+s  |     L98+s2 [a 2457, b 2173]
+TA  9 Al58.9 Ta18.7 1713 K  measured g+k    |     L100 [k 917, g 2599]
+TA 10 Al57.2 Ta19.1 1713 K  measured a+g+s  |     L100 [a 973, s 585, g 2592]
+TA 11 Al68.1 Ta3.4 1663 K  measured g      |     e56+g44
+TA 12 Al52.7 Ta19.1 1773 K  measured a      |     L100 [a 1234]
+TA 13 Al35.1 Ta32.1 2073 K  measured b      |     L100 [b 2397]
+TA 14 Al46.9 Ta11.8 1703 K  measured g+b    |     L68+a32 [b 130, g 1486]
+TA 15 Al44.8 Ta11.8 1703 K  measured a+g+b  |     a63+L37 [b 40, g 1711]
+TA 16 Al47.4 Ta7.7 1703 K  measured a+g    |     a100 [g 1178]
+TA 17 Al45.8 Ta7.7 1703 K  measured a+g    |     a100 [g 1279]
+TA 17 Al45.8 Ta7.7 1373 K  measured a+g    |     a100 [g 51]
+TA 17 Al45.8 Ta7.7 1023 K  measured a+g+t  |     g84+s11+a4 [t 1000000000]
+TA 18 Al45.4 Ta7.7 1703 K  measured a+g    |     a100 [g 1305]
+TA 19 Al47.4 Ta3.9 1703 K  measured a+g    |     a100 [g 679]
+TA 20 Al45.3 Ta3.9 1703 K  measured a+g    |     a100 [g 814]
+TA 23 Al22.2 Ta28.0 1973 K  measured b      |     L85+b15
+TA 23 Al22.2 Ta28.0 1123 K  measured a+b+o  |     a70+b30 [o 1000000000]
+TA 23 Al22.2 Ta28.0 1023 K  measured a+b+o  |     a74+b23+s2 [o 1000000000]
+TA 24 Al38.0 Ta11.9 1873 K  measured b      |     L100 [b 479]
+TA 24 Al38.0 Ta11.9 1123 K  measured a+g+t  |     a96+s4 [t 1000000000, g 189]
+TA 24 Al38.0 Ta11.9 1023 K  measured a+g+t  |     a79+g13+s8 [t 1000000000]
+TA 25 Al24.7 Ta24.3 1973 K  measured b      |     L100 [b 317]
+TA 25 Al24.7 Ta24.3 1123 K  measured a+b+o  |     a78+b20+s2 [o 1000000000]
+TA 25 Al24.7 Ta24.3 1023 K  measured a+b+o  |     a79+b11+s10 [o 1000000000]
+TA 26 Al23.7 Ta21.8 2023 K  measured b      |     L100 [b 745]
+TA 26 Al23.7 Ta21.8 1123 K  measured a+b+o  |     a81+b19 [o 1000000000]
+TA 26 Al23.7 Ta21.8 1023 K  measured a+o    |     a83+b16 [o 1000000000]
+TA: same phases in 0 of 32 (nt.tdb)

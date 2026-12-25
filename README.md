@@ -9,6 +9,9 @@ solvus of alloys that contain the pairs (see
 [RHEA9-SGTE](#rhea9-sgte-cr-hf-mo-nb-ta-ti-v-w-zr)). It runs with
 [pycalphad](https://pycalphad.org); no commercial software or database is needed.
 
+**With aluminium (trial):** `database/RHEA10-SGTE_trial.tdb` adds Al and B2 order to RHEA9 as a separate file. It is much less reliable than RHEA9: for alloys with four or more
+elements it says correctly in 79 of 108 heat-treated states whether the alloy is a single bcc phase (66 when they were first calculated; always answering no: 69), and it finds B2 in only 3 of 22 states. Details: [`build/al/README.md`](build/al/README.md).
+
 **Open work is pinned in [`TASKS.md`](TASKS.md).**
 
 ## Use it without programming

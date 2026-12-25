@@ -1,19 +1,19 @@
 ---
-title: "RHEA9-SGTE: an open CALPHAD database for refractory high-entropy alloys of Cr, Hf, Mo, Nb, Ta, Ti, V, W and Zr, tested against as-cast and annealed alloys"
+title: "RHEA9-SGTE: an open CALPHAD database for refractory high-entropy alloys of Cr, Hf, Mo, Nb, Ta, Ti, V, W and Zr, tested against as-cast and annealed alloys, with a first extension to Al"
 author: "[authors and affiliations: to be completed]"
 bibliography: references.bib
 csl: elsevier-with-titles.csl
 link-citations: true
 ---
 
-> **First draft.** All sections are written; the declarations are missing.
+> **Draft.** All sections are written, including the extension with Al; the declarations are missing.
 > Numbers come from the result files of the repository; `numbers.txt` recomputes the main scores. Open points are marked **[check]**.
 
 # Abstract
 
-Phase predictions for refractory high-entropy alloys usually rely on commercial databases, whose parameters cannot be inspected or corrected. We present RHEA9-SGTE, an open CALPHAD database for Cr, Hf, Mo, Nb, Ta, Ti, V, W and Zr. It covers the liquid, seven solid phases, all 36 binary and four ternary systems. A script builds it from published assessments, records the source of every parameter, and reproduces every binary description. Density functional theory exposed doubtful bcc mixing enthalpies that the binary diagrams hardly reveal; we refitted Mo–Ta, Mo–Ti, Mo–V and V–W and replaced Ti–W. No parameter was fitted to the test alloys, although early misses prompted some of the changes. For 92 heat-treated states, the database predicts correctly in 89 % whether the alloy is single-phase bcc (always assuming so: 55 %). Of the 43 states calculated for the first time after their labels had been fixed, 40 are right. The type of the second phase is right in only 18 of 41 multiphase states, partly because Laves phases with V or W are not stable enough. For 62 as-cast alloys the equilibrium calculation reaches 85 % (always single-phase bcc: 79 %). A martensite criterion raises this to 92 %, but its threshold was chosen on the same alloys. The calculated solidus of Nb–Ti–Zr alloys is on average 58 K too low, and the first phase to solidify is right in 31 of 38 Cr–Nb–(Ta,V) alloys. Machine learning gave no reliable improvement. Database, scripts and test sets are openly available.
+Phase predictions for refractory high-entropy alloys usually rely on commercial databases, whose parameters cannot be inspected or corrected. We present RHEA9-SGTE, an open CALPHAD database for Cr, Hf, Mo, Nb, Ta, Ti, V, W and Zr, and a first extension to Al. RHEA9 covers the liquid, seven solid phases, all 36 binary and four ternary systems. A script builds it from published assessments, records the source of every parameter, and reproduces every binary description. Density functional theory exposed doubtful bcc mixing enthalpies that the binary diagrams hardly reveal; five binaries were corrected. No parameter was fitted to the test alloys, although early misses prompted some changes. For 92 heat-treated states, the database predicts correctly in 89 % whether the alloy is single-phase bcc (always assuming so: 55 %); of 43 states first calculated after their labels had been fixed, 40 are right. The type of the second phase is right in only 18 of 41 multiphase states. As cast, equilibrium is only slightly better than always assuming single bcc (85 against 79 % of 62 alloys), and machine learning gave no reliable improvement. The extension adds the nine Al binaries, ten ternary systems and B2 order. It is not yet reliable for multicomponent alloys: it answers the single-bcc question correctly for 73 % of 108 heat-treated states (always answering no: 64 %), but only for 61 % when they were first calculated, and it finds the B2 phase in 3 of 22 states. Database, scripts and test sets are openly available.
 
-**Keywords:** CALPHAD; refractory high-entropy alloys; thermodynamic database; open data; phase stability; Laves phases
+**Keywords:** CALPHAD; refractory high-entropy alloys; thermodynamic database; open data; phase stability; aluminium; B2 order
 
 # 1. Introduction
 
@@ -27,7 +27,7 @@ For all nine elements Cr, Hf, Mo, Nb, Ta, Ti, V, W and Zr, we know of one open s
 
 The work of Liu et al. [@Liu2024npj] on the same nine elements has a different aim. It is a machine-learning study: random forests and neural networks are trained to reproduce CALPHAD results quickly. To generate the training data, the authors combined published binary and a few ternary assessments, but they state that a high-accuracy database was not their goal. The article reports no comparison with measured phases of alloys, and the database is not part of the article or its supplement. In our work the database itself is the result.
 
-What is missing is an open database for these nine elements that keeps the accuracy of the assessed binaries, gives the source of every parameter, and has been tested against measured phases of multicomponent alloys. **[check before submission: search again for new open databases]**
+What is missing is an open database for these nine elements that keeps the accuracy of the assessed binaries, gives the source of every parameter, and has been tested against measured phases of multicomponent alloys. **[check before submission: search again for new open databases, also with Al]**
 
 This work presents such a database, RHEA9-SGTE. It answers three questions:
 
@@ -35,7 +35,11 @@ This work presents such a database, RHEA9-SGTE. It answers three questions:
 2. Which of them are doubtful when they are judged on evidence about the binary itself?
 3. How well does the result predict the phases of real alloys, both as cast and after heat treatment?
 
-We also test whether machine learning on as-cast data adds something to the thermodynamic prediction. The database, the scripts that build it, and the test sets with their references are openly available.
+We also test whether machine learning on as-cast data adds something to the thermodynamic prediction.
+
+Many alloys of technical interest also contain Al, which lowers the density and forms the ordered B2 phase. A fine mixture of bcc and B2 is the structure of the refractory superalloys [@Whitfield2021J; @Soni2020]. None of the open databases named above combines Al with all nine metals. We therefore add a first extension to Al, RHEA10-SGTE, and test it in the same way. It is kept in a separate file, because its predictions are clearly less reliable.
+
+The databases, the scripts that build it, and the test sets with their references are openly available.
 
 # 2. Methods
 
@@ -48,7 +52,7 @@ RHEA9-SGTE describes the liquid and seven solid phases (bcc, hcp, fcc, the C14, 
 - 2 transcribed from recent publications (V–Zr and Ti–W);
 - 4 refitted in this work (Mo–Ta, Mo–Ti, Mo–V and V–W).
 
-Solution phases are described with Redlich–Kister polynomials, and the binaries are extrapolated to higher-order systems by the Muggianu method [@Muggianu1975]. Bcc is modelled as disordered; B2 order is not included.
+Solution phases are described with Redlich–Kister polynomials, and the binaries are extrapolated to higher-order systems by the Muggianu method [@Muggianu1975]. Bcc is modelled as disordered; B2 order is included only in the extension with Al (Section 2.7).
 
 **Table 1.** Binary descriptions in RHEA9-SGTE. H: Laves phases harmonised; T: transcribed here; R: refitted here.
 
@@ -165,6 +169,18 @@ For each alloy we report the solidus, the *solvus* (the lower end of the single-
 For the last 58 entries, inclusion rules were written and the labels were committed to the version history of the repository before the benchmark was run on them. Fifty of these are scored, and for 43 no RHEA9 result of any kind existed.
 
 Two scores are given. *Class*: single bcc or more than one phase. *Type*: for multiphase entries, every phase named in the observation (Laves, hcp, second bcc) must also be predicted.
+
+## 2.7 Extension with aluminium
+
+RHEA10-SGTE keeps all 521 parameters of RHEA9 and adds 1469. Without Al it gives the same result as RHEA9 (checked for 300 random compositions).
+
+*Binaries.* The nine Al binaries come from the SGTE collection: Al–Cr [@Witusiewicz2015], Al–Hf [@Wang2002AlHf], Al–Mo [@Cupid2010], Al–Nb [@Witusiewicz2009], Al–Ta [@Witusiewicz2010], Al–Ti [@Witusiewicz2008], Al–V [@Berche2018], Al–W [@Wang2017AlW] and Al–Zr [@Long2020]. They were chosen on binary evidence only. One was changed. The assessed Al–Ta has almost no bcc mixing enthalpy (−0.1 kJ/mol at *x* = 0.5), whereas our DFT cell for the random alloy gives −14.0 kJ/mol. The same method (an eight-atom special quasirandom structure) gives −28.4 kJ/mol for Al–Ti, where the assessments give −32 to −39. We therefore set the bcc interaction to −60 000 + 26 *T* J/mol; the slope keeps the measured equilibria of the σ phase with the liquid.
+
+*B2 order.* Bcc has two sublattices, and the ordering energy is added to the disordered description. The ordering terms for Al with Cr, Nb, Ta and Ti, and those of Al–Cr–Ti and Al–Mo–Ti, come from the assessments. For Al–Hf and Al–Zr we took the largest value that leaves the binary diagram unchanged. For Al–Nb–Ti, two terms were fitted to 18 measured ordering temperatures, mainly from Distl [@Distl2022] and Das and Das [@Das2003], and the ternary bcc term was adjusted to keep the other equilibria. This was the second attempt. The first failed limits that we had set beforehand; the second meets them, but one of them (10 K for the shift of an invariant reaction) by only 0.3 K. The same correction failed for Al–Cr–Ti and was not adopted.
+
+*Ternary systems.* Ten systems have parameters of their own. Nine follow published assessments (Table 11 and Al–Cr–Ta [@Xia2024]). Because some of their binaries differ from ours, their terms were converted so that the energies in the ternary system stay close to the published ones. In Al–Nb–Zr, Al–Mo–Zr and Al–Ti–Zr this was not enough, and a few terms were refitted to the ternary data of the same sources; for Al–Ti–Zr these are the tie-lines and melting temperatures of Kahrobaee et al. [@Kahrobaee2022]. For Al–V–Zr we found no assessment and fitted two Laves-phase terms to 16 annealed alloys [@Giesselmann2025]. Our DFT cells give the opposite sign for this interaction, so the term may also absorb other errors. Al–Ta–Zr is an estimate by analogy with Al–Nb–Zr. Al in other Laves phases, and compounds without an assessment, rest on DFT cells calculated with the settings of the C15 cells in Section 2.3.
+
+*Versions and tests.* No parameter was fitted to alloys with four or more elements. However, the misses in one test set decided what was added next. The extension therefore went through eleven versions, one of which was rejected before any test. Each new test set was calculated only after the current version had been committed to the version history. We report two scores for every set: the one of the version with which it was first calculated, which is blind, and the one of the final version 11, which is not (except for the last set, for which the two are the same). For two sets the first calculation was repeated with the same database, because an error of our solver routine had been found. There are seven sets with 108 heat-treated states of 84 alloys, each counted once. The equilibria were calculated as in Section 2.5, but a phase counts from 1 mol% on. For the class, an alloy that consists only of B2 is a single-phase alloy.
 
 # 3. Validation
 
@@ -336,6 +352,54 @@ No trained model reaches the MCC of the simple rule. The best AUC difference to 
 
 On the 22 newer alloys, which were added after the rules had been fixed, the window rule finds 5 of 14 multiphase alloys, all with the right phase, and gives no false alarm on 8 single-bcc alloys. This is 13 of 22 right, clearly less than for the 62 alloys of Section 3.3. Five of the nine misses are V–Ti–Cr–Nb–Mo alloys whose second phase is doubtful. The *T*~0~ condition changes nothing here, because *T*~0~ is at most 300 K for all 22 alloys: it raises no false alarm, but its ability to find martensite remains untested outside the alloys on which it was chosen. The 22 alloys belong to only four composition series.
 
+## 3.9 Alloys with aluminium
+
+**Ternary systems.** Table 11 and Fig. 7a compare the calculated with the measured phase sets. Extrapolation from the binaries fails: 57 of 248 phase sets are right. With the ternary terms 153 are right. These data are largely those to which the assessments were fitted, so this is not an independent test. The systems in which the result stays poor are poor in the databases of the original authors as well. For Al–Cr–Ta, the first phase to solidify is right in 26 of 29 cast alloys [@Xia2024].
+
+**Table 11.** Measured phase sets of ternary Al systems reproduced without and with the ternary terms. Sources: measured states, and the assessment used if it is a different paper. The last column is the authors' own database, calculated with our procedure (–: not calculated, or no assessment).
+
+| system | states | without ternary terms | RHEA10 | authors' database |
+|------------------------------------|--------|--------|--------|--------|
+| Al–Cr–Nb [@He2010] | 26 | 9 | 24 | 25 |
+| Al–V–Zr [@Giesselmann2025] | 16 | 6 | 15 | – |
+| Al–Nb–Zr [@Ye2026] | 46 | 11 | 33 | 39 |
+| Al–Mo–Zr [@Chen2026] | 30 | 5 | 17 | 22 |
+| Al–Nb–Ti [@Distl2022; @Witusiewicz2009] | 52 | 21 | 32 | – |
+| Al–Ta–Ti [@Witusiewicz2011] | 32 | 0 | 13 | 11 |
+| Al–Ti–Zr [@Kahrobaee2022; @Wang2020AlTiZr] | 18 | 0 | 7 | 7 |
+| Al–Mo–Ti [@Witusiewicz2018] | 21 | 5 | 7 | 9 |
+| Al–Cr–Ti [@Kainuma2000; @Witusiewicz2015] | 7 | 0 | 5 | – |
+| **all** | **248** | **57** | **153** | |
+
+![**Fig. 7.** Alloys with Al. (a) Share of the measured phase sets of Table 11 that is reproduced; the number of states is given in brackets. (b) Temperature at which bcc orders to B2. Of the alloys with two metals besides Al, those of Al–Nb–Ti (18 of 33) were used in the fit; the alloys with three or four metals [@Laube2020; @Laube2021; @Mueller2020; @Chen2019Acta; @Khanchych2025; @Radi2026] were not.](figures/fig7_aluminium.png){width=16cm}
+
+**Single phase or not.** Table 12 shows the result for alloys with four or more elements. When the sets were first calculated, the database was no better than always answering "multiphase" (66 against 69 of 108 states). With version 11, 79 states are right (73 %; Matthews correlation coefficient, MCC, 0.44). This is less than for RHEA9 without Al (89 %, Section 3.4). Compared with a fixed answer, the gain is limited to alloys without Zr, where 31 of 39 states are right (always the more frequent answer: 20). With Zr there is no gain (48 of 69, against 49).
+
+**Table 12.** Heat-treated alloys with Al and at least three other elements. Number of states that are right with the version first used and with the final version 11. Class: single-phase bcc or not; "fixed" always gives the more frequent answer of the set. Phase set: all phases right, for alloys not calculated before and where the source allows this decision. One series of [@Yurchenko2016] at three temperatures makes up about half of the sixth set.
+
+| elements besides Al, source | states | class: fixed | class: first | class: final | phase set: first | phase set: final |
+|--------------------------------|-------|-------|------|------|-------|-------|
+| Nb, Ta, Zr, partly Ti [@Kozlik2026] | 26 | 16 | 14 | 17 | 10/26 | 12/26 |
+| various, compiled in [@Borg2020] | 12 | 8 | 4 | 5 | – | – |
+| Nb, Ta, Ti, Zr with Mo or V (superalloys) [@Whitfield2021E; @Soni2018] | 8 | 7 | 6 | 7 | 3/7 | 3/7 |
+| Ti, Cr, Mo with Nb or Ta [@Laube2020; @Laube2021; @Laube2022; @Mueller2020; @Mann2022; @Khanchych2025; @Radi2026] | 26 | 14 | 16 | 22 | 12/28 | 15/28 |
+| Nb, Ta, Ti, Zr, partly Mo (superalloys) [@Whitfield2021J; @Soni2020] | 6 | 6 | 4 | 6 | 2/6 | 3/6 |
+| V or Mo with Zr, and others [@Yurchenko2016; @CasasLuna2025; @Kozlik2024; @Mann2023] | 18 | 14 | 13 | 13 | 2/14 | 2/14 |
+| Ti, Zr with Ta or Nb [@Whitfield2020M; @Tang2022] | 12 | 8 | 9 | 9 | 7/12 | 7/12 |
+| **all** | **108** | **69** | **66** | **79** | **36/93** | **42/93** |
+
+**Whole phase set.** Of 93 states, 42 have all phases right, and 36 had them right at first. The last two sets were blind tests of nearly final versions. The first of them failed clearly (2 of 14). The second gave 7 of 12, but did not pass the criterion set beforehand, because for one question, whether an Al–Zr compound is present, always giving the more frequent answer was better (10 against 9).
+
+**B2 order.** This is the weakest point. Order was examined by diffraction or microscopy in 32 states. RHEA10 finds B2 in only 3 of the 22 states that contain it, and gives no false alarm in the other 10. Always answering "B2" would be right more often (22 against 13 of 32). Four of the 22 are furnace-cooled samples in which the order may have formed on cooling; without them the result is 3 of 18. The ordering temperatures show the reason (Fig. 7b). They agree with the measurements for Al–Nb–Ti (to which they were fitted; mean absolute error 27 K), and fairly well for Al–Mo–Ti and Al–Ta–Ti (82 and 68 K). In Al–Cr–Ti [@Kainuma2000] they are 280 K too high, and in ten alloys of Al with three or four metals they are on average 153 K too low (up to 345 K), without any correlation with the measured order of the alloys.
+
+**Comparison with a commercial database.** Kozlík et al. [@Kozlik2026] list the phases calculated with TCHEA4 and TCHEA8 for their alloys at 1673 K. For the 26 alloys with Al, TCHEA8 answers the class question correctly in 25, TCHEA4 in 18 and RHEA10 in 17 cases; the whole phase set is right in 15, 8 and 12. In this comparison two bcc phases count as one, and oxygen and nitrogen are left out for all databases. RHEA10 was improved after its first result on these alloys (13 and 10), so its numbers are not blind. The study also has 16 alloys without Al. All are single bcc, and TCHEA4, TCHEA8 and RHEA9 all say so. These 16 are not part of the 92 entries of Section 3.4.
+
+**Causes of the misses.** Three were identified after the scores:
+
+- *Laves phases next to V, Mo and Zr.* In Al–Nb–Ti–V–Zr and Al–Mo–Nb–Ti–Zr alloys the measured Laves phase is not calculated. It is 0.4–3.0 kJ/mol of atoms short of stable. This is the weakness of Section 3.5 again.
+- *Al–Ta–Zr.* The split into two bcc phases in Al–Ta–Ti–Zr alloys at 1173 K is missed by 50–100 K, because the calculated Al–Zr compound removes the Zr first. Without Al the calculated split agrees with the measured one. We know of no measured phase diagram of this ternary.
+- *B2 with much Mo or Ta.* For Al–Mo–Ti and Al–Ta–Ti we found measured ordering temperatures only above 22 at.% Al, so the ordering energy at lower Al content is an extrapolation.
+
 # 4. Discussion
 
 ## 4.1 Equilibrium, casting and what the database can answer
@@ -346,9 +410,9 @@ As-cast alloys, for which most data exist, are therefore a weak test of a thermo
 
 The database can still say more about cast alloys than the equilibrium phases. The condition *T*~0~ > 600 K finds the martensitic alloys at almost no cost, because it needs only the Gibbs energies of bcc and hcp at the alloy composition. It rests on four alloys, however, which all contain Hf, Ti and Zr and come from two studies, and its threshold was chosen on them. The newer alloys contain no such case (Section 3.8), so a test on further Hf–Ti–Zr-rich alloys is needed. The trained classifiers did not improve on these two rules (Section 3.8). With 82 curated alloys, of which 26 are multiphase, a small gain could not be detected, so this result does not show that machine learning cannot help.
 
-Table 11 summarises which questions the database can answer, judged by the tests of Section 3.
+Table 13 summarises which questions the database can answer, judged by the tests of Section 3.
 
-**Table 11.** Reliability of RHEA9-SGTE for different questions.
+**Table 13.** Reliability of RHEA9-SGTE, and of its extension RHEA10-SGTE where stated, for different questions.
 
 | question | reliability | evidence |
 |----------------------------|-------------|--------------------------------|
@@ -359,13 +423,15 @@ Table 11 summarises which questions the database can answer, judged by the tests
 | At which temperature does the alloy begin to melt? | fair | solidus 58 K too low on average in Nb–Ti–Zr (rms 79 K), up to 150 K in Nb-rich alloys (Table 8) |
 | At which temperature is it fully molten? | hardly tested | one reliable measurement, 162 K below the calculated liquidus |
 | Which phase solidifies first? | good for Cr–Nb–Ta, poor for V-rich Cr–Nb–V | 15 of 15 and 16 of 23 alloys (Table 9) |
+| Alloys with Al (RHEA10): single phase or not? | fair without Zr, poor with Zr | 31 of 39 and 48 of 69 states; 66 of 108 when first calculated |
+| Alloys with Al (RHEA10): is B2 present? | poor | found in 3 of 22 states |
 | Is a cast alloy single bcc? | fair | 57 of 62 with the *T*~0~ rule, but 13 of the 22 newer alloys and 36 of 38 ternary Cr–Nb–(Ta,V) alloys (31 before the Cr–Nb–V parameter); solidification segregation is missed |
 
 ## 4.2 Comparison with other databases
 
-RAPTOR [@Omprakash2026a; @Omprakash2026b] is open and covers the same elements, so it can be run on the same alloys. The comparison is not fully even, because misses in the test sets led to changes in RHEA9 but not in RAPTOR. We calculated all 92 heat-treated entries with its files and the solver and scoring of this work (Table 12). As a check, this procedure reproduces the result its authors report for 29 heat-treated and sintered alloys: 24 right. (For HfNbTiVZr we use the annealing temperatures of the original paper, which are 100 K higher than those in their table.)
+RAPTOR [@Omprakash2026a; @Omprakash2026b] is open and covers the same elements, so it can be run on the same alloys. The comparison is not fully even, because misses in the test sets led to changes in RHEA9 but not in RAPTOR. We calculated all 92 heat-treated entries with its files and the solver and scoring of this work (Table 14). As a check, this procedure reproduces the result its authors report for 29 heat-treated and sintered alloys: 24 right. (For HfNbTiVZr we use the annealing temperatures of the original paper, which are 100 K higher than those in their table.)
 
-**Table 12.** RHEA9 and RAPTOR on the same heat-treated alloys (class only).
+**Table 14.** RHEA9 and RAPTOR on the same heat-treated alloys (class only).
 
 | entries | database | class accuracy | single bcc kept | multiphase found | MCC |
 |--------------|----------|--------------|---------|---------|------|
@@ -380,7 +446,7 @@ RHEA9 is right more often, but the two are wrong in different places. RAPTOR fin
 
 The Ti–Nb–Zr alloys show where the assessed binaries help. RAPTOR separates them into two bcc phases up to 1473 K, where single bcc is measured. In Section 2.3 we found the same tendency when the bcc enthalpy of Nb–Zr was shifted to the DFT value: the top of its miscibility gap rose from 1240 to 1710 K. RAPTOR is better where RHEA9 lacks stability, as in NbTiV2Zr, HfNbTiVZr and NbTiVZr. Because the errors differ, the two can be used together: in all 33 entries (20 alloys) for which both predict single bcc, single bcc was observed.
 
-A comparison with commercial databases was not possible, because we have no access to one. Published calculations exist for two alloys and one ternary system:
+We could not run a commercial database, because we have no access to one. Besides the alloys of Section 3.9, published calculations exist for two alloys and one ternary system:
 
 - *HfNbTaTiZr.* Ding et al. [@Ding2025] calculate a bcc solvus of 1303 K, and RHEA9 gives 1208 K. The alloy is single bcc at 1173 K [@Poulain2024], so both values are too high, that of RHEA9 by less. RAPTOR correctly predicts single bcc at 1173 K, but also at 1073 K, where a second phase is reported.
 - *HfNbTaTiWZr.* With the commercial TCHEA1, Wang et al. [@Wang2019W] find that the bcc phase separates below 2013 K. In RHEA9 it does so from the solidus, at 2052 K. Both agree with the two bcc phases observed as cast.
@@ -404,14 +470,23 @@ As described in Section 3.4, no parameter was fitted to the test alloys, but som
 
 The labels limit the test as well. Reported phases depend on annealing time, cooling rate and oxygen content, which are often not given. Several of the remaining misses may be errors of the observation rather than of the calculation, for example the hcp phase reported at 1473 K in V–Ti–Cr–Nb–Mo alloys. We kept such entries in the score, because removing them after the calculation would bias it.
 
-## 4.5 Limitations and further work
+## 4.5 What the extension with aluminium shows
+
+The nine-element database works mainly because its binaries carry most of the information. With Al this is no longer so. The binaries alone reproduce a quarter of the ternary phase sets, and even good ternary descriptions do not guarantee good predictions for alloys with more elements. Al forms strong bonds with Ti, Zr, Hf and Nb, so many compounds compete with bcc within a few kJ/mol, and an error of 1 kJ/mol can decide which phase appears.
+
+The order of the bcc phase is a further problem. The assessed Gibbs energy of bcc already contains the effect of order in the binaries, so an ordering term cannot simply be added or changed: whatever stabilises B2 also moves all other equilibria of bcc. For Al–Nb–Ti both could be corrected together; for Al–Cr–Ti this failed. DFT energies of ordered cells were of little help here. They give the right trend with the Al content, but ordering energies for Al–Nb–Ti that are too weak by about 15 kJ/mol.
+
+The difference between the first and the final score, 61 and 73 %, is a warning for other work as well. If only the final score were given, the reader could not see that part of it was reached by adding the systems in which the test alloys had failed. For a new alloy with Al, we expect a result closer to the first score. We nevertheless publish the extension, because it is, to our knowledge, the only open description that combines Al with all nine metals, and because the failures show which measurements are needed.
+
+## 4.6 Limitations and further work
 
 - **Ternary systems.** Only four of the 84 ternaries have parameters of their own; the others are extrapolated. The Cr–Nb–V parameter shows what a few tie-lines can achieve, but also that one constant does not describe solidification and the sections at 1123–1273 K equally well. Measured Laves compositions and phase fractions in Cr–V–Ta, Cr–W–Ta and Hf–V–Nb alloys would allow the same step there (Section 3.5).
 - **Estimated Laves endmembers.** Of the 155 endmembers, 83 are estimates. Changing them by −15 or +30 kJ per mole of formula units moves the phase boundaries by at most 44 K (Section 2.2). This matters only for alloys close to their solvus. Measured solubilities of a third element in the Laves phases could replace the estimates.
 - **Laves phase amounts.** For NbVZr at 1373 K, RHEA9 gives Laves phase only, where 28 % bcc is measured [@Li2021].
 - **Melting range.** The solidus of multicomponent alloys is too low, mostly by 50 to 150 K in alloys with more than about 20 at.% Nb (Section 3.6). For choosing a homogenisation temperature this error is on the safe side. The liquidus is tested by only one reliable measurement. New measurements of solidus and liquidus, first in Nb–Ti–Zr, would show whether ternary parameters are needed. For Cr-containing alloys we found no reliable melting temperatures; Section 3.7 tests only which phase solidifies first.
 - **Uncertain binaries.** Besides the entropies of Mo–V and Ti–W, the bcc Gibbs energy of V–W is uncertain by about ±2.5 kJ/mol.
-- **Missing elements and phases.** Al, oxygen, nitrogen and B2 order are not included. Oxygen matters most for the comparison with experiments, because it can stabilise hcp and a second bcc phase in alloys with Hf, Ti and Zr [@Poulain2024].
+- **Alloys with Al.** RHEA10 is a trial version. B2 is too weak in alloys rich in Mo or Ta and about 280 K too stable in Al–Cr–Ti. The Al–Nb–Ti correction was fitted between 1173 and 2600 K; below, it is an extrapolation. The most useful new data would be ordering temperatures of Al–Mo–Ti and Al–Ta–Ti alloys with 5 to 20 at.% Al, tie-lines in Al–Ta–Zr, and Laves phase compositions in Al–Nb–Ti–V–Zr.
+- **Missing elements and phases.** Oxygen and nitrogen are not included, and RHEA9 has no B2 order. In RHEA10, the orthorhombic phases of Al–Nb–Ti are missing. Oxygen matters most for the comparison with experiments, because it can stabilise hcp and a second bcc phase in alloys with Hf, Ti and Zr [@Poulain2024].
 
 Because every parameter has a documented source and the database is rebuilt by a script, such changes can be made one at a time, and their effect on all tests can be seen at once. We regard this as the main practical advantage of an open database.
 
@@ -425,11 +500,13 @@ RHEA9-SGTE is an open CALPHAD database for the nine refractory elements Cr, Hf, 
 
 Machine learning on the as-cast data available today did not reliably improve on these rules. Compared with the open DFT-based databases of RAPTOR [@Omprakash2026a; @Omprakash2026b], RHEA9 is right more often on the heat-treated alloys (82 against 73 of 92), but the difference is not statistically significant, and the two fail on different alloys.
 
-The database is most useful for deciding whether an alloy is single bcc at a given temperature, above all when this temperature is more than 100 K from the calculated solvus. The most valuable next step is to measure Laves phase compositions in alloys with V and W. As the database is open and rebuilt by a script, others can add such data and see the effect on all tests.
+The extension to Al, RHEA10-SGTE, shows how far the same approach carries. With parameters for ten ternary systems it reproduces 153 of 248 measured ternary phase sets. For alloys with more elements it decides correctly in 79 of 108 cases whether the alloy is a single bcc phase, but in only 66 when they were first calculated, which is no better than a fixed answer. B2 order is mostly missed. We regard the extension as a starting point for further assessment, not as a tool for design.
+
+RHEA9 is most useful for deciding whether an alloy is single bcc at a given temperature, above all when this temperature is more than 100 K from the calculated solvus. The most valuable next step is to measure Laves phase compositions in alloys with V and W. As the database is open and rebuilt by a script, others can add such data and see the effect on all tests.
 
 # Data and code availability
 
-The database (TDB), the source and provenance of every parameter, the build scripts, both test sets with labels and references, and all results are in the repository RHEAs_CALPHAD. The database and data are under CC BY 4.0, the scripts under the MIT licence. **[check: the repository is still private; make it public, tag a version and add a DOI, e.g. Zenodo]**
+Both databases (TDB), the source and provenance of every parameter, the build scripts, the test sets with labels and references, and all results are in the public repository RHEAs_CALPHAD (https://github.com/kAbdleghafar/RHEAs_CALPHAD). The database of the extension is the file `RHEA10-SGTE_trial.tdb`; its earlier versions are in the version history. The databases and data are under CC BY 4.0, the scripts under the MIT licence. **[check: tag a version and add the Zenodo DOI]**
 
 # Declarations
 

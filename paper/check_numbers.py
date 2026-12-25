@@ -126,3 +126,25 @@ f = f[f.tier.isin(["A", "C"])]
 p1 = f.bcc_window_K < 100
 p2 = p1 | (f.T0_bcc_hcp_K > 600)
 print(f"window rule MCC {mcc(f.multiphase, p1):.2f}, with T0 {mcc(f.multiphase, p2):.2f}, AUC of T_solvus/T_solidus {auc(f.multiphase, f.solvus_over_solidus):.2f}")
+
+print("\n## Alloys with Al (RHEA10, version 11): build/al")
+al = lambda *p: path("build", "al", *p)
+print("parameters:", len(re.findall(r"^PARAMETER", open(path("database", "RHEA10-SGTE_trial.tdb")).read(), re.M)))
+t = pd.read_csv(al("ternary", "summary.csv"))
+print(t[["system", "states", "without_ternary", "version11", "authors_database"]].to_string(index=False))
+print("sum:", *t[["states", "without_ternary", "version11"]].sum())
+for v in ("first", "v11"):
+    print(f"-- class score, {'first calculation of every set' if v == 'first' else 'version 11'} (pooled_{v}.txt)")
+    print("".join(l for l in open(al(f"pooled_{v}.txt")) if " states, " in l and "limit" not in l), end="")
+print("-- B2 present or not (b2_v11.txt)")
+print("".join(l for l in open(al("b2_v11.txt")) if ": right " in l), end="")
+o = pd.read_csv(al("b2_order", "v11.csv"))
+o = o[o.kind.isin(["exact", "range"])]
+for name, v in o.groupby("system")["diff"]:
+    print(f"ordering temperature {name}: n = {len(v)}, mean {v.mean():+.0f} K, mean absolute {v.abs().mean():.0f} K")
+q = pd.read_csv(al("test2", "v11_ordering_result.csv"))
+q = q[(q.certain == 1) & q.measured_K.notna()]
+v = q.calculated_K - q.measured_K
+print(f"ordering temperature, Al and three or four metals: n = {len(v)}, mean {v.mean():+.0f} K, mean absolute {v.abs().mean():.0f} K, lowest {v.min():+.0f} K, rank correlation {q.measured_K.corr(q.calculated_K, method='spearman'):+.2f}")
+print("-- 26 Al alloys of Kozlik et al. (test/kozlik_v11_score.txt)")
+print("".join(l for l in open(al("test", "kozlik_v11_score.txt")) if re.search(r"S[12] Al|database", l)), end="")

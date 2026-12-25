@@ -9,6 +9,8 @@ fig3_ascast_map     as-cast alloys with checked labels: single-bcc window and T0
 fig4_annealed       annealed alloys: anneal temperature minus calculated solvus (validation/annealed/annealed_rhea9.csv)
 fig5_melting        calculated solidus and liquidus minus the measured melting temperature (validation/melting/calculated.csv)
 fig6_primary_phase  first phase to solidify in Cr-Nb-Ta and Cr-Nb-V: observed symbols, calculated Laves field (validation/primary_phase/)
+fig7_aluminium      alloys with Al: measured phase sets of the ternary systems (build/al/ternary/summary.csv); B2 ordering temperatures
+                    (build/al/b2_order/v11.csv, build/al/test2/v11_ordering_result.csv)
 """
 import os
 import re
@@ -253,6 +255,34 @@ def primary_phase():
     save(fig, "fig6_primary_phase")
 
 
+def aluminium():
+    t = pd.read_csv(os.path.join(ROOT, "build", "al", "ternary", "summary.csv")).iloc[::-1].reset_index(drop=True)
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 3.3), gridspec_kw={"width_ratios": [1, 1.05], "wspace": 0.32})
+    x0, x1 = 100 * t.without_ternary / t.states, 100 * t.version11 / t.states
+    for i in range(len(t)):
+        a.plot([x0[i], x1[i]], [i, i], color=BLUE, lw=1.4, zorder=2)
+    a.scatter(x0, t.index, s=24, facecolor="white", edgecolor=BLUE, lw=1.1, zorder=3, label="without ternary terms", clip_on=False)
+    a.scatter(x1, t.index, s=24, color=BLUE, edgecolor="white", lw=0.6, zorder=3, label="RHEA10", clip_on=False)
+    a.set(yticks=t.index, yticklabels=[f"{s.replace('-', '–')} ({n})" for s, n in zip(t.system, t.states)], xlim=(0, 100), ylim=(-0.6, len(t) - 0.4),
+          xlabel="measured phase sets reproduced (%)")
+    a.tick_params(axis="y", length=0, labelcolor=INK, labelsize=7.5)
+    a.set_title("(a) Ternary systems", loc="left", fontsize=8.5, y=1.09)
+    a.legend(loc="lower center", bbox_to_anchor=(0.45, 0.985), ncol=2, fontsize=7.5, handletextpad=0.1, columnspacing=1.0)
+    o = pd.read_csv(os.path.join(ROOT, "build", "al", "b2_order", "v11.csv"))
+    o = o[o.kind.isin(["exact", "range"])]
+    q = pd.read_csv(os.path.join(ROOT, "build", "al", "test2", "v11_ordering_result.csv"))
+    q = q[(q.certain == 1) & q.measured_K.notna()]
+    lim = (1000, 1850)
+    b.plot(lim, lim, color=SOFT, lw=0.8, zorder=1)
+    b.scatter(o.T_K, o.T_calc, s=22, color=BLUE, edgecolor="white", lw=0.6, zorder=3, label=f"Al and two metals ({len(o)})")
+    b.scatter(q.measured_K, q.calculated_K, s=34, marker="^", color=ORANGE, edgecolor="white", lw=0.6, zorder=4, label=f"Al and three or four metals ({len(q)})")
+    b.text(1262, 1590, "Al–Cr–Ti", ha="center", va="bottom", fontsize=7.5, color=SOFT)
+    b.set(xlim=lim, ylim=lim, xlabel="measured ordering temperature (K)", ylabel="calculated (K)")
+    b.set_title("(b) Bcc–B2 order", loc="left", fontsize=8.5, y=1.09)
+    b.legend(loc="lower center", bbox_to_anchor=(0.45, 0.985), ncol=2, fontsize=7.5, handletextpad=0.1, columnspacing=0.8)
+    save(fig, "fig7_aluminium")
+
+
 if __name__ == "__main__":
     os.makedirs(os.path.join(HERE, "figures"), exist_ok=True)
     dft_parity()
@@ -261,3 +291,4 @@ if __name__ == "__main__":
     annealed()
     melting()
     primary_phase()
+    aluminium()

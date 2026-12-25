@@ -1,0 +1,34 @@
+superalloys  AlMo0.5NbTa0.5TiZr             1673 K  measured -   calculated -   right 
+superalloys  AlMo0.5NbTa0.5TiZr             1473 K  measured -   calculated -   right 
+superalloys  AlMo0.5NbTa0.5TiZr             1273 K  measured B2  calculated -   WRONG 
+superalloys  AlMo0.5NbTa0.5TiZr             1073 K  measured B2  calculated -   WRONG 
+superalloys  AlMo0.5NbTa0.5TiZr0.5          1073 K  measured B2  calculated B2  right 
+superalloys  Al0.5NbTa0.8Ti1.5V0.2Zr        1673 K  measured -   calculated -   right 
+superalloys  Al0.5NbTa0.8Ti1.5V0.2Zr         873 K  measured B2  calculated -   WRONG 
+test2        82TMT-8Cr-10Al                 1073 K  measured B2  calculated -   WRONG 
+test2        82TMT-8Cr-10Al                 1173 K  measured B2  calculated -   WRONG 
+test2        82TMT-8Cr-10Al                 1273 K  measured B2  calculated -   WRONG 
+test2        77TMT-8Cr-15Al                 1273 K  measured B2  calculated -   WRONG 
+test2        44Ti-20Mo-15Ta-15Cr-6Al        1073 K  measured -   calculated -   right 
+test2        44Ti-20Mo-15Ta-15Cr-6Al        1273 K  measured -   calculated -   right 
+test2        42Ti-20Mo-15Ta-15Cr-8Al        1073 K  measured B2  calculated -   WRONG 
+test2        42Ti-20Mo-15Ta-15Cr-8Al        1273 K  measured -   calculated -   right 
+test2        40Ti-20Mo-15Ta-15Cr-10Al       1073 K  measured B2  calculated -   WRONG 
+test2        TaMoCrTiAl                     1073 K  measured B2  calculated B2  right 
+test2        TaMoCrTiAl                     1273 K  measured B2  calculated -   WRONG 
+test2        NbMoCrTiAl                     1073 K  measured B2  calculated -   WRONG 
+test2        NbMoCrTiAl                     1273 K  measured B2  calculated -   WRONG 
+test3        AlNbTa0.5TiZr0.5               1473 K  measured B2  calculated -   WRONG 
+test3        AlNbTa0.5TiZr0.5               1273 K  measured B2  calculated -   WRONG 
+test3        AlNbTa0.5TiZr0.5               1073 K  measured B2  calculated B2  right 
+test3        Al10Nb15Ta5Ti30Zr40             873 K  measured -   calculated -   right 
+test4        10Al15Mo10Nb35Ti30Zr           1473 K  measured B2  calculated -   WRONG 
+test4        AlCrMoNbTi                     1673 K  measured B2  calculated -   WRONG cooled
+test5        5Al-43Ti-26Ta-26Zr             1373 K  measured -   calculated -   right 
+test5        10Al-41Ti-25Ta-25Zr            1373 K  measured -   calculated -   right 
+test5        15Al-38Ti-23Ta-23Zr            1373 K  measured -   calculated -   right 
+test5        AlNbZrTi1.5                    1473 K  measured B2  calculated -   WRONG cooled
+test5        AlNbZrTi2                      1473 K  measured B2  calculated -   WRONG cooled
+test5        AlNbZrTi3                      1473 K  measured B2  calculated -   WRONG cooled
+all: right 13 of 32; B2 found in 3 of 22; no B2 in 10 of 10
+without furnace-cooled samples: right 13 of 28; B2 found in 3 of 18; no B2 in 10 of 10

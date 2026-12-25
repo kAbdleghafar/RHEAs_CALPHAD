@@ -121,7 +121,7 @@ compensate for binary errors.
     - 250 compressive yield strengths of 85 alloys, rules fixed before scoring. RHEA9 features do not improve the estimate (gain −1.0 MPa, 95 % interval −14.9 to +12.3).
     - The model with descriptors alone has an error of 156 MPa (R² 0.82) in the internal test and 129 MPa on 16 newer compression tests.
     - Revisit only with uniform data (one laboratory, with grain size, oxygen and measured phase fractions).
-16. **Al as a tenth element (in work, for the paper; `build/al/`).**
+16. **Al as a tenth element (version 11 is final; `build/al/`).**
     - All nine Al binaries are in the SGTE collection and use RHEA9's element functions. RAPTOR has no Al.
     - Done: binaries, build, ternary terms, tests; the trial database is at version 11 (there is no version 9) (`build/al/README.md`).
     - B2 ordering temperatures of ternary alloys compared (`build/al/b2_order/`): too high in Ti-rich alloys, too low in Nb-rich alloys with 11-18 % Al.
@@ -130,4 +130,5 @@ compensate for binary errors.
     - Blind test of version 10 (`build/al/test4/`): whole phase set right in 2 of 14 new alloy states; without Zr 4 of 5 (all rows), with Zr 0 of 14. The Laves phase of Al-V-Zr and Al-Mo-Zr is missing (1 to 5 kJ/mol short of stable).
     - Version 11 (frozen 29c6dbd): Laves phases of Al-Mo-Zr (published assessment, four constants refitted: 17 of 30 measured alloys, was 5) and Al-V-Zr (one fitted value, not supported by DFT: 15 of 16, was 6) (`build/al/alvzr_almozr/`). All old tests unchanged; in the alloys of test 4 the Laves phase is still 0.4 to 3.0 kJ/mol short.
     - Blind test of version 11 (`build/al/test5/`): 7 of 12 new alloy states right, not passed (Al-Zr phase 9 of 12, most frequent answer 10). Al-Ta-Ti-Zr: second bcc phase 50 to 100 K too low; the Al-Ta-Zr terms are estimates.
-    - Open: Al in the paper, with these limits.
+    - In the paper since 25 December 2026 (sections 2.7, 3.9, 4.5; tables 11 and 12; figure 7). Pooled score over all tests: single-phase bcc or not 79 of 108 states (first calculation 66, fixed answer 69); B2 found in 3 of 22.
+    - Open: merge into `main`; name of the released file; repair the two magnetic terms of AlCr2 at the release (`build/al/README.md`); GUI for Al.

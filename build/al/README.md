@@ -1,6 +1,17 @@
-# Aluminium as a tenth element (in work)
+# Aluminium as a tenth element
 
-**Goal.** An extension of RHEA9 for alloys with up to about 25 at.% Al. The result will be a separate file. RHEA9 stays as it is: without Al both must give the same phases.
+**Status (25 December 2026): version 11 is the final version of this work. It is described in the paper (sections 2.7, 3.9 and 4.5) as a tested first extension, not as a release.**
+
+| Question | Result | File |
+|---|---|---|
+| Measured phase sets of nine ternary systems (mostly the data of the fits) | 57 of 248 without ternary terms, 153 with version 11 | `ternary/summary.csv` |
+| Alloys with four or more elements: single-phase bcc or not | 79 of 108 states; 66 when first calculated; always "multiphase": 69 | `pooled_v11.txt`, `pooled_first.txt` |
+| B2 present | found in 3 of 22 states, no false alarm in 10 | `b2_v11.txt` |
+| B2 ordering temperature | Al-Nb-Ti (fit) 27 K, Al-Ta-Ti 68 K, Al-Mo-Ti 82 K, Al-Cr-Ti 278 K; alloys with more metals -153 K on average | `b2_order/v11.txt`, `test2/v11_ordering_result.txt` |
+
+The rest of this file is the record of the work in the order in which it was done.
+
+**Goal.** An extension of RHEA9 for alloys with up to about 25 at.% Al. The result is a separate file. RHEA9 stays as it is: without Al both must give the same phases.
 
 **Why Al matters most.** Refractory superalloys (for example AlMo0.5NbTa0.5TiZr) take their strength from a fine mixture of bcc and B2, and Al is the element that forms B2. The database is only useful for
 them if it predicts B2 and the bcc + B2 field, not just the number of phases. This is a main criterion of the extension, not a side check.
