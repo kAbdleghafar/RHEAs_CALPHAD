@@ -4,7 +4,7 @@
 
 Two open thermodynamic databases (TDB), for Hf–Mo–Nb–Ta–Ti–Zr (**RHEA6-SGTE**) and for
 Cr–Hf–Mo–Nb–Ta–Ti–V–W–Zr (**RHEA9-SGTE**), and scripts that add phase stability to the
-[ML_RHEAs](https://github.com/kAbdleghafar/ML_RHEAs) screening. RHEA9 contains RHEA6 except for
+[ML_RHEAs](https://github.com/kAbdleghafar/ML_RHEAs) screening (K. A. Abdelghafar, H. A. Aly, A. S. Hakeem, K. A. Askar, *DFT insights and physics-constrained machine learning for the elastic constants of BCC refractory high-entropy alloys*, Materialia (2026) 102987, doi:10.1016/j.mtla.2026.102987). RHEA9 contains RHEA6 except for
 Hf–Nb (another published assessment), and Mo–Ta and Mo–Ti, which this work refits to DFT, to the available
 thermochemistry and to the consensus of the published phase diagrams. These changes move the BCC
 solvus of alloys that contain the pairs (see

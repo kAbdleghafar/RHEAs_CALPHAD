@@ -1,5 +1,7 @@
 # RHEA9 bcc binaries vs the ML_RHEAs SQS energies
 
+Source of the DFT data: K. A. Abdelghafar, H. A. Aly, A. S. Hakeem, K. A. Askar, *DFT insights and physics-constrained machine learning for the elastic constants of BCC refractory high-entropy alloys*, Materialia (2026) 102987, doi:10.1016/j.mtla.2026.102987; data: doi:10.5281/zenodo.25570724.
+
 `compare_sqs.py` compares the bcc mixing enthalpy of a TDB with the 252 SQS DFT cells of
 [ML_RHEAs](https://github.com/kAbdleghafar/ML_RHEAs) (branch `revision`,
 `data/C44_extended_2NN_network_descriptors.csv`, column `E_total_eV_per_atom`). The cells
