@@ -1,4 +1,6 @@
-# Open CALPHAD databases for refractory high-entropy alloys: RHEA6-SGTE and RHEA9-SGTE
+# Open CALPHAD databases for refractory high-entropy alloys: RHEA9-SGTE, RHEA10-SGTE (with Al) and RHEA6-SGTE
+
+**Which file?** Alloys without Al: `database/RHEA9-SGTE.tdb`. Alloys with Al: `database/RHEA10-SGTE.tdb`, much less reliable (see below). `RHEA6-SGTE.tdb` is the older six-element version, kept because earlier results use it.
 
 Two open thermodynamic databases (TDB), for Hf–Mo–Nb–Ta–Ti–Zr (**RHEA6-SGTE**) and for
 Cr–Hf–Mo–Nb–Ta–Ti–V–W–Zr (**RHEA9-SGTE**), and scripts that add phase stability to the
@@ -9,8 +11,8 @@ solvus of alloys that contain the pairs (see
 [RHEA9-SGTE](#rhea9-sgte-cr-hf-mo-nb-ta-ti-v-w-zr)). It runs with
 [pycalphad](https://pycalphad.org); no commercial software or database is needed.
 
-**With aluminium (trial):** `database/RHEA10-SGTE_trial.tdb` adds Al and B2 order to RHEA9 as a separate file. It is much less reliable than RHEA9: for alloys with four or more
-elements it says correctly in 79 of 108 heat-treated states whether the alloy is a single bcc phase (66 when they were first calculated; always answering no: 69), and it finds B2 in only 3 of 22 states. Details: [`build/al/README.md`](build/al/README.md).
+**With aluminium:** `database/RHEA10-SGTE.tdb` is a first extension. It adds Al and B2 order to RHEA9 as a separate file. It is much less reliable than RHEA9: for alloys with four or more
+elements it says correctly in 79 of 108 heat-treated states whether the alloy is a single bcc phase (66 when they were first calculated; always answering no: 69), and it finds B2 in only 3 of 22 states. Use the phase `B2_BCC` in place of `BCC_A2` for alloys with Al. Details: [`build/al/README.md`](build/al/README.md).
 
 **Open work is pinned in [`TASKS.md`](TASKS.md).**
 
@@ -82,7 +84,9 @@ More in [`gui/README.md`](gui/README.md).
 | `validation/raptor_comparison/` | RHEA9 against RAPTOR, the other open set of databases for these elements (DFT-based), on the same 92 heat-treated entries: 82 against 73 right. |
 | `validation/melting/` | Calculated solidus and liquidus against published melting temperatures of alloys with three or more elements (Nb–Ti–Zr map, eight commercial alloys, HfNbTiVZr, MoNbTaWZr). The solidus is mostly too low, by 58 K on average in Nb–Ti–Zr. |
 | `validation/primary_phase/` | First phase to solidify in 46 Cr–Nb–Ta and Cr–Nb–V alloys (two papers of 2026): 15 of 15 ternary Cr–Nb–Ta alloys and 16 of 23 Cr–Nb–V alloys right. Single bcc or not as cast: 36 of 38 (31 before the Cr–Nb–V parameter). |
-| `paper/` | First draft of the paper (`manuscript.md`), its figures, references and a script that recomputes the main numbers. See `paper/README.md`. |
+| `build/al/` | The extension with Al (RHEA10): sources, build script, fits, DFT cells and all tests. |
+| `make_release.py` | Makes the archive for Zenodo (everything except `paper/`). |
+| `paper/` | (GitHub only) First draft of the paper (`manuscript.md`), its figures, references and a script that recomputes the main numbers. See `paper/README.md`. |
 | `LICENSE`, `database/LICENSE`, `data/LICENSE` | MIT for code; CC BY 4.0 for the database and data. |
 
 ## Sources

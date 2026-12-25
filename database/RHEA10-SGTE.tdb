@@ -1,10 +1,16 @@
 $ ======================================================================
 $  RHEA10-SGTE: RHEA9-SGTE extended with aluminium (Al-Cr-Hf-Mo-Nb-Ta-Ti-V-W-Zr)
-$  Built 2026-12-24 by build/al/build_rhea10.py from RHEA9-SGTE.tdb and
+$  Built 2026-12-25 by build/al/build_rhea10.py from RHEA9-SGTE.tdb and
 $    B. Hallstedt, The SGTE collection of binary datasets,
 $    Calphad 89 (2025) 102833, doi:10.1016/j.calphad.2025.102833
 $  Licence: CC BY 4.0 (as the source). Cite Hallstedt (2025) and every binary
 $  assessment listed below and in the header of RHEA9-SGTE.tdb.
+$
+$
+$  READ THIS FIRST. This is a first extension and much less reliable than RHEA9-SGTE. For alloys with
+$  four or more elements it tells a single bcc phase from several phases correctly in 73 % of 108 measured
+$  states (a fixed answer: 64 %), and it finds B2 in only 3 of 22. Use RHEA9-SGTE for alloys without Al.
+$  For alloys with Al use the phase B2_BCC (with its disordered part A2_BCC) in place of BCC_A2.
 $
 $  All parameters of RHEA9-SGTE are kept unchanged. Added:
 $    Al-Cr  AlCr-15Wit   V. Witusiewicz, A.A. Bondar, U. Hecht, T.Ya. Velikanova, J. Alloys Compd., 644, 939-58(2015). Dataset created 2019.05.18 by Bengt Hallstedt. 2020.12.20: Modified for use with GES6.
@@ -49,7 +55,7 @@ $    Al-Ta-Zr: no data, estimated from Al-Nb-Zr (build/al/alnbzr_altizr);
 $    build/al/al_ternary_parameters.csv). All other ternaries with Al: Muggianu extrapolation only
 $ ======================================================================
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
-$ Date: 2026-12-24 23:44
+$ Date: 2026-12-25 05:57
 $ Components: AL, CR, HF, MO, NB, TA, TI, V, VA, W, ZR
 $ Phases: A2_BCC, AL11CR4, AL12M, AL17MO4, AL21V2, AL22MO5, AL23V4, AL2M3,
 $  AL2TI, AL2W_C40, AL38TA48, AL3M2, AL3M4, AL3M5_D88, AL3MO, AL3M_D022,
@@ -2841,10 +2847,10 @@ PARAMETER G(AL3M5_D88,AL:TA:NB;0) 298.15 -86344+3*GHSERNB+2*GHSERTA
   +3*GHSERAL; 6000 N !
 PARAMETER L(B2_BCC,AL,TA:NB:VA;0) 298.15 8656.0-1.5*T; 6000 N !
 PARAMETER L(B2_BCC,NB:AL,TA:VA;0) 298.15 8656.0-1.5*T; 6000 N !
-PARAMETER G(SIGMA_D8B,AL:NB:TA;0) 298.15 1/20*(16*(-661440.0+91.953*T)
-  +4*(-835125.0+80.37*T))+16*GHSERTA+4*GHSERNB+10*GHSERAL; 6000 N !
-PARAMETER G(SIGMA_D8B,AL:TA:NB;0) 298.15 16*GHSERNB+1/20*(4*(-661440.0
-  +91.953*T)+16*(-835125.0+80.37*T))+4*GHSERTA+10*GHSERAL; 6000 N !
+PARAMETER G(SIGMA_D8B,AL:NB:TA;0) 298.15 1/20*(4*(-835125.0+80.37*T)
+  +16*(-661440.0+91.953*T))+16*GHSERTA+4*GHSERNB+10*GHSERAL; 6000 N !
+PARAMETER G(SIGMA_D8B,AL:TA:NB;0) 298.15 16*GHSERNB+1/20*(16*(-835125.0
+  +80.37*T)+4*(-661440.0+91.953*T))+4*GHSERTA+10*GHSERAL; 6000 N !
 PARAMETER G(SIGMA_D8B,NB:TA:AL;0) 298.15 5/7*(925125.0-80.37*T)+16*GHSERAL
   +4*GHSERTA+10*GHSERNB; 6000 N !
 PARAMETER G(SIGMA_D8B,TA:NB:AL;0) 298.15 2/7*(925125.0-80.37*T)+16*GHSERAL
@@ -3519,3 +3525,5 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 PARAMETER L(A2_BCC,TI,V,ZR:VA;0) 298.15 26000.0; 6000.0 N !
 PARAMETER L(BCC_A2,TI,V,ZR:VA;0) 298.15 26000.0; 6000.0 N !
 PARAMETER L(LIQUID,TI,V,ZR;0) 298.15 13000.0; 6000.0 N !
+PARAMETER TC(ALCR2_C11B,*:*;0) 0.01 -619.0; , N !
+PARAMETER BMAGN(ALCR2_C11B,*:*;0) 0.01 -0.92; , N !

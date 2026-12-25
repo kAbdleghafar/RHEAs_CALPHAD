@@ -18,4 +18,4 @@ if __name__ == "__main__":
         c.SELECTION["Cr-Ti"] = ("crti", os.path.basename(ds)[:-4])
     else:
         c.SELECTION["Cr-Ti"] = ("sgte", ds)
-    c.main(tdb, "/home/user/dl/sgte/m3/datasets/datasets", os.path.join(HERE, "..", "harmonised"), out)
+    c.main(tdb, os.environ.get("SGTE_DATASETS", "datasets"), os.path.join(HERE, "..", "harmonised"), out)

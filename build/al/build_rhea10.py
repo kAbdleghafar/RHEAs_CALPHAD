@@ -359,11 +359,19 @@ def main(base_path, sgte, out):
     db.to_file(tmp, fmt="tdb", if_exists="overwrite")
     body = open(tmp).read()
     os.remove(tmp)
+    # to_file() leaves out parameters that name no element (all sublattices *), here TC and BMAGN of AlCr2: written in the form of the source
+    lost = [k for k in params if all(s.name == "*" for q in k[1] for s in q)]
+    for k in lost:
+        p = params[k]["parameter"]
+        body = body.rstrip() + f"\nPARAMETER {k[2]}({k[0]},{':'.join('*' for _ in k[1])};{k[3]}) 0.01 {float(p.args[0]) if p.args else float(p)}; , N !\n"
     hdr = ["$ " + "=" * 70, "$  RHEA10-SGTE: RHEA9-SGTE extended with aluminium (Al-Cr-Hf-Mo-Nb-Ta-Ti-V-W-Zr)",
            f"$  Built {datetime.date.today().isoformat()} by build/al/build_rhea10.py from RHEA9-SGTE.tdb and",
            "$    B. Hallstedt, The SGTE collection of binary datasets,", "$    Calphad 89 (2025) 102833, doi:10.1016/j.calphad.2025.102833",
            "$  Licence: CC BY 4.0 (as the source). Cite Hallstedt (2025) and every binary",
-           "$  assessment listed below and in the header of RHEA9-SGTE.tdb.", "$", "$  All parameters of RHEA9-SGTE are kept unchanged. Added:"]
+           "$  assessment listed below and in the header of RHEA9-SGTE.tdb.", "$", "$",
+           "$  READ THIS FIRST. This is a first extension and much less reliable than RHEA9-SGTE. For alloys with", "$  four or more elements it tells a single bcc phase from several phases correctly in 73 % of 108 measured",
+           "$  states (a fixed answer: 64 %), and it finds B2 in only 3 of 22. Use RHEA9-SGTE for alloys without Al.", "$  For alloys with Al use the phase B2_BCC (with its disordered part A2_BCC) in place of BCC_A2.", "$",
+           "$  All parameters of RHEA9-SGTE are kept unchanged. Added:"]
     hdr += [f"$    {s:6s} {n:12s} {r}" for s, (n, r) in refs.items()]
     hdr += ["$  Changed against the dataset (this work, build/al/README.md): L0(BCC_A2,AL,TA:VA) = -60000+26*T, was -578.9 (DFT);","$    L0(HCP_A3,AL,TA:VA) = -111000+36.6*T, was -578.9 (metastable; Al-Ta-Ti of the same authors)"]
     hdr += ["$  Merged compounds (new name = source phases):"] + [f"$    {n} = {', '.join(o)}" for n, (_, o) in MERGE.items()]
@@ -383,6 +391,11 @@ def main(base_path, sgte, out):
             "$    Al-Ta-Zr: no data, estimated from Al-Nb-Zr (build/al/alnbzr_altizr);",
             "$    build/al/al_ternary_parameters.csv). All other ternaries with Al: Muggianu extrapolation only", "$ " + "=" * 70]
     open(out, "w").write("\n".join(hdr) + "\n" + body)
+    names = lambda a: tuple(tuple(sorted(x.name for x in q)) for q in a)
+    want = sorted((k[0], names(k[1]), k[2], k[3]) for k in params)
+    have = sorted((p["phase_name"], names(p["constituent_array"]), p["parameter_type"], p["parameter_order"]) for p in Database(out)._parameters.all())
+    if want != have:
+        sys.exit(f"parameters lost or changed in writing: {sorted(set(want) ^ set(have))[:10]}")
     with open(os.path.splitext(out)[0] + "_provenance.csv", "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["phase", "constituents", "type", "order", "source"])

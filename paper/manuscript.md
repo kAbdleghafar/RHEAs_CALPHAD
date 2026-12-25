@@ -174,7 +174,7 @@ Two scores are given. *Class*: single bcc or more than one phase. *Type*: for mu
 
 ## 2.7 Extension with aluminium
 
-RHEA10-SGTE keeps all 521 parameters of RHEA9 and adds 1469. Of these, 82 are copies of the bcc parameters that the B2 model needs, and 382 are estimates, most of them (224) endmembers of the σ phase. Without Al it gives the same result as RHEA9 (checked for 300 random compositions).
+RHEA10-SGTE keeps all 521 parameters of RHEA9 and adds 1471. Of these, 82 are copies of the bcc parameters that the B2 model needs, and 382 are estimates, most of them (224) endmembers of the σ phase. Without Al it gives the same result as RHEA9 (checked for 300 random compositions).
 
 *Binaries.* The nine Al binaries come from the SGTE collection: Al–Cr [@Witusiewicz2015], Al–Hf [@Wang2002AlHf], Al–Mo [@Cupid2010], Al–Nb [@Witusiewicz2009], Al–Ta [@Witusiewicz2010], Al–Ti [@Witusiewicz2008], Al–V [@Berche2018], Al–W [@Wang2017AlW] and Al–Zr [@Long2020]. They were chosen on binary evidence only. One was changed. The assessed Al–Ta has almost no bcc mixing enthalpy (−0.1 kJ/mol at *x* = 0.5), whereas our DFT cell for the random alloy gives −14.0 kJ/mol. The same method (an eight-atom special quasirandom structure) gives −28.4 kJ/mol for Al–Ti, where the assessments give −32 to −39. For Al with Nb, Hf, V, Zr and Cr, too, it gives values above most assessments, typically by 5 to 14 kJ/mol, so the correction is more likely too small than too large. We therefore set the bcc interaction to −60 000 + 26 *T* J/mol; the slope keeps the measured equilibria of the σ phase with the liquid.
 
@@ -491,7 +491,7 @@ The difference between the first and the final score, 61 and 73 %, is a warning 
 - **Laves phase amounts.** For NbVZr at 1373 K, RHEA9 gives Laves phase only, where 28 % bcc is measured [@Li2021].
 - **Melting range.** The solidus of multicomponent alloys is too low, mostly by 50 to 150 K in alloys with more than about 20 at.% Nb (Section 3.6). For choosing a homogenisation temperature this error is on the safe side. The liquidus is tested by only one reliable measurement. New measurements of solidus and liquidus, first in Nb–Ti–Zr, would show whether ternary parameters are needed. For Cr-containing alloys we found no reliable melting temperatures; Section 3.7 tests only which phase solidifies first.
 - **Uncertain binaries.** Besides the entropies of Mo–V and Ti–W, the bcc Gibbs energy of V–W is uncertain by about ±2.5 kJ/mol.
-- **Alloys with Al.** RHEA10 is a trial version. About a quarter of its added parameters are estimates, and we have not tested how much the results depend on them. B2 is too weak in alloys rich in Mo or Ta and about 280 K too stable in Al–Cr–Ti. The Al–Nb–Ti correction was fitted between 1173 and 2600 K; below, it is an extrapolation. The most useful new data would be ordering temperatures of Al–Mo–Ti and Al–Ta–Ti alloys with 5 to 20 at.% Al, tie-lines in Al–Ta–Zr, and Laves phase compositions in Al–Nb–Ti–V–Zr.
+- **Alloys with Al.** RHEA10 is a first extension. About a quarter of its added parameters are estimates, and we have not tested how much the results depend on them. B2 is too weak in alloys rich in Mo or Ta and about 280 K too stable in Al–Cr–Ti. The Al–Nb–Ti correction was fitted between 1173 and 2600 K; below, it is an extrapolation. The most useful new data would be ordering temperatures of Al–Mo–Ti and Al–Ta–Ti alloys with 5 to 20 at.% Al, tie-lines in Al–Ta–Zr, and Laves phase compositions in Al–Nb–Ti–V–Zr.
 - **Missing elements and phases.** Oxygen and nitrogen are not included, and RHEA9 has no B2 order. In RHEA10, the orthorhombic phases of Al–Nb–Ti are missing. Oxygen matters most for the comparison with experiments, because it can stabilise hcp and a second bcc phase in alloys with Hf, Ti and Zr [@Poulain2024].
 
 Because every parameter has a documented source and the database is rebuilt by a script, such changes can be made one at a time, and their effect on all tests can be seen at once. We regard this as the main practical advantage of an open database.
@@ -512,7 +512,7 @@ RHEA9 is most useful for deciding whether an alloy is single bcc at a given temp
 
 # Data and code availability
 
-Both databases (TDB), the source and provenance of every parameter, the build scripts, the test sets with labels and references, and all results are in the public repository RHEAs_CALPHAD (https://github.com/kAbdleghafar/RHEAs_CALPHAD). The database of the extension is the file `RHEA10-SGTE_trial.tdb`; its earlier versions are in the version history. The databases and data are under CC BY 4.0, the scripts under the MIT licence. **[check: tag a version and add the Zenodo DOI]**
+Both databases (TDB), the source and provenance of every parameter, the build scripts, the test sets with labels and references, and all results are in the public repository RHEAs_CALPHAD (https://github.com/kAbdleghafar/RHEAs_CALPHAD). The database of the extension is the file `RHEA10-SGTE.tdb`; its earlier versions are in the version history under the name `RHEA10-SGTE_trial.tdb`. The databases and data are under CC BY 4.0, the scripts under the MIT licence. **[check: tag a version and add the Zenodo DOI]**
 
 # Declarations
 

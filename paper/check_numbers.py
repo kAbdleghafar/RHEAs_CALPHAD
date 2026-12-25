@@ -129,7 +129,7 @@ print(f"window rule MCC {mcc(f.multiphase, p1):.2f}, with T0 {mcc(f.multiphase, 
 
 print("\n## Alloys with Al (RHEA10, version 11): build/al")
 al = lambda *p: path("build", "al", *p)
-print("parameters:", len(re.findall(r"^PARAMETER", open(path("database", "RHEA10-SGTE_trial.tdb")).read(), re.M)))
+print("parameters:", len(re.findall(r"^PARAMETER", open(path("database", "RHEA10-SGTE.tdb")).read(), re.M)))
 t = pd.read_csv(al("ternary", "summary.csv"))
 print(t[["system", "states", "without_ternary", "version11", "authors_database"]].to_string(index=False))
 print("sum:", *t[["states", "without_ternary", "version11"]].sum())
@@ -142,7 +142,7 @@ print("".join(l for l in open(al("pooled_v11.txt")) if "limit" in l), end="")
 print("-- whole phase set, always 'one disordered bcc phase' (whole_baseline.txt)")
 print(open(al("whole_baseline.txt")).read(), end="")
 print("-- as-cast alloys with Al:", open(al("test", "v11_ascast_score.txt")).read().strip().splitlines()[-1])
-p = pd.read_csv(path("database", "RHEA10-SGTE_trial_provenance.csv")); n = p[p.source != "RHEA9-SGTE"]; e = n[n.source.str.contains("estimate")]
+p = pd.read_csv(path("database", "RHEA10-SGTE_provenance.csv")); n = p[p.source != "RHEA9-SGTE"]; e = n[n.source.str.contains("estimate")]
 print(f"-- provenance: {len(p) - len(n) - 521} copies of RHEA9 parameters for B2, {len(e)} estimates, of these {(e.phase == 'SIGMA_D8B').sum()} of sigma")
 print("-- B2 present or not (b2_v11.txt)")
 print("".join(l for l in open(al("b2_v11.txt")) if ": right " in l), end="")

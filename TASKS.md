@@ -110,10 +110,11 @@ compensate for binary errors.
     - First phase to solidify in Cr–Nb–Ta and Cr–Nb–V: tested in `validation/primary_phase/`, Section 3.7. A ternary Laves parameter for Cr–Nb–V, fitted to the 1623 K tie-lines only, was adopted on 23 December 2026 (`build/crnbv_ternary/`).
       Open: Fedotov's 1173 K section conflicts with it and with other data; the original paper (1974) was not seen.
     - Figures exist in each `build/*/` folder.
-13. **Release.**
-    - The work is merged into `main` (23 December 2026).
-    - Zenodo: a private draft record exists, reserved DOI 10.5281/zenodo.25565130 (metadata in `.zenodo.json`; not published, no files yet). Upload and publish once the
-      database is final: a published record cannot be deleted, only followed by a new version. Leave `paper/` out of the archive until submission. Then cite the DOI in the paper.
+13. **Release 1.0.0: prepared, not published.**
+    - Done (25 December 2026): RHEA10 has its final name and the two lost magnetic terms (all tests repeated, results unchanged); its nine Al sources are in the repository, so all databases can be rebuilt from it;
+      licence, citation and Zenodo metadata updated; `make_release.py` makes the archive.
+    - Zenodo: a private draft record exists, reserved DOI 10.5281/zenodo.25565130 (not published, no files yet). A published record cannot be deleted, only followed by a new version.
+    - Next, after the owner's approval: enter the DOI in `CITATION.cff` and the paper, tag v1.0.0, make the archive, upload it to the draft, publish.
     - Optional for the paper: a short application section, the 172 front alloys of ML_RHEAs screened with RHEA9 (`results/rhea9_front/`). The other 828 were screened with RHEA6 only.
 14. **GUI: done** (`gui/`). A browser app: one alloy, a list of alloys, binary diagrams, and what was tested. Runs on the user's computer.
     - Optional: host it on Streamlit Community Cloud (needs the owner's GitHub sign-in; steps in `gui/README.md`).
@@ -132,4 +133,4 @@ compensate for binary errors.
     - Blind test of version 11 (`build/al/test5/`): 7 of 12 new alloy states right, not passed (Al-Zr phase 9 of 12, most frequent answer 10). Al-Ta-Ti-Zr: second bcc phase 50 to 100 K too low; the Al-Ta-Zr terms are estimates.
     - In the paper since 25 December 2026 (sections 2.7, 3.9, 4.5; tables 11 and 12; figure 7). Pooled score over all tests: single-phase bcc or not 79 of 108 states (first calculation 66, fixed answer 69); B2 found in 3 of 22.
     - Al part of the paper reviewed and open databases searched again on 25 December 2026 (`paper/README.md`): 79 of 108 is not significantly better than a fixed answer (69); without the ternary terms it is 64; whole phase sets 42 of 93, fixed answer 36. No other open database describes Al with all nine metals.
-    - Version 11 and the paper text are in `main` since 25 December 2026. Open: name of the released file; repair the two magnetic terms of AlCr2 at the release (`build/al/README.md`); GUI for Al.
+    - Version 11 and the paper text are in `main` since 25 December 2026. Released file: `database/RHEA10-SGTE.tdb`. Open: GUI for Al.

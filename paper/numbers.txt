@@ -67,7 +67,7 @@ Laves type right: {'Cr-Nb-Ta': '9/9', 'Cr-Nb-V': '5/5'}
 window rule MCC 0.48, with T0 0.61, AUC of T_solvus/T_solidus 0.68
 
 ## Alloys with Al (RHEA10, version 11): build/al
-parameters: 1990
+parameters: 1992
   system  states  without_ternary  version11 authors_database
 Al-Cr-Nb      26                9         24         25 of 26
  Al-V-Zr      16                6         15              NaN

@@ -1,7 +1,7 @@
 {
-  "title": "RHEA9-SGTE: an open CALPHAD database for refractory high-entropy alloys (Cr-Hf-Mo-Nb-Ta-Ti-V-W-Zr)",
+  "title": "RHEA9-SGTE: an open CALPHAD database for refractory high-entropy alloys (Cr-Hf-Mo-Nb-Ta-Ti-V-W-Zr), with a first extension to Al (RHEA10-SGTE)",
   "upload_type": "dataset",
-  "description": "<p>Open thermodynamic databases in TDB format for refractory high-entropy alloys: RHEA9-SGTE (Cr, Hf, Mo, Nb, Ta, Ti, V, W, Zr) and RHEA6-SGTE (Hf, Mo, Nb, Ta, Ti, Zr). They are built by a script from published binary assessments, mainly the SGTE collection of binary datasets (Hallstedt 2025, CC BY 4.0), with the source of every parameter recorded. The archive also holds the refits, the validation sets (as-cast and heat-treated alloys, melting temperatures, first phase to solidify) and the scripts. The databases run with pycalphad; no commercial software is needed.</p><p>Licences: databases CC BY 4.0, scripts MIT; third-party data keep the licences named in the folders.</p>",
+  "description": "<p>Open thermodynamic databases in TDB format for refractory high-entropy alloys: RHEA9-SGTE (Cr, Hf, Mo, Nb, Ta, Ti, V, W, Zr), RHEA10-SGTE (the same with Al and B2 order) and the older RHEA6-SGTE (Hf, Mo, Nb, Ta, Ti, Zr). They are built by scripts from published assessments, mainly the SGTE collection of binary datasets (Hallstedt 2025, CC BY 4.0), with the source of every parameter recorded. The databases run with pycalphad; no commercial software is needed.</p><p>Tests against measured alloys: for 92 heat-treated states without Al, RHEA9-SGTE decides correctly in 89 % whether the alloy is a single bcc phase. <strong>RHEA10-SGTE is a first extension and much less reliable:</strong> 73 % of 108 heat-treated states with Al (always answering no: 64 %), and it finds the B2 phase in only 3 of 22 states.</p><p>The archive also holds the refits, the validation sets (as-cast and heat-treated alloys, melting temperatures, first phase to solidify), a browser app and the scripts. Licences: databases CC BY 4.0, scripts MIT; third-party data keep the licences named in the folders.</p>",
   "creators": [
     {
       "name": "Abdelghafar, Khaled",
@@ -14,6 +14,8 @@
     "CALPHAD",
     "thermodynamic database",
     "refractory high-entropy alloys",
+    "aluminium",
+    "B2 order",
     "phase diagrams",
     "pycalphad",
     "TDB"
@@ -30,5 +32,5 @@
       "resource_type": "software"
     }
   ],
-  "version": "0.1.0"
+  "version": "1.0.0"
 }

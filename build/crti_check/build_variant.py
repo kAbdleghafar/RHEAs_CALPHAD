@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
 import build_rhea9 as b  # noqa: E402
 
-SGTE = "/home/user/dl/sgte/m3/datasets/datasets"
+SGTE = os.environ.get("SGTE_DATASETS", "datasets")     # folder with the *.tdb files of the SGTE collection (doi:10.1016/j.calphad.2025.102833)
 
 if __name__ == "__main__":
     ds, out = sys.argv[1:3]
