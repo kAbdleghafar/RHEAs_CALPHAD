@@ -1,4 +1,4 @@
-"""Tests of the calculation core. Run: python -m pytest gui/test_core.py -q   (about 2 minutes)"""
+"""Tests of the calculation core. Run: python -m pytest gui/test_core.py -q   (4 to 5 minutes)"""
 import os
 
 import pandas as pd
@@ -15,7 +15,7 @@ def test_parse():
     assert core.parse_alloy("Nb50Ti50", "wt")["Ti"] == pytest.approx((50 / 47.867) / (50 / 47.867 + 50 / 92.90637))
 
 
-@pytest.mark.parametrize("bad", ["", "AlNbTi", "20Ti80Nb", "nbti", "Nb", "NbTiNb", "Nb0Ti0", "hello"])
+@pytest.mark.parametrize("bad", ["", "SiNbTi", "20Ti80Nb", "nbti", "Nb", "NbTiNb", "Nb0Ti0", "hello"])
 def test_parse_errors(bad):
     with pytest.raises(core.AlloyError):
         core.parse_alloy(bad)
@@ -53,3 +53,43 @@ def test_binaries():
     r = core.binary_diagram("Nb", "Cr")
     assert r.x.sort_values().values == pytest.approx((100 - d.x).sort_values().values, abs=0.02)
     assert set(core.binary_diagram("Nb", "Ta").phase) == {"bcc", "Liquid"}
+
+
+AL = os.path.join(core.ROOT, "build", "al")
+
+
+@pytest.mark.parametrize("ident,T", [("AlNbTiVZr", 1473), ("AlCrMoNbTi", 1673), ("Al0.75CrMoTa0.8Ti", 1573)])
+def test_al_matches_stored_results(ident, T):
+    """Alloys with Al: the phases and amounts of the stored results of version 11 (build/al/test4), with RHEA10."""
+    a = pd.read_csv(os.path.join(AL, "test4", "alloys.csv"))
+    a = a[(a.id == ident) & (a["T_K"] == T)].iloc[0]
+    x = core.normalise({e: a[e] for e in core.ELEMENTS if e in a.index and a[e] > 0})
+    s = pd.read_csv(os.path.join(AL, "test4", "v11_result.csv"))
+    s = s[(s.id == ident) & (s["T_K"] == T) & (s.mole_percent >= 1)]
+    r = core.calculate(x, T, mode="quick")
+    assert r["database"] == "RHEA10-SGTE" and r["cast"] is None and r["T0_K"] is None
+    got = r["at_T"][r["at_T"].mole_fraction >= 0.01]
+    want = sorted((core.phase_name(p), m / 100) for p, m in zip(s.phase, s.mole_percent))
+    have = sorted((p.split(" (")[0].replace("B2", "bcc"), m) for p, m in zip(got.phase, got.mole_fraction))
+    assert [p for p, _ in have] == [p for p, _ in want]
+    assert [m for _, m in have] == pytest.approx([m for _, m in want], abs=0.005)
+
+
+def test_b2_and_window():
+    """AlNbTi: sigma below the single-phase range, bcc orders to B2 at low temperature."""
+    r = core.calculate(core.parse_alloy("AlNbTi2"), 1173.0, mode="quick")
+    b2 = r["phases"][r["phases"].phase.str.startswith("B2")]
+    assert r["rec"]["T_B2_K"] == pytest.approx(b2.T_K.max(), abs=20)
+    assert any("3 of 22" in n for n in r["notes"])
+
+
+def test_database_choice():
+    assert core.database({"Nb": 0.5, "Ti": 0.5}) == core.TDB
+    assert core.database({"Al": 0.01, "Ti": 0.99}) == core.TDB_AL
+
+
+def test_al_binary():
+    d = core.binary_diagram("Al", "Ti")
+    assert {"alpha2-Ti3Al", "gamma-TiAl", "hcp", "bcc", "B2", "fcc", "Liquid"} <= set(d.phase)
+    g = d[(d.phase == "gamma-TiAl") & (d.T_K == 1300)]
+    assert g.x.between(33, 55).all()

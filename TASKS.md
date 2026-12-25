@@ -115,6 +115,8 @@ compensate for binary errors.
     - The Zenodo record is a private draft until the owner approves publishing. A published record cannot be deleted, only followed by a new version.
     - Optional for the paper: a short application section, the 172 front alloys of ML_RHEAs screened with RHEA9 (`results/rhea9_front/`). The other 828 were screened with RHEA6 only.
 14. **GUI: done** (`gui/`). A browser app: one alloy, a list of alloys, binary diagrams, and what was tested. Runs on the user's computer.
+    - Alloys with Al use RHEA10, with a warning. Checked: all 118 heat-treated states with four or more elements give the phases of the stored results, the nine Al binaries agree with
+      direct equilibrium calculations, and the 36 binaries and three alloys without Al are unchanged.
     - Optional: host it on Streamlit Community Cloud (needs the owner's GitHub sign-in; steps in `gui/README.md`).
 15. **Strength model: first test done** (`strength/`, a separate study, not part of the database paper).
     - 250 compressive yield strengths of 85 alloys, rules fixed before scoring. RHEA9 features do not improve the estimate (gain −1.0 MPa, 95 % interval −14.9 to +12.3).
@@ -131,4 +133,6 @@ compensate for binary errors.
     - Blind test of version 11 (`build/al/test5/`): 7 of 12 new alloy states right, not passed (Al-Zr phase 9 of 12, most frequent answer 10). Al-Ta-Ti-Zr: second bcc phase 50 to 100 K too low; the Al-Ta-Zr terms are estimates.
     - In the paper since 25 December 2026 (sections 2.7, 3.9, 4.5; tables 11 and 12; figure 7). Pooled score over all tests: single-phase bcc or not 79 of 108 states (first calculation 66, fixed answer 69); B2 found in 3 of 22.
     - Al part of the paper reviewed and open databases searched again on 25 December 2026 (`paper/README.md`): 79 of 108 is not significantly better than a fixed answer (69); without the ternary terms it is 64; whole phase sets 42 of 93, fixed answer 36. No other open database describes Al with all nine metals.
-    - Version 11 and the paper text are in `main` since 25 December 2026. Released file: `database/RHEA10-SGTE.tdb`. Open: GUI for Al.
+    - Version 11 and the paper text are in `main` since 25 December 2026. Released file: `database/RHEA10-SGTE.tdb`. Al is in the app since 25 December 2026.
+    - The search for the equilibrium was improved for the app and all results of version 11 were calculated again: alloys with four or more elements unchanged, ternary phase sets 151 instead of 153 of 248
+      (`build/al/README.md`, "Better search"). Known error: RHEA10 without Al is wrong in Nb–Ti below 880 K; use RHEA9 there.

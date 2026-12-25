@@ -1,9 +1,10 @@
 """
-Calculations behind the RHEA9 app (no interface code). Uses the engine of ../calphad_screen.py.
+Calculations behind the app (no interface code). Uses the engine of ../calphad_screen.py.
+Alloys without Al are calculated with RHEA9-SGTE, alloys with Al with RHEA10-SGTE.
 
-    from core import Settings, parse_alloy, calculate
+    from core import parse_alloy, calculate
     x = parse_alloy("HfNbTaTiZr")          # mole fractions
-    r = calculate(x, T_K=1473.0)           # dict: rec, phases (table), at_T (table), T0_K, cast, notes
+    r = calculate(x, T_K=1473.0)           # dict: rec, phases (table), at_T (table), T0_K, cast, notes, database
 
 `calculate` is run in a separate process by the app, because the engine keeps its state in module variables.
 """
@@ -20,13 +21,35 @@ sys.path[:0] = [ROOT]
 import calphad_screen as cs  # noqa: E402
 
 TDB = os.path.join(ROOT, "database", "RHEA9-SGTE.tdb")
-ELEMENTS = ["Cr", "Hf", "Mo", "Nb", "Ta", "Ti", "V", "W", "Zr"]
-MASS = dict(Cr=51.9961, Hf=178.49, Mo=95.95, Nb=92.90637, Ta=180.94788, Ti=47.867, V=50.9415, W=183.84, Zr=91.224)
+TDB_AL = os.path.join(ROOT, "database", "RHEA10-SGTE.tdb")
+ELEMENTS = ["Al", "Cr", "Hf", "Mo", "Nb", "Ta", "Ti", "V", "W", "Zr"]
+MASS = dict(Al=26.98154, Cr=51.9961, Hf=178.49, Mo=95.95, Nb=92.90637, Ta=180.94788, Ti=47.867, V=50.9415, W=183.84, Zr=91.224)
+MELTING_K = dict(Cr=2180, Hf=2506, Mo=2896, Nb=2750, Ta=3290, Ti=1941, V=2183, W=3695, Zr=2128)
 NAMES = {"LIQUID": "Liquid", "BCC_A2": "bcc", "HCP_A3": "hcp", "FCC_A1": "fcc", "C14_LAVES": "Laves C14", "C15_LAVES": "Laves C15",
-         "C36_LAVES": "Laves C36", "OMEGA": "omega"}
+         "C36_LAVES": "Laves C36", "OMEGA": "omega", "OMEGA_C32": "omega", "B2_BCC": "bcc", "SIGMA_D8B": "sigma", "ALM3_A15": "A15", "ALTI_L10": "gamma-TiAl",
+         "ALTI3_D019": "alpha2-Ti3Al", "ALTATI2_O": "O phase", "TAU_L12": "tau L12", "TAU1": "tau1"}
 WINDOW_K, T0_LIMIT_K = 100.0, 600.0     # the two as-cast rules of the paper
 # step of the temperature grid, tolerance of the boundaries (K), passes, rechecks
 MODES = {"full": (50.0, 5.0, 6, 3), "quick": (100.0, 10.0, 3, 1)}
+
+
+def phase_name(p, y=None):
+    """Name for the user. y: site fractions; a B2_BCC phase with two different sublattices is B2, otherwise it is bcc."""
+    if y is not None and cs.b2_order(p, y) > cs.B2_ORDER:
+        return "B2"
+    if p in NAMES:
+        return NAMES[p]
+    a, _, b = p.partition("_")                       # AL3M5_D88 -> Al3M5 D88
+    return " ".join([re.sub("AL|CR|HF|MO|NB|TA|TI|ZR", lambda m: m[0].capitalize(), a), b.lower() if b.isalpha() and len(b) > 2 else b]).strip()
+
+
+def database(x):
+    return TDB_AL if "Al" in x else TDB
+
+
+# Table 11 of the paper: measured phase sets that are right, of how many
+TERNARY_AL = {frozenset(k.split("-")): v for k, v in {"Al-Cr-Nb": (24, 26), "Al-V-Zr": (15, 16), "Al-Nb-Zr": (31, 46), "Al-Mo-Zr": (17, 30), "Al-Nb-Ti": (30, 52),
+              "Al-Ta-Ti": (13, 32), "Al-Ti-Zr": (9, 18), "Al-Mo-Ti": (7, 21), "Al-Cr-Ti": (5, 7)}.items()}
 
 
 class AlloyError(ValueError):
@@ -86,24 +109,32 @@ def t0_bcc_hcp(x, T_max):
 def _rows(T, phs, els):
     """One row per phase; several bcc phases are numbered by their amount."""
     seen, out = {}, []
-    for n, f, c, _ in sorted(phs, key=lambda p: (p[0], -p[1])):
+    for n, f, c, y in sorted(phs, key=lambda p: (p[0], -p[1])):
+        n = phase_name(n, y)
         seen[n] = seen.get(n, 0) + 1
-        name = NAMES.get(n, n) + (f" ({seen[n]})" if seen[n] > 1 else "")
+        name = n + (f" ({seen[n]})" if seen[n] > 1 else "")
         out.append({"T_K": round(float(T), 1), "phase": name, "mole_fraction": round(f, 4), **{e: round(100 * float(v), 2) for e, v in zip(els, c)}})
     return out
 
 
-def calculate(x, T_K=None, mode="full", tdb=TDB):
+def _has_b2(phs):
+    return any(phase_name(p[0], p[3]) == "B2" for p in phs)
+
+
+def calculate(x, T_K=None, mode="full", tdb=None):
+    al, tdb = "Al" in x, tdb or database(x)
     if "db" not in cs._W or cs._W.get("tdb") != tdb:
         cs._init(tdb)
         cs._W["tdb"] = tdb
+    if al:
+        cs._W["systems"].clear()                   # about 50 phases per system: keep only the current one in memory
     step, cs.TOL_K, passes, rechecks = MODES[mode]
     cs.REPORT_T = [] if T_K is None else [float(T_K)]
     cs._use_system(x)
     tmax = cs.T_MAX_W if x.get("W", 0) > 0 else cs.T_MAX
     grid = np.unique(np.concatenate([np.arange(cs.T_MIN, tmax + 1, step), cs.REPORT_T]))
     seeds = {}
-    best = cs._robust(x, grid, seeds, max_passes=passes)
+    best = cs._scan(x, grid, seeds, max_passes=passes, rounds=6 if mode == "full" else 3)
     for _ in range(rechecks):                      # as in calphad_screen.screen_alloy
         rec = cs._analyse(0, x, grid, [p for _, p in best], seeds)
         new = cs._robust(x, grid, seeds, max_passes=2)
@@ -118,8 +149,11 @@ def calculate(x, T_K=None, mode="full", tdb=TDB):
         rec = cs._analyse(0, x, grid, [p for _, p in best], seeds)
     if rec.get("status") != "ok":
         raise AlloyError("No melting range was found between 700 K and the highest temperature of the calculation.")
+    if al:
+        k = [i for i, (_, p) in enumerate(best) if _has_b2(p)]
+        rec["T_B2_K"] = None if not k else round(cs._bisect(x, grid[k[-1]], grid[k[-1] + 1], lambda p: not _has_b2(p), seeds), 1)
     extra = []                                     # points beside the boundaries, so that the curves meet them
-    for k in ("T_solvus_K", "T_solidus_K", "T_liquidus_K"):
+    for k in ("T_solvus_K", "T_solidus_K", "T_liquidus_K") + (("T_B2_K",) if rec.get("T_B2_K") else ()):
         extra += [rec[k] - cs.TOL_K, rec[k] + cs.TOL_K]
     extra = sorted({round(t, 1) for t in extra if t > cs.T_MIN} - set(grid))
     table = list(zip(grid, [p for _, p in best])) + list(zip(extra, [p for _, p in cs._robust(x, extra, seeds, max_passes=2)]))
@@ -131,10 +165,15 @@ def calculate(x, T_K=None, mode="full", tdb=TDB):
     at_T = None
     if T_K is not None:
         at_T = pd.DataFrame(_rows(T_K, best[int(np.argmin(np.abs(grid - T_K)))][1], els))
-    t0 = t0_bcc_hcp(x, rec["T_solidus_K"])
-    rec = {k: rec[k] for k in ("T_liquidus_K", "T_solidus_K", "freezing_range_K", "T_solvus_K", "bcc_window_K", "first_second_phase")}
-    rec["first_second_phase"] = " + ".join("second bcc" if p == "BCC_A2#2" else NAMES.get(p, p) for p in rec["first_second_phase"].split("+"))
-    return dict(x=x, rec=rec, phases=phases, at_T=at_T, T_K=T_K, T0_K=t0, cast=cast_forecast(rec, t0), notes=notes(x, rec, T_K), mode=mode)
+    t0 = None if al else t0_bcc_hcp(x, rec["T_solidus_K"])
+    if rec["first_second_phase"] == "BCC_A2#2" and al:       # two bcc-type phases: is one of them B2?
+        low = min(table, key=lambda r: abs(r[0] - (rec["T_solvus_K"] - cs.TOL_K)))[1]
+        if _has_b2(low):
+            rec["first_second_phase"] = "B2"
+    rec = {k: rec.get(k) for k in ("T_B2_K", "T_liquidus_K", "T_solidus_K", "freezing_range_K", "T_solvus_K", "bcc_window_K", "first_second_phase")}
+    rec["first_second_phase"] = " + ".join("second bcc" if p == "BCC_A2#2" else p if p.startswith("none") else phase_name(p) for p in rec["first_second_phase"].split("+"))
+    return dict(x=x, rec=rec, phases=phases, at_T=at_T, T_K=T_K, T0_K=t0, cast=None if al else cast_forecast(rec, t0), notes=notes(x, rec, T_K), mode=mode,
+                database=os.path.basename(tdb)[:-4])
 
 
 def cast_forecast(rec, t0):
@@ -150,6 +189,8 @@ def cast_forecast(rec, t0):
 def notes(x, rec, T_K=None):
     """What the tests of the paper say about the reliability for this alloy."""
     h, out = set(x), []
+    if "Al" in h:
+        return notes_al(x, rec, T_K)
     if T_K is not None and abs(T_K - rec["T_solvus_K"]) <= 100:
         out.append("The chosen temperature is within 100 K of the calculated solvus. The number of phases is uncertain here.")
     vw = ("V" in h and h & {"Hf", "Zr", "Ta"}) or ("W" in h and h & {"Hf", "Zr"}) or ("Cr" in h and h & {"V", "W"} and h & {"Nb", "Ta"})
@@ -165,46 +206,118 @@ def notes(x, rec, T_K=None):
     return out
 
 
-def binary_diagram(a, b, tdb=TDB):
-    """Phase boundaries of a binary: lower convex hull of the Gibbs energies of all phases, every 10 K.
-    Table with T_K, phase, x (at.% of b); each two-phase field gives one row for each of its two phases."""
-    from pycalphad import Database, calculate as calc
-    from scipy.spatial import ConvexHull
-    db = Database(tdb)
-    comps = sorted([a.upper(), b.upper()]) + ["VA"]
-    lo, hi = comps[:2]
-    top = cs.T_MAX_W if "W" in comps else cs.T_MAX
-    T = np.arange(500.0, top + 1, 10.0)
-    X = np.linspace(1e-5, 1 - 1e-5, 801)
-    s = np.r_[1e-6, 1e-4, 1e-3, np.arange(0.004, 0.1, 0.004), np.arange(0.1, 0.9, 0.02), np.arange(0.9, 0.998, 0.004), 1 - 1e-3, 1 - 1e-4, 1 - 1e-6]
-    x_all, g_all, who = [], [], []
-    for ph, d in db.phases.items():
-        subs = [sorted({str(z.name) for z in sub} & set(comps)) for sub in d.constituents]
-        if not all(subs):
-            continue
-        if sum({lo, hi} <= set(z) for z in subs) == 1:
-            pts = np.column_stack([1 - X, X] + [np.ones_like(X)] * (len(subs) - 1))
-        elif len(subs) == 2 and subs[0] == subs[1] == [lo, hi]:
-            u, w = (q.ravel() for q in np.meshgrid(s, s))
-            pts = np.column_stack([1 - u, u, 1 - w, w])
+def notes_al(x, rec, T_K=None):
+    """The same for alloys with Al (Section 3.9 of the paper)."""
+    h, out = set(x), []
+    if frozenset(h) in TERNARY_AL:
+        a, b = TERNARY_AL[frozenset(h)]
+        out.append(f"For this ternary system {a} of {b} measured phase sets are right. Most of these data were used to build the database, so this is not an independent test.")
+    elif len(h) == 3:
+        out.append("This ternary system was not tested. Extrapolation from the binaries alone was right for only 57 of 248 phase sets in other ternaries with Al.")
+    elif len(h) > 3:
+        a, b, c = (48, 69, 49) if "Zr" in h else (31, 39, 20)
+        out.append(f"Single phase or not: right for {a} of {b} heat-treated states with{'' if 'Zr' in h else 'out'} Zr; always giving the more frequent answer is right for {c}.")
+        out.append("Which phases form: all phases right in only 42 of 93 states. Always answering “one disordered bcc phase” gives 36.")
+        if h & {"Hf", "W"}:
+            out.append("No heat-treated alloy with Al and Hf or W was in the tests.")
+    if len(h) > 2:
+        out.append("B2 order: found in only 3 of 22 states that contain it. If no B2 is shown, the alloy may still have it.")
+        out.append("Melting temperatures of alloys with Al were not tested.")
+    if T_K is not None and abs(T_K - rec["T_solvus_K"]) <= 100 and rec["bcc_window_K"] > 0:
+        out.append("The chosen temperature is within 100 K of the calculated solvus. The number of phases is uncertain here.")
+    out.append("This is equilibrium. Below about 1100 K the phases may not form in practical times.")
+    return out
+
+
+def _binary_points(subs, X, s, u=None):
+    """Site fractions of a phase in a binary (subs: the elements on each sublattice): every mixture of its sublattices, or the given ones (u)."""
+    import itertools
+    mix = [k for k, z in enumerate(subs) if len(z) == 2]
+    if u is None:
+        axis = X if len(mix) == 1 else s if len(mix) == 2 else s[::4]
+        u = np.array(list(itertools.product(axis, repeat=len(mix)))).reshape(-1, len(mix)) if mix else np.zeros((1, 0))
+        if len(mix) == 2 and subs[-1] == ["VA"]:                     # B2: add the disordered states
+            u = np.vstack([u, np.column_stack([X, X])])
+    cols, k = [], 0
+    for z in subs:
+        if len(z) == 2:
+            cols += [1 - u[:, k], u[:, k]]
+            k += 1
         else:
-            continue
-        r = calc(db, comps, ph, T=T, P=101325, N=1, points=pts, output="GM")
-        x_all.append(r.X.sel(component=hi).values.reshape(len(T), -1)[0])
-        g_all.append(r.GM.values.reshape(len(T), -1))
-        who += [ph] * pts.shape[0]
-    x, g, who = np.concatenate(x_all), np.concatenate(g_all, axis=1), np.array(who)
-    rows = []
-    for k, t in enumerate(T):
-        y = g[k] - np.interp(x, [0, 1], [g[k][x < 2e-5].min(), g[k][x > 1 - 2e-5].min()])
-        low = y <= 1.0                                     # J/mol: points above the line between the elements cannot matter
-        i = np.flatnonzero(low)
+            cols.append(np.ones(len(u)))
+    return np.column_stack(cols), u
+
+
+def _hulls(parts):
+    """Lower convex hull at every temperature: lists of (part, point, x) in the order of x."""
+    from scipy.spatial import ConvexHull
+    x = np.concatenate([p[3] for p in parts])
+    part = np.concatenate([np.full(len(p[3]), k) for k, p in enumerate(parts)])
+    point = np.concatenate([np.arange(len(p[3])) for p in parts])
+    out = []
+    for k in range(len(parts[0][4])):
+        g = np.concatenate([p[4][k] for p in parts])
+        y = g - np.interp(x, [0, 1], [g[x < 2e-5].min(), g[x > 1 - 2e-5].min()])
+        i = np.flatnonzero(y <= 1.0)                       # J/mol: points above the line between the elements cannot matter
         v = ConvexHull(np.column_stack([np.r_[x[i], 0.5], np.r_[y[i], 1e6]])).vertices
         v = i[v[v < len(i)]]
         v = v[np.argsort(x[v])]
-        for m, n in zip(v[:-1], v[1:]):
-            if who[m] != who[n] and x[n] - x[m] > 1e-4 or x[n] - x[m] > 0.03:
-                rows += [(t, NAMES.get(who[m], who[m]), round(100 * x[m], 2)), (t, NAMES.get(who[n], who[n]), round(100 * x[n], 2))]
+        out.append([(int(part[m]), int(point[m]), float(x[m])) for m in v])
+    return out
+
+
+def binary_diagram(a, b, tdb=None):
+    """Phase boundaries of a binary: lower convex hull of the Gibbs energies of all phases, every 10 K.
+    Table with T_K, phase, x (at.% of b); each two-phase field gives one row for each of its two phases."""
+    from pycalphad import Database, calculate as calc
+    al = "Al" in (a, b)
+    db = Database(tdb or (TDB_AL if al else TDB))
+    comps = sorted([a.upper(), b.upper()]) + ["VA"]
+    lo, hi = comps[:2]
+    top = cs.T_MAX_W if "W" in comps else cs.T_MAX
+    if al:                                         # above the melting point of the metal, solids can wrongly return (Al-Mo at 3240 K)
+        top = MELTING_K[a if b == "Al" else b] + 100
+    T = np.arange(500.0, top + 1, 10.0)
+    X = np.linspace(1e-5, 1 - 1e-5, 801)
+    s = np.r_[1e-6, 1e-4, 1e-3, np.arange(0.004, 0.1, 0.004), np.arange(0.1, 0.9, 0.02), np.arange(0.9, 0.998, 0.004), 1 - 1e-3, 1 - 1e-4, 1 - 1e-6]
+    parts = []                                     # phase, sublattices, mixtures, x, G(T)
+
+    def add(ph, subs, u=None):
+        pts, u = _binary_points(subs, X, s, u)
+        r = calc(db, comps, ph, T=T, P=101325, N=1, points=pts, output="GM")
+        parts.append((ph, subs, u, r.X.sel(component=hi).values.reshape(len(T), -1)[0], r.GM.values.reshape(len(T), -1)))
+
+    for ph, d in db.phases.items():
+        if ph in ({"A2_BCC", "BCC_A2"} if al else {"A2_BCC", "B2_BCC"}):
+            continue
+        subs = [sorted({str(z.name) for z in sub} & set(comps)) for sub in d.constituents]
+        if all(subs):
+            add(ph, subs)
+    hulls = _hulls(parts)
+    if al:                                         # finer steps around the stable states of phases with two mixing sublattices
+        for k, (ph, subs, u, *_) in enumerate(list(parts)):
+            if u.shape[1] != 2:
+                continue
+            use = {tuple(np.round(u[n] / 0.0025).astype(int)) for h in hulls for q, n, _ in h if q == k}
+            near = {(a_ + i, b_ + j) for a_, b_ in use for i in range(-8, 9) for j in range(-8, 9)}
+            near = np.array(sorted(q for q in near if 0 < min(q) and max(q) < 400)).reshape(-1, 2) * 0.0025
+            pure = [(round(u[n, 0] + i * 0.0025 * c, 6), round(u[n, 1] + i * 0.0025 * (1 - c), 6)) for n in {n for h in hulls for q, n, _ in h if q == k}
+                    for i in range(-8, 9) for c in (0, 1) if min(u[n, c], 1 - u[n, c]) < 0.0025]           # one sublattice almost pure: keep it and change the other
+            near = np.vstack([near] + [np.array([q for q in sorted(set(pure)) if 0 < min(q) and max(q) < 1]).reshape(-1, 2)])
+            if len(near):
+                add(ph, subs, near)
+        hulls = _hulls(parts)
+
+    def name(q, n):
+        ph, _, u = parts[q][:3]
+        return "B2" if ph == "B2_BCC" and abs(u[n, 0] - u[n, 1]) > cs.B2_ORDER else phase_name(ph)
+
+    rows = []
+    for t, h in zip(T, hulls):
+        h = [(name(q, n), x) for q, n, x in h]
+        for (p, x0), (q, x1) in zip(h[:-1], h[1:]):
+            if p != q and x1 - x0 > 1e-4 or x1 - x0 > 0.03:
+                rows += [(t, p, round(100 * x0, 2)), (t, q, round(100 * x1, 2))]
     d = pd.DataFrame(rows, columns=["T_K", "phase", "x"])
     if a.upper() == hi:
         d["x"] = 100 - d.x
@@ -219,4 +332,13 @@ RELIABILITY = [
     ("When does the alloy begin to melt?", "fair", "58 K too low on average in Nb–Ti–Zr, up to 150 K in Nb-rich alloys"),
     ("When is it fully molten?", "hardly tested", "one reliable measurement, 162 K below the calculated value"),
     ("Is a cast alloy single bcc?", "fair", "57 of 62 alloys, but 13 of 22 newer ones"),
+]
+
+# alloys with Al (Section 3.9)
+RELIABILITY_AL = [
+    ("Is the alloy a single phase (bcc or B2)?", "fair without Zr, poor with Zr", "31 of 39 and 48 of 69 heat-treated states right; always the more frequent answer: 20 and 49"),
+    ("Is B2 present?", "poor", "found in 3 of 22 states that contain it; no false alarm in 10 others"),
+    ("Which phases form?", "poor", "all phases right in 42 of 93 states; always “one bcc phase”: 36"),
+    ("Ternary systems with Al", "fair", "151 of 248 measured phase sets right; most of these data were used to build the database"),
+    ("Melting temperatures, cast alloys", "not tested", "no forecast for cast alloys with Al is given"),
 ]

@@ -11,9 +11,11 @@ from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 import pandas as pd
-from pycalphad import Database, equilibrium, variables as v
+from pycalphad import Database
 
 import model
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "test"))
+from robust import robust_eq  # noqa: E402
 
 warnings.filterwarnings("ignore")
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -25,17 +27,9 @@ def init(args):
     G["db"] = model.he_stein(args[1]) if args[0] == "he" else Database(args[0])
 
 
-def solve(db, T, al, cr, nb, pdens=(100, 400), extra=()):
-    comps = ["AL", "CR", "NB", "VA"]
-    ph = [p for p in db.phases if p not in ("A2_BCC", "B2_BCC") and all({q.name for q in c} & set(comps) for c in db.phases[p].constituents)]
-    best = None
-    for pd_ in pdens:
-        e = equilibrium(db, comps, ph, {v.X("AL"): al / 100, v.X("NB"): nb / 100, v.T: T, v.P: 101325, v.N: 1}, calc_opts={"pdens": pd_})
-        g = float(e.GM.values.squeeze())
-        if np.isfinite(g) and (best is None or g < best[0] - .1):
-            P, N, X = e.Phase.values.squeeze(), e.NP.values.squeeze(), e.X.values.squeeze()
-            best = g, [(SHORT.get(P[i], P[i]), float(N[i]), (100 * X[i]).round(1)) for i in range(len(P)) if P[i] and N[i] > 1e-3]
-    return best[1] if best else []
+def solve(db, T, al, cr, nb):
+    r, _ = robust_eq(db, {"Al": al, "Cr": cr, "Nb": nb}, T, bcc="B2_BCC" if "B2_BCC" in db.phases else "BCC_A2")
+    return [(SHORT.get(p, p), f, np.array([c[e] for e in ("Al", "Cr", "Nb")]).round(1)) for p, f, c, _ in r if f > 1e-3]
 
 
 def job(a):

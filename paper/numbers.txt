@@ -71,14 +71,14 @@ parameters: 1992
   system  states  without_ternary  version11 authors_database
 Al-Cr-Nb      26                9         24         25 of 26
  Al-V-Zr      16                6         15              NaN
-Al-Nb-Zr      46               11         33         39 of 46
+Al-Nb-Zr      46               11         31         39 of 46
 Al-Mo-Zr      30                5         17         22 of 30
-Al-Nb-Ti      52               21         32              NaN
-Al-Ta-Ti      32                0         13         11 of 32
-Al-Ti-Zr      18                0          7          7 of 18
+Al-Nb-Ti      52               21         30              NaN
+Al-Ta-Ti      32                0         13         14 of 32
+Al-Ti-Zr      18                0          9          8 of 18
 Al-Mo-Ti      21                5          7          9 of 21
 Al-Cr-Ti       7                0          5              NaN
-sum: 248 57 153
+sum: 248 57 151
 -- class score, first calculation of every set (pooled_first.txt)
 all                          108 states,  84 alloys | right 66 = 0.61 | always the more frequent answer 69 = 0.64 | single found 31 of 39, multiphase 35 of 69 | MCC 0.30
 without Zr                    39 states,  34 alloys | right 24 = 0.62 | always the more frequent answer 20 = 0.51 | single found 14 of 19, multiphase 10 of 20 | MCC 0.24

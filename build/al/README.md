@@ -4,7 +4,7 @@
 
 | Question | Result | File |
 |---|---|---|
-| Measured phase sets of nine ternary systems (mostly the data of the fits) | 57 of 248 without ternary terms, 153 with version 11 | `ternary/summary.csv` |
+| Measured phase sets of nine ternary systems (mostly the data of the fits) | 57 of 248 without ternary terms, 151 with version 11 (153 with the search used until 2026-12-24, see "Better search" at the end) | `ternary/summary.csv` |
 | Alloys with four or more elements: single-phase bcc or not | 79 of 108 states; 66 when first calculated; always "multiphase": 69 | `pooled_v11.txt`, `pooled_first.txt` |
 | The same states without the ternary terms | 64 of 108; with them 79 (exact McNemar p = 0.006); last two sets 14 against 22 of 30 | `pooled_stats.txt`, `ternary/noternary_pooled.csv` |
 | Is 79 better than always "multiphase" (69)? | not significantly (p = 0.17); resampling the 16 alloy systems gives −0.10 to +0.33 | `pooled_stats.txt` |
@@ -14,7 +14,7 @@
 
 The rest of this file is the record of the work in the order in which it was done.
 
-**Goal.** An extension of RHEA9 for alloys with up to about 25 at.% Al. The result is a separate file. RHEA9 stays as it is: without Al both must give the same phases.
+**Goal.** An extension of RHEA9 for alloys with up to about 25 at.% Al. The result is a separate file. RHEA9 stays as it is: without Al both must give the same phases. (They do from 900 to 2700 K; below about 880 K see "Known error" at the end.)
 
 **Why Al matters most.** Refractory superalloys (for example AlMo0.5NbTa0.5TiZr) take their strength from a fine mixture of bcc and B2, and Al is the element that forms B2. The database is only useful for
 them if it predicts B2 and the bcc + B2 field, not just the number of phases. This is a main criterion of the extension, not a side check.
@@ -147,7 +147,7 @@ Enthalpies of formation, kJ/mol of atoms (DFT: `dft/compounds.csv`, `dft/sqs.csv
   compounds (`check_b2.py`), because the bcc phase of the assessments already has the DFT energy of B2. V, Mo, Ta, W: B2 is not favoured in DFT, no parameter. So B2 can only be predicted for alloys in which Al–Ti, Al–Nb or Al–Cr order. **This was too narrow: see `test2/README.md` (B2 of the type Ti(Al,Mo)). Terms with Mo and Ta: `almoti_altati/`.**
 - `check_binaries10.py` (216 points for each pair, 700-2300 K): same phases as the source datasets except one point of Al–Zr at a liquidus (3 J/mol); Gibbs energies within 58 J/mol
   (`check_binaries10.csv`).
-- `check_without_al.py`: 130 random alloys without Al give exactly the RHEA9 results.
+- `check_without_al.py`: 130 random alloys without Al give exactly the RHEA9 results (900 to 2700 K; later 300 alloys, same range).
 - Known weakness: Al in the Laves phases is an estimate (+60 kJ/mol of formula units) except Al2Hf and Al2Zr, so Al will hardly dissolve in Laves phases, although up to about 40 at.% is measured in C14 of Al–Cr–Ti.
 
 ## Al in the Laves phase Cr2Ta: DFT and rule (written before the first result)
@@ -171,3 +171,25 @@ Added before any calculation with version 5: with a Ta cell in the list, the mea
 **Change of the rule for C14 (before any calculation with version 5):** the assessment of X. Xia et al., J. Alloys Compd. 980 (2024) 173607, doi:10.1016/j.jallcom.2024.173607 (24Xia) became available. As for the other
 ternaries, an assessment fitted to the measured phase diagram has precedence over DFT: C14 and the other phases of Al–Cr–Ta come from 24Xia by the rules of `almoti_altati/make_rows.py`; C15 and C36, for which
 24Xia has no Al, keep the DFT value. The C14 cells are now only a comparison. Details: `alcrta/README.md`.
+
+## Known error of version 11: Nb–Ti without Al below about 880 K (found 2026-12-25, not repaired)
+
+RHEA10 without Al forms a false compound of the Al2Ti type in binary Nb–Ti below about 880 K (up to 252 J/mol of atoms more stable than bcc + hcp). The reason is the published endmember G(AL2TI,TI:NB) = +300 J/mol of the
+Al–Nb–Ti assessment, which was meant for alloys with much Al. It is the only one of the 36 binaries without Al with an error of this kind (600 to 900 K checked). With 0.2 at.% Al it is still there at 700 K, with 2 % it is gone.
+The check without Al had covered only 900 to 2700 K. The database is frozen and stays as it is: **use RHEA9 for alloys without Al.** The app does so by itself, and `calphad_screen.py` prints a note.
+
+## Better search for the equilibrium (2026-12-25)
+
+While the app was extended to Al, a stronger search was written (`../../calphad_screen.py`, used by `test/robust.py`). The earlier routine never tested a phase that it already had, so it could miss an ordered state or a second composition of it,
+and its refinement stopped too early. The new one tests every phase from six starting points, follows the gradient, and repeats until no phase has a driving force above 0.1 J/mol of atoms. Everything of version 11 was calculated again:
+
+| | before | now |
+|---|---|---|
+| heat-treated alloys with four or more elements (118 states with duplicates), with and without the ternary terms | 79 and 64 of 108 | the same, no phase set and no energy changed |
+| nine ternary systems, version 11 | 153 of 248 | **151**: Al-Nb-Zr 33 -> 31, Al-Nb-Ti 32 -> 30, Al-Ti-Zr 7 -> 9; 11 phase sets changed |
+| nine ternary systems without the ternary terms | 57 | 57 |
+| databases of the authors | Al-Ta-Ti 11 of 32, Al-Ti-Zr 7 of 18 | 14 and 8; the others are the same |
+| RHEA9, 103 heat-treated states (`../../validation/annealed/check_minimum.py`) | | nothing more stable found |
+
+Of the 929 calculations (three databases) all but three end with every phase at or below 0.1 J/mol of atoms: Al75V12.5Zr12.5 with and without the ternary terms (at exactly 75 % Al the chemical potentials are not unique) and one Al-Mo-Ti state without the ternary terms (1.6 J/mol).
+**Not repeated:** the decisions of the earlier versions, the fits, and the first (blind) scores were made with the earlier routine and are reported as they were. Numbers such as 33 of 46 or 32 of 52 in the READMEs of the subfolders are from that time.

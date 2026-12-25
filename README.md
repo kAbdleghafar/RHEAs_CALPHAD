@@ -20,7 +20,7 @@ elements it says correctly in 79 of 108 heat-treated states whether the alloy is
 
 ## Use it without programming
 
-A small app shows the melting range, the stable phases against temperature and their compositions for any alloy of the nine elements, and tells how reliable the result is.
+A small app shows the melting range, the stable phases against temperature and their compositions for any alloy of the nine elements, also with Al, and tells how reliable the result is. Results with Al are much less reliable.
 It needs Python 3.11 or newer and runs in your browser:
 
 ```
@@ -72,7 +72,7 @@ More in [`gui/README.md`](gui/README.md).
 | `validation/binary_reproduction.csv` | The result: 15 binaries, 0 mismatches. |
 | `validation/equiatomic_HfMoNbTaTiZr*.csv` | Predictions for six as-cast equiatomic alloys from the literature. |
 | `validation/annealed_HfNbTaTiZr.py`, `*_output.txt` | Phases and phase compositions of HfNbTaTiZr at 427–1227 °C, compared with annealing studies. |
-| `gui/` | Browser app for the RHEA9 database: one alloy, a list of alloys, binary diagrams, reliability. |
+| `gui/` | Browser app for RHEA9 and, with Al, RHEA10: one alloy, a list of alloys, binary diagrams, reliability. |
 | `calphad_screen.py` | Screens a list of compositions. Outputs liquidus, solidus, freezing range, solvus, the single-BCC window below the solidus, and the phases at 800, 1000 and 1200 °C. |
 | `analyse_screening.py` | Merges the screening with `pareto_updated.xlsx` and recomputes the Pareto fronts and shortlist, both with and without the phase-stability filter. |
 | `make_figures.py` | Draws the two summary figures. |
@@ -693,8 +693,8 @@ The RHEA6 limitations apply. In addition:
   ternary data. Take solvus temperatures in Hf–Nb–Ta–Ti–Zr as ±60–100 K (`build/hfnbtatizr_split/`).
 - **Nb–V–Zr:** NbVZr comes out as 100%
   C14 Laves at 1373 K, where 72% Laves is measured (`build/vzr_ternary/`).
-- **Al is not included.** Al-containing RHEAs (often B2-ordered) need Al binaries and an
-  ordered BCC model.
+- **Al is not included in RHEA9.** Alloys with Al need `database/RHEA10-SGTE.tdb`, which is much less reliable
+  (`build/al/`). For alloys without Al use RHEA9, not RHEA10: below about 880 K RHEA10 gives a false compound in Nb–Ti.
 
 ## Usage
 

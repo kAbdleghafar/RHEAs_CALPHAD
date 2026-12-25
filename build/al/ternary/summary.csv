@@ -1,10 +1,10 @@
 system,states,without_ternary,version11,authors_database,source,fitted_here
 Al-Cr-Nb,26,9,24,25 of 26,He2010,none (terms converted to the other Al-Cr binary)
 Al-V-Zr,16,6,15,,Giesselmann2025,one C14 and one C15 term
-Al-Nb-Zr,46,11,33,39 of 46,Ye2026,two terms of the D8_8 phase
+Al-Nb-Zr,46,11,31,39 of 46,Ye2026,two terms of the D8_8 phase
 Al-Mo-Zr,30,5,17,22 of 30,Chen2026,four constants of the compounds
-Al-Nb-Ti,52,21,32,,Witusiewicz2009,"bcc and B2 terms, to ordering temperatures"
-Al-Ta-Ti,32,0,13,11 of 32,Witusiewicz2011,none
-Al-Ti-Zr,18,0,7,7 of 18,Wang2020AlTiZr,"terms of bcc, liquid and C14"
+Al-Nb-Ti,52,21,30,,Witusiewicz2009,"bcc and B2 terms, to ordering temperatures"
+Al-Ta-Ti,32,0,13,14 of 32,Witusiewicz2011,none
+Al-Ti-Zr,18,0,9,8 of 18,Wang2020AlTiZr,"terms of bcc, liquid and C14"
 Al-Mo-Ti,21,5,7,9 of 21,Witusiewicz2018,none
 Al-Cr-Ti,7,0,5,,Witusiewicz2015,none

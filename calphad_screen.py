@@ -1,6 +1,7 @@
 """
 CALPHAD phase-stability screening of refractory alloys with an open database
-(RHEA6-SGTE: Ti-Zr-Nb-Mo-Ta-Hf; RHEA9-SGTE: + Cr, V, W) using pycalphad.
+(RHEA6-SGTE: Ti-Zr-Nb-Mo-Ta-Hf; RHEA9-SGTE: + Cr, V, W; RHEA10-SGTE: + Al)
+using pycalphad.
 
 For every alloy it computes, from equilibrium calculations:
   T_liquidus_K, T_solidus_K, freezing_range_K
@@ -11,6 +12,11 @@ For every alloy it computes, from equilibrium calculations:
   first_second_phase  the phase(s) that appear on cooling below T_solvus
   phases_<T>K, bcc_frac_<T>K, single_bcc_<T>K  at the report temperatures
 Boundaries are located on a coarse grid and refined by bisection to TOL_K.
+
+Alloys with Al (RHEA10-SGTE only): bcc is the phase B2_BCC, which can be
+disordered or ordered (B2). One such phase alone counts as single BCC, ordered
+or not, as in the tests of build/al. Phases missed by the sampling are searched
+with _add_missing. These results are much less reliable than those without Al.
 
 Input: a CSV/XLSX with one column per element (symbols as headers, at.% or
 mole fractions; each row is normalised). The elements of the database are
@@ -50,6 +56,10 @@ CHUNK = 4              # temperatures per equilibrium call (memory)
 MIN_FRAC = 1e-3        # phases below this molar fraction are ignored
 SAME_PHASE_DX = 0.01   # two BCC vertices closer than this (max |dx|) are one phase
 X_FLOOR = 1e-6         # contents below this are treated as absent
+PDENS_AL = 60          # sampling density with Al (about 50 phases); _add_missing refines it
+CHUNK_AL = 2
+BCC = ("BCC_A2", "B2_BCC", "BCC_B2")
+B2_ORDER = 0.05        # difference of the two site fractions from which bcc is called B2
 
 _W = {}
 
@@ -84,25 +94,31 @@ def _build_system(els):
     from pycalphad.core.utils import instantiate_models
     db = _W["db"]
     comps = [e.upper() for e in els] + ["VA"]
+    # with Al the bcc phase is B2_BCC, whose disordered part is A2_BCC; without Al it is BCC_A2
+    al = "AL" in comps
+    skip = _W.get("skip") or ({"A2_BCC", "BCC_A2"} if al and "B2_BCC" in db.phases else {"A2_BCC", "B2_BCC"})
     phases = sorted(p for p, ph in db.phases.items()
-                    if all(any(s.name in comps for s in sub) for sub in ph.constituents))
+                    if p not in skip and all(any(s.name in comps for s in sub) for sub in ph.constituents))
     models = instantiate_models(db, comps, phases)
     prf = PhaseRecordFactory(db, comps, {v.N, v.P, v.T}, models)
     # base sampling of every phase's internal degrees of freedom, drawn once
     base = {}
+    pdens = PDENS_AL if al else PDENS
     for ph in phases:
-        r = calculate(db, comps, ph, T=1000, P=101325, N=1, pdens=PDENS, model=models,
+        r = calculate(db, comps, ph, T=1000, P=101325, N=1, pdens=pdens, model=models,
                       phase_records=prf, output="GM")
         y = r.Y.values.reshape(-1, r.Y.shape[-1])[:, :len(models[ph].site_fractions)]
         base[ph] = y[np.all(np.isfinite(y), axis=1)]
-    return dict(comps=comps, phases=phases, models=models, prf=prf, base=base, els=list(els))
+    return dict(comps=comps, phases=phases, models=models, prf=prf, base=base, els=list(els), al=al)
 
 
-def _equilibria(x, temps, seeds=None):
+def _equilibria(x, temps, seeds=None, only=None):
     """Return a list of phase assemblages [[name, fraction, composition, Y, GM], ...] per T.
 
     seeds: dict phase -> list of site-fraction vectors added to the base sample,
     so that a phase composition found at one temperature is also tried at others.
+    only: start from these points alone (same form as seeds). Two compositions of
+    one phase can be lost among the many points of the base sample.
     """
     from pycalphad import equilibrium, variables as v
     temps = np.atleast_1d(np.asarray(temps, dtype=float))
@@ -112,13 +128,17 @@ def _equilibria(x, temps, seeds=None):
         if e.upper() != dep:
             conds[v.X(e.upper())] = float(x[e])
     points = {}
-    for ph, y in _W["base"].items():
-        extra = (seeds or {}).get(ph)
-        points[ph] = np.vstack([y] + ([np.array(extra)] if extra else []))
+    if only:
+        points = {ph: np.array(y) for ph, y in only.items()}
+    else:
+        for ph, y in _W["base"].items():
+            extra = (seeds or {}).get(ph)
+            points[ph] = np.vstack([y] + ([np.array(extra)] if extra else []))
     out = []
-    for chunk in np.array_split(temps, int(np.ceil(len(temps) / CHUNK))):
+    n_chunk = CHUNK_AL if _W["al"] else CHUNK
+    for chunk in np.array_split(temps, int(np.ceil(len(temps) / n_chunk))):
         conds[v.T] = chunk
-        eq = equilibrium(_W["db"], _W["comps"], _W["phases"], conds, model=_W["models"],
+        eq = equilibrium(_W["db"], _W["comps"], list(points), conds, model=_W["models"],
                          phase_records=_W["prf"], calc_opts={"points": points})
         n = len(chunk)
         P = eq.Phase.values.reshape(n, -1)
@@ -159,6 +179,223 @@ def _robust(x, temps, seeds, max_passes=MAX_PASSES):
     return best
 
 
+def _driving(ph, T, mu, seeds, rounds=12, n_new=60, starts=6, polish=40):
+    """Driving forces (J/mol of atoms) of a phase against the chemical potentials mu at its local maxima, and
+    their site fractions: the sample, random steps of shrinking size from several distinct good points, then steps
+    along the gradient."""
+    from pycalphad import calculate
+    sizes = [len(c) for c in _W["models"][ph].constituents]
+    cut = np.cumsum(sizes)[:-1]
+
+    def value(y):
+        c = calculate(_W["db"], _W["comps"], ph, points=y, T=float(T), P=101325, N=1, output="GM",
+                      model=_W["models"], phase_records=_W["prf"])
+        names = [str(q) for q in c.component.values]
+        d = c.X.values.reshape(-1, len(names)) @ np.array([mu.get(q, 0.0) for q in names]) - c.GM.values.ravel()
+        return np.where(np.isfinite(d), d, -np.inf)
+
+    y = np.vstack([_W["base"][ph]] + ([np.array(seeds[ph])] if seeds.get(ph) else []))
+    d = value(y)
+    i = int(np.argmax(d))
+    if max(sizes) == 1 or d[i] < -8000:          # nothing to refine, or too far away
+        return [(d[i], y[i])]
+    # the best point, then the best one that differs from all chosen ones by more than 0.15 in a site fraction, and so on
+    best, free, dd = [], np.isfinite(d), d.copy()
+    while len(best) < starts and free.any():
+        dd[~free] = -np.inf
+        i = int(np.argmax(dd))
+        best.append(i)
+        free &= np.max(np.abs(y - y[i]), axis=1) > 0.15
+    d, y = d[best], y[best]
+    rng = np.random.default_rng(1)
+    for k in range(rounds):
+        z = np.repeat(np.clip(y, 1e-5, 1), n_new, axis=0)
+        z = z * np.exp(rng.normal(0, 1.5 * 0.75**k, z.shape))
+        z = np.column_stack([a / a.sum(1, keepdims=True) for a in np.split(z, cut, axis=1)])
+        e = value(z).reshape(len(y), n_new)
+        m = np.argmax(e, axis=1)
+        for q in np.flatnonzero(e[np.arange(len(y)), m] > d):
+            d[q], y[q] = e[q, m[q]], z[q * n_new + m[q]]
+    # y -> y exp(step * gradient / RT): the exact solution for ideal mixing, so few steps are enough
+    n, h, steps = y.shape[1], 1e-3, np.array([4, 2, 1, 0.5, 0.25, 0.1, 0.03, 0.01])
+    norm = lambda z: np.column_stack([a / a.sum(1, keepdims=True) for a in np.split(z, cut, axis=1)])
+    y = norm(np.clip(y, 1e-8, 1))
+    d = np.where(np.isfinite(e := value(y)), e, d)
+    for k in range(polish):
+        up = value(norm((y[:, None, :] * (1 + h * np.eye(n))).reshape(-1, n))).reshape(len(y), n)
+        dn = value(norm((y[:, None, :] * (1 - h * np.eye(n))).reshape(-1, n))).reshape(len(y), n)
+        g = np.nan_to_num((up - dn) / (2 * h * y), nan=0, posinf=0, neginf=0) / (8.314 * T)
+        z = norm(np.clip(y[:, None, :] * np.exp(np.clip(steps[None, :, None] * g[:, None, :], -5, 5)), 1e-12, None).reshape(-1, n))
+        e = value(z).reshape(len(y), len(steps))
+        m = np.argmax(e, axis=1)
+        gain = e[np.arange(len(y)), m] - d
+        for q in np.flatnonzero(gain > 0):
+            d[q], y[q] = e[q, m[q]], z[q * len(steps) + m[q]]
+        if gain.max() < 0.01:
+            break
+    return list(zip(d, y))
+
+
+def _add_missing(x, temps, best, seeds, tol=0.1):
+    """Alloys with Al: test every phase, also the stable ones, against the chemical potentials of the equilibria
+    found, and add the compositions that would lower the energy to the seeds. Returns for every temperature the
+    points for new starts (_starts; None if nothing was found)."""
+    from pycalphad import equilibrium, variables as v
+    out = []
+    for T, (g, phs) in zip(temps, best):
+        out.append(None)
+        if not phs:
+            continue
+        new = False
+        stable = sorted({p[0] for p in phs})
+        conds = {v.P: 101325, v.N: 1, v.T: float(T)}
+        conds.update({v.X(e.upper()): float(x[e]) for e in _W["els"][:-1]})
+        points = {p: np.vstack([_W["base"][p]] + ([np.array(seeds[p])] if seeds.get(p) else [])) for p in stable}
+        eq = equilibrium(_W["db"], _W["comps"], stable, conds, model=_W["models"], phase_records=_W["prf"], calc_opts={"points": points})
+        mu = dict(zip([str(q) for q in eq.component.values], eq.MU.values.squeeze()))
+        if not all(np.isfinite(q) for q in mu.values()):
+            continue
+        if float(eq.GM.values.squeeze()) < g - GM_TOL:       # this solution is better than the one given
+            phs = _assemblage(*(a.values.squeeze() for a in (eq.Phase, eq.NP, eq.X, eq.Y)))
+            _collect(seeds, [(0, phs)])
+            new = True
+        found = {}
+        for ph in _W["phases"]:
+            for d, y in _driving(ph, T, mu, seeds):
+                if d > tol:
+                    found.setdefault(ph, []).append(list(np.round(y, 6)))
+        for ph, y in found.items():
+            seeds.setdefault(ph, []).extend(y)
+        if found or new:
+            out[-1] = _starts(phs, found)
+    return out
+
+
+def _starts(phs, found):
+    """Two sets of starting points: the stable phases and the compositions found; the same, and the stable phases
+    shifted away from the compositions found and in random directions. A phase that has exactly the composition of
+    the alloy must move before a second phase can balance it."""
+    known, rng, lean, wide = _points(phs), np.random.default_rng(1), {}, {}
+    comp = {}                                                # overall composition of each point found
+    for ph, ys in found.items():
+        for y in ys:
+            if not any(np.max(np.abs(np.array(y) - np.array(o))) < 0.01 for o in lean.get(ph, [])):
+                lean.setdefault(ph, []).append(y)
+                comp.setdefault(ph, []).append(_composition(ph, y))
+    others = [c for cs_ in comp.values() for c in cs_]
+    for ph, ys in known.items():
+        names = [str(q.species.name) for q in _W["models"][ph].site_fractions]
+        cut = np.cumsum([len(c) for c in _W["models"][ph].constituents])[:-1]
+        norm = lambda z: np.column_stack([a / a.sum(1, keepdims=True) for a in np.split(z, cut, axis=1)])
+        for y in ys:
+            z = [np.array(y) * np.exp(rng.normal(0, w, (30, len(y)))) for w in (0.01, 0.05, 0.2)]
+            c = _composition(ph, y)
+            for o in others:
+                for t in (0.01, 0.03, 0.1, 0.3):
+                    k = {e: max(1 - t * (o.get(e, 0) - q) / q, 0.05) if q > 1e-9 else 1 for e, q in c.items()}
+                    z.append(np.array([[a * k.get(n, 1) for a, n in zip(y, names)]]))
+            wide.setdefault(ph, []).extend(list(q) for q in norm(np.vstack(z)))
+    both = {p: known.get(p, []) + lean.get(p, []) for p in {**known, **lean}}
+    return [both, {p: both[p] + wide.get(p, []) for p in both}]
+
+
+def _tangent_points(x, T, points, seeds, rounds=15, tol=0.05):
+    """If the solver does not take up a more stable phase: linear programme for the mixture of fixed points with the
+    lowest energy; its chemical potentials give new points (_driving), and so on. Returns the points of the mixture."""
+    from pycalphad import calculate
+    from scipy.optimize import linprog
+    els = [e.upper() for e in _W["els"]]
+    b = np.array([float(x[e]) for e in _W["els"]])
+    pts = []                                                 # (phase, site fractions, composition, energy)
+
+    def add(ph, ys):
+        c = calculate(_W["db"], _W["comps"], ph, points=np.array(ys), T=float(T), P=101325, N=1, output="GM",
+                      model=_W["models"], phase_records=_W["prf"])
+        k = [[str(q) for q in c.component.values].index(e) for e in els]
+        for y, a, g in zip(ys, c.X.values.reshape(len(ys), -1)[:, k], c.GM.values.ravel()):
+            if np.isfinite(g):
+                pts.append((ph, list(y), a, float(g)))
+
+    for ph in points:
+        add(ph, list(points[ph]) + [list(q) for q in _W["base"][ph]])
+    for _ in range(rounds):
+        r = linprog([p[3] for p in pts], A_eq=np.array([p[2] for p in pts]).T, b_eq=b, method="highs")
+        if r.status != 0:
+            return None
+        mu, new = dict(zip(els, r.eqlin.marginals)), 0
+        for ph in points:
+            ys = [list(y) for d, y in _driving(ph, T, mu, seeds) if d > tol]
+            if ys:
+                add(ph, ys)
+                new += 1
+        if not new:
+            break
+    q = {}
+    for p, a in zip(pts, r.x):
+        if a > 1e-6:
+            q.setdefault(p[0], []).append(p[1])
+    return q
+
+
+def _composition(ph, y):
+    """Mole fractions of the elements of a phase with site fractions y."""
+    m, n = _W["models"][ph], {}
+    for s, q in zip(m.site_fractions, y):
+        if s.species.name != "VA":
+            n[s.species.name] = n.get(s.species.name, 0) + float(m.site_ratios[s.sublattice_index]) * q
+    t = sum(n.values())
+    return {e: q / t for e, q in n.items()}
+
+
+def _points(phs):
+    """Site fractions of the phases of an equilibrium, in the form of seeds."""
+    p = {}
+    for n, _, _, y in phs:
+        p.setdefault(n, []).append(list(y[:len(_W["models"][n].site_fractions)]))
+    return p
+
+
+def _scan(x, grid, seeds, max_passes=MAX_PASSES, rounds=6, check=None):
+    """_robust over the grid; with Al (or _W["search"]) also a search for phases that the sampling missed, every 200 K."""
+    check = REPORT_T if check is None else list(check)
+    best = _robust(x, grid, seeds, max_passes)
+    if not (_W["al"] or _W.get("search")):
+        return best
+    def keep(i, new):
+        if new[1] and new[0] < best[i][0] - GM_TOL:
+            best[i] = new
+            _collect(seeds, [new])
+            return True
+        return False
+
+    for _ in range(rounds):
+        k = [i for i, T in enumerate(grid) if (T % 200 == 100 or T in check) and [p[0] for p in best[i][1]] != ["LIQUID"]]
+        start = _add_missing(x, [grid[i] for i in k], [best[i] for i in k], seeds)
+        if not any(start):
+            break
+        for i, p in zip(k, start):
+            if p and not any([keep(i, _equilibria(x, [grid[i]], only=q)[0]) for q in p]):
+                q = _tangent_points(x, grid[i], p[0], seeds)
+                if q:
+                    keep(i, _equilibria(x, [grid[i]], only=q)[0])
+        for i, new in enumerate(_robust(x, grid, seeds, max_passes)):
+            keep(i, new)
+        # try the phases of the neighbouring temperatures, upwards and downwards
+        n = len(grid)
+        for i, j in [(i, i - 1) for i in range(1, n)] + [(i, i + 1) for i in range(n - 2, -1, -1)]:
+            if best[j][1] and _label(best[i][1]) != _label(best[j][1]):
+                keep(i, _equilibria(x, [grid[i]], only=_points(best[j][1]))[0])
+    return best
+
+
+def b2_order(name, y):
+    """Difference of the site fractions of the two bcc sublattices; 0 for other phases and disordered bcc."""
+    if name not in ("B2_BCC", "BCC_B2"):
+        return 0.0
+    n = len(_W["els"])
+    return float(np.max(np.abs(y[:n] - y[n:2 * n])))
+
+
 def _assemblage(names, fracs, comps, ys):
     phs = []
     for n, f, c, y in zip(names, fracs, comps, ys):
@@ -189,7 +426,7 @@ def _state(phs):
     names = [p[0] for p in phs]
     if "LIQUID" in names:
         return "L" if len(names) == 1 else "LS"
-    if names == ["BCC_A2"]:
+    if len(names) == 1 and names[0] in BCC:
         return "B"
     return "M"
 
@@ -215,7 +452,7 @@ def screen_alloy(args):
     tmax = T_MAX_W if x.get("W", 0) > 0 else T_MAX
     grid = np.unique(np.concatenate([np.arange(T_MIN, tmax + 1, T_STEP), REPORT_T]))
     seeds = {}
-    best = _robust(x, grid, seeds)
+    best = _scan(x, grid, seeds)
     for attempt in range(MAX_RECHECKS):
         rec = _analyse(idx, x, grid, [phs for _, phs in best], seeds)
         new = _robust(x, grid, seeds, max_passes=2)
@@ -262,12 +499,12 @@ def _analyse(idx, x, grid, res, seeds):
         else:
             TV = _bisect(x, grid[j - 1], grid[j], lambda p: _state(p) == "B", seeds)
             below = _robust(x, [TV - TOL_K], seeds)[0][1]
-            rec["first_second_phase"] = "+".join(sorted({p[0] for p in below} - {"BCC_A2"})) \
+            rec["first_second_phase"] = "+".join(sorted({p[0] for p in below} - set(BCC))) \
                 or "BCC_A2#2"
         rec["T_solvus_K"] = round(TV, 1)
     else:
         rec["T_solvus_K"] = round(TS, 1)
-        rec["first_second_phase"] = "+".join(sorted({p[0] for p in res[iS]} - {"BCC_A2"})) \
+        rec["first_second_phase"] = "+".join(sorted({p[0] for p in res[iS]} - set(BCC))) \
             or "BCC_A2#2"
     rec["bcc_window_K"] = round(rec["T_solidus_K"] - rec["T_solvus_K"], 1)
 
@@ -276,11 +513,11 @@ def _analyse(idx, x, grid, res, seeds):
         phs = res[i]
         tag = f"{int(T)}K"
         rec[f"phases_{tag}"] = _label(phs)
-        rec[f"bcc_frac_{tag}"] = round(sum(p[1] for p in phs if p[0] == "BCC_A2"), 4)
+        rec[f"bcc_frac_{tag}"] = round(sum(p[1] for p in phs if p[0] in BCC), 4)
         rec[f"single_bcc_{tag}"] = _state(phs) == "B"
         sec = {}
         for p in phs:
-            if p[0] != "BCC_A2":
+            if p[0] not in BCC:
                 sec[p[0]] = sec.get(p[0], 0) + p[1]
         rec[f"laves_frac_{tag}"] = round(sum(f for n, f in sec.items() if "LAVES" in n), 4)
         rec[f"hcp_frac_{tag}"] = round(sec.get("HCP_A3", 0), 4)
@@ -348,6 +585,9 @@ def main():
         print(f"resuming: {len(done)} alloys already done")
     if a.limit:
         jobs = jobs[: a.limit]
+    if "Al" in elements and any("Al" not in j[1] or not j[1]["Al"] for j in jobs):
+        print("note: some alloys have no Al. Use RHEA9-SGTE.tdb for them: below about 880 K, RHEA10-SGTE.tdb gives a "
+              "false Al2Ti-type compound in alloys rich in Nb and Ti")
     print(f"{len(jobs)} alloys to run, {a.workers} workers, database {a.tdb}", flush=True)
     t0 = time.time()
     with Pool(a.workers, initializer=_init, initargs=(a.tdb, a.pdens)) as pool:
