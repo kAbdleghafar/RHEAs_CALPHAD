@@ -17,6 +17,8 @@
     </contributor>
     <category citation-format="numeric"/>
     <summary>A style for many of Elsevier's journals that includes article titles in the reference list</summary>
+    <!-- Changed for this paper (2026-12-25): journal names are printed as written in the .bib file (no title case);
+         pages of reports, publisher of datasets and the annotation field (corrections) are printed. -->
     <updated>2019-10-15T22:06:38+00:00</updated>
     <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
   </info>
@@ -96,13 +98,14 @@
             <text variable="title"/>
             <text macro="edition"/>
             <text macro="publisher"/>
+            <text variable="page" prefix="pp. "/>
           </group>
         </if>
         <else-if type="chapter paper-conference" match="any">
           <text variable="title" suffix=", "/>
           <text term="in" suffix=": "/>
           <text macro="editor" suffix=", "/>
-          <text variable="container-title" form="short" text-case="title" suffix=", "/>
+          <text variable="container-title" form="short" suffix=", "/>
           <text macro="edition" suffix=", "/>
           <text macro="publisher"/>
           <group delimiter=" ">
@@ -128,7 +131,8 @@
         <else>
           <group delimiter=" ">
             <text variable="title" suffix=","/>
-            <text variable="container-title" form="short" text-case="title"/>
+            <text variable="publisher" suffix=","/>
+            <text variable="container-title" form="short"/>
             <text variable="volume"/>
             <text macro="year-date" prefix="(" suffix=")"/>
             <text variable="page" form="short"/>
@@ -143,6 +147,7 @@
           <text macro="access" prefix=". "/>
         </else>
       </choose>
+      <text variable="annote" prefix="; "/>
     </layout>
   </bibliography>
 </style>
