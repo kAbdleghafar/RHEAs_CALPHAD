@@ -383,11 +383,11 @@ def main(base_path, sgte, out):
             "$    Al-Ta-Zr: no data, estimated from Al-Nb-Zr (build/al/alnbzr_altizr);",
             "$    build/al/al_ternary_parameters.csv). All other ternaries with Al: Muggianu extrapolation only", "$ " + "=" * 70]
     open(out, "w").write("\n".join(hdr) + "\n" + body)
-    with open(os.path.splitext(out)[0] + "_provenance.csv", "w") as f:
-        f.write("phase,constituents,type,order,source\n")
+    with open(os.path.splitext(out)[0] + "_provenance.csv", "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["phase", "constituents", "type", "order", "source"])
         for k in params:
-            c = ":".join(",".join(sorted(s.name for s in q)) for q in k[1])
-            f.write(f"{k[0]},\"{c}\",{k[2]},{k[3]},{source.get(k, 'RHEA9-SGTE')}\n")
+            w.writerow([k[0], ":".join(",".join(sorted(s.name for s in q)) for q in k[1]), k[2], k[3], source.get(k, "RHEA9-SGTE")])
     print(f"wrote {out}: {len(db.elements) - 1} elements, {len(db.phases)} phases, {len(params)} parameters ({len(base_keys)} from RHEA9)")
     print("estimated endmembers:", n_est, " ternary:", n_tern, " Al3M5:", n_m5, " B2 parameters:", n_b2, " range-only differences:", len(notes))
 

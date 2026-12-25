@@ -1,0 +1,7 @@
+test A (Kozlik)        10 of 26
+test D (superalloys)   1 of 7
+test2                  15 of 28
+test3                  1 of 6
+test4                  1 of 14
+test5                  8 of 12
+all                    36 of 93

@@ -101,6 +101,34 @@ with Zr                       69 states,  50 alloys | right 48 = 0.70 | always t
   test3                        6 states,   3 alloys | right 6 = 1.00 | always the more frequent answer 6 = 1.00 | single found 0 of 0, multiphase 6 of 6 | MCC 0.00
   test4                       18 states,  13 alloys | right 13 = 0.72 | always the more frequent answer 14 = 0.78 | single found 3 of 4, multiphase 10 of 14 | MCC 0.40
   test5                       12 states,   6 alloys | right 9 = 0.75 | always the more frequent answer 8 = 0.67 | single found 6 of 8, multiphase 3 of 4 | MCC 0.48
+-- how certain is it, and what do the ternary terms add (pooled_stats.txt)
+all: 108 states, 16 systems; final 79, first 66, fixed answer 69
+  final against fixed: right only one way 27 / only the other 17, p = 0.174; difference in accuracy, 95 %: -0.10 to +0.33
+  first against fixed: right only one way 31 / only the other 34, p = 0.804; -0.20 to +0.22
+  final against first: right only one way 17 / only the other 4, p = 0.007
+  without ternary terms 64; final against this: right only one way 21 / only the other 6, p = 0.006
+without Zr: 39 states, 8 systems; final 31, first 24, fixed answer 20
+  final against fixed: right only one way 14 / only the other 3, p = 0.013; difference in accuracy, 95 %: +0.00 to +0.78
+  first against fixed: right only one way 14 / only the other 10, p = 0.541; -0.16 to +0.76
+  final against first: right only one way 7 / only the other 0, p = 0.016
+  without ternary terms 25; final against this: right only one way 8 / only the other 2, p = 0.109
+with Zr: 69 states, 9 systems; final 48, first 42, fixed answer 49
+  final against fixed: right only one way 13 / only the other 14, p = 1.000; difference in accuracy, 95 %: -0.26 to +0.25
+  first against fixed: right only one way 17 / only the other 24, p = 0.349; -0.36 to +0.13
+  final against first: right only one way 10 / only the other 4, p = 0.180
+  without ternary terms 39; final against this: right only one way 13 / only the other 4, p = 0.049
+last two sets: 30 states; without ternary terms 14, first 22, final 22; first against without: right only one way 10 / only the other 2, p = 0.039; final against without: right only one way 10 / only the other 2, p = 0.039
+all, limit 0.1 mol%          108 states,  84 alloys | right 80 = 0.74 | always the more frequent answer 69 = 0.64 | single found 27 of 39, multiphase 53 of 69 | MCC 0.45
+-- whole phase set, always 'one disordered bcc phase' (whole_baseline.txt)
+test A (Kozlik)        10 of 26
+test D (superalloys)   1 of 7
+test2                  15 of 28
+test3                  1 of 6
+test4                  1 of 14
+test5                  8 of 12
+all                    36 of 93
+-- as-cast alloys with Al: correct: 21 of 22
+-- provenance: 82 copies of RHEA9 parameters for B2, 382 estimates, of these 224 of sigma
 -- B2 present or not (b2_v11.txt)
 all: right 13 of 32; B2 found in 3 of 22; no B2 in 10 of 10
 without furnace-cooled samples: right 13 of 28; B2 found in 3 of 18; no B2 in 10 of 10

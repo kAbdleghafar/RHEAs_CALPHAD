@@ -18,6 +18,20 @@ pandoc manuscript.md --citeproc -o manuscript.docx      # Word version; not stor
 
 **Al part (25 December 2026):** sections 2.7, 3.9 and 4.5, tables 11 and 12, figure 7, and changes in the abstract, introduction, limitations and conclusions. The numbers are at the end of `numbers.txt`.
 
+**Review of the Al part (25 December 2026).** Added after a critical reading: significance tests and resampling of the class score, a run of all 108 states without the ternary terms, a baseline for whole phase sets, the share of estimated parameters, the result for cast alloys, two alloys without an ordering transition, and a comparison with the ordering temperatures of Müller et al.
+
+**Search for open databases (25 December 2026).** Web, arXiv, OpenAlex, Zenodo and GitHub. No open database was found that describes Al with all nine metals.
+
+| Source | Why it is not equivalent |
+|---|---|
+| MatCalc mc_fe 2.062, mc_ni 2.036, mc_al 2.037 (Open Database License) | no Zr; no Ta; no Hf, Mo, Nb, Ta, V, W |
+| COST 507 (file at opencalphad.com) | all ten elements, but bcc interactions for 17 of 45 pairs and no Al–Hf |
+| RAPTOR (commit 17b5795, unchanged) | nine metals, no Al, no liquid |
+| ORCHID (arXiv:2610.41164) | literature data and binary diagrams, no multicomponent database |
+| Müller et al. (2020), Ta–Nb–Mo–Cr–Ti–Al | built on the commercial database FRAN |
+
+The programme of the CALPHAD 2026 conference could not be opened (server error). Repeat the search shortly before submission.
+
 **To do**
 
 - Authors, affiliations, contributions, funding, competing interests, and the declaration on generative AI.

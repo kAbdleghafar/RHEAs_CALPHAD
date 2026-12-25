@@ -6,6 +6,9 @@
 |---|---|---|
 | Measured phase sets of nine ternary systems (mostly the data of the fits) | 57 of 248 without ternary terms, 153 with version 11 | `ternary/summary.csv` |
 | Alloys with four or more elements: single-phase bcc or not | 79 of 108 states; 66 when first calculated; always "multiphase": 69 | `pooled_v11.txt`, `pooled_first.txt` |
+| The same states without the ternary terms | 64 of 108; with them 79 (exact McNemar p = 0.006); last two sets 14 against 22 of 30 | `pooled_stats.txt`, `ternary/noternary_pooled.csv` |
+| Is 79 better than always "multiphase" (69)? | not significantly (p = 0.17); resampling the 16 alloy systems gives −0.10 to +0.33 | `pooled_stats.txt` |
+| Whole phase set, always "one disordered bcc phase" | 36 of 93 (version 11: 42) | `whole_baseline.txt` |
 | B2 present | found in 3 of 22 states, no false alarm in 10 | `b2_v11.txt` |
 | B2 ordering temperature | Al-Nb-Ti (fit) 27 K, Al-Ta-Ti 68 K, Al-Mo-Ti 82 K, Al-Cr-Ti 278 K; alloys with more metals -153 K on average | `b2_order/v11.txt`, `test2/v11_ordering_result.txt` |
 

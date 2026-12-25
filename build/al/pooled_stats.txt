@@ -1,0 +1,16 @@
+all: 108 states, 16 systems; final 79, first 66, fixed answer 69
+  final against fixed: right only one way 27 / only the other 17, p = 0.174; difference in accuracy, 95 %: -0.10 to +0.33
+  first against fixed: right only one way 31 / only the other 34, p = 0.804; -0.20 to +0.22
+  final against first: right only one way 17 / only the other 4, p = 0.007
+  without ternary terms 64; final against this: right only one way 21 / only the other 6, p = 0.006
+without Zr: 39 states, 8 systems; final 31, first 24, fixed answer 20
+  final against fixed: right only one way 14 / only the other 3, p = 0.013; difference in accuracy, 95 %: +0.00 to +0.78
+  first against fixed: right only one way 14 / only the other 10, p = 0.541; -0.16 to +0.76
+  final against first: right only one way 7 / only the other 0, p = 0.016
+  without ternary terms 25; final against this: right only one way 8 / only the other 2, p = 0.109
+with Zr: 69 states, 9 systems; final 48, first 42, fixed answer 49
+  final against fixed: right only one way 13 / only the other 14, p = 1.000; difference in accuracy, 95 %: -0.26 to +0.25
+  first against fixed: right only one way 17 / only the other 24, p = 0.349; -0.36 to +0.13
+  final against first: right only one way 10 / only the other 4, p = 0.180
+  without ternary terms 39; final against this: right only one way 13 / only the other 4, p = 0.049
+last two sets: 30 states; without ternary terms 14, first 22, final 22; first against without: right only one way 10 / only the other 2, p = 0.039; final against without: right only one way 10 / only the other 2, p = 0.039
