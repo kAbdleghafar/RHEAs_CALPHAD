@@ -36,7 +36,7 @@ The programme of the CALPHAD 2026 conference could not be opened (server error).
 
 - Authors, affiliations, contributions, funding, competing interests, and the declaration on generative AI.
 - Title of Nikitin and Mikheyev (1971), the title of Huang and Selleby (1997), and the COST 507 report details of Saunders and of Zeng et al. (1998).
-- Publish the Zenodo draft, so that the DOI in the text becomes active (`TASKS.md`, item 13). Version 1.0.0 is tagged.
+- After the release 1.0.1: enter the Zenodo DOI of exactly this version in the data availability statement (now the DOI of all versions; `TASKS.md`, item 13).
 - Optional: more published CALPHAD calculations of the same alloys to compare with. The authors have no access to Thermo-Calc, so the paper does not rely on it.
 
 **Change of 25 December 2026.** All results of RHEA10 version 11 were calculated again with a better search for the equilibrium (`../build/al/README.md`, "Better search"). Table 11 and Fig. 7a changed (151 instead of 153 of 248);

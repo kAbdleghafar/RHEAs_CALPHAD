@@ -110,9 +110,10 @@ compensate for binary errors.
     - First phase to solidify in Cr–Nb–Ta and Cr–Nb–V: tested in `validation/primary_phase/`, Section 3.7. A ternary Laves parameter for Cr–Nb–V, fitted to the 1623 K tie-lines only, was adopted on 23 December 2026 (`build/crnbv_ternary/`).
       Open: Fedotov's 1173 K section conflicts with it and with other data; the original paper (1974) was not seen.
     - Figures exist in each `build/*/` folder.
-13. **Release 1.0.0** (tag `v1.0.0`, doi:10.5281/zenodo.25565130).
+13. **Release 1.0.1** (tag `v1.0.1`; doi:10.5281/zenodo.25627993 always leads to the newest version). To do by the owner: create the GitHub release; Zenodo archives it automatically.
     - RHEA10 has its final name and the two lost magnetic terms (all tests repeated, results unchanged); all databases can be rebuilt from the repository; `make_release.py` makes the archive from the tagged state.
-    - The Zenodo record is a private draft until the owner approves publishing. A published record cannot be deleted, only followed by a new version.
+    - Version 1.0.0 (doi:10.5281/zenodo.25627994) was archived before Al was in the app and before the ternary scores were corrected; the databases are the same. The private draft 25565130 is not used any more.
+    - `.gitattributes` keeps `paper/` out of the archive that GitHub gives to Zenodo.
     - Optional for the paper: a short application section, the 172 front alloys of ML_RHEAs screened with RHEA9 (`results/rhea9_front/`). The other 828 were screened with RHEA6 only.
 14. **GUI: done** (`gui/`). A browser app: one alloy, a list of alloys, binary diagrams, and what was tested. Runs on the user's computer.
     - Alloys with Al use RHEA10, with a warning. Checked: all 118 heat-treated states with four or more elements give the phases of the stored results, the nine Al binaries agree with
