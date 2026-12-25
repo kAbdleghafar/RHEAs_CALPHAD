@@ -101,13 +101,13 @@ compensate for binary errors.
     - Scheil (`ml/scheil.py`) reproduces the measured MoNbTaTiZr segregation, but its spread does not predict the reported bcc + bcc (AUC 0.44).
     - Revisit only with more curated data (the LLM-set leads, post-2020 papers; arc-melted CrTaVW is a lead) or uniform characterisation.
 12. **Paper: an open CALPHAD database for RHEAs. First draft in `paper/`.**
-    - All sections are written, including abstract and conclusions. Cover letter and AI statement are drafted (25 December 2026); authors, funding and competing interests are missing. Open points are listed in `paper/README.md`.
+    - All sections are written, including abstract and conclusions. Shortened on 25 December 2026: details are in `paper/supplement.md`. Cover letter and AI statement are drafted; authors, funding and competing interests are missing. Open points are listed in `paper/README.md`.
     - Methods: sources, merging, Laves harmonisation, the DFT checks, the refits (Mo–Ti, Mo–Ta), the Cr–Ti choice, the Hf/Zr check and the Ti–Mo–Ta ternary.
     - Validation: binaries, as-cast (curated labels, T0 criterion, ML comparison) and annealed.
     - Limitations.
-    - Melting temperatures of multicomponent alloys: tested in `validation/melting/`, Section 3.6. The solidus is mostly too low (58 K on average in Nb–Ti–Zr, up to 150 K).
+    - Melting temperatures of multicomponent alloys: tested in `validation/melting/`, Sections 3.5 and S7. The solidus is mostly too low (58 K on average in Nb–Ti–Zr, up to 150 K).
       Leads not read: Nb–Mo–V, Nb–Mo–W and Nb–W–Zr solidus maps (only abstracts found).
-    - First phase to solidify in Cr–Nb–Ta and Cr–Nb–V: tested in `validation/primary_phase/`, Section 3.7. A ternary Laves parameter for Cr–Nb–V, fitted to the 1623 K tie-lines only, was adopted on 23 December 2026 (`build/crnbv_ternary/`).
+    - First phase to solidify in Cr–Nb–Ta and Cr–Nb–V: tested in `validation/primary_phase/`, Sections 3.5 and S8. A ternary Laves parameter for Cr–Nb–V, fitted to the 1623 K tie-lines only, was adopted on 23 December 2026 (`build/crnbv_ternary/`).
       Open: Fedotov's 1173 K section conflicts with it and with other data; the original paper (1974) was not seen.
     - Figures exist in each `build/*/` folder.
 13. **Release 1.0.1** (tag `v1.0.1`; doi:10.5281/zenodo.25627993 always leads to the newest version): **published on 25 December 2026**, doi:10.5281/zenodo.25631712, through the GitHub–Zenodo link.
@@ -132,7 +132,7 @@ compensate for binary errors.
     - Blind test of version 10 (`build/al/test4/`): whole phase set right in 2 of 14 new alloy states; without Zr 4 of 5 (all rows), with Zr 0 of 14. The Laves phase of Al-V-Zr and Al-Mo-Zr is missing (1 to 5 kJ/mol short of stable).
     - Version 11 (frozen 29c6dbd): Laves phases of Al-Mo-Zr (published assessment, four constants refitted: 17 of 30 measured alloys, was 5) and Al-V-Zr (one fitted value, not supported by DFT: 15 of 16, was 6) (`build/al/alvzr_almozr/`). All old tests unchanged; in the alloys of test 4 the Laves phase is still 0.4 to 3.0 kJ/mol short.
     - Blind test of version 11 (`build/al/test5/`): 7 of 12 new alloy states right, not passed (Al-Zr phase 9 of 12, most frequent answer 10). Al-Ta-Ti-Zr: second bcc phase 50 to 100 K too low; the Al-Ta-Zr terms are estimates.
-    - In the paper since 25 December 2026 (sections 2.7, 3.9, 4.5; tables 11 and 12; figure 7). Pooled score over all tests: single-phase bcc or not 79 of 108 states (first calculation 66, fixed answer 69); B2 found in 3 of 22.
+    - In the paper since 25 December 2026 (now sections 2.7, 3.7, 4.5, S10, S11; tables 5 and S7; figure 6). Pooled score over all tests: single-phase bcc or not 79 of 108 states (first calculation 66, fixed answer 69); B2 found in 3 of 22.
     - Al part of the paper reviewed and open databases searched again on 25 December 2026 (`paper/README.md`): 79 of 108 is not significantly better than a fixed answer (69); without the ternary terms it is 64; whole phase sets 42 of 93, fixed answer 36. No other open database describes Al with all nine metals.
     - Version 11 and the paper text are in `main` since 25 December 2026. Released file: `database/RHEA10-SGTE.tdb`. Al is in the app since 25 December 2026.
     - The search for the equilibrium was improved for the app and all results of version 11 were calculated again: alloys with four or more elements unchanged, ternary phase sets 151 instead of 153 of 248

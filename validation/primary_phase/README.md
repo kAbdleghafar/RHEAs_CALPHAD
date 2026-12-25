@@ -45,5 +45,5 @@ The parameter fitted to isothermal sections supplies it for the cast phases, but
 | `calculate.py`, `calculated.csv` | First and second solid phase with RHEA9 (under a minute). |
 | `screen.csv` | Output of `calphad_screen.py` for the same alloys. |
 | `compare.py`, `comparison.txt` | Scores. |
-| `field.py`, `field.csv` | First solid phase on a 2.5 at.% grid, for Fig. 6 of the paper. |
+| `field.py`, `field.csv` | First solid phase on a 2.5 at.% grid, for Fig. 5 of the paper. |
 | `*_before_crnbv.*` | The first run, before the ternary parameter. |

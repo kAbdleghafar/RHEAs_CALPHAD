@@ -7,9 +7,9 @@ fig1_dft_parity     bcc mixing enthalpy at x = 0.5 of the 36 binaries, RHEA9 aga
 fig2_binaries       the five binaries of Table 2: calculated diagrams (validation/binary_diagrams.csv) and the data they are judged by
 fig3_ascast_map     as-cast alloys with checked labels: single-bcc window and T0(bcc/hcp) (ml/data/features.csv)
 fig4_annealed       annealed alloys: anneal temperature minus calculated solvus (validation/annealed/annealed_rhea9.csv)
-fig5_melting        calculated solidus and liquidus minus the measured melting temperature (validation/melting/calculated.csv)
-fig6_primary_phase  first phase to solidify in Cr-Nb-Ta and Cr-Nb-V: observed symbols, calculated Laves field (validation/primary_phase/)
-fig7_aluminium      alloys with Al: measured phase sets of the ternary systems (build/al/ternary/summary.csv); B2 ordering temperatures
+figS1_melting       calculated solidus and liquidus minus the measured melting temperature (validation/melting/calculated.csv)
+fig5_primary_phase  first phase to solidify in Cr-Nb-Ta and Cr-Nb-V: observed symbols, calculated Laves field (validation/primary_phase/)
+fig6_aluminium      alloys with Al: measured phase sets of the ternary systems (build/al/ternary/summary.csv); B2 ordering temperatures
                     (build/al/b2_order/v11.csv, build/al/test2/v11_ordering_result.csv)
 """
 import os
@@ -209,7 +209,7 @@ def melting():
     b.tick_params(axis="y", length=0, labelcolor=INK, labelsize=7.5)
     b.set_title("(b) Single alloys (wt% unless equiatomic)", loc="left", fontsize=8.5, x=-0.55)
     b.legend(loc="lower right", bbox_to_anchor=(1.02, 0.12), fontsize=7.5, handletextpad=0.1)
-    save(fig, "fig5_melting")
+    save(fig, "figS1_melting")
 
 
 def primary_phase():
@@ -252,7 +252,7 @@ def primary_phase():
           plt.Rectangle((0, 0), 1, 1, fc="#fbdccb"), plt.Line2D([], [], color=INK, ls="--", lw=0.9)]
     fig.legend(hs, ["bcc first", "Laves first", "unidentified phase first", "eutectic", "calculated: Laves first", "without ternary parameter"], loc="lower center",
                ncol=3, fontsize=7.5, bbox_to_anchor=(0.5, -0.08), handletextpad=0.5, columnspacing=1.6)
-    save(fig, "fig6_primary_phase")
+    save(fig, "fig5_primary_phase")
 
 
 def aluminium():
@@ -280,7 +280,7 @@ def aluminium():
     b.set(xlim=lim, ylim=lim, xlabel="measured ordering temperature (K)", ylabel="calculated (K)")
     b.set_title("(b) Bcc–B2 order", loc="left", fontsize=8.5, y=1.09)
     b.legend(loc="lower center", bbox_to_anchor=(0.45, 0.985), ncol=2, fontsize=7.5, handletextpad=0.1, columnspacing=0.8)
-    save(fig, "fig7_aluminium")
+    save(fig, "fig6_aluminium")
 
 
 if __name__ == "__main__":

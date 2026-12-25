@@ -3,7 +3,7 @@ Recompute the headline numbers of the manuscript from the result files of the re
 
     python paper/check_numbers.py > paper/numbers.txt
 
-Every score quoted in manuscript.md, sections 3.1-3.5, should appear here or in the file named beside it.
+Every score quoted in manuscript.md, sections 3.1-3.4 and 3.6, should appear here or in the file named beside it.
 """
 import os
 import re

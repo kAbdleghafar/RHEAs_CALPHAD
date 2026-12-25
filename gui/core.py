@@ -47,7 +47,7 @@ def database(x):
     return TDB_AL if "Al" in x else TDB
 
 
-# Table 11 of the paper: measured phase sets that are right, of how many
+# Table S7 of the paper: measured phase sets that are right, of how many
 TERNARY_AL = {frozenset(k.split("-")): v for k, v in {"Al-Cr-Nb": (24, 26), "Al-V-Zr": (15, 16), "Al-Nb-Zr": (31, 46), "Al-Mo-Zr": (17, 30), "Al-Nb-Ti": (30, 52),
               "Al-Ta-Ti": (13, 32), "Al-Ti-Zr": (9, 18), "Al-Mo-Ti": (7, 21), "Al-Cr-Ti": (5, 7)}.items()}
 
@@ -207,7 +207,7 @@ def notes(x, rec, T_K=None):
 
 
 def notes_al(x, rec, T_K=None):
-    """The same for alloys with Al (Section 3.9 of the paper)."""
+    """The same for alloys with Al (Section 3.7 of the paper)."""
     h, out = set(x), []
     if frozenset(h) in TERNARY_AL:
         a, b = TERNARY_AL[frozenset(h)]
@@ -324,7 +324,7 @@ def binary_diagram(a, b, tdb=None):
     return d
 
 
-# Table 11 of the paper, shortened
+# Table S7 of the paper, shortened
 RELIABILITY = [
     ("Is the alloy single bcc at a given temperature?", "good", "82 of 92 heat-treated states right"),
     ("At which temperature does the single-bcc range end?", "fair", "inside the measured limits for 9 of 12 alloys; the others are off by up to 109 K"),
@@ -334,7 +334,7 @@ RELIABILITY = [
     ("Is a cast alloy single bcc?", "fair", "57 of 62 alloys, but 13 of 22 newer ones"),
 ]
 
-# alloys with Al (Section 3.9)
+# alloys with Al (Section 3.7)
 RELIABILITY_AL = [
     ("Is the alloy a single phase (bcc or B2)?", "fair without Zr, poor with Zr", "31 of 39 and 48 of 69 heat-treated states right; always the more frequent answer: 20 and 49"),
     ("Is B2 present?", "poor", "found in 3 of 22 states that contain it; no false alarm in 10 others"),

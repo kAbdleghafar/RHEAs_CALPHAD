@@ -1,6 +1,6 @@
 # Aluminium as a tenth element
 
-**Status (25 December 2026): version 11 is the final version of this work, released as `database/RHEA10-SGTE.tdb`. The paper describes it (sections 2.7, 3.9 and 4.5) as a tested first extension.**
+**Status (25 December 2026): version 11 is the final version of this work, released as `database/RHEA10-SGTE.tdb`. The paper describes it (sections 2.7, 3.7, 4.5, S10 and S11) as a tested first extension.**
 
 | Question | Result | File |
 |---|---|---|
