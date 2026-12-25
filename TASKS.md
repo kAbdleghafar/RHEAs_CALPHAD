@@ -110,7 +110,7 @@ compensate for binary errors.
     - First phase to solidify in Cr–Nb–Ta and Cr–Nb–V: tested in `validation/primary_phase/`, Section 3.7. A ternary Laves parameter for Cr–Nb–V, fitted to the 1623 K tie-lines only, was adopted on 23 December 2026 (`build/crnbv_ternary/`).
       Open: Fedotov's 1173 K section conflicts with it and with other data; the original paper (1974) was not seen.
     - Figures exist in each `build/*/` folder.
-13. **Release 1.0.1** (tag `v1.0.1`; doi:10.5281/zenodo.25627993 always leads to the newest version). To do by the owner: create the GitHub release; Zenodo archives it automatically.
+13. **Release 1.0.1** (tag `v1.0.1`; doi:10.5281/zenodo.25627993 always leads to the newest version): **published on 25 December 2026**, doi:10.5281/zenodo.25631712, through the GitHub–Zenodo link.
     - RHEA10 has its final name and the two lost magnetic terms (all tests repeated, results unchanged); all databases can be rebuilt from the repository; `make_release.py` makes the archive from the tagged state.
     - Version 1.0.0 (doi:10.5281/zenodo.25627994) was archived before Al was in the app and before the ternary scores were corrected; the databases are the same. The private draft 25565130 is not used any more.
     - `.gitattributes` keeps `paper/` out of the archive that GitHub gives to Zenodo.

@@ -514,7 +514,7 @@ RHEA9 is most useful for deciding whether an alloy is single bcc at a given temp
 
 # Data and code availability
 
-Both databases (TDB), the source and provenance of every parameter, the build scripts, the test sets with labels and references, and all results are in the public repository RHEAs_CALPHAD (https://github.com/kAbdleghafar/RHEAs_CALPHAD). The database of the extension is the file `RHEA10-SGTE.tdb`; its earlier versions are in the version history under the name `RHEA10-SGTE_trial.tdb`. The databases and data are under CC BY 4.0, the scripts under the MIT licence. Version 1.0.1, used in this work, is archived at Zenodo (doi:10.5281/zenodo.25627993). **[check: enter the DOI of version 1.0.1]**
+Both databases (TDB), the source and provenance of every parameter, the build scripts, the test sets with labels and references, and all results are in the public repository RHEAs_CALPHAD (https://github.com/kAbdleghafar/RHEAs_CALPHAD). The database of the extension is the file `RHEA10-SGTE.tdb`; its earlier versions are in the version history under the name `RHEA10-SGTE_trial.tdb`. The databases and data are under CC BY 4.0, the scripts under the MIT licence. Version 1.0.1, used in this work, is archived at Zenodo (doi:10.5281/zenodo.25631712).
 
 # Declarations
 
