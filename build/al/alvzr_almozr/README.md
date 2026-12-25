@@ -103,7 +103,7 @@ Result (`v11_alvzr.txt`): **15 of 16** alloys, version 10: 6. Left: Zr2VAl, whos
 
 # Version 11: checks before the freeze (rule 4)
 
-- Only new parameters with Al, Mo and Zr, and the two Al-V-Zr terms, differ from version 10 (1950 -> 1992 parameters, 59 -> 60 phases).
+- Only new parameters with Al, Mo and Zr, and the two Al-V-Zr terms, differ from version 10 (1948 -> 1990 parameters in the file, 59 -> 60 phases).
 - Laves phase where it was measured: C14 15 of 15 (Al-Mo-Zr) and 14 of 14 (Al-V-Zr), C15 3 of 4 and 1 of 1 (rule: at least three quarters). Where none was measured: 3 alloys, version 10 also 3.
 - Without Al: 300 random alloys and 54 alloys with Mo and Zr next to the Laves composition: identical to RHEA9.
 - Al-Mo, Al-Zr, Al-V as before; Al-Cr-Nb 24 of 26, Al-Nb-Zr 33 of 46, Al-Ti-Zr 7 of 18, all as before.

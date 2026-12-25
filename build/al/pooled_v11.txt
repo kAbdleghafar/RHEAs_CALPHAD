@@ -1,0 +1,18 @@
+duplicate: test2 82TMT-8Cr-10Al 1323.0 = test2 82TMT-8Cr-10Al 
+duplicate: test3 AlMo0.5NbTa0.5TiZr0.5 1473.0 = D AlMo0.5NbTa0.5TiZr0.5 
+duplicate: test3 AlMo0.5NbTa0.5TiZr0.5 1073.0 = D AlMo0.5NbTa0.5TiZr0.5 
+duplicate: test4 AlNbTiVZr 1473.0 = C Al1Nb1Ti1V1Zr1 
+duplicate: test5 AlNbZrTi 1473.0 = C Al1Nb1Ti1Zr1 
+not decided: C Al1Cr1Mo1Nb1Ti1 1573; test2 82TMT-8Cr-10Al 1343; test2 82TMT-8Cr-10Al 1473; test2 77TMT-8Cr-15Al 1473; test3 Al10Nb15Ta5Ti30Zr40 1373
+
+all                          108 states,  84 alloys | right 79 = 0.73 | always the more frequent answer 69 = 0.64 | single found 27 of 39, multiphase 52 of 69 | MCC 0.44
+all, limit 0.1 mol%          108 states,  84 alloys | right 80 = 0.74 | always the more frequent answer 69 = 0.64 | single found 27 of 39, multiphase 53 of 69 | MCC 0.45
+without Zr                    39 states,  34 alloys | right 31 = 0.79 | always the more frequent answer 20 = 0.51 | single found 14 of 19, multiphase 17 of 20 | MCC 0.59
+with Zr                       69 states,  50 alloys | right 48 = 0.70 | always the more frequent answer 49 = 0.71 | single found 13 of 20, multiphase 35 of 49 | MCC 0.34
+  A                           26 states,  26 alloys | right 17 = 0.65 | always the more frequent answer 16 = 0.62 | single found 5 of 10, multiphase 12 of 16 | MCC 0.26
+  C                           12 states,  12 alloys | right 5 = 0.42 | always the more frequent answer 8 = 0.67 | single found 4 of 4, multiphase 1 of 8 | MCC 0.21
+  D                            8 states,   3 alloys | right 7 = 0.88 | always the more frequent answer 7 = 0.88 | single found 1 of 1, multiphase 6 of 7 | MCC 0.65
+  test2                       26 states,  21 alloys | right 22 = 0.85 | always the more frequent answer 14 = 0.54 | single found 8 of 12, multiphase 14 of 14 | MCC 0.72
+  test3                        6 states,   3 alloys | right 6 = 1.00 | always the more frequent answer 6 = 1.00 | single found 0 of 0, multiphase 6 of 6 | MCC 0.00
+  test4                       18 states,  13 alloys | right 13 = 0.72 | always the more frequent answer 14 = 0.78 | single found 3 of 4, multiphase 10 of 14 | MCC 0.40
+  test5                       12 states,   6 alloys | right 9 = 0.75 | always the more frequent answer 8 = 0.67 | single found 6 of 8, multiphase 3 of 4 | MCC 0.48

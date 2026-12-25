@@ -1,0 +1,41 @@
+                   alloy  T_K  whole                             measured                                calculated
+          82TMT-8Cr-10Al 1073  False                two_bcc=1 B2=1 a15=0                  87 % bcc + 13 % C14_LAVES
+          82TMT-8Cr-10Al 1173  False                two_bcc=1 B2=1 a15=0                  89 % bcc + 11 % C14_LAVES
+          82TMT-8Cr-10Al 1273  False                two_bcc=1 B2=1 a15=0                   91 % bcc + 9 % C14_LAVES
+          82TMT-8Cr-10Al 1313  False              two_bcc=1 a15=0 B2 14 %                  92 % bcc + 8 % C14_LAVES
+          82TMT-8Cr-10Al 1323  False              two_bcc=1 a15=0 B2 12 %                  92 % bcc + 8 % C14_LAVES
+          82TMT-8Cr-10Al 1343   True               two_bcc=0 a15=0 B2 0 %                  93 % bcc + 7 % C14_LAVES
+          82TMT-8Cr-10Al 1473   True                     two_bcc=0 a15=0                   98 % bcc + 2 % C14_LAVES
+          77TMT-8Cr-15Al 1273  False         two_bcc=1 B2=1 a15=0 B2 55 %                 88 % bcc + 12 % C14_LAVES
+          77TMT-8Cr-15Al 1473   True                     two_bcc=0 a15=0                   94 % bcc + 6 % C14_LAVES
+ 44Ti-20Mo-15Ta-15Cr-6Al 1073  False  two_bcc=0 B2=0 laves=0 a15=0 B2 0 % 80 % bcc + 14 % C14_LAVES + 6 % C15_LAVES
+ 44Ti-20Mo-15Ta-15Cr-6Al 1273  False  two_bcc=0 B2=0 laves=0 a15=0 B2 0 %                 88 % bcc + 12 % C14_LAVES
+ 42Ti-20Mo-15Ta-15Cr-8Al 1073  False two_bcc=1 B2=1 laves=0 a15=0 B2 21 %                 80 % bcc + 20 % C14_LAVES
+ 42Ti-20Mo-15Ta-15Cr-8Al 1273  False  two_bcc=0 B2=0 laves=0 a15=0 B2 0 %                 85 % bcc + 15 % C14_LAVES
+40Ti-20Mo-15Ta-15Cr-10Al 1073  False two_bcc=1 B2=1 laves=0 a15=0 B2 49 %                 77 % bcc + 23 % C14_LAVES
+40Ti-20Mo-15Ta-15Cr-10Al 1273  False       two_bcc=0 laves=0 a15=0 B2 0 %                 83 % bcc + 17 % C14_LAVES
+              TaMoCrTiAl 1073   True                  B2=1 laves=1 a15=0        47 % C14_LAVES + 36 % bcc + 16 % B2
+              TaMoCrTiAl 1273  False                  B2=1 laves=1 a15=0                  56 % bcc + 44 % C14_LAVES
+              NbMoCrTiAl 1073  False                  B2=1 laves=1 a15=1                  63 % bcc + 37 % C14_LAVES
+              NbMoCrTiAl 1273  False                  B2=1 laves=1 a15=1                  72 % bcc + 28 % C14_LAVES
+              AlCrMoTaTi 1573   True                       laves=1 a15=0                  70 % bcc + 30 % C14_LAVES
+          Al0.75CrMoTaTi 1573   True                       laves=1 a15=0                  73 % bcc + 27 % C14_LAVES
+          AlCrMoTa0.75Ti 1573   True                       laves=1 a15=0                  76 % bcc + 24 % C14_LAVES
+             MoCrTi-15Al 1473   True             two_bcc=0 laves=0 a15=0                                  100 % bcc
+             MoCrTi-10Al 1473   True             two_bcc=0 laves=0 a15=0                                  100 % bcc
+              MoCrTi-5Al 1773   True             two_bcc=0 laves=0 a15=0                                  100 % bcc
+              MoCrTi-3Al 1773   True             two_bcc=0 laves=0 a15=0                                  100 % bcc
+          82TMT-5Cr-13Al 1773   True             two_bcc=0 laves=0 a15=0                                  100 % bcc
+ 20Ta-33Mo-29Ti-5Cr-13Al 1773   True             two_bcc=0 laves=0 a15=0                                  100 % bcc
+ 16Ta-33Mo-33Ti-5Cr-13Al 1773   True             two_bcc=0 laves=0 a15=0                                  100 % bcc
+ 25Ta-17Mo-42Ti-5Cr-11Al 1773   True             two_bcc=0 laves=0 a15=0                                  100 % bcc
+
+all rows: two_bcc 15 of 23; B2 4 of 13; laves 15 of 21; a15 28 of 30; other 30 of 30; whole 15 of 30
+
+without alloys seen before: two_bcc 15 of 23; B2 4 of 11; laves 13 of 19; a15 28 of 28; other 28 of 28; whole 15 of 28
+
+E3, at.%
+40Ti-20Mo-15Ta-15Cr-10Al 1073 A2 measured {'Ta': 19.2, 'Mo': 23.3, 'Cr': 15.1, 'Ti': 36.9, 'Al': 5.3} calculated None 
+40Ti-20Mo-15Ta-15Cr-10Al 1073 B2 measured {'Ta': 9.6, 'Mo': 16.5, 'Cr': 14.4, 'Ti': 44.9, 'Al': 14.2} calculated None 
+42Ti-20Mo-15Ta-15Cr-8Al 1073 A2 measured {'Ta': 15.2, 'Mo': 20.2, 'Cr': 14.2, 'Ti': 43.4, 'Al': 6.9} calculated None 
+42Ti-20Mo-15Ta-15Cr-8Al 1073 B2 measured {'Ta': 10.8, 'Mo': 17.3, 'Cr': 13.3, 'Ti': 46.4, 'Al': 12.0} calculated None 

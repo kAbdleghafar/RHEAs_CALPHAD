@@ -120,7 +120,8 @@ Enthalpies of formation, kJ/mol of atoms (DFT: `dft/compounds.csv`, `dft/sqs.csv
 
 ## Ten-element build (`build_rhea10.py`), provisional
 
-- Reads `database/RHEA9-SGTE.tdb` and only adds parameters (521 kept, 1471 added in version 11). The file `database/RHEA10-SGTE_trial.tdb` is frozen for the test in `test/`; it is not a release.
+- Reads `database/RHEA9-SGTE.tdb` and only adds parameters (521 kept, 1469 added in version 11: 1990 in the file). The file `database/RHEA10-SGTE_trial.tdb` is frozen for the test in `test/`; it is not a release.
+- The provenance table lists 1992 parameters, two more than the file: the magnetic terms TC and BMAGN of AlCr2 for (*:*) are lost when the file is written, those for (Al,Cr:*) are kept. Found after the freeze and left as it is, because the effect is at most 2 J/mol of atoms at 300 K and 0.1 J/mol or less from 600 K on. To be repaired in a release.
 - Provisional selection: AlCr-15Wit, AlHf-02Wan, AlMo-10Cup, AlNb-09Wit, AlTa-10Wit with a changed bcc interaction (see above), AlTi-08Wit, AlV-18Ber, AlW-17Wan, AlZr-20Lon.
 - Isostructural compounds of different binaries are one phase (list in the file header). The only conflict was the pure-Al endmember of A15; the difference is moved into an interaction parameter.
 - **Al–Nb–Ti** (`al_ternary_parameters.csv`): 39 parameters of bcc, liquid, hcp, A15, sigma and D0_19 from V.T. Witusiewicz et al., J. Alloys Compd. 472 (2009) 133–161, Appendix A. They were

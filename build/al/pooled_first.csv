@@ -1,0 +1,119 @@
+set,alloy,T_K,Al,Cr,Hf,Mo,Nb,Ta,Ti,V,W,Zr,obs_single,calc_single,calc_single_01,calculated,use
+A,S1_C03,1673.0,27.7,0.0,0.0,0.0,26.5,21.8,23.3,0.0,0.0,0.7,False,True,True,100 B2_BCC,True
+A,S1_C02,1673.0,14.9,0.0,0.0,0.0,19.9,49.9,14.6,0.0,0.0,0.6,False,True,True,100 B2_BCC,True
+A,S1_C04,1673.0,13.2,0.0,0.0,0.0,45.5,28.8,11.5,0.0,0.0,1.0,False,True,True,100 B2_BCC,True
+A,S1_C11,1673.0,20.2,0.0,0.0,0.0,9.7,36.6,17.6,0.0,0.0,16.0,False,False,False,61 B2_BCC + 39 B2_BCC,True
+A,S1_C12,1673.0,13.6,0.0,0.0,0.0,18.1,50.2,10.2,0.0,0.0,7.9,False,True,True,100 B2_BCC,True
+A,S1_C13,1673.0,21.3,0.0,0.0,0.0,30.9,17.3,21.1,0.0,0.0,9.4,False,True,True,100 B2_BCC,True
+A,S1_C14,1673.0,17.7,0.0,0.0,0.0,43.2,13.8,16.5,0.0,0.0,8.8,True,True,True,100 B2_BCC,True
+A,S1_C20,1673.0,20.2,0.0,0.0,0.0,0.3,40.5,14.0,0.0,0.0,25.1,False,False,False,53 LIQUID + 47 B2_BCC,True
+A,S1_C21,1673.0,21.5,0.0,0.0,0.0,20.6,20.3,16.1,0.0,0.0,21.6,False,True,True,100 B2_BCC,True
+A,S1_C22,1673.0,19.2,0.0,0.0,0.0,31.1,11.8,17.7,0.0,0.0,20.2,False,True,True,100 B2_BCC,True
+A,S1_C23,1673.0,20.7,0.0,0.0,0.0,38.0,0.5,19.3,0.0,0.0,21.5,True,True,True,100 B2_BCC,True
+A,S1_C24,1673.0,18.8,0.0,0.0,0.0,39.4,0.0,19.6,0.0,0.0,22.2,True,True,True,100 B2_BCC,True
+A,S1_C30,1673.0,17.1,0.0,0.0,0.0,0.6,32.0,16.9,0.0,0.0,33.5,True,False,False,76 B2_BCC + 24 B2_BCC,True
+A,S1_C31,1673.0,18.7,0.0,0.0,0.0,6.1,20.5,18.9,0.0,0.0,35.9,True,True,True,100 B2_BCC,True
+A,S1_C32,1673.0,19.4,0.0,0.0,0.0,14.7,8.9,18.4,0.0,0.0,38.6,True,True,True,100 B2_BCC,True
+A,S1_C33,1673.0,19.6,0.0,0.0,0.0,22.2,0.4,18.3,0.0,0.0,39.4,True,True,True,100 B2_BCC,True
+A,S1_C40,1673.0,19.0,0.0,0.0,0.0,1.5,19.4,18.9,0.0,0.0,41.2,True,True,True,100 B2_BCC,True
+A,S1_C41,1673.0,18.8,0.0,0.0,0.0,4.7,18.2,18.9,0.0,0.0,39.4,True,True,True,100 B2_BCC,True
+A,S1_C42,1673.0,19.0,0.0,0.0,0.0,14.2,8.1,18.5,0.0,0.0,40.2,True,True,True,100 B2_BCC,True
+A,S2_C21,1673.0,30.2,0.0,0.0,0.0,8.9,17.7,0.0,0.0,0.0,43.2,False,False,False,83 LIQUID + 17 B2_BCC,True
+A,S2_C22,1673.0,28.4,0.0,0.0,0.0,17.8,17.5,0.0,0.0,0.0,36.3,False,False,False,96 B2_BCC + 4 B2_BCC,True
+A,S2_C23,1673.0,28.0,0.0,0.0,0.0,26.6,7.8,0.0,0.0,0.0,37.6,False,True,True,100 B2_BCC,True
+A,S2_C24,1673.0,27.1,0.0,0.0,0.0,49.7,0.0,0.0,0.0,0.0,23.2,False,True,True,100 B2_BCC,True
+A,S2_C31,1673.0,29.5,0.0,0.0,0.0,12.6,16.4,0.0,0.0,0.0,41.4,False,False,False,67 LIQUID + 33 B2_BCC,True
+A,S2_C32,1673.0,26.6,0.0,0.0,0.0,22.3,9.0,0.0,0.0,0.0,42.0,False,True,True,100 B2_BCC,True
+A,S2_C33,1673.0,24.0,0.0,0.0,0.0,40.6,0.0,0.0,0.0,0.0,35.4,False,True,True,100 B2_BCC,True
+C,Al0.667Cr1Nb0.667Ti0.667V0.667,1473.0,18.2,27.3,0.0,0.0,18.2,0.0,18.2,18.2,0.0,0.0,False,True,True,100 B2_BCC,True
+C,Al0.667Nb0.667Ti0.667V0.667Zr1,1473.0,18.2,0.0,0.0,0.0,18.2,0.0,18.2,18.2,0.0,27.3,False,True,True,100 B2_BCC,True
+C,Al1Cr0.5Nb1Ti1V1,1473.0,22.2,11.1,0.0,0.0,22.2,0.0,22.2,22.2,0.0,0.0,True,True,True,100 B2_BCC,True
+C,Al1Cr1Mo1Nb1Ti1,1573.0,20.0,20.0,0.0,20.0,20.0,0.0,20.0,0.0,0.0,0.0,,True,True,100 B2_BCC,False
+C,Al1Cr1Mo1Ti1,1473.0,25.0,25.0,0.0,25.0,0.0,0.0,25.0,0.0,0.0,0.0,True,True,True,100 B2_BCC,True
+C,Al1Cr1Nb1Ti1V1,1473.0,20.0,20.0,0.0,0.0,20.0,0.0,20.0,20.0,0.0,0.0,False,True,True,100 B2_BCC,True
+C,Al1Mo1Nb1Ti1,1773.0,25.0,0.0,0.0,25.0,25.0,0.0,25.0,0.0,0.0,0.0,True,True,True,100 B2_BCC,True
+C,Al1Nb1Ti1V1,1473.0,25.0,0.0,0.0,0.0,25.0,0.0,25.0,25.0,0.0,0.0,True,True,True,100 B2_BCC,True
+C,Al1Nb1Ti1V1Zr0.1,1473.0,24.4,0.0,0.0,0.0,24.4,0.0,24.4,24.4,0.0,2.4,False,True,True,100 B2_BCC,True
+C,Al1Nb1Ti1V1Zr0.25,1473.0,23.5,0.0,0.0,0.0,23.5,0.0,23.5,23.5,0.0,5.9,False,True,True,100 B2_BCC,True
+C,Al1Nb1Ti1V1Zr0.5,1473.0,22.2,0.0,0.0,0.0,22.2,0.0,22.2,22.2,0.0,11.1,False,True,True,100 B2_BCC,True
+C,Al1Nb1Ti1V1Zr1,1473.0,20.0,0.0,0.0,0.0,20.0,0.0,20.0,20.0,0.0,20.0,False,True,True,100 B2_BCC,True
+C,Al1Nb1Ti1Zr1,1473.0,25.0,0.0,0.0,0.0,25.0,0.0,25.0,0.0,0.0,25.0,False,True,True,100 B2_BCC,True
+D,AlMo0.5NbTa0.5TiZr,1673.0,18.4,0.0,0.0,8.8,19.3,10.5,21.0,0.0,0.0,21.9,False,True,True,100 B2_BCC,True
+D,AlMo0.5NbTa0.5TiZr,1473.0,18.4,0.0,0.0,8.8,19.3,10.5,21.0,0.0,0.0,21.9,False,False,False,84 B2_BCC + 16 B2_BCC,True
+D,AlMo0.5NbTa0.5TiZr,1273.0,18.4,0.0,0.0,8.8,19.3,10.5,21.0,0.0,0.0,21.9,False,False,False,54 B2_BCC + 32 B2_BCC + 14 AL3M5_D88,True
+D,AlMo0.5NbTa0.5TiZr,1073.0,18.4,0.0,0.0,8.8,19.3,10.5,21.0,0.0,0.0,21.9,False,False,False,36 B2_BCC + 36 B2_BCC + 28 AL3M5_D88,True
+D,AlMo0.5NbTa0.5TiZr0.5,1473.0,22.2,0.0,0.0,11.1,22.2,11.1,22.2,0.0,0.0,11.1,False,True,True,100 B2_BCC,True
+D,AlMo0.5NbTa0.5TiZr0.5,1073.0,22.2,0.0,0.0,11.1,22.2,11.1,22.2,0.0,0.0,11.1,False,False,False,42 B2_BCC + 26 B2_BCC + 22 AL3M5_D88 + 10 SIGMA_D8B,True
+D,Al0.5NbTa0.8Ti1.5V0.2Zr,1673.0,11.3,0.0,0.0,0.0,22.3,13.1,27.9,4.5,0.0,20.9,True,True,True,100 B2_BCC,True
+D,Al0.5NbTa0.8Ti1.5V0.2Zr,873.0,11.3,0.0,0.0,0.0,22.3,13.1,27.9,4.5,0.0,20.9,False,False,False,49 B2_BCC + 36 B2_BCC + 15 ALZR2_B82,True
+test2,82TMT-8Cr-10Al,1073.0,8.7,7.2,0.0,28.3,0.0,28.1,27.7,0.0,0.0,0.0,False,False,False,84 B2_BCC + 9 B2_BCC + 7 C15_LAVES,True
+test2,82TMT-8Cr-10Al,1173.0,8.7,7.2,0.0,28.3,0.0,28.1,27.7,0.0,0.0,0.0,False,False,False,96 B2_BCC + 4 C15_LAVES,True
+test2,82TMT-8Cr-10Al,1273.0,8.7,7.2,0.0,28.3,0.0,28.1,27.7,0.0,0.0,0.0,False,True,True,100 B2_BCC,True
+test2,82TMT-8Cr-10Al,1313.0,9.4,7.3,0.0,29.8,0.0,26.0,27.4,0.0,0.0,0.0,False,True,True,100 B2_BCC,True
+test2,82TMT-8Cr-10Al,1323.0,9.4,7.3,0.0,29.8,0.0,26.0,27.4,0.0,0.0,0.0,False,True,True,100 B2_BCC,False
+test2,82TMT-8Cr-10Al,1343.0,9.4,7.3,0.0,29.8,0.0,26.0,27.4,0.0,0.0,0.0,,True,True,100 B2_BCC,False
+test2,82TMT-8Cr-10Al,1473.0,10.1,7.1,0.0,26.6,0.0,27.3,28.8,0.0,0.0,0.0,,True,True,100 B2_BCC,False
+test2,77TMT-8Cr-15Al,1273.0,13.2,7.1,0.0,27.0,0.0,26.4,26.3,0.0,0.0,0.0,False,True,True,100 B2_BCC,True
+test2,77TMT-8Cr-15Al,1473.0,13.2,7.1,0.0,27.0,0.0,26.4,26.3,0.0,0.0,0.0,,True,True,100 B2_BCC,False
+test2,44Ti-20Mo-15Ta-15Cr-6Al,1073.0,6.0,15.0,0.0,20.0,0.0,15.0,44.0,0.0,0.0,0.0,True,False,False,81 B2_BCC + 19 C15_LAVES,True
+test2,44Ti-20Mo-15Ta-15Cr-6Al,1273.0,6.0,15.0,0.0,20.0,0.0,15.0,44.0,0.0,0.0,0.0,True,False,False,93 B2_BCC + 7 C15_LAVES,True
+test2,42Ti-20Mo-15Ta-15Cr-8Al,1073.0,7.7,14.1,0.0,19.7,0.0,14.5,43.9,0.0,0.0,0.0,False,False,False,82 B2_BCC + 18 C15_LAVES,True
+test2,42Ti-20Mo-15Ta-15Cr-8Al,1273.0,8.0,15.0,0.0,20.0,0.0,15.0,42.0,0.0,0.0,0.0,True,False,False,94 B2_BCC + 6 C15_LAVES,True
+test2,40Ti-20Mo-15Ta-15Cr-10Al,1073.0,9.3,14.9,0.0,20.0,0.0,14.7,41.1,0.0,0.0,0.0,False,False,False,80 B2_BCC + 20 C15_LAVES,True
+test2,40Ti-20Mo-15Ta-15Cr-10Al,1273.0,10.0,15.0,0.0,20.0,0.0,15.0,40.0,0.0,0.0,0.0,True,False,False,95 B2_BCC + 5 C15_LAVES,True
+test2,TaMoCrTiAl,1073.0,20.2,19.8,0.0,19.5,0.0,20.1,20.4,0.0,0.0,0.0,False,False,False,55 B2_BCC + 45 C14_LAVES,True
+test2,TaMoCrTiAl,1273.0,20.2,19.8,0.0,19.5,0.0,20.1,20.4,0.0,0.0,0.0,False,False,False,69 B2_BCC + 31 B2_BCC,True
+test2,NbMoCrTiAl,1073.0,19.3,19.1,0.0,20.5,21.0,0.0,20.1,0.0,0.0,0.0,False,False,False,61 B2_BCC + 39 C14_LAVES,True
+test2,NbMoCrTiAl,1273.0,19.3,19.1,0.0,20.5,21.0,0.0,20.1,0.0,0.0,0.0,False,False,False,69 B2_BCC + 31 C14_LAVES,True
+test2,AlCrMoTaTi,1573.0,19.3,21.1,0.0,19.9,0.0,18.4,21.4,0.0,0.0,0.0,False,True,True,100 B2_BCC,True
+test2,Al0.75CrMoTaTi,1573.0,14.5,20.9,0.0,21.3,0.0,20.7,22.7,0.0,0.0,0.0,False,True,True,100 B2_BCC,True
+test2,AlCrMoTa0.75Ti,1573.0,20.8,21.4,0.0,20.8,0.0,14.6,22.5,0.0,0.0,0.0,False,True,True,100 B2_BCC,True
+test2,MoCrTi-15Al,1473.0,15.0,27.7,0.0,29.5,0.0,0.0,27.8,0.0,0.0,0.0,True,True,True,100 B2_BCC,True
+test2,MoCrTi-10Al,1473.0,10.6,29.9,0.0,29.9,0.0,0.0,29.6,0.0,0.0,0.0,True,True,True,100 B2_BCC,True
+test2,MoCrTi-5Al,1773.0,5.2,31.3,0.0,32.4,0.0,0.0,31.1,0.0,0.0,0.0,True,True,True,100 B2_BCC,True
+test2,MoCrTi-3Al,1773.0,3.2,32.7,0.0,32.0,0.0,0.0,32.1,0.0,0.0,0.0,True,True,True,100 B2_BCC,True
+test2,82TMT-5Cr-13Al,1773.0,14.2,6.7,0.0,26.4,0.0,26.2,26.6,0.0,0.0,0.0,True,True,True,100 B2_BCC,True
+test2,20Ta-33Mo-29Ti-5Cr-13Al,1773.0,12.5,6.3,0.0,32.9,0.0,18.8,29.4,0.0,0.0,0.0,True,True,True,100 B2_BCC,True
+test2,16Ta-33Mo-33Ti-5Cr-13Al,1773.0,12.4,6.2,0.0,32.1,0.0,15.2,34.0,0.0,0.0,0.0,True,True,True,100 B2_BCC,True
+test2,25Ta-17Mo-42Ti-5Cr-11Al,1773.0,10.6,6.2,0.0,16.8,0.0,24.3,42.0,0.0,0.0,0.0,True,True,True,100 B2_BCC,True
+test3,AlNbTa0.5TiZr0.5,1473.0,23.4,0.0,0.0,0.0,24.5,12.5,26.8,0.0,0.0,12.8,False,True,True,100 B2_BCC,True
+test3,AlNbTa0.5TiZr0.5,1273.0,23.4,0.0,0.0,0.0,24.5,12.5,26.8,0.0,0.0,12.8,False,False,False,92 B2_BCC + 8 AL3M5_D88 + 0 SIGMA_D8B,True
+test3,AlNbTa0.5TiZr0.5,1073.0,23.4,0.0,0.0,0.0,24.5,12.5,26.8,0.0,0.0,12.8,False,False,False,67 B2_BCC + 21 AL3M5_D88 + 12 SIGMA_D8B,True
+test3,AlMo0.5NbTa0.5TiZr0.5,1473.0,20.8,0.0,0.0,10.8,21.9,11.4,22.8,0.0,0.0,12.3,False,True,True,100 B2_BCC,False
+test3,AlMo0.5NbTa0.5TiZr0.5,1273.0,20.8,0.0,0.0,10.8,21.9,11.4,22.8,0.0,0.0,12.3,False,False,False,84 B2_BCC + 16 AL3M5_D88,True
+test3,AlMo0.5NbTa0.5TiZr0.5,1073.0,20.8,0.0,0.0,10.8,21.9,11.4,22.8,0.0,0.0,12.3,False,False,False,51 B2_BCC + 25 AL3M5_D88 + 24 B2_BCC,False
+test3,Al10Nb15Ta5Ti30Zr40,1373.0,9.3,0.0,0.0,0.0,14.9,5.0,31.2,0.0,0.0,39.7,,True,True,100 B2_BCC,False
+test3,Al10Nb15Ta5Ti30Zr40,1023.0,9.3,0.0,0.0,0.0,14.9,5.0,31.2,0.0,0.0,39.7,False,True,True,100 B2_BCC,True
+test3,Al10Nb15Ta5Ti30Zr40,873.0,9.3,0.0,0.0,0.0,14.9,5.0,31.2,0.0,0.0,39.7,False,False,False,86 B2_BCC + 8 B2_BCC + 7 ALZR2_B82,True
+test4,Al0.5NbTiVZr,1473.0,11.4,0.0,0.0,0.0,21.6,0.0,21.9,22.3,0.0,22.8,False,True,True,100 B2_BCC,True
+test4,Al0.5NbTiVZr,1273.0,11.4,0.0,0.0,0.0,21.6,0.0,21.9,22.3,0.0,22.8,False,True,True,100 B2_BCC,True
+test4,Al0.5NbTiVZr,1073.0,11.4,0.0,0.0,0.0,21.6,0.0,21.9,22.3,0.0,22.8,False,False,False,85 B2_BCC + 15 AL3M5_D88,True
+test4,AlNbTiVZr,1473.0,21.9,0.0,0.0,0.0,20.0,0.0,19.8,20.3,0.0,18.0,False,True,False,99 B2_BCC + 1 AL3M5_D88,False
+test4,AlNbTiVZr,1273.0,21.9,0.0,0.0,0.0,20.0,0.0,19.8,20.3,0.0,18.0,False,False,False,72 B2_BCC + 28 AL3M5_D88,True
+test4,AlNbTiVZr,1073.0,21.9,0.0,0.0,0.0,20.0,0.0,19.8,20.3,0.0,18.0,False,False,False,62 B2_BCC + 38 AL3M5_D88,True
+test4,Al1.5NbTiVZr,1473.0,29.5,0.0,0.0,0.0,18.0,0.0,18.2,16.9,0.0,17.4,False,False,False,83 B2_BCC + 17 AL3M5_D88,True
+test4,Al1.5NbTiVZr,1273.0,29.5,0.0,0.0,0.0,18.0,0.0,18.2,16.9,0.0,17.4,False,False,False,65 B2_BCC + 35 AL3M5_D88,True
+test4,Al1.5NbTiVZr,1073.0,29.5,0.0,0.0,0.0,18.0,0.0,18.2,16.9,0.0,17.4,False,False,False,52 B2_BCC + 41 AL3M5_D88 + 6 ALM3_A15,True
+test4,20Al20Mo10Nb20Ti30Zr,1473.0,20.0,0.0,0.0,20.0,10.0,0.0,20.0,0.0,0.0,30.0,False,False,False,91 B2_BCC + 9 AL3M5_D88,True
+test4,20Al15Mo15Nb25Ti25Zr,1473.0,20.0,0.0,0.0,15.0,15.0,0.0,25.0,0.0,0.0,25.0,False,False,False,93 B2_BCC + 7 AL3M5_D88,True
+test4,20Al10Mo20Nb30Ti20Zr,1473.0,20.0,0.0,0.0,10.0,20.0,0.0,30.0,0.0,0.0,20.0,False,True,True,100 B2_BCC,True
+test4,10Al15Mo10Nb35Ti30Zr,1473.0,10.0,0.0,0.0,15.0,10.0,0.0,35.0,0.0,0.0,30.0,True,True,True,100 B2_BCC,True
+test4,AlMoNbTiV,1673.0,20.0,0.0,0.0,20.0,20.0,0.0,20.0,20.0,0.0,0.0,True,True,True,100 B2_BCC,True
+test4,AlNbTaTiZr,1673.0,20.0,0.0,0.0,0.0,20.0,20.0,20.0,0.0,0.0,20.0,False,True,True,100 B2_BCC,True
+test4,AlCrMoNbTi,1673.0,20.0,20.0,0.0,20.0,20.0,0.0,20.0,0.0,0.0,0.0,True,True,True,100 B2_BCC,True
+test4,Al0.25CrMoTa0.8Ti,1573.0,6.0,26.0,0.0,24.8,0.0,15.6,27.6,0.0,0.0,0.0,False,False,False,90 B2_BCC + 10 C14_LAVES,True
+test4,Al0.75CrMoTa0.8Ti,1573.0,15.4,24.3,0.0,21.6,0.0,13.8,24.9,0.0,0.0,0.0,False,False,False,80 B2_BCC + 20 C14_LAVES,True
+test4,Al0.75CrMoTa0.45Ti,1573.0,15.1,26.4,0.0,23.6,0.0,8.1,26.8,0.0,0.0,0.0,True,False,False,99 B2_BCC + 1 C14_LAVES,True
+test5,5Al-43Ti-26Ta-26Zr,1473.0,4.7,0.0,0.0,0.0,0.0,27.3,42.2,0.0,0.0,25.9,True,True,True,100 B2_BCC,True
+test5,5Al-43Ti-26Ta-26Zr,1373.0,4.7,0.0,0.0,0.0,0.0,27.3,42.2,0.0,0.0,25.9,True,True,True,100 B2_BCC,True
+test5,5Al-43Ti-26Ta-26Zr,1173.0,4.7,0.0,0.0,0.0,0.0,27.3,42.2,0.0,0.0,25.9,False,True,True,100 B2_BCC,True
+test5,10Al-41Ti-25Ta-25Zr,1473.0,9.9,0.0,0.0,0.0,0.0,24.4,41.0,0.0,0.0,24.7,True,True,True,100 B2_BCC,True
+test5,10Al-41Ti-25Ta-25Zr,1373.0,9.9,0.0,0.0,0.0,0.0,24.4,41.0,0.0,0.0,24.7,True,True,True,100 B2_BCC,True
+test5,10Al-41Ti-25Ta-25Zr,1173.0,9.9,0.0,0.0,0.0,0.0,24.4,41.0,0.0,0.0,24.7,False,False,False,95 B2_BCC + 5 AL3M5_D88,True
+test5,15Al-38Ti-23Ta-23Zr,1473.0,18.0,0.0,0.0,0.0,0.0,23.2,36.7,0.0,0.0,22.1,True,False,False,90 B2_BCC + 10 AL3M5_D88,True
+test5,15Al-38Ti-23Ta-23Zr,1373.0,18.0,0.0,0.0,0.0,0.0,23.2,36.7,0.0,0.0,22.1,True,False,False,83 B2_BCC + 17 AL3M5_D88,True
+test5,15Al-38Ti-23Ta-23Zr,1173.0,18.0,0.0,0.0,0.0,0.0,23.2,36.7,0.0,0.0,22.1,False,False,False,72 B2_BCC + 28 AL3M5_D88,True
+test5,AlNbZrTi,1473.0,25.0,0.0,0.0,0.0,25.0,0.0,25.0,0.0,0.0,25.0,False,False,False,80 B2_BCC + 20 AL3M5_D88,False
+test5,AlNbZrTi1.5,1473.0,22.2,0.0,0.0,0.0,22.2,0.0,33.4,0.0,0.0,22.2,False,False,False,99 B2_BCC + 1 AL3M5_D88,True
+test5,AlNbZrTi2,1473.0,20.0,0.0,0.0,0.0,20.0,0.0,40.0,0.0,0.0,20.0,True,True,True,100 B2_BCC,True
+test5,AlNbZrTi3,1473.0,16.7,0.0,0.0,0.0,16.7,0.0,49.9,0.0,0.0,16.7,True,True,True,100 B2_BCC,True
