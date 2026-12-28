@@ -130,6 +130,8 @@ def alloy_tab(unit):
         st.warning("**Alloys with Al are much less reliable.** They are calculated with RHEA10, a first extension to Al. For alloys with four or more elements it is right in 79 of 108 "
                    "heat-treated states about whether the alloy is a single phase; always answering “no” is right in 69. It finds B2 in only 3 of 22 states that contain it. "
                    "Do not use the result as the only basis of a decision.", icon=":material/warning:")
+    if r["false_al"]:
+        st.error(r["notes"][0], icon=":material/error:")
     m = st.columns(4)
     m[0].metric("Begins to melt (solidus)", show_T(q["T_solidus_K"], unit))
     m[1].metric("Fully molten (liquidus)", show_T(q["T_liquidus_K"], unit))
@@ -240,7 +242,8 @@ def list_tab(unit):
                              f"Single bcc down to ({unit})": round(deg(q["T_solvus_K"], unit)) if q["bcc_window_K"] > 0 else None,
                              "Next phase on cooling": q["first_second_phase"],
                              f"Phases at {show_T(T_K, unit)}": " + ".join(f"{p} {100 * v:.0f}%" for p, v in zip(r["at_T"].phase, r["at_T"].mole_fraction)),
-                             "Cast": "not tested with Al" if r["cast"] is None else "single bcc" if r["cast"][0] else "more phases", "Database": r["database"], "Problem": ""})
+                             "Cast": "not tested with Al" if r["cast"] is None else "single bcc" if r["cast"][0] else "more phases", "Database": r["database"],
+                             "Problem": f"false phase without Al: {', '.join(r['false_al'])}" if r["false_al"] else ""})
             except (core.AlloyError, ValueError) as e:
                 rows.append({"Alloy": name, "Problem": str(e)})
             except Exception as e:

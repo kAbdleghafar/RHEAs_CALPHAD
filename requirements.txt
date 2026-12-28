@@ -1,0 +1,10 @@
+# Versions used for the published results (Python 3.13). The app has its own file: gui/requirements.txt
+pycalphad==0.12.1
+numpy==2.5.5
+scipy==1.18.1
+symengine==0.16.0
+pandas==3.1.2
+scikit-learn==1.10.0
+matplotlib==3.11.2
+openpyxl==3.1.5
+tabulate==0.10.0

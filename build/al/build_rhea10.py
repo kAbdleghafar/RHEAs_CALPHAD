@@ -346,7 +346,7 @@ def main(base_path, sgte, out):
             e = symengine.sympify(row["value"]).xreplace({symengine.Symbol("T"): v.T})
             a, b = row["elements"].split(":")
             a, b = tuple(sorted(a.split(","))), tuple(sorted(b.split(",")))
-            for arr in {(a, b, ("VA",)), (b, a, ("VA",))}:
+            for arr in sorted({(a, b, ("VA",)), (b, a, ("VA",))}):
                 n_b2 += add("B2_BCC", arr, e, row["source"], row["type"], int(row["order"]))
 
     assert all(k in params for k in base_keys)

@@ -40,6 +40,6 @@ and the file `gui/app.py`. A calculation with seven elements, or with Al and fiv
 | file | content |
 |---|---|
 | `app.py` | The interface. |
-| `core.py` | The calculations; uses the engine of `../calphad_screen.py` and gives the same numbers. Alloys with Al: same phases as the stored results in all 118 heat-treated states with four or more elements. Can be used from Python. |
+| `core.py` | The calculations; uses the engine of `../calphad_screen.py` and gives the same numbers. Alloys with Al: same phases as the stored results in all 118 calculated states of heat-treated alloys with four or more elements (the score of the paper counts 108 of them; ten are duplicates or undecided). Can be used from Python. |
 | `test_core.py` | Tests: `pip install pytest`, then `cd gui && python -m pytest test_core.py`. |
 | `../.streamlit/config.toml` | Colours; turns off usage statistics. |

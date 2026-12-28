@@ -1,0 +1,42 @@
+name: tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: 1
+  OMP_NUM_THREADS: 1
+jobs:
+  databases:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install -r requirements.txt
+      - name: Source files are unchanged
+        run: |
+          (cd build/sgte_sources && sha256sum -c --quiet SHA256SUMS)
+          (cd build/al/sgte_sources && sha256sum -c --quiet SHA256SUMS)
+      - name: Databases are rebuilt with the same values
+        run: python build/check_rebuild.py
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            gui/requirements.txt
+      - run: pip install -r requirements.txt -r gui/requirements.txt pytest
+      - name: App calculations
+        run: python -m pytest gui/test_core.py -q

@@ -4,9 +4,9 @@ Alloys without Al are calculated with RHEA9-SGTE, alloys with Al with RHEA10-SGT
 
     from core import parse_alloy, calculate
     x = parse_alloy("HfNbTaTiZr")          # mole fractions
-    r = calculate(x, T_K=1473.0)           # dict: rec, phases (table), at_T (table), T0_K, cast, notes, database
+    r = calculate(x, T_K=1473.0)           # dict: rec, phases (table), at_T (table), T0_K, cast, notes, false_al, database
 
-`calculate` is run in a separate process by the app, because the engine keeps its state in module variables.
+`calculate` is run in a separate process by the app, because the engine keeps the loaded database in module variables.
 """
 import os
 import re
@@ -122,6 +122,14 @@ def _has_b2(phs):
 
 
 def calculate(x, T_K=None, mode="full", tdb=None):
+    keep = cs.TOL_K, cs.REPORT_T
+    try:
+        return _calculate(x, T_K, mode, tdb)
+    finally:                                       # the settings of the engine belong to the caller
+        cs.TOL_K, cs.REPORT_T = keep
+
+
+def _calculate(x, T_K, mode, tdb):
     al, tdb = "Al" in x, tdb or database(x)
     if "db" not in cs._W or cs._W.get("tdb") != tdb:
         cs._init(tdb)
@@ -159,6 +167,7 @@ def calculate(x, T_K=None, mode="full", tdb=None):
     table = list(zip(grid, [p for _, p in best])) + list(zip(extra, [p for _, p in cs._robust(x, extra, seeds, max_passes=2)]))
     table.sort(key=lambda r: r[0])
     els = cs._W["els"]
+    false_al = [(float(T), n) for T, p in table for n in cs.false_al_phases(p)]
     phases = pd.DataFrame([q for T, p in table for q in _rows(T, p, els)])
     top = rec["T_liquidus_K"] + 100
     phases = phases[phases.T_K <= top].reset_index(drop=True)
@@ -172,7 +181,7 @@ def calculate(x, T_K=None, mode="full", tdb=None):
             rec["first_second_phase"] = "B2"
     rec = {k: rec.get(k) for k in ("T_B2_K", "T_liquidus_K", "T_solidus_K", "freezing_range_K", "T_solvus_K", "bcc_window_K", "first_second_phase")}
     rec["first_second_phase"] = " + ".join("second bcc" if p == "BCC_A2#2" else p if p.startswith("none") else phase_name(p) for p in rec["first_second_phase"].split("+"))
-    return dict(x=x, rec=rec, phases=phases, at_T=at_T, T_K=T_K, T0_K=t0, cast=None if al else cast_forecast(rec, t0), notes=notes(x, rec, T_K), mode=mode,
+    return dict(x=x, rec=rec, phases=phases, at_T=at_T, T_K=T_K, T0_K=t0, cast=None if al else cast_forecast(rec, t0), notes=false_al_note(false_al) + notes(x, rec, T_K), false_al=sorted({phase_name(n) for _, n in false_al}), mode=mode,
                 database=os.path.basename(tdb)[:-4])
 
 
@@ -184,6 +193,16 @@ def cast_forecast(rec, t0):
     if t0 > T0_LIMIT_K:
         return False, f"bcc can transform to hcp (martensite) on cooling: T0 = {t0:.0f} K (limit {T0_LIMIT_K:.0f} K)."
     return True, f"the single-bcc range below the solidus is {rec['bcc_window_K']:.0f} K wide (limit {WINDOW_K:.0f} K) and no martensite is expected.{near}"
+
+
+def false_al_note(found):
+    """found: (temperature, phase) of every Al compound calculated with almost no Al."""
+    if not found:
+        return []
+    T = [t for t, _ in found]
+    names = " and ".join(sorted({phase_name(n) for _, n in found}))
+    return [f"**False phase:** {names} is calculated with almost no Al between {min(T):.0f} and {max(T):.0f} K. This is an error of the database, not a real phase. "
+            "Do not use the phases, the solvus or the next phase on cooling in this range."]
 
 
 def notes(x, rec, T_K=None):
@@ -270,6 +289,8 @@ def binary_diagram(a, b, tdb=None):
     """Phase boundaries of a binary: lower convex hull of the Gibbs energies of all phases, every 10 K.
     Table with T_K, phase, x (at.% of b); each two-phase field gives one row for each of its two phases."""
     from pycalphad import Database, calculate as calc
+    if a == b or not {a, b} <= set(ELEMENTS):
+        raise AlloyError(f"A binary diagram needs two different elements of {', '.join(ELEMENTS)}.")
     al = "Al" in (a, b)
     db = Database(tdb or (TDB_AL if al else TDB))
     comps = sorted([a.upper(), b.upper()]) + ["VA"]

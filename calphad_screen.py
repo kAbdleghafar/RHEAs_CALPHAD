@@ -60,6 +60,9 @@ PDENS_AL = 60          # sampling density with Al (about 50 phases); _add_missin
 CHUNK_AL = 2
 BCC = ("BCC_A2", "B2_BCC", "BCC_B2")
 B2_ORDER = 0.05        # difference of the two site fractions from which bcc is called B2
+# phases that can exist without Al; every other phase of RHEA10 is a compound of Al
+NO_AL_NEEDED = {"LIQUID", "FCC_A1", "HCP_A3", "A2_BCC", "C14_LAVES", "C15_LAVES", "C36_LAVES", "OMEGA", "OMEGA_C32", *BCC}
+AL_MIN = 0.05          # the Al compound with the least Al, AlMo4Zr9, has 1/14
 
 _W = {}
 
@@ -471,6 +474,15 @@ def screen_alloy(args):
     return rec
 
 
+def false_al_phases(phs):
+    """Al compounds of an equilibrium that hold almost no Al. Some of their endmembers without Al lie only 0 to 300 J/mol
+    of atoms above the pure elements in RHEA10, so such a phase is an error of the database (build/al/README.md)."""
+    if not _W["al"]:
+        return []
+    k = _W["els"].index("Al")
+    return sorted({p[0] for p in phs if p[0] not in NO_AL_NEEDED and p[2][k] < AL_MIN})
+
+
 def _analyse(idx, x, grid, res, seeds):
     st = [_state(r) for r in res]
     rec = {"row": idx}
@@ -521,6 +533,8 @@ def _analyse(idx, x, grid, res, seeds):
                 sec[p[0]] = sec.get(p[0], 0) + p[1]
         rec[f"laves_frac_{tag}"] = round(sum(f for n, f in sec.items() if "LAVES" in n), 4)
         rec[f"hcp_frac_{tag}"] = round(sec.get("HCP_A3", 0), 4)
+    if _W["al"]:
+        rec["false_al_phase"] = "+".join(sorted({n for phs in res for n in false_al_phases(phs)}))
     # single-BCC grid points below the solvus (re-entrant single phase) are
     # unusual; flag them for inspection rather than hide them
     rec["single_bcc_points_below_solvus"] = int(sum(
@@ -588,6 +602,8 @@ def main():
     if "Al" in elements and any("Al" not in j[1] or not j[1]["Al"] for j in jobs):
         print("note: some alloys have no Al. Use RHEA9-SGTE.tdb for them: below about 880 K, RHEA10-SGTE.tdb gives a "
               "false Al2Ti-type compound in alloys rich in Nb and Ti")
+    if "Al" in elements:
+        print("note: the column false_al_phase names Al compounds that were calculated with almost no Al. They are errors of the database")
     print(f"{len(jobs)} alloys to run, {a.workers} workers, database {a.tdb}", flush=True)
     t0 = time.time()
     with Pool(a.workers, initializer=_init, initargs=(a.tdb, a.pdens)) as pool:

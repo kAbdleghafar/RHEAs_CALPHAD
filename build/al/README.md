@@ -172,11 +172,33 @@ Added before any calculation with version 5: with a Ta cell in the list, the mea
 ternaries, an assessment fitted to the measured phase diagram has precedence over DFT: C14 and the other phases of Al–Cr–Ta come from 24Xia by the rules of `almoti_altati/make_rows.py`; C15 and C36, for which
 24Xia has no Al, keep the DFT value. The C14 cells are now only a comparison. Details: `alcrta/README.md`.
 
-## Known error of version 11: Nb–Ti without Al below about 880 K (found 2026-12-25, not repaired)
+## Known error of version 11: false Al compounds without Al (found 2026-12-25, extended 2026-12-28, not repaired)
 
-RHEA10 without Al forms a false compound of the Al2Ti type in binary Nb–Ti below about 880 K (up to 252 J/mol of atoms more stable than bcc + hcp). The reason is the published endmember G(AL2TI,TI:NB) = +300 J/mol of the
-Al–Nb–Ti assessment, which was meant for alloys with much Al. It is the only one of the 36 binaries without Al with an error of this kind (600 to 900 K checked). With 0.2 at.% Al it is still there at 700 K, with 2 % it is gone.
-The check without Al had covered only 900 to 2700 K. The database is frozen and stays as it is: **use RHEA9 for alloys without Al.** The app does so by itself, and `calphad_screen.py` prints a note.
+**What happens.** RHEA10 forms a compound of the Al2Ti type that contains no Al, only Nb and Ti. In binary Nb–Ti it appears below about 880 K and is up to 252 J/mol of atoms more stable than bcc + hcp.
+The reason is the published endmember G(AL2TI,TI:NB) = +300 J/mol of the Al–Nb–Ti assessment, which was meant for alloys with much Al.
+
+**With a little Al it stays** (an earlier version of this note said that it is gone at 2 % Al; that was wrong). Equilibria at 700, 750, 800 and 850 K of alloys with 25, 40 and 50 % of the metal as Nb, the rest Ti:
+
+| at.% Al | states with false Al2Ti | largest amount |
+|---|---|---|
+| 0.5 | 12 of 12 | 74 % |
+| 1 | 12 of 12 | 65 % |
+| 2 | 8 of 12 | 45 % |
+| 3 | 1 of 12 | 1 % |
+| 5 | 0 of 12 | – |
+
+It also appears with 1 or 2 % Al and 5 or 15 % Cr. With 5 or 15 % of Zr, Hf, Ta, V, Mo or W it does not.
+
+**Other endmembers.** Fifteen endmembers without Al, in nine compounds of Al, lie 0 to 300 J/mol of atoms above the pure elements (AL3M_D022, AL5TI2, AL69TA39, ALM3_A15, SIGMA_D8B, TAU_L12, AL2TI, ALTI_L10, ALTI3_D019).
+Ten of them are exactly zero in the source assessments. Only AL2TI became stable without Al, and only in Nb–Ti alloys. The survey (`check_low_al.py`):
+all 36 pairs of metals with 1 % Al (three ratios, 750 and 1000 K, 216 states) and 175 random alloys of three to five metals with 0.5 to 5 % Al (700 to 1300 K). In these random alloys the poorest compound was AlMo4Zr9 with 7 % Al.
+This is a sample; it does not rule out other cases.
+
+**Not affected:** the test results. In the stored equilibria of version 11 no compound holds less than 7 % Al (AlMo4Zr9, which always has 1/14).
+
+**What to do.** The database is frozen and stays as it is. Use RHEA9 for alloys without Al. The app and `calphad_screen.py` test every equilibrium and report a compound with less than 5 % Al as a false phase
+(`false_al_phases` in `calphad_screen.py`). In your own calculations, check the Al content of every Al compound, above all below 900 K.
+A later version should place these endmembers clearly above the pure elements, as was done for the Laves phases, and then repeat all tests.
 
 ## Better search for the equilibrium (2026-12-25)
 

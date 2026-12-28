@@ -56,7 +56,7 @@ compensate for binary errors.
    - What remains: Laves compositions in Senkov 2013 and Fazakas 2014, and ternary data with Hf.
    - Dropped from this item: Cr–Nb–Ti (CrNbTaTi as cast is disputed, single bcc or with Laves; RHEA9 predicts the Laves seen after 1673 K) and Hf–Ti–Zr–Ta (the as-cast hcp is martensite).
 4. **Laves solubility.**
-   - The estimated Laves endmembers (82, set clearly unstable) leave most cross-solubilities out: e.g. Nb, Ta, V and W are not C36 constituents at all, and W has assessed endmembers only in HfW₂ and ZrW₂.
+   - The estimated Laves endmembers (83, set clearly unstable) leave most cross-solubilities out: e.g. Nb, Ta, V and W are not C36 constituents at all, and W has assessed endmembers only in HfW₂ and ZrW₂.
    - DFT C15/C14 endmember energies for Nb, Ta, Ti, V and W would replace the estimates.
    - W first: the sintered CrTaVW alloys show (Cr,V)₂Ta Laves, but RHEA9 gives bcc+bcc, missing by 2.9–3.5 kJ/mol at 1773 K, because Cr:W and V:W are estimates (`build/laves_v/`).
    - 0 K DFT endmembers are not accurate enough (`build/laves_v/dft/`): the raw V₂W / Cr₂W values create Laves phases in binary V–W / Cr–W, and they still give no Laves in CrTaVW.
@@ -116,7 +116,7 @@ compensate for binary errors.
     - `.gitattributes` keeps `paper/` out of the archive that GitHub gives to Zenodo.
     - Optional for the paper: a short application section, the 172 front alloys of ML_RHEAs screened with RHEA9 (`results/rhea9_front/`). The other 828 were screened with RHEA6 only.
 14. **GUI: done** (`gui/`). A browser app: one alloy, a list of alloys, binary diagrams, and what was tested. Runs on the user's computer.
-    - Alloys with Al use RHEA10, with a warning. Checked: all 118 heat-treated states with four or more elements give the phases of the stored results, the nine Al binaries agree with
+    - Alloys with Al use RHEA10, with a warning. Checked: all 118 calculated states of heat-treated alloys with four or more elements (108 of them are scored in the paper) give the phases of the stored results, the nine Al binaries agree with
       direct equilibrium calculations, and the 36 binaries and three alloys without Al are unchanged.
     - Optional: host it on Streamlit Community Cloud (needs the owner's GitHub sign-in; steps in `gui/README.md`).
 15. **Strength model: first test done** (`strength/`, a separate study, not part of the database paper).
@@ -137,3 +137,5 @@ compensate for binary errors.
     - Version 11 and the paper text are in `main` since 25 December 2026. Released file: `database/RHEA10-SGTE.tdb`. Al is in the app since 25 December 2026.
     - The search for the equilibrium was improved for the app and all results of version 11 were calculated again: alloys with four or more elements unchanged, ternary phase sets 151 instead of 153 of 248
       (`build/al/README.md`, "Better search"). Known error: RHEA10 without Al is wrong in Nb–Ti below 880 K; use RHEA9 there.
+    - The same error appears with up to 3 at.% Al (found by an audit on 28 December 2026). The app and `calphad_screen.py` now report it. Only for a later version: place the 15 endmembers without Al
+      clearly above the pure elements and repeat all tests with Al (`build/al/README.md`, "Known error").

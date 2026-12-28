@@ -22,11 +22,12 @@ def test_parse_errors(bad):
 
 
 @pytest.mark.parametrize("alloy,T", [("MoNbTaTi", 1273.0), ("CrNbV", 1473.0)])
-def test_full_matches_screening(alloy, T):
+def test_full_matches_screening(alloy, T, monkeypatch):
     """The app must give the numbers of calphad_screen.py."""
     x = core.parse_alloy(alloy)
     r = core.calculate(x, T)
-    core.cs.REPORT_T = [T]
+    monkeypatch.setattr(core.cs, "REPORT_T", [T])
+    monkeypatch.setattr(core.cs, "TOL_K", 5.0)
     s = core.cs.screen_alloy((0, x))
     for k in ("T_liquidus_K", "T_solidus_K", "T_solvus_K", "bcc_window_K"):
         assert r["rec"][k] == pytest.approx(s[k], abs=5.1), k
@@ -86,6 +87,22 @@ def test_b2_and_window():
 def test_database_choice():
     assert core.database({"Nb": 0.5, "Ti": 0.5}) == core.TDB
     assert core.database({"Al": 0.01, "Ti": 0.99}) == core.TDB_AL
+
+
+def test_false_al_phase():
+    """RHEA10 calculates Al2Ti without Al in Nb-Ti alloys with little Al (known error): the app must say so."""
+    before = core.cs.TOL_K, core.cs.REPORT_T
+    r = core.calculate(core.parse_alloy("Al1Nb49.5Ti49.5"), 750.0, mode="quick")
+    assert r["false_al"] == ["Al2Ti"] and "False phase" in r["notes"][0]
+    assert (core.cs.TOL_K, core.cs.REPORT_T) == before
+    r = core.calculate(core.parse_alloy("AlNbTi2"), 1173.0, mode="quick")       # Al compounds with Al are not flagged
+    assert r["false_al"] == [] and "False phase" not in r["notes"][0]
+
+
+@pytest.mark.parametrize("a,b", [("Al", "Al"), ("Nb", "Si")])
+def test_binary_errors(a, b):
+    with pytest.raises(core.AlloyError):
+        core.binary_diagram(a, b)
 
 
 def test_al_binary():

@@ -77,7 +77,7 @@ More in [`gui/README.md`](gui/README.md).
 | `analyse_screening.py` | Merges the screening with `pareto_updated.xlsx` and recomputes the Pareto fronts and shortlist, both with and without the phase-stability filter. |
 | `make_figures.py` | Draws the two summary figures. |
 | `data/pareto_updated.xlsx` | The 1000 screened compositions with E, G/B, σy and Pareto flags, copied from ML_RHEAs (CC BY 4.0). |
-| `results/` | Screening output for the 1000 compositions, `SUMMARY.md` and figures. |
+| `results/` | Screening output for the 1000 compositions, `SUMMARY.md` and figures. **Calculated with RHEA6 and an early version of the code, not with RHEA9.** |
 | `results/rhea9_front/` | The 172 front alloys screened again with RHEA9: the solvus changes by up to about 300 K, and 4 of the 13 shortlist alloys that are single bcc at 1273 K are different. |
 | `feasibility/` | How many experimentally characterised as-cast alloys open datasets provide for an ML phase classifier, by element set (6, 9, 9 + Al). See `feasibility/README.md`. |
 | `ml/` | As-cast phase classifier (single BCC vs multiphase) on 200 reliable alloys vs. CALPHAD alone, with grouped cross-validation; the T0(bcc/hcp) martensite criterion and a Scheil solidification model. See `ml/README.md`. |
@@ -694,12 +694,12 @@ The RHEA6 limitations apply. In addition:
 - **Nb–V–Zr:** NbVZr comes out as 100%
   C14 Laves at 1373 K, where 72% Laves is measured (`build/vzr_ternary/`).
 - **Al is not included in RHEA9.** Alloys with Al need `database/RHEA10-SGTE.tdb`, which is much less reliable
-  (`build/al/`). For alloys without Al use RHEA9, not RHEA10: below about 880 K RHEA10 gives a false compound in Nb–Ti.
+  (`build/al/`). For alloys without Al use RHEA9, not RHEA10: below about 880 K RHEA10 gives a false compound without Al in Nb–Ti, also in alloys with up to 3 at.% Al. The app and `calphad_screen.py` report it.
 
 ## Usage
 
 ```bash
-pip install pycalphad pandas openpyxl tabulate matplotlib
+pip install -r requirements.txt
 
 # rebuild the databases (optional; they are committed)
 python build/build_tdb.py build/sgte_sources database/RHEA6-SGTE.tdb
@@ -707,6 +707,8 @@ python validation/check_binaries.py database/RHEA6-SGTE.tdb build/sgte_sources v
 python build/harmonise_laves.py build/sgte_sources build/harmonised
 python build/build_rhea9.py build/sgte_sources build/harmonised database/RHEA9-SGTE.tdb
 python validation/check_binaries9.py database/RHEA9-SGTE.tdb build/sgte_sources build/harmonised validation/binary_reproduction9.csv
+python build/al/build_rhea10.py database/RHEA9-SGTE.tdb build/al/sgte_sources database/RHEA10-SGTE.tdb
+python build/check_rebuild.py        # builds all three in a temporary folder and compares them with database/
 
 # screen compositions (one column per element, at.% or mole fraction; the elements of the
 # chosen database are used, rows with other elements are skipped)
