@@ -200,6 +200,17 @@ This is a sample; it does not rule out other cases.
 (`false_al_phases` in `calphad_screen.py`). In your own calculations, check the Al content of every Al compound, above all below 900 K.
 A later version should place these endmembers clearly above the pure elements, as was done for the Laves phases, and then repeat all tests.
 
+## Repair of the false Al compounds (rules written on 2026-12-28, before the tests)
+
+Approved by the author of the database. It corrects an error of the model and is not a fit: no measured alloy is used to choose a value. Known beforehand from a trial in memory: +5 kJ/mol of atoms removes the
+false Al2Ti in 16 Nb–Ti states, and three test states keep their phases.
+
+1. The endmembers without Al that lie 0 to 300 J/mol of atoms above the pure elements (15, list above) are raised by 5 kJ/mol of atoms, the same as the convention for pure Laves endmembers. No other value is tried unless rule 3 fails.
+2. The nine Al binaries must stay as they are. An endmember that belongs to an assessed binary (Ti:Ti and Zr:Zr of Ti3Al) keeps its value if raising it changes that binary.
+3. In `check_low_al.py` (Nb–Ti, all pairs, 175 random alloys) no compound may hold less than 5 % Al. If one does, its endmember is raised by 10 kJ/mol, the value of the other estimated compounds.
+4. Without Al the phases must be those of RHEA9 from 600 to 2700 K.
+5. All tests with Al are repeated once, and the scores are reported as they come out. If a score falls, the repair is not adopted without asking the author again.
+
 ## Better search for the equilibrium (2026-12-25)
 
 While the app was extended to Al, a stronger search was written (`../../calphad_screen.py`, used by `test/robust.py`). The earlier routine never tested a phase that it already had, so it could miss an ordered state or a second composition of it,
