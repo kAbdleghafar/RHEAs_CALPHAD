@@ -89,14 +89,21 @@ def test_database_choice():
     assert core.database({"Al": 0.01, "Ti": 0.99}) == core.TDB_AL
 
 
-def test_false_al_phase():
-    """RHEA10 calculates Al2Ti without Al in Nb-Ti alloys with little Al (known error): the app must say so."""
+def test_no_false_al_phase():
+    """Up to release 1.0.1 RHEA10 gave Al2Ti without Al here."""
     before = core.cs.TOL_K, core.cs.REPORT_T
     r = core.calculate(core.parse_alloy("Al1Nb49.5Ti49.5"), 750.0, mode="quick")
-    assert r["false_al"] == ["Al2Ti"] and "False phase" in r["notes"][0]
+    assert r["false_al"] == [] and set(r["at_T"].phase) == {"bcc", "hcp"}
     assert (core.cs.TOL_K, core.cs.REPORT_T) == before
-    r = core.calculate(core.parse_alloy("AlNbTi2"), 1173.0, mode="quick")       # Al compounds with Al are not flagged
-    assert r["false_al"] == [] and "False phase" not in r["notes"][0]
+
+
+def test_false_al_phase_is_reported(monkeypatch):
+    monkeypatch.setitem(core.cs._W, "al", True)
+    monkeypatch.setitem(core.cs._W, "els", ["Al", "Nb", "Ti"])
+    phs = [("AL2TI", 0.3, [0.001, 0.379, 0.62], None), ("ALTI3_D019", 0.2, [0.25, 0.05, 0.7], None), ("HCP_A3", 0.5, [0.0, 0.03, 0.97], None)]
+    assert core.cs.false_al_phases(phs) == ["AL2TI"]
+    note = core.false_al_note([(700.0, "AL2TI"), (800.0, "AL2TI")])
+    assert "Al2Ti" in note[0] and "700 and 800 K" in note[0]
 
 
 @pytest.mark.parametrize("a,b", [("Al", "Al"), ("Nb", "Si")])

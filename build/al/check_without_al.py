@@ -1,6 +1,7 @@
 """
 Without Al, RHEA10 must give the results of RHEA9. Random alloys of 2 to 9 elements (fixed seed), 900-2700 K; all phases of each file.
 
+    python check_without_al.py RHEA9.tdb RHEA10.tdb SEED N low            # 500-900 K
     python check_without_al.py RHEA9.tdb RHEA10.tdb SEED N [ELEMENT]      # with ELEMENT: only alloys that contain it, with 30-95 % of it
 """
 import sys
@@ -11,19 +12,20 @@ from pycalphad import Database, equilibrium, variables as v
 
 warnings.filterwarnings("ignore")
 A, B = Database(sys.argv[1]), Database(sys.argv[2])
+LOW = sys.argv[5:] == ["low"]
 rng = np.random.default_rng(int(sys.argv[3]))
 EL = ["CR", "HF", "MO", "NB", "TA", "TI", "V", "W", "ZR"]
 worst, bad, n = 0.0, 0, 0
 for _ in range(int(sys.argv[4])):
     els = sorted(rng.choice(EL, rng.integers(2, 6), replace=False))
     x = rng.dirichlet(np.ones(len(els)))
-    if len(sys.argv) > 5:                                       # element that is always there
+    if len(sys.argv) > 5 and not LOW:                                     # element that is always there
         els = sorted(set(rng.choice([e for e in EL if e != sys.argv[5]], rng.integers(1, 4), replace=False).tolist()) | {sys.argv[5]})
         z = rng.uniform(.3, .95)
         r = iter(rng.dirichlet(np.ones(len(els) - 1)) * (1 - z))
         x = np.array([z if e == sys.argv[5] else next(r) for e in els])
     x = np.clip(x, .02, 1) / np.clip(x, .02, 1).sum()
-    T = float(rng.integers(9, 28) * 100)
+    T = float((rng.integers(5, 10) if LOW else rng.integers(9, 28)) * 100)
     cond = {**{v.X(e): q for e, q in zip(els[1:], x[1:])}, v.T: T, v.P: 101325, v.N: 1}
     out = []
     for db in (A, B):

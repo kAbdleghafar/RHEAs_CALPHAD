@@ -150,7 +150,7 @@ Two scores are given. *Class*: single bcc or more than one phase. *Type*: for mu
 
 ## 2.7 Extension with aluminium
 
-RHEA10-SGTE keeps all 521 parameters of RHEA9 and adds 1471, of which 382 are estimates. Its construction is described in Section S10. Without Al it gives the same result as RHEA9 from 900 to 2700 K, but below about 880 K it forms a false compound in Nb–Ti, which also appears in Nb–Ti alloys with up to 3 at.% Al (Section S10). RHEA9 must therefore be used for alloys without Al.
+RHEA10-SGTE keeps all 521 parameters of RHEA9 and adds 1471, of which 382 are estimates. Its construction is described in Section S10. Without Al it gives the same result as RHEA9 from 500 to 2700 K.
 
 *Binaries and ternary systems.* The nine Al binaries come from the SGTE collection: Al–Cr [@Witusiewicz2015], Al–Hf [@Wang2002AlHf], Al–Mo [@Cupid2010], Al–Nb [@Witusiewicz2009], Al–Ta [@Witusiewicz2010], Al–Ti [@Witusiewicz2008], Al–V [@Berche2018], Al–W [@Wang2017AlW] and Al–Zr [@Long2020]. One was changed: the assessed Al–Ta has almost no bcc mixing enthalpy, whereas DFT gives −14.0 kJ/mol. Ten ternary systems have parameters of their own. Nine follow published assessments: Al–Cr–Nb [@He2010], Al–Cr–Ta [@Xia2024], Al–Cr–Ti [@Witusiewicz2015], Al–Mo–Ti [@Witusiewicz2018], Al–Mo–Zr [@Chen2026], Al–Nb–Ti [@Witusiewicz2009], Al–Nb–Zr [@Ye2026], Al–Ta–Ti [@Witusiewicz2011] and Al–Ti–Zr [@Wang2020AlTiZr]. Their terms were converted to our binaries, and in Al–Nb–Zr, Al–Mo–Zr and Al–Ti–Zr a few were refitted. For Al–V–Zr two terms were fitted to 16 annealed alloys [@Giesselmann2025]. Al–Ta–Zr is an estimate by analogy.
 
@@ -364,7 +364,7 @@ RHEA9 is most useful for deciding whether an alloy is single bcc at a given temp
 
 # Data and code availability
 
-Both databases (TDB), the source and provenance of every parameter, the build scripts, the test sets with labels and references, and all results are in the public repository RHEAs_CALPHAD (https://github.com/kAbdleghafar/RHEAs_CALPHAD). The database of the extension is the file `RHEA10-SGTE.tdb`; its earlier versions are in the version history under the name `RHEA10-SGTE_trial.tdb`. The databases and data are under CC BY 4.0, the scripts under the MIT licence. Version 1.0.1, used in this work, is archived at Zenodo (doi:10.5281/zenodo.25631712).
+Both databases (TDB), the source and provenance of every parameter, the build scripts, the test sets with labels and references, and all results are in the public repository RHEAs_CALPHAD (https://github.com/kAbdleghafar/RHEAs_CALPHAD). The database of the extension is the file `RHEA10-SGTE.tdb`; its earlier versions are in the version history under the name `RHEA10-SGTE_trial.tdb`. The databases and data are under CC BY 4.0, the scripts under the MIT licence. Version 1.0.2, used in this work, is archived at Zenodo **[check: DOI after the release]**.
 
 # Declarations
 

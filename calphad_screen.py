@@ -476,7 +476,7 @@ def screen_alloy(args):
 
 def false_al_phases(phs):
     """Al compounds of an equilibrium that hold almost no Al. Some of their endmembers without Al lie only 0 to 300 J/mol
-    of atoms above the pure elements in RHEA10, so such a phase is an error of the database (build/al/README.md)."""
+    of atoms above the pure elements, so such a phase would be an error of the database, as Al2Ti up to release 1.0.1 (build/al/README.md)."""
     if not _W["al"]:
         return []
     k = _W["els"].index("Al")
@@ -600,8 +600,7 @@ def main():
     if a.limit:
         jobs = jobs[: a.limit]
     if "Al" in elements and any("Al" not in j[1] or not j[1]["Al"] for j in jobs):
-        print("note: some alloys have no Al. Use RHEA9-SGTE.tdb for them: below about 880 K, RHEA10-SGTE.tdb gives a "
-              "false Al2Ti-type compound in alloys rich in Nb and Ti")
+        print("note: some alloys have no Al. RHEA9-SGTE.tdb is the tested database for them, and faster")
     if "Al" in elements:
         print("note: the column false_al_phase names Al compounds that were calculated with almost no Al. They are errors of the database")
     print(f"{len(jobs)} alloys to run, {a.workers} workers, database {a.tdb}", flush=True)

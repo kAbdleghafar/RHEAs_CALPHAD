@@ -14,7 +14,7 @@
 
 The rest of this file is the record of the work in the order in which it was done.
 
-**Goal.** An extension of RHEA9 for alloys with up to about 25 at.% Al. The result is a separate file. RHEA9 stays as it is: without Al both must give the same phases. (They do from 900 to 2700 K; below about 880 K see "Known error" at the end.)
+**Goal.** An extension of RHEA9 for alloys with up to about 25 at.% Al. The result is a separate file. RHEA9 stays as it is: without Al both must give the same phases. (Since the repair of 2026-12-28 they do from 500 to 2700 K.)
 
 **Why Al matters most.** Refractory superalloys (for example AlMo0.5NbTa0.5TiZr) take their strength from a fine mixture of bcc and B2, and Al is the element that forms B2. The database is only useful for
 them if it predicts B2 and the bcc + B2 field, not just the number of phases. This is a main criterion of the extension, not a side check.
@@ -172,9 +172,9 @@ Added before any calculation with version 5: with a Ta cell in the list, the mea
 ternaries, an assessment fitted to the measured phase diagram has precedence over DFT: C14 and the other phases of Al–Cr–Ta come from 24Xia by the rules of `almoti_altati/make_rows.py`; C15 and C36, for which
 24Xia has no Al, keep the DFT value. The C14 cells are now only a comparison. Details: `alcrta/README.md`.
 
-## Known error of version 11: false Al compounds without Al (found 2026-12-25, extended 2026-12-28, not repaired)
+## Error of version 11 up to release 1.0.1: false Al2Ti without Al (found 2026-12-25, extended and repaired 2026-12-28)
 
-**What happens.** RHEA10 forms a compound of the Al2Ti type that contains no Al, only Nb and Ti. In binary Nb–Ti it appears below about 880 K and is up to 252 J/mol of atoms more stable than bcc + hcp.
+**What happened.** RHEA10 formed a compound of the Al2Ti type that contained no Al, only Nb and Ti. In binary Nb–Ti it appeared below about 880 K and was up to 252 J/mol of atoms more stable than bcc + hcp.
 The reason is the published endmember G(AL2TI,TI:NB) = +300 J/mol of the Al–Nb–Ti assessment, which was meant for alloys with much Al.
 
 **With a little Al it stays** (an earlier version of this note said that it is gone at 2 % Al; that was wrong). Equilibria at 700, 750, 800 and 850 K of alloys with 25, 40 and 50 % of the metal as Nb, the rest Ti:
@@ -196,9 +196,8 @@ This is a sample; it does not rule out other cases.
 
 **Not affected:** the test results. In the stored equilibria of version 11 no compound holds less than 7 % Al (AlMo4Zr9, which always has 1/14).
 
-**What to do.** The database is frozen and stays as it is. Use RHEA9 for alloys without Al. The app and `calphad_screen.py` test every equilibrium and report a compound with less than 5 % Al as a false phase
-(`false_al_phases` in `calphad_screen.py`). In your own calculations, check the Al content of every Al compound, above all below 900 K.
-A later version should place these endmembers clearly above the pure elements, as was done for the Laves phases, and then repeat all tests.
+**In release 1.0.1 and before:** use RHEA9 for alloys without Al, and check the Al content of every Al compound in alloys rich in Nb and Ti with up to 3 % Al. The repair is below. The app and `calphad_screen.py`
+test every equilibrium and report a compound with less than 5 % Al as a false phase (`false_al_phases`), in case another one exists.
 
 ## Repair of the false Al compounds (rules written on 2026-12-28, before the tests)
 
@@ -210,6 +209,24 @@ false Al2Ti in 16 Nb–Ti states, and three test states keep their phases.
 3. In `check_low_al.py` (Nb–Ti, all pairs, 175 random alloys) no compound may hold less than 5 % Al. If one does, its endmember is raised by 10 kJ/mol, the value of the other estimated compounds.
 4. Without Al the phases must be those of RHEA9 from 600 to 2700 K.
 5. All tests with Al are repeated once, and the scores are reported as they come out. If a score falls, the repair is not adopted without asking the author again.
+
+**Result of rule 2:** raising Ti:Ti of Ti3Al changes Al–Ti (9 of 216 points), so it keeps its value. Raising Zr:Zr changes nothing in Al–Zr.
+
+**Result of rule 5 for the 14 others: rejected.** The false Al2Ti is gone and all 118 states of alloys with four or more elements are unchanged, but the ternary systems fall from 151 to 147 of 248:
+Al–Nb–Ti 30 → 28 (TiAl loses stability through its two Nb–Ti endmembers), Al–Cr–Nb 24 → 22 (A15 through its Cr–Nb endmember). These endmembers are part of the published descriptions of real phases and never caused a false one.
+
+**Adopted: only G(AL2TI,TI:NB), +100 → +5100 J/mol of atoms.** It is the only endmember that caused the error. This choice was made after the result above, so it departs from rule 1; it was then tested with the full set:
+
+| test | result |
+|---|---|
+| nine Al binaries (`check_binaries10.py`) | as before |
+| `check_low_al.py`: 116 Nb–Ti states, 216 states of all pairs, 180 random alloys | no compound with less than 5 % Al (before: 38 of the 116) |
+| without Al: 180 random alloys at 500–900 K, 180 at 900–2700 K, all 36 pairs at 500–900 K | exactly RHEA9 |
+| heat-treated alloys with four or more elements (118 states), 63 cast states, 16 alloys of Kozlík without Al | all phases and amounts (0.5 %) as before: 79 of 108, B2 3 of 22 |
+| nine ternary systems | every state as before: 151 of 248 |
+| ordering temperatures (two sets) | as before |
+
+The stored result files of version 11 are therefore also those of the repaired database and were not replaced.
 
 ## Better search for the equilibrium (2026-12-25)
 

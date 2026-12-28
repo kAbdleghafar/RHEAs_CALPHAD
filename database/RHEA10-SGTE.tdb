@@ -1,6 +1,6 @@
 $ ======================================================================
 $  RHEA10-SGTE: RHEA9-SGTE extended with aluminium (Al-Cr-Hf-Mo-Nb-Ta-Ti-V-W-Zr)
-$  Built 2026-12-25 by build/al/build_rhea10.py from RHEA9-SGTE.tdb and
+$  Built 2026-12-28 by build/al/build_rhea10.py from RHEA9-SGTE.tdb and
 $    B. Hallstedt, The SGTE collection of binary datasets,
 $    Calphad 89 (2025) 102833, doi:10.1016/j.calphad.2025.102833
 $  Licence: CC BY 4.0 (as the source). Cite Hallstedt (2025) and every binary
@@ -38,6 +38,8 @@ $    AL4M = AL4MO, AL4W
 $    C14_LAVES = AL2HF_C14, AL2ZR_C14
 $  Estimated endmembers: SIGMA_D8B from Al-Nb, Al-Ta, Al-Nb-Ti 32, Laves with Al from DFT 24, C14_LAVES 21, C15_LAVES 10, C36_LAVES 8, ALTI3_D019 20, AL3M_D022 14, AL3M_D023 3, ALM3_A15 18, ALM_B33 2, AL3M2 1, AL2M3 2, SIGMA_D8B 192, AL2TI 10, AL3TI_LT 9, AL5TI2 16, ALTI_L10 20, TAU1 2
 $    Laves: 3*GHSER_i+15000 and 2*GHSER_i+GHSER_j+60000; others: +10000 J per mole of atoms
+$  Raised by 5000 J per mole of atoms (100 above the pure elements in the source; Al2Ti without Al became stable in Nb-Ti):
+$    G(AL2TI,TI:NB)
 $  AL3M5_D88 (Al3Zr5 with Hf, Nb, Ta, Ti): 27 endmembers from DFT (build/al/dft/al3m5.csv, this work)
 $  Pure-Al endmember of ALM3_A15 from AlNb-09Wit; difference moved into L0(AL:AL,M) for AlMo-10Cup: 20000.0; AlV-18Ber: 10000.0 + 8.0*T
 $  B2 ordering parameters: 62 (build/al/b2_parameters.csv)
@@ -55,7 +57,7 @@ $    Al-Ta-Zr: no data, estimated from Al-Nb-Zr (build/al/alnbzr_altizr);
 $    build/al/al_ternary_parameters.csv). All other ternaries with Al: Muggianu extrapolation only
 $ ======================================================================
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
-$ Date: 2026-12-25 05:57
+$ Date: 2026-12-28 11:50
 $ Components: AL, CR, HF, MO, NB, TA, TI, V, VA, W, ZR
 $ Phases: A2_BCC, AL11CR4, AL12M, AL17MO4, AL21V2, AL22MO5, AL23V4, AL2M3,
 $  AL2TI, AL2W_C40, AL38TA48, AL3M2, AL3M4, AL3M5_D88, AL3MO, AL3M_D022,
@@ -2000,7 +2002,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 PARAMETER L(A2_BCC,NB,TI:VA;0) 0.01 13045.3; , N !
 PARAMETER G(AL2TI,NB:TI;0) 298.15 26000+2*GHSERNB+GHSERTI; 6000 N !
-PARAMETER G(AL2TI,TI:NB;0) 298.15 300+GHSERNB+2*GHSERTI; 6000 N !
+PARAMETER G(AL2TI,TI:NB;0) 298.15 15300+2*GHSERTI+GHSERNB; 6000 N !
 PARAMETER G(AL3M_D022,NB:TI;0) 298.15 40000.0+GHSERTI+3*GHSERNB; 6000 N !
 PARAMETER G(AL3M_D022,TI:NB;0) 298.15 40000.0+GHSERNB+3*GHSERTI; 6000 N !
 PARAMETER G(AL3TI_LT,NB:TI;0) 298.15 20000+3*GHSERNB+GHSERTI; 6000 N !

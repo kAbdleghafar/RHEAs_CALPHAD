@@ -136,6 +136,6 @@ compensate for binary errors.
     - Al part of the paper reviewed and open databases searched again on 25 December 2026 (`paper/README.md`): 79 of 108 is not significantly better than a fixed answer (69); without the ternary terms it is 64; whole phase sets 42 of 93, fixed answer 36. No other open database describes Al with all nine metals.
     - Version 11 and the paper text are in `main` since 25 December 2026. Released file: `database/RHEA10-SGTE.tdb`. Al is in the app since 25 December 2026.
     - The search for the equilibrium was improved for the app and all results of version 11 were calculated again: alloys with four or more elements unchanged, ternary phase sets 151 instead of 153 of 248
-      (`build/al/README.md`, "Better search"). Known error: RHEA10 without Al is wrong in Nb–Ti below 880 K; use RHEA9 there.
-    - The same error appears with up to 3 at.% Al (found by an audit on 28 December 2026). The app and `calphad_screen.py` now report it. Only for a later version: place the 15 endmembers without Al
-      clearly above the pure elements and repeat all tests with Al (`build/al/README.md`, "Known error").
+      (`build/al/README.md`, "Better search"). Error up to release 1.0.1: RHEA10 without Al is wrong in Nb–Ti below 880 K.
+    - **Repaired on 28 December 2026** after an audit found the same error with up to 3 at.% Al: one endmember of Al2Ti raised by 5 kJ/mol of atoms; every test with Al repeated, no result changed.
+      Raising 14 such endmembers was tried and rejected (ternary systems 151 -> 147 of 248) (`build/al/README.md`, "Repair"). To do: publish release 1.0.2, then put its DOI into the paper and the cover letter.

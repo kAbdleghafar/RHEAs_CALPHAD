@@ -14,7 +14,7 @@ solvus of alloys that contain the pairs (see
 **With aluminium:** `database/RHEA10-SGTE.tdb` is a first extension. It adds Al and B2 order to RHEA9 as a separate file. It is much less reliable than RHEA9: for alloys with four or more
 elements it says correctly in 79 of 108 heat-treated states whether the alloy is a single bcc phase (66 when they were first calculated; always answering no: 69), and it finds B2 in only 3 of 22 states. Use the phase `B2_BCC` in place of `BCC_A2` for alloys with Al. Details: [`build/al/README.md`](build/al/README.md).
 
-**How to cite.** K. Abdelghafar, *RHEA9-SGTE: an open CALPHAD database for refractory high-entropy alloys, with a first extension to Al (RHEA10-SGTE)*, version 1.0.1, Zenodo, doi:10.5281/zenodo.25627993 (this DOI always leads to the newest version). Please also cite Hallstedt (2025) and the assessments of the systems you use; the header of each database file names them.
+**How to cite.** K. Abdelghafar, *RHEA9-SGTE: an open CALPHAD database for refractory high-entropy alloys, with a first extension to Al (RHEA10-SGTE)*, version 1.0.2, Zenodo, doi:10.5281/zenodo.25627993 (this DOI always leads to the newest version). Please also cite Hallstedt (2025) and the assessments of the systems you use; the header of each database file names them.
 
 **Open work is pinned in [`TASKS.md`](TASKS.md).**
 
@@ -694,7 +694,7 @@ The RHEA6 limitations apply. In addition:
 - **Nb–V–Zr:** NbVZr comes out as 100%
   C14 Laves at 1373 K, where 72% Laves is measured (`build/vzr_ternary/`).
 - **Al is not included in RHEA9.** Alloys with Al need `database/RHEA10-SGTE.tdb`, which is much less reliable
-  (`build/al/`). For alloys without Al use RHEA9, not RHEA10: below about 880 K RHEA10 gives a false compound without Al in Nb–Ti, also in alloys with up to 3 at.% Al. The app and `calphad_screen.py` report it.
+  (`build/al/`). For alloys without Al use RHEA9; since release 1.0.2 both give the same phases there. Up to release 1.0.1 RHEA10 had a false compound in Nb–Ti alloys with 0 to 3 at.% Al below about 880 K.
 
 ## Usage
 

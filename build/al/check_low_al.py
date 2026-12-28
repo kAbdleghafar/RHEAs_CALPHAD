@@ -1,5 +1,5 @@
 """
-Alloys with little Al, calculated with RHEA10: which compounds of Al hold less than 5 % Al ("Known error" in README.md)?
+Alloys with little Al, calculated with RHEA10: which compounds of Al hold less than 5 % Al ("Repair" in README.md)?
 
     python check_low_al.py nbti    PART PARTS     Nb-Ti with 0.5 to 5 % Al, and with a third metal (116 states)
     python check_low_al.py pairs   PART PARTS     every pair of metals with 1 % Al (216 states)

@@ -16,7 +16,7 @@ The work fits *Calphad* in these ways:
 
 A first extension to Al is included as a separate file. It is less reliable (73 % of 108 heat-treated states, and 61 % when they were first calculated), and the manuscript reports both scores.
 
-Details of the parameters, the test data and the individual results are given in a supplementary file. The databases and all results are available at https://github.com/kAbdleghafar/RHEAs_CALPHAD. Version 1.0.1 is archived at Zenodo (https://doi.org/10.5281/zenodo.25631712).
+Details of the parameters, the test data and the individual results are given in a supplementary file. The databases and all results are available at https://github.com/kAbdleghafar/RHEAs_CALPHAD. Version 1.0.2 is archived at Zenodo **[check: DOI after the release]**.
 
 Part of the density functional theory data, 252 bcc cells, comes from our earlier article in *Materialia* (https://doi.org/10.1016/j.mtla.2026.102987), which is cited. That article is about elastic properties and contains no CALPHAD database.
 

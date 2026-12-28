@@ -61,6 +61,9 @@ NEW = {old: new for new, (_, olds) in MERGE.items() for old in olds}
 # error left is D*y'(Al)*y''(Al)^2, small because the second sublattice holds little Al.
 A15_REFERENCE = "AlNb-09Wit"
 EST_IM = 10000.0
+# G(AL2TI,TI:NB) of Al-Nb-Ti is 100 J per mole of atoms above the pure elements in the source: Al2Ti without Al became stable in Nb-Ti (README.md, "Repair")
+EST_RAISED = 5000
+RAISED = [("AL2TI", "TI:NB")]
 EST_D019_ZR = 48000         # J per mole of the other metal
 RNG = symengine.And(v.T >= 298.15, v.T < 6000)
 NONE = Species(None)
@@ -349,6 +352,11 @@ def main(base_path, sgte, out):
             for arr in sorted({(a, b, ("VA",)), (b, a, ("VA",))}):
                 n_b2 += add("B2_BCC", arr, e, row["source"], row["type"], int(row["order"]))
 
+    for p, c in RAISED:
+        k = (p, tuple((sp[e],) for e in c.split(":")), "G", 0, NONE)
+        e = params[k]["parameter"]
+        params[k] = {**params[k], "parameter": symengine.Piecewise((symengine.expand(simple(e) + EST_RAISED * round(sum(db.phases[p].sublattices))), RNG), (0, True))}
+        source[k] += " + 5 kJ/mol of atoms"
     assert all(k in params for k in base_keys)
     from tinydb import TinyDB
     from tinydb.storages import MemoryStorage
@@ -377,6 +385,8 @@ def main(base_path, sgte, out):
     hdr += ["$  Merged compounds (new name = source phases):"] + [f"$    {n} = {', '.join(o)}" for n, (_, o) in MERGE.items()]
     hdr += [f"$  Estimated endmembers: {', '.join(f'{p} {n}' for p, n in n_est.items() if n)}",
             f"$    Laves: 3*GHSER_i+15000 and 2*GHSER_i+GHSER_j+{EST_CROSS}; others: +{EST_IM:.0f} J per mole of atoms",
+            f"$  Raised by {EST_RAISED} J per mole of atoms (100 above the pure elements in the source; Al2Ti without Al became stable in Nb-Ti):",
+            *(f"$    G({p},{c})" for p, c in RAISED),
             f"$  AL3M5_D88 (Al3Zr5 with Hf, Nb, Ta, Ti): {n_m5} endmembers from DFT (build/al/dft/al3m5.csv, this work)",
             f"$  Pure-Al endmember of ALM3_A15 from {A15_REFERENCE}; difference moved into L0(AL:AL,M) for {'; '.join(a15)}",
             f"$  B2 ordering parameters: {n_b2} (build/al/b2_parameters.csv)", f"$  Parameters of Al-Nb-Ti, Al-Cr-Nb, Al-Cr-Ti, Al-Cr-Ta, Al-Mo-Ti, Al-Ta-Ti, Al-Nb-Zr, Al-Ti-Zr, Al-Mo-Zr and Al-V-Zr: {n_tern} (V.T. Witusiewicz et al., J. Alloys Compd. 472 (2009) 133-161;",
