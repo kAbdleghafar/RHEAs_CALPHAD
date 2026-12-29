@@ -85,3 +85,22 @@ DFT rule (written while the calculation was running): two sigma cells, AL:NB:TA 
 If DFT puts D near 0 or below, s = 0.75 is the end of the range that the alloys allow.
 
 DFT result (`../dft/outputs/Al10*_sigma.out.xz`): D = **+0.10** (AL:NB:TA) and **+0.08** (AL:TA:NB) kJ/mol of atoms, against +5.3 and +6.8 in Wu 2026. s = 0.98, above the range, so **s = 0.75** by the rule. Chosen before any alloy with four or more elements was calculated with it.
+
+## Result with the sigma of rule 2 (`trial/`; the first trial is in `trial1/`)
+
+| measured states right | 1.0.2 | first trial | trial, s = 0.75 |
+|---|---|---|---|
+| Al-Nb-Ta | 31 of 42 | 40 | **41** |
+| Al-Nb-V | 22 of 42 | 35 | 35 |
+| Al-Ti-V | 93 of 194 | 157 | 157 |
+| the other ternaries with Al | 151 of 248 | 151 | 151 |
+| four or more elements, single-phase bcc or not | 79 of 108 | 79 | **80** (S1_C04 gained, none lost) |
+| Kozlik S1: single bcc, sigma, whole phase set (of 19) | 10, 17, 10 | 10, 16, 9 | 11, 17, 10 |
+| superalloys, whole phase set | 3 of 7 | 2 | 3 |
+| test3, sigma | 8 of 9 | 7 | 7 |
+
+- S1_C03: sigma 26 % (measured 52 %, 1.0.2 35 %, first trial 0.3 %). It raised the question, so this is no independent evidence.
+- AlMo0.5NbTa0.5TiZr0.5 at 1073 K: the false sigma of the first trial is gone.
+- One state is worse: AlNbTa0.5TiZr0.5 at 1073 K has 20 % A15 where sigma was measured (1.0.2: 7 % sigma). The first trial has the same.
+- One more state of 108 is within the scatter. The gain is in the ternaries.
+- Binaries, alloys without Al (360) and states with little Al (512): unchanged, no false phase.

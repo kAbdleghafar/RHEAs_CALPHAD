@@ -1,5 +1,5 @@
 set,alloy,T_K,Al,Cr,Hf,Mo,Nb,Ta,Ti,V,W,Zr,obs_single,calc_single,calc_single_01,calculated,use
-A,S1_C03,1673.0,27.7,0.0,0.0,0.0,26.5,21.8,23.3,0.0,0.0,0.7,False,True,False,100 B2_BCC + 0 SIGMA_D8B,True
+A,S1_C03,1673.0,27.7,0.0,0.0,0.0,26.5,21.8,23.3,0.0,0.0,0.7,False,False,False,74 B2_BCC + 26 SIGMA_D8B,True
 A,S1_C02,1673.0,14.9,0.0,0.0,0.0,19.9,49.9,14.6,0.0,0.0,0.6,False,True,True,100 B2_BCC,True
 A,S1_C04,1673.0,13.2,0.0,0.0,0.0,45.5,28.8,11.5,0.0,0.0,1.0,False,False,False,97 B2_BCC + 3 ALM3_A15,True
 A,S1_C11,1673.0,20.2,0.0,0.0,0.0,9.7,36.6,17.6,0.0,0.0,16.0,False,False,False,83 B2_BCC + 17 AL3M5_D88,True
@@ -43,7 +43,7 @@ D,AlMo0.5NbTa0.5TiZr,1473.0,18.4,0.0,0.0,8.8,19.3,10.5,21.0,0.0,0.0,21.9,False,F
 D,AlMo0.5NbTa0.5TiZr,1273.0,18.4,0.0,0.0,8.8,19.3,10.5,21.0,0.0,0.0,21.9,False,False,False,67 B2_BCC + 33 AL3M5_D88,True
 D,AlMo0.5NbTa0.5TiZr,1073.0,18.4,0.0,0.0,8.8,19.3,10.5,21.0,0.0,0.0,21.9,False,False,False,40 AL3M5_D88 + 30 B2_BCC + 28 B2_BCC + 2 ALMO4ZR9,True
 D,AlMo0.5NbTa0.5TiZr0.5,1473.0,22.2,0.0,0.0,11.1,22.2,11.1,22.2,0.0,0.0,11.1,False,False,False,89 B2_BCC + 11 AL3M5_D88,True
-D,AlMo0.5NbTa0.5TiZr0.5,1073.0,22.2,0.0,0.0,11.1,22.2,11.1,22.2,0.0,0.0,11.1,False,False,False,37 B2_BCC + 34 B2_BCC + 26 AL3M5_D88 + 3 SIGMA_D8B,True
+D,AlMo0.5NbTa0.5TiZr0.5,1073.0,22.2,0.0,0.0,11.1,22.2,11.1,22.2,0.0,0.0,11.1,False,False,False,42 B2_BCC + 32 B2_BCC + 27 AL3M5_D88,True
 D,Al0.5NbTa0.8Ti1.5V0.2Zr,1673.0,11.3,0.0,0.0,0.0,22.3,13.1,27.9,4.5,0.0,20.9,True,True,True,100 B2_BCC,True
 D,Al0.5NbTa0.8Ti1.5V0.2Zr,873.0,11.3,0.0,0.0,0.0,22.3,13.1,27.9,4.5,0.0,20.9,False,False,False,43 B2_BCC + 34 B2_BCC + 23 AL3M5_D88,True
 test2,82TMT-8Cr-10Al,1073.0,8.7,7.2,0.0,28.3,0.0,28.1,27.7,0.0,0.0,0.0,False,False,False,87 B2_BCC + 13 C14_LAVES,True
@@ -77,7 +77,7 @@ test2,20Ta-33Mo-29Ti-5Cr-13Al,1773.0,12.5,6.3,0.0,32.9,0.0,18.8,29.4,0.0,0.0,0.0
 test2,16Ta-33Mo-33Ti-5Cr-13Al,1773.0,12.4,6.2,0.0,32.1,0.0,15.2,34.0,0.0,0.0,0.0,True,True,True,100 B2_BCC,True
 test2,25Ta-17Mo-42Ti-5Cr-11Al,1773.0,10.6,6.2,0.0,16.8,0.0,24.3,42.0,0.0,0.0,0.0,True,True,True,100 B2_BCC,True
 test3,AlNbTa0.5TiZr0.5,1473.0,23.4,0.0,0.0,0.0,24.5,12.5,26.8,0.0,0.0,12.8,False,False,False,91 B2_BCC + 9 AL3M5_D88,True
-test3,AlNbTa0.5TiZr0.5,1273.0,23.4,0.0,0.0,0.0,24.5,12.5,26.8,0.0,0.0,12.8,False,False,False,68 B2_BCC + 20 AL3M5_D88 + 11 SIGMA_D8B,True
+test3,AlNbTa0.5TiZr0.5,1273.0,23.4,0.0,0.0,0.0,24.5,12.5,26.8,0.0,0.0,12.8,False,False,False,70 B2_BCC + 21 AL3M5_D88 + 9 SIGMA_D8B,True
 test3,AlNbTa0.5TiZr0.5,1073.0,23.4,0.0,0.0,0.0,24.5,12.5,26.8,0.0,0.0,12.8,False,False,False,52 B2_BCC + 28 AL3M5_D88 + 20 ALM3_A15,True
 test3,AlMo0.5NbTa0.5TiZr0.5,1473.0,20.8,0.0,0.0,10.8,21.9,11.4,22.8,0.0,0.0,12.3,False,False,False,88 B2_BCC + 12 AL3M5_D88,False
 test3,AlMo0.5NbTa0.5TiZr0.5,1273.0,20.8,0.0,0.0,10.8,21.9,11.4,22.8,0.0,0.0,12.3,False,False,False,76 B2_BCC + 24 AL3M5_D88,True

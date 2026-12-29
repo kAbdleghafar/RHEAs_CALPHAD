@@ -1,0 +1,39 @@
+######## t12
+database             group  n  single bcc right  sigma right  Al-Zr right  whole phase set right  liquid predicted
+     t12 S1 Al-Ti-Nb-Zr-Ta 19                10           16           15                      9                 3
+     t12    S2 Al-Nb-Zr-Ta  7                 7            3            6                      2                 0
+     t12          S3 no Al 16                16           16           16                     16                 0
+
+measured: S1: single bcc 10, sigma 3, Al-Zr 6; S2: single bcc 0, sigma 5, Al-Zr 7; S3: single bcc 16, sigma 0, Al-Zr 0
+AlMo0.5NbTa0.5TiZr0.5 1473 K: measured ['AlZr'] (order not known), calculated [('bcc', 88.56), ('AlZr', 11.44)]
+AlMo0.5NbTa0.5TiZr0.5 1073 K: measured ['AlZr', 'B2', 'bcc'], calculated [('bcc', 34.49), ('B2', 36.85), ('SIGMA_D8B', 2.74), ('AlZr', 25.92)]
+Al0.5NbTa0.8Ti1.5V0.2Zr 1673 K: measured ['bcc'], calculated [('bcc', 100.0)]
+Al0.5NbTa0.8Ti1.5V0.2Zr 873 K: measured ['B2', 'bcc'], calculated [('AlZr', 23.21), ('bcc', 33.52), ('bcc', 43.27)]
+correct: {'AlZr': '6 of 8', 'B2': '4 of 7', 'bcc': '7 of 7', 'whole': '2 of 7'}
+measured_single                
+False                  1      8
+True                   0      9 
+correct: 10 of 18
+measured_single        
+False                 1
+True                 21 
+correct: 21 of 22
+40Ti-20Mo-15Ta-15Cr-10Al 1073 A2 measured {'Ta': 19.2, 'Mo': 23.3, 'Cr': 15.1, 'Ti': 36.9, 'Al': 5.3} calculated None 
+40Ti-20Mo-15Ta-15Cr-10Al 1073 B2 measured {'Ta': 9.6, 'Mo': 16.5, 'Cr': 14.4, 'Ti': 44.9, 'Al': 14.2} calculated None 
+42Ti-20Mo-15Ta-15Cr-8Al 1073 A2 measured {'Ta': 15.2, 'Mo': 20.2, 'Cr': 14.2, 'Ti': 43.4, 'Al': 6.9} calculated None 
+42Ti-20Mo-15Ta-15Cr-8Al 1073 B2 measured {'Ta': 10.8, 'Mo': 17.3, 'Cr': 13.3, 'Ti': 46.4, 'Al': 12.0} calculated None 
+Al10Nb15Ta5Ti30Zr40 1023 K matrix: measured {'Al': 8.4, 'Nb': 15.6, 'Ta': 4.9, 'Ti': 30.9, 'Zr': 40.2} calculated B2_BCC {'Al': 6.6, 'Nb': 15.2, 'Ta': 5.1, 'Ti': 34.1, 'Zr': 39.1}, mean abs. difference 1.4
+Al10Nb15Ta5Ti30Zr40 1023 K AlZr: measured {'Al': 27.9, 'Nb': 3.2, 'Ta': 0.4, 'Ti': 8.0, 'Zr': 60.5} calculated AL3M5_D88 {'Al': 37.5, 'Nb': 12.1, 'Ta': 4.3, 'Ti': 0.3, 'Zr': 45.8}, mean abs. difference 9.0
+Al10Nb15Ta5Ti30Zr40 873 K matrix: measured {'Al': 5.8, 'Nb': 15.1, 'Ta': 3.6, 'Ti': 38.0, 'Zr': 37.5} calculated B2_BCC {'Al': 4.4, 'Nb': 12.4, 'Ta': 3.2, 'Ti': 38.8, 'Zr': 41.2}, mean abs. difference 1.8
+Al10Nb15Ta5Ti30Zr40 873 K NbTa_bcc: measured {'Al': 4.4, 'Nb': 30.4, 'Ta': 13.2, 'Ti': 34.1, 'Zr': 17.9} calculated B2_BCC {'Al': 4.4, 'Nb': 12.4, 'Ta': 3.2, 'Ti': 38.8, 'Zr': 41.2}, mean abs. difference 11.2
+Al10Nb15Ta5Ti30Zr40 873 K AlZr: measured {'Al': 21.8, 'Nb': 7.8, 'Ta': 2.4, 'Ti': 12.4, 'Zr': 55.6} calculated AL3M5_D88 {'Al': 37.5, 'Nb': 13.2, 'Ta': 3.7, 'Ti': 0.1, 'Zr': 45.4}, mean abs. difference 9.0
+20Al15Mo15Nb25Ti25Zr 1473 Laves   NaN               NaN                 NaN
+20Al10Mo20Nb30Ti20Zr 1473   bcc   1.2               NaN               100.0
+20Al10Mo20Nb30Ti20Zr 1473  AlZr   NaN               NaN                 NaN
+          AlNbTaTiZr 1673   bcc   3.0               NaN               100.0
+          AlNbTaTiZr 1673  AlZr   NaN               NaN                 NaN
+15Al-38Ti-23Ta-23Zr 1173  AlZr   9.1               NaN                27.8
+           AlNbZrTi 1473   bcc   3.0               NaN                80.0
+           AlNbZrTi 1473  AlZr   4.4               NaN                20.0
+        AlNbZrTi1.5 1473   bcc   0.4               NaN                98.7
+        AlNbZrTi1.5 1473  AlZr   5.8               NaN                 1.3
