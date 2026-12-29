@@ -47,3 +47,26 @@ Lindahl 2015 has no fitted ternary term, only DFT endmembers. They are taken fir
 Result: 125 of 194; bcc is still too stable at all temperatures. Fit (written before the scan): b = one value on the three orders of L(bcc; Al,Ti,V), g = shift of G(TiAl; AlV) and G(TiAl; VAl). Chosen on 1173 and 1473 K, 1073 K stays out as a check.
 
 **Choice, written on 2026-12-29 before any alloy with four or more elements was calculated:** Al-Nb-Ta `all`, Al-Nb-V `shift`, Al-Ti-V b = 30, g = -4 kJ/mol. First check: rule 3 (every ternary, the binaries, alloys without Al). After that all the old tests.
+
+## Result (2026-12-29): the ternaries improve, alloys with four or more elements do not
+
+`trial/`: RHEA10 1.0.2 with the rows of `trial/rows.csv` added to `../al_ternary_parameters.csv` and built with `../build_rhea10.py`. The released database is unchanged.
+
+| measured states right | 1.0.2 | trial |
+|---|---|---|
+| Al-Nb-Ta | 31 of 42 | **40** |
+| Al-Nb-V | 22 of 42 | **35** |
+| Al-Ti-V (the 116 states at 1173 and 1473 K were used for two constants) | 93 of 194 | **157** |
+| the other ternaries with Al | 151 of 248 | 151 |
+| four or more elements, single-phase bcc or not | 79 of 108 | 79 (one gained, one lost) |
+| Kozlik S1, whole phase set | 10 of 19 | 9 |
+| Kozlik S1, sigma right | 17 of 19 | 16 |
+| superalloys, whole phase set | 3 of 7 | 2 |
+| annealed; as cast; test2; B2 | | unchanged |
+
+Rule 3 holds: nine binaries, 360 alloys without Al (difference 0) and 512 states with little Al (no false phase) are as before.
+
+- S1_C04: the measured second phase (2.6 %, 20Al-58Nb-11Ta) now appears, as A15, 2.6 %.
+- S1_C03: 52 % sigma measured, 35 % in 1.0.2, 0.3 % in the trial. Sigma of Al-Nb-Ta loses stability when Ti is added; its endmembers with Ti are estimates.
+- AlMo0.5NbTa0.5TiZr0.5 at 1073 K: 3 % sigma that was not measured.
+- The seven wrong Al-Nb-Ti-V-Zr states stay wrong. All of them have Zr, so the missing part is probably Al-V-Zr, Al-Ti-Zr or the Laves phase, not the three systems added here.
