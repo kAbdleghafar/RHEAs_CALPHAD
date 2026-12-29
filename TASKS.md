@@ -141,3 +141,4 @@ compensate for binary errors.
       (`build/al/README.md`, "Better search"). Error up to release 1.0.1: RHEA10 without Al is wrong in Nb–Ti below 880 K.
     - **Repaired on 28 December 2026** after an audit found the same error with up to 3 at.% Al: one endmember of Al2Ti raised by 5 kJ/mol of atoms; every test with Al repeated, no result changed.
       Raising 14 such endmembers was tried and rejected (ternary systems 151 -> 147 of 248) (`build/al/README.md`, "Repair").
+    - **Next version of the Al part (1.1), step 1 done on 29 December 2026:** sources for the missing Al ternaries searched (`build/al/next_ternaries/README.md`). Assessments exist for Al-Nb-V, Al-Ti-V, Al-Cr-Mo and others; nothing for Al-Ta-Zr and Al-Mo-Ta.
