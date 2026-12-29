@@ -115,3 +115,23 @@ Source: Oh & Lee 2026, supplied by the author. It has no ordering (B2) parameter
 - Everything here is for a later version. The paper stays with 1.0.2.
 
 **Choice, written before any alloy with four or more elements was calculated.** Right states of 58: 1.0.2 and the trial above 11, `published` 25, `compounds` 31, **`shift` 45**. `shift` is taken.
+
+## Result (`../almonb/trial/`): Al-Mo-Nb much better, alloys with more elements mixed
+
+Rows: `trial/rows.csv` plus `../almonb/trial/rows.csv`. Compared with the trial without Al-Mo-Nb:
+
+| | 1.0.2 | trial | trial + Al-Mo-Nb |
+|---|---|---|---|
+| Al-Mo-Nb | 11 of 58 | 11 | **45** |
+| four or more elements, single-phase bcc or not | 79 of 108 | 80 | 80 (the same states) |
+| B2 found (no false B2 in 10 of 10) | 3 of 22 | 3 | 4 |
+| B2 ordering temperature at given composition | | | unchanged, as expected: no B2 term was changed |
+| superalloys, whole phase set | 3 of 7 | 3 | 2 |
+| Kozlik, test3, test4, test5, as cast, annealed | | | same scores |
+
+- NbMoCrTiAl, better: measured B2 + A15 + Laves at 1073 and 1273 K. 1.0.2 has no A15. Now 55 % A15 and 11 % B2 at 1073 K (the one new B2 state), and 20 % A15 and 31 % Laves at 1273 K, where 27 and 22 % (area) were measured; at 1273 K bcc is still not ordered.
+- AlMo0.5NbTa0.5TiZr0.5 at 1073 K, worse: 7 % A15 that was not measured, and one ordered bcc phase in place of the measured B2 + bcc.
+- AlMo0.5NbTa0.5TiZr: bcc has 1 at.% more Al at 1273 K (10; the measured B2 has 21). At 1073 K the split into two bcc phases is lost.
+- Other ternaries, nine binaries, 360 alloys without Al (difference 0) and the low-Al states are as before. All changed parameters need Mo and Nb together, except Al3Nb, Al4Nb and Al8Nb3 in the Al-Mo compounds, which are not stable.
+
+The ordering temperatures of alloys with Mo and Nb or Ta (up to 340 K too low, `../test2/v11_ordering_result.txt`) are a matter of B2 parameters that no published source has.
