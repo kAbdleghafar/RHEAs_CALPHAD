@@ -110,7 +110,9 @@ compensate for binary errors.
     - First phase to solidify in Cr–Nb–Ta and Cr–Nb–V: tested in `validation/primary_phase/`, Sections 3.5 and S8. A ternary Laves parameter for Cr–Nb–V, fitted to the 1623 K tie-lines only, was adopted on 23 December 2026 (`build/crnbv_ternary/`).
       Open: Fedotov's 1173 K section conflicts with it and with other data; the original paper (1974) was not seen.
     - Figures exist in each `build/*/` folder.
-13. **Release 1.0.1** (tag `v1.0.1`; doi:10.5281/zenodo.25627993 always leads to the newest version): **published on 25 December 2026**, doi:10.5281/zenodo.25631712, through the GitHub–Zenodo link.
+13. **Release 1.0.2** (tag `v1.0.2`; doi:10.5281/zenodo.25627993 always leads to the newest version): **published on 28 December 2026**, doi:10.5281/zenodo.25721687, through the GitHub–Zenodo link. The archive was compared with the tag: all files are the same.
+    - New in 1.0.2: the false Al2Ti phase of RHEA10 is repaired, the app and the screening script report Al compounds without Al, automatic tests.
+    - Version 1.0.1: 25 December 2026, doi:10.5281/zenodo.25631712.
     - RHEA10 has its final name and the two lost magnetic terms (all tests repeated, results unchanged); all databases can be rebuilt from the repository; `make_release.py` makes the archive from the tagged state.
     - Version 1.0.0 (doi:10.5281/zenodo.25627994) was archived before Al was in the app and before the ternary scores were corrected; the databases are the same. The private draft 25565130 is not used any more.
     - `.gitattributes` keeps `paper/` out of the archive that GitHub gives to Zenodo.
@@ -138,4 +140,4 @@ compensate for binary errors.
     - The search for the equilibrium was improved for the app and all results of version 11 were calculated again: alloys with four or more elements unchanged, ternary phase sets 151 instead of 153 of 248
       (`build/al/README.md`, "Better search"). Error up to release 1.0.1: RHEA10 without Al is wrong in Nb–Ti below 880 K.
     - **Repaired on 28 December 2026** after an audit found the same error with up to 3 at.% Al: one endmember of Al2Ti raised by 5 kJ/mol of atoms; every test with Al repeated, no result changed.
-      Raising 14 such endmembers was tried and rejected (ternary systems 151 -> 147 of 248) (`build/al/README.md`, "Repair"). To do: publish release 1.0.2, then put its DOI into the paper and the cover letter.
+      Raising 14 such endmembers was tried and rejected (ternary systems 151 -> 147 of 248) (`build/al/README.md`, "Repair").
