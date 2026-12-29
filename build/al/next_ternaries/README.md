@@ -41,3 +41,9 @@ The author supplied dos Santos 2021 (Al-Nb-V), Wu 2026 (Al-Nb-Ta) and Lindahl 20
    false Al2Ti. They get +5 kJ/mol of atoms (A15, sigma), other compounds the usual +10.
 
 **Rule 1, result.** RHEA10 1.0.2: Al-Nb-Ta **31 of 42** (all misses: no Ta in A15, no Nb in AL38TA48), Al-Nb-V **22 of 42** (nearly all misses: no V in sigma, bcc in its place). Both need the new data.
+
+**Al-Ti-V, rule 1, result** (`../altiv/`, written before the first trial). Lindahl 2015 shows the measured boundaries of Ahmed & Flower and Maeda in Fig. 10: 97 points, two states each. RHEA10 1.0.2: **93 of 194**. TiAl and Ti3Al have no V in RHEA10 (measured: up to about 22 and 9 at.%) and bcc fills the gap.
+Lindahl 2015 has no fitted ternary term, only DFT endmembers. They are taken first. Endmembers without Al: the higher of the published value and the usual estimate (rule 6 exists to stop values that are too low). If this is not enough: the smallest number of constants, fitted to these boundaries only.
+Result: 125 of 194; bcc is still too stable at all temperatures. Fit (written before the scan): b = one value on the three orders of L(bcc; Al,Ti,V), g = shift of G(TiAl; AlV) and G(TiAl; VAl). Chosen on 1173 and 1473 K, 1073 K stays out as a check.
+
+**Choice, written on 2026-12-29 before any alloy with four or more elements was calculated:** Al-Nb-Ta `all`, Al-Nb-V `shift`, Al-Ti-V b = 30, g = -4 kJ/mol. First check: rule 3 (every ternary, the binaries, alloys without Al). After that all the old tests.
