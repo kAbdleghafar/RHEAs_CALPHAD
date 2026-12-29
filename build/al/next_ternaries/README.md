@@ -83,3 +83,5 @@ Result of the scan, alloys right of 42 (mean largest error of the sigma composit
 
 DFT rule (written while the calculation was running): two sigma cells, AL:NB:TA and AL:TA:NB (`../dft/make_compounds.py`). D = energy minus the site-weighted mean of Nb2Al and Ta2Al. Wu 2026 has D = +5.3 and +6.8 kJ/mol of atoms, 1.0.2 has 0. s = 1 - mean(D of DFT)/6.1, rounded to the nearest of 0, 0.25, 0.5 and 0.75.
 If DFT puts D near 0 or below, s = 0.75 is the end of the range that the alloys allow.
+
+DFT result (`../dft/outputs/Al10*_sigma.out.xz`): D = **+0.10** (AL:NB:TA) and **+0.08** (AL:TA:NB) kJ/mol of atoms, against +5.3 and +6.8 in Wu 2026. s = 0.98, above the range, so **s = 0.75** by the rule. Chosen before any alloy with four or more elements was calculated with it.

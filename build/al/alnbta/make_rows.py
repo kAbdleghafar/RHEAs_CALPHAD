@@ -18,6 +18,9 @@ P = [("A15", "T:A", 0, -5692.6, 0), ("A15", "A:T", 0, -30875.3, 11.2), ("A15", "
      ("SIG", "A:N:T", 0, -3373.4, 0), ("SIG", "A:T:N", 0, -14981.4, 0), ("SIG", "N:A:T", 0, -19875.9, 3.5), ("SIG", "T:A:N", 0, -17875.9, 7),
      ("SIG", "N:A:NT", 0, -13000, 0), ("SIG", "N:A:NT", 1, -3000, 0), ("SIG", "N:A:NT", 2, -6000, 0), ("SIG", "T:N:AN", 0, -12000, 0), ("SIG", "T:N:AN", 1, -8000, 0), ("SIG", "T:N:AN", 2, -9000, 0),
      ("SIG", "T:AN:T", 0, -8000, 0), ("SIG", "NT:A:T", 0, -9851, 0), ("SIG", "NT:A:T", 1, 752, 0), ("SIG", "NT:A:T", 2, -5000, 0), ("SIG", "T:A:NT", 0, -3800, 0)]
+# sigma: (1 - S_MEAN)*published + S_MEAN*(site-weighted mean of the endmembers with one metal, J per 30 atoms, as in 1.0.2). ../next_ternaries/README.md: the 42 alloys allow 0 to 0.75, DFT gives 0.98
+S_MEAN = 0 if mode == "source" else 0.75
+MEAN = {"AL:TA:NB": (-800388, 82.6866), "AL:NB:TA": (-696177, 89.6364), "NB:TA:AL": (660803.571, -57.40714), "TA:NB:AL": (264321.429, -22.96286)}
 METAL = [("A15", c, 0, 5000, 0) for c in ("N:T", "T:N", "T:T")]
 w = csv.writer(sys.stdout)
 for p, c, o, a, b in P + METAL:
@@ -27,7 +30,11 @@ for p, c, o, a, b in P + METAL:
         continue
     name, sites, perm, f = PH[p]
     q = [c.split(":")[i] for i in perm]
-    ex = f"{f * a:.10g}{f * b:+.10g}*T" if b else f"{f * a:.10g}"
+    a, b = f * a, f * b
+    if p == "SIG":
+        m = MEAN[":".join(EL[e] for e in q)] if all(len(e) == 1 for e in q) else (0, 0)
+        a, b = ((1 - S_MEAN) * u + S_MEAN * w for u, w in zip((a, b), m))
+    ex = f"{a:.10g}{b:+.10g}*T" if b else f"{a:.10g}"
     if all(len(s) == 1 for s in q):
         ex += "".join(f"+{n}*{G[s]}" for n, s in zip(sites, q))
     w.writerow([name, ":".join(",".join(EL[e] for e in sorted(s)) for s in q), "G" if all(len(s) == 1 for s in q) else "L", o, ex, 1, SRC if "A" in c else "estimate (convention)", "adopted", "Al-Nb-Ta (alnbta/README.md)"])
