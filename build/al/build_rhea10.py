@@ -202,7 +202,7 @@ def main(base_path, sgte, out):
         source[k] = src_name
         return 1
 
-    fun = {n: symengine.Symbol(n) for n in ("GHSERAL", "GHSERNB", "GHSERTI", "GBCCTI", "GHCPAL", "GHSERCR", "GHSERTA", "GHSERV", "GFCCTI", "GHSERMO", "GHSERZR")}
+    fun = {n: symengine.Symbol(n) for n in ("GHSERAL", "GHSERNB", "GHSERTI", "GBCCTI", "GHCPAL", "GHSERCR", "GHSERTA", "GHSERVV", "GFCCTI", "GHSERMO", "GHSERZR")}
     fun["GHCPCR"], fun["GFCCCR"] = fun["GHSERCR"] + 4438, fun["GHSERCR"] + 7284 + 0.163 * v.T
     fun["GHCPNB"] = 10000 + 2.4 * v.T + fun["GHSERNB"]
     for p, sites in TERNARY_PHASES.items():
@@ -358,6 +358,10 @@ def main(base_path, sgte, out):
         params[k] = {**params[k], "parameter": symengine.Piecewise((symengine.expand(simple(e) + EST_RAISED * round(sum(db.phases[p].sublattices))), RNG), (0, True))}
         source[k] += " + 5 kJ/mol of atoms"
     assert all(k in params for k in base_keys)
+    # an undefined function counts as zero in pycalphad, without a message
+    undefined = {x.name for r in params.values() for x in symengine.sympify(r["parameter"]).free_symbols if x.name not in db.symbols and x.name not in ("T", "P")}
+    if undefined:
+        raise SystemExit(f"undefined functions: {sorted(undefined)}")
     from tinydb import TinyDB
     from tinydb.storages import MemoryStorage
     db._parameters = TinyDB(storage=MemoryStorage).table("params")

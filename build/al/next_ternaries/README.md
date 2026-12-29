@@ -27,3 +27,17 @@ Al-Nb-Ti-V-Zr (7), Al-Ta-Zr with Ti (7), Al-Cr-Mo-Ta-Ti (5). Titles, journals an
 - **A ternary term belongs to its binaries.** MatCalc's bcc Al-V is -136730 + 14.4*T, +131633 - 43*T; RHEA10 has -89400 + 16.46*T, -6000 (18Ber). The MatCalc Al-Ti-V term cannot be copied. Its negative sign would also make bcc still more stable, and bcc is already too stable in Al-Nb-Ti-V-Zr.
 - The authors of the Al-Nb-V and Al-Ti-V papers both report (abstracts) that the choice of Al-V is unclear or decides the ternary. Al-V therefore has to be checked first, against the measured ternary sections.
 - The alloys of `../test` to `../test5` are known by now. A new version needs new blind alloys.
+
+# Al-Nb-V, Al-Nb-Ta and Al-Ti-V: rules (written on 2026-12-29, before the first calculation)
+
+The author supplied dos Santos 2021 (Al-Nb-V), Wu 2026 (Al-Nb-Ta) and Lindahl 2015 with `AlTiV.TDB` (Al-Ti-V). They are not stored here, only the measured values (`../alnbta/alloys.csv`, `../alnbv/tielines.csv`).
+
+1. RHEA10 as released is tested first on the measured ternary alloys. A system that is already right is not touched.
+2. Published ternary parameters are taken as they are. Where a binary of the source differs from RHEA10, the correction is calculated as for Al-Cr-Nb (`../alcrnb/README.md`), not fitted. A fit is the last resort, with as few parameters as possible and only to the ternary data.
+3. Each system on its own: adopted only if more measured ternary states are right than now and the phase compositions do not get worse. Binaries and alloys without Al must not change, and no other ternary system may lose a state.
+4. No alloy with four or more elements is calculated before the choice for a system is written down here. After that all old tests are repeated and reported as they are. They do not decide between variants.
+5. The released RHEA10 stays as it is until the author has seen the results. A new version needs a new blind test.
+6. (added after rule 1 was carried out and before the first trial database) Published endmembers **without Al** are not taken. Wu 2026 has them 0.2 to 1.8 kJ/mol of atoms *below* the pure metals in sigma and A15, dos Santos 2021 has V-Nb sigma 1.7 and 3.1 above; values like these made the
+   false Al2Ti. They get +5 kJ/mol of atoms (A15, sigma), other compounds the usual +10.
+
+**Rule 1, result.** RHEA10 1.0.2: Al-Nb-Ta **31 of 42** (all misses: no Ta in A15, no Nb in AL38TA48), Al-Nb-V **22 of 42** (nearly all misses: no V in sigma, bcc in its place). Both need the new data.
