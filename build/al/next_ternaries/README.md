@@ -70,3 +70,16 @@ Rule 3 holds: nine binaries, 360 alloys without Al (difference 0) and 512 states
 - S1_C03: 52 % sigma measured, 35 % in 1.0.2, 0.3 % in the trial. Sigma of Al-Nb-Ta loses stability when Ti is added; its endmembers with Ti are estimates.
 - AlMo0.5NbTa0.5TiZr0.5 at 1073 K: 3 % sigma that was not measured.
 - The seven wrong Al-Nb-Ti-V-Zr states stay wrong. All of them have Zr, so the missing part is probably Al-V-Zr, Al-Ti-Zr or the Laves phase, not the three systems added here.
+
+## Sigma of Al-Nb-Ta (question from S1_C03; rules written before the calculation)
+
+The guess above about the endmembers with Ti is wrong: they are the same in 1.0.2 and the trial. The difference is Al-Nb-Ta itself. 1.0.2 has the mean of Nb2Al and Ta2Al for the endmembers with both metals, Wu 2026 has values that make sigma 2 to 3 kJ/mol of atoms less stable at 30 at.% Al, at all temperatures from 1073 to 1873 K.
+
+1. Scan: every sigma parameter = (1 - s)*published + s*(1.0.2), s = 0, 0.25, 0.5, 0.75, 1; the rest of the trial is not changed. Measured by the 42 alloys of Al-Nb-Ta only (phases, then compositions of sigma).
+2. If one s is clearly best (two alloys or more), it is taken. If several are equal, the alloys do not fix the energy of sigma; then DFT energies of the endmembers decide between them.
+3. S1_C03 raised the question, so it is no longer a test of the answer. It is reported, not used.
+
+Result of the scan, alloys right of 42 (mean largest error of the sigma composition, at.%): s = 0: 40 (2.7); 0.25: 40 (2.2); 0.5: 41 (1.8); 0.75: 41 (1.5); 1: 39 (1.6). s = 1 is out (two alloys fewer), the others are equal: DFT decides.
+
+DFT rule (written while the calculation was running): two sigma cells, AL:NB:TA and AL:TA:NB (`../dft/make_compounds.py`). D = energy minus the site-weighted mean of Nb2Al and Ta2Al. Wu 2026 has D = +5.3 and +6.8 kJ/mol of atoms, 1.0.2 has 0. s = 1 - mean(D of DFT)/6.1, rounded to the nearest of 0, 0.25, 0.5 and 0.75.
+If DFT puts D near 0 or below, s = 0.75 is the end of the range that the alloys allow.

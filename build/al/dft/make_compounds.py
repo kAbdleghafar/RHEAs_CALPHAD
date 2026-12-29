@@ -14,6 +14,8 @@ from make_inputs import MASS, PP
 
 D022 = {"Ti": (3.846, 8.594), "Nb": (3.845, 8.601), "Ta": (3.839, 8.535)}
 SIGMA = {"Nb": (9.943, 5.186), "Ta": (9.864, 5.215)}
+# (metal on 4f, metal on 8i1 and 8j); the two mixed cells (AL:NB:TA and AL:TA:NB of SIGMA_D8B) have the mean lattice parameters, weighted with the sites
+SIGMA_CELLS = {"Nb2Al_sigma": ("Nb", "Nb"), "Ta2Al_sigma": ("Ta", "Ta"), "Al10Nb4Ta16_sigma": ("Nb", "Ta"), "Al10Ta4Nb16_sigma": ("Ta", "Nb")}
 
 
 def p42mnm(x, y, z):
@@ -45,11 +47,12 @@ for x, (a, c) in D022.items():
     L = np.array([[-.5, .5, .5], [.5, -.5, .5], [.5, .5, -.5]]) * np.array([a, a, c])
     cart = [(x, (0, 0, 0)), ("Al", (0, 0, .5)), ("Al", (0, .5, .25)), ("Al", (.5, 0, .25))]
     write(os.path.join(out, f"Al3{x}_D022.in"), f"Al3{x}_D022", L, [(s, (np.array(r) * [a, a, c]) @ np.linalg.inv(L) % 1) for s, r in cart], pp, (10, 10, 10))
-for x, (a, c) in SIGMA.items():
-    sites = [("Al", (0, 0, 0)), (x, (.3986, .3986, 0)), (x, (.4635, .1312, 0)), ("Al", (.7393, .0661, 0)), (x, (.1827, .1827, .2520))]
+for name, (x, y) in SIGMA_CELLS.items():
+    a, c = (round((4 * p + 16 * q) / 20, 4) for p, q in zip(SIGMA[x], SIGMA[y]))
+    sites = [("Al", (0, 0, 0)), (x, (.3986, .3986, 0)), (y, (.4635, .1312, 0)), ("Al", (.7393, .0661, 0)), (y, (.1827, .1827, .2520))]
     atoms = [(s, r) for s, w in sites for r in p42mnm(*w)]
     assert len(atoms) == 30 and sum(s == "Al" for s, _ in atoms) == 10
     pos = np.array([r for _, r in atoms])
     d = min(np.linalg.norm(((pos[i] - pos[j] + .5) % 1 - .5) * [a, a, c]) for i in range(30) for j in range(i))
-    print(x, "shortest distance %.2f A" % d)
-    write(os.path.join(out, f"{x}2Al_sigma.in"), f"{x}2Al_sigma", np.diag([a, a, c]), atoms, pp, (2, 2, 4))
+    print(name, "shortest distance %.2f A" % d)
+    write(os.path.join(out, f"{name}.in"), name, np.diag([a, a, c]), atoms, pp, (2, 2, 4))
