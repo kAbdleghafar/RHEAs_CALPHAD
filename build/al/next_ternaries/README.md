@@ -13,7 +13,7 @@ Al-Nb-Ti-V-Zr (7), Al-Ta-Zr with Ti (7), Al-Cr-Mo-Ta-Ti (5). Titles, journals an
 | Al-V-Zr | no assessment found; measured: Zhu et al. (2018), doi:10.1007/s11661-018-4532-4 (800 °C), Barros et al., Calphad 84 (2024) 102663, doi:10.1016/j.calphad.2024.102663 (liquidus, with a thermodynamic extrapolation) | ask |
 | Al-Cr-Mo | Wang et al., J. Phase Equilib. Diffus. (2023), doi:10.1007/s11669-023-01076-6: experiment and description | ask |
 | Al-Nb-Ta | Wu et al., Calphad (2026), doi:10.1016/j.calphad.2026.102987: experiment and assessment | ask |
-| Al-Mo-Nb | Oh and Lee, Calphad (2026), doi:10.1016/j.calphad.2026.102919: assessment | ask |
+| Al-Mo-Nb | Oh and Lee, Calphad 92 (2026) 102919, doi:10.1016/j.calphad.2026.102919: assessment | read (`../almonb/`) |
 | Al-Cr-V | Wang et al., Calphad (2023), doi:10.1016/j.calphad.2023.102579: Al-V and Al-Cr-V | ask |
 | Al-Ta-V | Wang et al., J. Phase Equilib. Diffus. (2024), doi:10.1007/s11669-024-01102-1: experiment and assessment | ask |
 | Al-Cr-Zr | Ye et al., J. Alloys Compd. (2026), doi:10.1016/j.jallcom.2026.192090 | ask |
@@ -104,3 +104,14 @@ DFT result (`../dft/outputs/Al10*_sigma.out.xz`): D = **+0.10** (AL:NB:TA) and *
 - One state is worse: AlNbTa0.5TiZr0.5 at 1073 K has 20 % A15 where sigma was measured (1.0.2: 7 % sigma). The first trial has the same.
 - One more state of 108 is within the scatter. The gain is in the ternaries.
 - Binaries, alloys without Al (360) and states with little Al (512): unchanged, no false phase.
+
+# Al-Mo-Nb (rules written on 2026-12-29, before the first calculation)
+
+Source: Oh & Lee 2026, supplied by the author. It has no ordering (B2) parameter. The question is whether better phases and compositions in Al-Mo-Nb help the alloys with Mo and Nb, where B2 is missed most (`../b2_v11.txt`).
+
+- Rules 1 to 6 above hold. Start: the trial above (`trial/`), not 1.0.2; both are tested.
+- Data: `../almonb/tielines.csv`, 36 tie-lines and triangles and 22 alloys. Variants: `shift` (rule 2, the default), `published`, `compounds`. The one with the most right states is taken; at equal numbers `shift`.
+- After the choice: all old tests, reported as they are, with the B2 list (`../b2_score.py`) and the ordering temperatures. No B2 parameter is changed in this step.
+- Everything here is for a later version. The paper stays with 1.0.2.
+
+**Choice, written before any alloy with four or more elements was calculated.** Right states of 58: 1.0.2 and the trial above 11, `published` 25, `compounds` 31, **`shift` 45**. `shift` is taken.
