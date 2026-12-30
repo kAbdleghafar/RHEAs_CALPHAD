@@ -41,7 +41,7 @@ SKIP = {"A2_BCC", "B2_BCC"}
 # bcc: DFT; hcp (metastable): the value of the ternary assessment Al-Ta-Ti of the same authors (almoti_altati/README.md)
 CHANGED = {("AlTa-10Wit", "BCC_A2", "AL,TA:VA", 0): -60000 + 26 * v.T, ("AlTa-10Wit", "HCP_A3", "AL,TA:VA", 0): -111000 + 36.6 * v.T}
 # ternary phases: site ratio
-TERNARY_PHASES = {"TAU_L12": (0.25, 0.08, 0.67), "AL6MOTI3": (3.0, 1.0, 6.0), "ALTATI2_O": (0.75, 0.25), "TI3TAAL2_B82": (3.0, 1.0, 2.0), "TAU1": (4.0, 2.0, 7.0), "ALMO4ZR9": (1.0, 4.0, 9.0)}
+TERNARY_PHASES = {"TAU_L12": (0.25, 0.08, 0.67), "AL6MOTI3": (3.0, 1.0, 6.0), "ALTATI2_O": (0.75, 0.25), "TI3TAAL2_B82": (3.0, 1.0, 2.0), "TAU1": (4.0, 2.0, 7.0), "ALMO4ZR9": (1.0, 4.0, 9.0), "TAU_ALTAV": (0.54, 0.323, 0.137)}
 # new name: site ratio, source phases. A source phase may have its sublattices in another order and be written for another number of atoms.
 MERGE = {
     "AL3M_D022": ((3, 1), ["AL3NB_D022", "AL3TI_D022", "AL3TA_D022", "AL3M_D022", "AL3HF_D022"]),

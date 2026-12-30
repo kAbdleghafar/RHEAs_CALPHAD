@@ -154,3 +154,17 @@ The author supplied Zhu et al. 2018, Wang et al. 2019 (Al-Nb-V), 2024 (Al-Cr-Mo)
 - Al-Cr-Mo and Al-Ta-V: rules 1 to 6 above. Variants `shift` (default), `published`, `compounds`; the one with the most right states, at equal numbers `shift`. The base is the trial with Al-Mo-Nb, `shift`.
 - Al-Nb-V: exact values instead of read ones; no parameter is changed unless the trial is right in fewer than two thirds.
 - After the choice all old tests are repeated and reported. For a later version; the paper stays with 1.0.2.
+
+**Results on the ternaries and choice (written before any alloy with four or more elements was calculated).**
+
+| measured states right | 1.0.2 | trial with Al-Mo-Nb | new parameters |
+|---|---|---|---|
+| Al-V-Zr, 1073 K | 10 of 24 | 10 | no change: C14 is found in 16 of the 20 alloys that have it, C15 in 3 of 3, bcc in 11 of 11. T is not in the database (4 alloys); most other misses are Al-Zr compounds with no Laves phase of variable Zr |
+| Al-Nb-V, exact values | 28 of 48 | **39** | no change; the earlier choice (`shift`, values read from a figure) holds |
+| Al-Cr-Mo | 17 of 31 | 17 | **`shift` 23**, `published` 19, `compounds` 21 |
+| Al-Ta-V | 5 of 35 | 6 | **`published` 20**, `compounds` 16 |
+
+- Al-Cr-Mo: `shift`. A15 now dissolves Cr: found in 16 of 16 (before 14), mean largest error of its composition 3 at.% (before 17), bcc 4 (before 7). All 8 misses have a phase with at least 58 at.% Al (Al8Cr5 with Mo, eta), which was left out.
+- Al-Ta-V: `published`, without its Laves phases. The authors' own file gives 18 of 35 here: C14 replaces bcc + C15 at 1273 K and there is some liquid at 1473 K, against their Fig. 7. V in sigma, phi and Al69Ta39 is now right; C15 (7 alloys) is still missing.
+  Its bcc term is very large (L0 = -751 kJ + 225*T), so alloys with much Al, Ta and V together need care. Only 2 alloys of the old tests have all three.
+- Next: rule 3 and all the old tests with both systems added.
