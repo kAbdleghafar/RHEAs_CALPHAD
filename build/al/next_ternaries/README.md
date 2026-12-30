@@ -174,3 +174,5 @@ Repair, rule written before the calculation: one constant L0(A15; AL:CR,NB) = 20
 After that all old tests again. The results of the first full test are kept (`../alcrmo/trial1/`).
 Result of the scan (`../alcrmo/trial/scan_cr_nb.txt`): 21 of 26 up to 100 kJ, 22 at 150. All values of the list lose states, so the list was continued **after seeing this**: 200 kJ gives 23, 250, 300 and 400 kJ give 24, the same two misses as the trial. **250 kJ** is taken.
 The size only says that Cr does not go to the Nb site; the source of Al-Cr-Nb has it on the Al site.
+
+**Second full test, one more loss.** Al-Nb-V falls from 39 to 38 of 48 (exact values): the Al-Ta-V rows put V on the Al site of Al3M (endmember V:TA), so Al3Nb gets 74 instead of 75 at.% Al. No other system of RHEA10 has V there. The row is removed, and everything is calculated again.
