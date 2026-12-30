@@ -135,3 +135,22 @@ Rows: `trial/rows.csv` plus `../almonb/trial/rows.csv`. Compared with the trial 
 - Other ternaries, nine binaries, 360 alloys without Al (difference 0) and the low-Al states are as before. All changed parameters need Mo and Nb together, except Al3Nb, Al4Nb and Al8Nb3 in the Al-Mo compounds, which are not stable.
 
 The ordering temperatures of alloys with Mo and Nb or Ta (up to 340 K too low, `../test2/v11_ordering_result.txt`) are a matter of B2 parameters that no published source has.
+
+# Al-V-Zr, Al-Cr-Mo, Al-Ta-V and measured Al-Nb-V (rules written on 2026-12-30, before the first calculation)
+
+The author supplied Zhu et al. 2018, Wang et al. 2019 (Al-Nb-V), 2024 (Al-Cr-Mo) and 2024 (Al-Ta-V). Only the measured compositions are stored here.
+
+| System | Measured | Parameters in the paper |
+|---|---|---|
+| Al-V-Zr | `../alvzr_almozr/zhu2018.csv`, 24 alloys, 1073 K, 60 to 90 days | none |
+| Al-Nb-V | `../alnbv/wang2019.csv`, 48 alloys, 1373 and 1473 K; the same work was read from a figure before (`../alnbv/tielines.csv`) | none |
+| Al-Cr-Mo | `../alcrmo/tielines.csv`, 31 alloys, 1273 and 1473 K | yes |
+| Al-Ta-V | `../altav/tielines.csv`, 35 alloys, 1273 and 1473 K | yes |
+
+- The mean of the measured phase compositions is calculated, not the nominal composition: some nominal values do not lie between their phases (A18 of Zhu; the names in the tables of Wang 2019 are shifted by a row in places).
+- Left out: A1 of Zhu (Al-rich, last step 1373 K). Corrected: A22 of Zhu, Zr 65.3 is a misprint for 35.3.
+- Al-V-Zr is a **check** of the C14 and C15 terms of version 11, which were fitted to other alloys (Giesselmann 2025, 1123-1423 K). They are changed only if fewer than two thirds of the alloys with C14 have C14 calculated, and then with one or two terms, fitted to both sets together.
+  The phase T (tetragonal, about 55Al-32V-13Zr) is not in RHEA10; it lies far from the alloys of interest and is added only if a wrong state with little Zr needs it.
+- Al-Cr-Mo and Al-Ta-V: rules 1 to 6 above. Variants `shift` (default), `published`, `compounds`; the one with the most right states, at equal numbers `shift`. The base is the trial with Al-Mo-Nb, `shift`.
+- Al-Nb-V: exact values instead of read ones; no parameter is changed unless the trial is right in fewer than two thirds.
+- After the choice all old tests are repeated and reported. For a later version; the paper stays with 1.0.2.

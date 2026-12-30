@@ -11,7 +11,7 @@ from pycalphad import Database
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "test"))
 from robust import robust_eq  # noqa: E402
 
-NAME = {"B2_BCC": "BCC", "BCC_A2": "BCC", "SIGMA_D8B": "SIGMA", "ALM3_A15": "A15", "AL3M_D022": "AL3M", "AL38TA48": "PHI", "AL8V5_D82": "AL8V5", "C14_LAVES": "C14", "C15_LAVES": "C15", "HCP_A3": "HCP"}
+NAME = {"B2_BCC": "BCC", "BCC_A2": "BCC", "SIGMA_D8B": "SIGMA", "ALM3_A15": "A15", "AL3M_D022": "AL3M", "AL38TA48": "PHI", "AL8V5_D82": "AL8V5", "C14_LAVES": "C14", "C15_LAVES": "C15", "HCP_A3": "HCP", "AL8CR5_D82": "AL8CR5_B", "AL8CR5_D810": "AL8CR5_A"}
 
 if __name__ == "__main__":
     al = {}
