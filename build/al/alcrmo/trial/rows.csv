@@ -11,3 +11,4 @@ BCC_A2,"AL,CR,MO:VA",L,2,53138.9649-73.774111*T,1,24Wan2 + this work,adopted,Al-
 LIQUID,"AL,CR,MO",L,0,-454796.186+248.01692*T,1,24Wan2 + this work,adopted,Al-Cr-Mo (alcrmo/README.md)
 LIQUID,"AL,CR,MO",L,1,336228.814-176.98308*T,1,24Wan2 + this work,adopted,Al-Cr-Mo (alcrmo/README.md)
 LIQUID,"AL,CR,MO",L,2,304403.814-151.98308*T,1,24Wan2 + this work,adopted,Al-Cr-Mo (alcrmo/README.md)
+ALM3_A15,"AL:CR,NB",L,0,250000,1,this work (fit to Al-Cr-Nb),adopted,Al-Cr-Mo (alcrmo/README.md)

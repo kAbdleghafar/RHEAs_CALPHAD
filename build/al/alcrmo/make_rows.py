@@ -18,6 +18,8 @@ P = [("ALM3_A15", (1, 3), "AL:CR", 0, -21365, 5), ("ALM3_A15", (1, 3), "MO:CR", 
 if mode != "compounds":
     P += [("BCC_A2", (1,), "AL,CR,MO:VA", o, a, b) for o, (a, b) in enumerate(((0, 0), (-43810, -30), (87300, -100)))]
     P += [("LIQUID", (1,), "AL,CR,MO", o, a, b) for o, (a, b) in enumerate(((-581900, 300), (209125, -125), (177300, -100)))]
+# not in the paper: keeps Cr off the Nb site of A15, fitted to Al-Cr-Nb (../next_ternaries/README.md); Al-Cr-Nb of RHEA10 has Cr on the Al site
+P += [("ALM3_A15", (1, 3), "AL:CR,NB", 0, 250000, 0)]
 w = csv.writer(sys.stdout)
 for p, sites, c, o, a, b in P:
     end = "," not in c
@@ -27,4 +29,4 @@ for p, sites, c, o, a, b in P:
     ex = f"{a:.10g}" + (f"{b:+.8g}*T" if b else "")
     if end:
         ex += "".join(f"+{n}*{GH[e]}" for n, e in zip(sites, c.split(":")))
-    w.writerow([p, c, "G" if end else "L", o, ex, 1, ("24Wan2" + (" + this work" if s else "")) if "AL" in c else "estimate (convention)", "adopted", "Al-Cr-Mo (alcrmo/README.md)"])
+    w.writerow([p, c, "G" if end else "L", o, ex, 1, "this work (fit to Al-Cr-Nb)" if "NB" in c else ("24Wan2" + (" + this work" if s else "")) if "AL" in c else "estimate (convention)", "adopted", "Al-Cr-Mo (alcrmo/README.md)"])

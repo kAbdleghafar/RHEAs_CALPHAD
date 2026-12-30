@@ -1,0 +1,10 @@
+20 kJ: phases right: 21 of 26
+40 kJ: phases right: 21 of 26
+60 kJ: phases right: 21 of 26
+80 kJ: phases right: 21 of 26
+100 kJ: phases right: 21 of 26
+150 kJ: phases right: 22 of 26
+200 kJ: phases right: 23 of 26
+250 kJ: phases right: 24 of 26
+300 kJ: phases right: 24 of 26
+400 kJ: phases right: 24 of 26

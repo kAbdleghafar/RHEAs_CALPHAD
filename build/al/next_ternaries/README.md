@@ -168,3 +168,9 @@ The author supplied Zhu et al. 2018, Wang et al. 2019 (Al-Nb-V), 2024 (Al-Cr-Mo)
 - Al-Ta-V: `published`, without its Laves phases. The authors' own file gives 18 of 35 here: C14 replaces bcc + C15 at 1273 K and there is some liquid at 1473 K, against their Fig. 7. V in sigma, phi and Al69Ta39 is now right; C15 (7 alloys) is still missing.
   Its bcc term is very large (L0 = -751 kJ + 225*T), so alloys with much Al, Ta and V together need care. Only 2 alloys of the old tests have all three.
 - Next: rule 3 and all the old tests with both systems added.
+
+**Rule 3 fails for Al-Cr-Nb (found in the first full test).** With Cr on the second sublattice of A15, Nb3Al takes up 13 to 24 at.% Cr and Al-Cr-Nb falls from 24 to 19 of 26 right. The pair Cr-Nb there has no parameter; Al-Cr-Mo does not contain it.
+Repair, rule written before the calculation: one constant L0(A15; AL:CR,NB) = 20, 40, 60, 80, 100 or 150 kJ per mole of formula (4 atoms). The smallest value with which Al-Cr-Nb loses no state against the trial is taken; ternary alloys only. If none works, Al-Cr-Mo keeps bcc, liquid and Al8Mo3 only.
+After that all old tests again. The results of the first full test are kept (`../alcrmo/trial1/`).
+Result of the scan (`../alcrmo/trial/scan_cr_nb.txt`): 21 of 26 up to 100 kJ, 22 at 150. All values of the list lose states, so the list was continued **after seeing this**: 200 kJ gives 23, 250, 300 and 400 kJ give 24, the same two misses as the trial. **250 kJ** is taken.
+The size only says that Cr does not go to the Nb site; the source of Al-Cr-Nb has it on the Al site.
