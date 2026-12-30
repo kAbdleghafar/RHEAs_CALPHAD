@@ -1,0 +1,10 @@
+== out_k4
+Ti8Al4Nb4: dE = 9.15 kJ/mol, 2 dE/R = 2201 K, measured 1428 K | energies {'A2': [8.83, 10.32, 8.31], 'B2': [-0.38, 0.38]} | P [-1.6, -2.1, -2.0, -3.2, -2.8] GPa
+Ti8Al4Ta4: dE = 8.70 kJ/mol, 2 dE/R = 2093 K, measured 1518 K | energies {'A2': [7.79, 10.32, 7.99], 'B2': [0.26, -0.26]} | P [-2.2, -2.7, -2.8, -3.9, -3.3] GPa
+Ti8Al4Mo4: dE = 13.49 kJ/mol, 2 dE/R = 3245 K, measured 1695 K | energies {'A2': [12.91, 14.42, 13.14], 'B2': [-0.37, 0.37]} | P [-5.1, -5.4, -5.4, -6.3, -6.2] GPa
+  Nb: s from the others 0.58, predicted 1281 K, measured 1428 K, difference -147
+  Ta: s from the others 0.56, predicted 1177 K, measured 1518 K, difference -341
+  Mo: s from the others 0.69, predicted 2223 K, measured 1695 K, difference +528
+  s from all three 0.60; order Nb < Ta < Mo: False
+== out_k6
+Ti8Al4Nb4: dE = 9.26 kJ/mol, 2 dE/R = 2229 K, measured 1428 K | energies {'A2': [9.26], 'B2': [0.0]} | P [-1.6, -3.1] GPa

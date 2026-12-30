@@ -23,7 +23,18 @@ Mean-field temperatures are too high because short-range order is missing, so **
 4. Unrelaxed energies are calculated first and reported. If they miss (b) by more than 400 K in any system, relaxation is not started: it changes dE by less than that in alloys of atoms of similar size, and it costs ten times as much.
 5. No alloy with more than two metals besides Al is looked at. No parameter of the database is changed in this step.
 
-## Progress
+## Result (30 December 2026): failed, stopped at rule 4
 
-- k-points: 4 x 4 x 4 and 6 x 6 x 6 give 9.21 and 9.26 kJ/mol for the same pair of Ti8Al4Nb4 cells (A2_1, B2_1). 4 x 4 x 4 is used.
-- Ti-25Al-25Nb, unrelaxed: dE = 9.15 kJ/mol, 2 dE/R = 2201 K (measured 1428 K). Mo and Ta are running.
+`result.txt`, outputs in `out_k4/` and `out_k6/`. Unrelaxed, Ti-25Al-25X:
+
+| | dE, kJ/mol | 2 dE/R | measured | predicted with s from the other two | difference |
+|---|---|---|---|---|---|
+| Nb | 9.15 | 2201 K | 1428 K | 1281 K | -147 K |
+| Ta | 8.70 | 2093 K | 1518 K | 1177 K | -341 K |
+| Mo | 13.49 | 3245 K | 1695 K | 2223 K | **+528 K** |
+
+- Mo misses by more than 400 K, so relaxation is not started (rule 4). By rule 2 the method is not used for Al-Mo-Nb and Al-Mo-Ta, and the check at 37.5 % Al is not calculated.
+- All three systems miss the 100 K limit, and the order of Nb and Ta is wrong. That order means little: the A2 cells of one alloy differ by 1.5 to 2.5 kJ/mol, more than Nb and Ta differ (0.45).
+- Mo is ordered most strongly, as measured, but by far too much.
+- Not the reason: k-points (6 x 6 x 6 changes dE of the same pair from 9.21 to 9.26 kJ/mol) and the pressure correction (without it Mo misses by 517 K). With one A2 and one B2 cell per system, 1 of 216 combinations is within 100 K in all three systems.
+- Not tested: whether relaxation would change this. The assumption in rule 4 that it changes dE by less than 400 K was not checked.
