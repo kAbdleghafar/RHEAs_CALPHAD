@@ -22,3 +22,8 @@ Mean-field temperatures are too high because short-range order is missing, so **
 3. If passed: the check at Ti-37.5Al-12.5Nb must be right within 100 K with the same s, before anything is calculated for Al-Mo-Nb and Al-Mo-Ta. Mo and Ta are reported there, but their measurements contradict each other.
 4. Unrelaxed energies are calculated first and reported. If they miss (b) by more than 400 K in any system, relaxation is not started: it changes dE by less than that in alloys of atoms of similar size, and it costs ten times as much.
 5. No alloy with more than two metals besides Al is looked at. No parameter of the database is changed in this step.
+
+## Progress
+
+- k-points: 4 x 4 x 4 and 6 x 6 x 6 give 9.21 and 9.26 kJ/mol for the same pair of Ti8Al4Nb4 cells (A2_1, B2_1). 4 x 4 x 4 is used.
+- Ti-25Al-25Nb, unrelaxed: dE = 9.15 kJ/mol, 2 dE/R = 2201 K (measured 1428 K). Mo and Ta are running.

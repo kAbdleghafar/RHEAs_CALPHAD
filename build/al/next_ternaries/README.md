@@ -9,13 +9,13 @@ Al-Nb-Ti-V-Zr (7), Al-Ta-Zr with Ti (7), Al-Cr-Mo-Ta-Ti (5). Titles, journals an
 | Al-Ti-V | Lu et al., Metall. Mater. Trans. A 45 (2014), doi:10.1007/s11661-014-2317-y; file at NIMS (cpddb), login needed | ask |
 | Al-Ti-V | MatCalc `mc_ti_v2.03.tdb` (Povoden-Karadeniz, open, ODbL): L(bcc; Al,Ti,V) = -40000, +20*T, -40000 | read |
 | Al-Nb-V | dos Santos et al., Calphad 74 (2021) 102321, doi:10.1016/j.calphad.2021.102321; thesis in Portuguese, teses.usp.br, tde-21062022-092931 (no connection) | ask |
-| Al-Nb-V, measured | Wang et al., J. Phase Equilib. Diffus. (2019), doi:10.1007/s11669-019-00737-9: 1100 and 1200 °C | ask |
-| Al-V-Zr | no assessment found; measured: Zhu et al. (2018), doi:10.1007/s11661-018-4532-4 (800 °C), Barros et al., Calphad 84 (2024) 102663, doi:10.1016/j.calphad.2024.102663 (liquidus, with a thermodynamic extrapolation) | ask |
-| Al-Cr-Mo | Wang et al., J. Phase Equilib. Diffus. (2023), doi:10.1007/s11669-023-01076-6: experiment and description | ask |
+| Al-Nb-V, measured | Wang et al., J. Phase Equilib. Diffus. (2019), doi:10.1007/s11669-019-00737-9: 1100 and 1200 °C | read (`../alnbv/wang2019.csv`) |
+| Al-V-Zr | no assessment found; measured: Zhu et al. (2018), doi:10.1007/s11661-018-4532-4 (800 °C), Barros et al., Calphad 84 (2024) 102663, doi:10.1016/j.calphad.2024.102663 (liquidus, with a thermodynamic extrapolation) | Zhu read (`../alvzr_almozr/zhu2018.csv`), Barros ask |
+| Al-Cr-Mo | Wang et al., J. Phase Equilib. Diffus. (2023), doi:10.1007/s11669-023-01076-6: experiment and description | read (`../alcrmo/`) |
 | Al-Nb-Ta | Wu et al., Calphad (2026), doi:10.1016/j.calphad.2026.102987: experiment and assessment | ask |
 | Al-Mo-Nb | Oh and Lee, Calphad 92 (2026) 102919, doi:10.1016/j.calphad.2026.102919: assessment | read (`../almonb/`) |
 | Al-Cr-V | Wang et al., Calphad (2023), doi:10.1016/j.calphad.2023.102579: Al-V and Al-Cr-V | ask |
-| Al-Ta-V | Wang et al., J. Phase Equilib. Diffus. (2024), doi:10.1007/s11669-024-01102-1: experiment and assessment | ask |
+| Al-Ta-V | Wang et al., J. Phase Equilib. Diffus. (2024), doi:10.1007/s11669-024-01102-1: experiment and assessment | read (`../altav/`) |
 | Al-Cr-Zr | Ye et al., J. Alloys Compd. (2026), doi:10.1016/j.jallcom.2026.192090 | ask |
 | Al-Hf-Ti | Xiao et al., Calphad (2025), doi:10.1016/j.calphad.2025.102865 | ask |
 | Al-Mo-V | Hu et al., J. Min. Metall. B (2017), doi:10.2298/jmmb161110005h, open journal | ask (site refuses automatic access) |
@@ -176,3 +176,23 @@ Result of the scan (`../alcrmo/trial/scan_cr_nb.txt`): 21 of 26 up to 100 kJ, 22
 The size only says that Cr does not go to the Nb site; the source of Al-Cr-Nb has it on the Al site.
 
 **Second full test, one more loss.** Al-Nb-V falls from 39 to 38 of 48 (exact values): the Al-Ta-V rows put V on the Al site of Al3M (endmember V:TA), so Al3Nb gets 74 instead of 75 at.% Al. No other system of RHEA10 has V there. The row is removed, and everything is calculated again.
+
+## Result with Al-Cr-Mo and Al-Ta-V (`../altav/trial/`)
+
+Rows: `trial/rows.csv`, `../almonb/trial/rows.csv`, `../alcrmo/trial/rows.csv`, `../altav/trial/rows.csv`.
+
+| | 1.0.2 | trial with Al-Mo-Nb | + Al-Cr-Mo and Al-Ta-V |
+|---|---|---|---|
+| Al-Cr-Mo | 17 of 31 | 17 | **23** |
+| Al-Ta-V | 5 of 35 | 6 | **20** |
+| Al-Nb-V, exact values | 28 of 48 | 39 | 39 |
+| Al-Cr-Nb | 24 of 26 | 24 | 24 |
+| Al-Nb-Ta; Al-Ti-V | 31 of 42; 93 of 194 | 41; 157 | 41; 157 |
+| four or more elements, single-phase bcc or not | 79 of 108 | 80 | **81** (none lost) |
+| B2 found; no false B2 | 3 of 22; 10 of 10 | 4; 10 | 4; 10 |
+| superalloys, whole phase set | 3 of 7 | 2 | 2 |
+
+- Gained: Al0.75CrMoTa0.45Ti at 1573 K (single-phase; 2 % C14 before). C14 falls by about 6 mol% in two more Al-Cr-Mo-Ta-Ti alloys (19.8 to 14.1 and 10.9 to 5.0) and by 1 in 82TMT-8Cr-10Al. The four other false C14 states of the family stay wrong.
+- Binaries, alloys without Al and states with little Al: identical. Al-Cr with Ti, V, Ta, Zr, Hf or W (20 compositions each, 1373 K): no change of phases.
+- 81 against 79 states in 1.0.2 is within the scatter. The gain is in the ternaries.
+- The seven wrong Al-Nb-Ti-V-Zr states (all measured as multiphase, all calculated as single bcc) are not explained by Al-V-Zr: that system finds its Laves phases. What is left is Al-Nb-Zr or Al-Ti-Zr with V, or the combination.
